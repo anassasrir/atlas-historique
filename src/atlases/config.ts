@@ -1,0 +1,90 @@
+/**
+ * Configuration des atlas. Un atlas est une vue de la même base (filtre par sphères, thème,
+ * cadrage et période), pas un déploiement séparé. Voir docs/01-vision-produit.md.
+ */
+import type { ThemeId } from "@/theme/themes";
+
+export type AtlasStatus = "active" | "coming_soon";
+export type Sphere = "muslim" | "european" | "asian" | "americas" | "african";
+
+export interface Atlas {
+  /** Segment d'URL : `/[locale]/<slug>`. */
+  slug: string;
+  status: AtlasStatus;
+  theme: ThemeId;
+  /** Sphères affichées ; vide = toutes (atlas mondial). */
+  spheres: readonly Sphere[];
+  /** Première année de la frise ; la dernière est l'année en cours. */
+  minYear: number;
+  /** Année affichée à l'ouverture. */
+  defaultYear: number;
+  /** Cadrage initial de la carte. */
+  view: { center: readonly [number, number]; zoom: number };
+  /** Calendriers affichés dans la frise. */
+  calendars: readonly ("gregorian" | "hijri")[];
+}
+
+export const ATLASES: readonly Atlas[] = [
+  {
+    slug: "musulman",
+    status: "active",
+    theme: "muslim",
+    spheres: ["muslim"],
+    minYear: 610,
+    defaultYear: 1099,
+    view: { center: [30, 30], zoom: 3 },
+    calendars: ["gregorian", "hijri"],
+  },
+  {
+    slug: "mondial",
+    status: "coming_soon",
+    theme: "global",
+    spheres: [],
+    minYear: -3000,
+    defaultYear: 1000,
+    view: { center: [20, 25], zoom: 2 },
+    calendars: ["gregorian", "hijri"],
+  },
+  {
+    slug: "europeen",
+    status: "coming_soon",
+    theme: "european",
+    spheres: ["european"],
+    minYear: -800,
+    defaultYear: 1000,
+    view: { center: [12, 48], zoom: 3.5 },
+    calendars: ["gregorian"],
+  },
+  {
+    slug: "asiatique",
+    status: "coming_soon",
+    theme: "asian",
+    spheres: ["asian"],
+    minYear: -2000,
+    defaultYear: 1000,
+    view: { center: [100, 30], zoom: 3 },
+    calendars: ["gregorian"],
+  },
+  {
+    slug: "ameriques",
+    status: "coming_soon",
+    theme: "americas",
+    spheres: ["americas"],
+    minYear: 250,
+    defaultYear: 1500,
+    view: { center: [-80, 10], zoom: 2.5 },
+    calendars: ["gregorian"],
+  },
+];
+
+export type AtlasSlug = (typeof ATLASES)[number]["slug"];
+
+/** Atlas d'un segment d'URL, ou `undefined` s'il n'existe pas. */
+export function findAtlas(slug: string): Atlas | undefined {
+  return ATLASES.find((atlas) => atlas.slug === slug);
+}
+
+/** Dernière année de la frise : l'année en cours. */
+export function maxYear(now: Date = new Date()): number {
+  return now.getUTCFullYear();
+}
