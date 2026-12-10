@@ -27,6 +27,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "maps:generate": "tsx scripts/maps/generate-atlas-maps.ts",
+    "etl:fetch-wikidata": "tsx scripts/etl/fetch-wikidata.ts",
+    "etl:seed": "tsx scripts/etl/seed.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:tools && pnpm build"
