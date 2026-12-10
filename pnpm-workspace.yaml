@@ -2,6 +2,9 @@ allowBuilds:
   # Dépendances de l'extracteur de messages de next-intl, non utilisé : pas de script d'installation.
   "@parcel/watcher": false
   "@swc/core": false
+  # Dépendances de mapshaper non utilisées (cache SQLite, sérialisation native) : JS seul.
+  better-sqlite3: false
+  msgpackr-extract: false
   esbuild: true
   sharp: true
   unrs-resolver: true
