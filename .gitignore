@@ -33,3 +33,6 @@ Thumbs.db
 playwright-report/
 test-results/
 !.env.example
+
+# Rapport gitleaks produit par la CI
+*.sarif

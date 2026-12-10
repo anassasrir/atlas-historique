@@ -6,3 +6,4 @@ drizzle/
 playwright-report/
 test-results/
 docs/mockups/
+*.sarif
