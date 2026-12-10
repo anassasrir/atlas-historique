@@ -1,0 +1,55 @@
+# 04 — Pipeline de données
+
+## Objectif
+
+Remplir la base et produire les fichiers de la carte à partir de :
+- Wikidata et Wikipédia (FR, EN, AR) ;
+- Cliopatria et ses compléments géographiques ;
+- fichiers éditoriaux versionnés.
+
+Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en CI. **Aucun LLM.**
+
+## Fichiers versionnés (`data/curated/`)
+
+| Fichier | Contenu |
+|---|---|
+| `polities.csv` | Liste de départ : environ 190 dynasties d'après *The New Islamic Dynasties* (Bosworth), avec `wikidata_id`, `slug` et `spheres` |
+| `geo-mapping.csv` | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant) |
+| `geo-overrides/*.geojson` | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections |
+| `overrides.yaml` | Corrections de dates, de slugs, d'images refusées (décision 0005) |
+| `sources.yaml` | Ouvrages de référence |
+| `citations/*.yaml` | Citations saisies à la main, avec leur emplacement précis |
+
+`data/raw/` sert de cache des téléchargements et n'est pas versionné.
+
+## Étapes
+
+1. **`fetch-wikidata`**
+   - Part de `polities.csv`.
+   - Souverains : `P39` et qualificatifs, `P6`, `P1365`/`P1366`.
+   - Batailles et sièges : `P710` participant, `P585` date, `P625` ou `P276` lieu.
+   - Capitales `P36`, lieux et monuments liés.
+   - SPARQL par lots, User-Agent générique, pause entre les requêtes, cache disque.
+2. **`fetch-wikipedia`**
+   - API REST `page/summary` et introduction, en `fr`, `en` et `ar`.
+   - Conserve `revision_id` pour l'attribution.
+   - Images Commons avec auteur et licence (`extmetadata`).
+3. **`build-geo`**
+   - Cliopatria (CC BY 4.0) pour 610-1924, CShapes 2.0 (CC BY-NC-SA) après 1886, puis `geo-overrides/`.
+   - Le type `RELATION` donne `control` et `overlord_id`.
+   - `mapshaper` simplifie toute la couche de façon topologique (frontières partagées).
+   - `tippecanoe` produit `territories-musulman.pmtiles` avec `from`, `to`, `polity_slug` et `control`.
+   - `basemap.pmtiles` est produit à partir de Natural Earth (domaine public) : terres, fleuves, lacs, sans frontières modernes.
+4. **`seed`** : insertion ou mise à jour Drizzle, idempotente sur `wikidata_id` (ou `slug` pour les entités manuelles).
+5. **`check`** : rapport de qualité.
+   - dynasties sans forme ou sans souverain ;
+   - trous de la frise ;
+   - langues manquantes ;
+   - écarts entre les dates de Wikidata et les formes, versés dans `disputes` ;
+   - images sans licence.
+
+## Règles
+
+- **Références académiques :** jamais générées ni déduites. Une citation sans emplacement précis reste `a_verifier` et n'est pas affichée comme vérifiée.
+- **Attribution :** chaque texte Wikipédia affiché porte son lien et la licence CC BY-SA. Une page « Sources et licences » liste Cliopatria (CC BY 4.0), CShapes (CC BY-NC-SA), Natural Earth et Wikimedia.
+- **Reproductibilité :** les versions des jeux de données sont figées dans `data/sources.lock.json` (URL, version, empreinte).
