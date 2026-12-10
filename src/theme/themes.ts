@@ -1,0 +1,119 @@
+/**
+ * Jetons de couleur par thème (UI-01). Chaque atlas a son thème ; le portail a le sien.
+ * Les valeurs sont injectées en variables CSS `--at-*` (voir `themeCss`) et exposées à Tailwind
+ * dans `globals.css` (`bg-bg`, `text-muted`, `border-line`, `text-accent`…).
+ * Le contraste AA de chaque thème est vérifié par `themes.test.ts` (UI-02).
+ */
+
+export interface Theme {
+  /** Fond de page. */
+  bg: string;
+  /** Fond des cartes, panneaux et barres. */
+  surface: string;
+  /** Bordures et séparateurs. */
+  line: string;
+  /** Texte principal. */
+  text: string;
+  /** Texte secondaire. */
+  muted: string;
+  /** Couleur d'accent (titres, liens, élément actif). */
+  accent: string;
+  /** Texte posé sur l'accent (boutons). */
+  onAccent: string;
+}
+
+export const THEMES = {
+  /** Portail : noir ardoise et or antique. */
+  portal: {
+    bg: "#0f1419",
+    surface: "#18202a",
+    line: "#2c3644",
+    text: "#ece6d6",
+    muted: "#a8a296",
+    accent: "#d4a84b",
+    onAccent: "#1a1408",
+  },
+  /** Monde musulman : noir profond, or, géométrie islamique. */
+  muslim: {
+    bg: "#0b0d0f",
+    surface: "#15181c",
+    line: "#2e2a22",
+    text: "#efe7d3",
+    muted: "#a9a08c",
+    accent: "#c9a24a",
+    onAccent: "#141006",
+  },
+  /** Mondial : bleu nuit céleste, laiton, parchemin. */
+  global: {
+    bg: "#0c1524",
+    surface: "#142036",
+    line: "#2a3a55",
+    text: "#ebe4d0",
+    muted: "#a4a9b3",
+    accent: "#c8a05a",
+    onAccent: "#161006",
+  },
+  /** Européen : bleu nuit royal, argent, héraldique. */
+  european: {
+    bg: "#0d1430",
+    surface: "#161f42",
+    line: "#2c3866",
+    text: "#e8ebf2",
+    muted: "#a7aec2",
+    accent: "#c0c7d4",
+    onAccent: "#10162e",
+  },
+  /** Asiatique : laque noire, rouge vermillon, jade. */
+  asian: {
+    bg: "#0d0b0b",
+    surface: "#1a1414",
+    line: "#3a2a28",
+    text: "#f0e6dc",
+    muted: "#b3a59a",
+    accent: "#e5604a",
+    onAccent: "#160806",
+  },
+  /** Amériques : obsidienne, turquoise jade, terre cuite. */
+  americas: {
+    bg: "#0e0f10",
+    surface: "#18191b",
+    line: "#33302c",
+    text: "#efe6da",
+    muted: "#aca295",
+    accent: "#4fb3a5",
+    onAccent: "#071614",
+  },
+} as const satisfies Record<string, Theme>;
+
+export type ThemeId = keyof typeof THEMES;
+
+export const THEME_IDS = Object.keys(THEMES) as ThemeId[];
+
+const VARS: Record<keyof Theme, string> = {
+  bg: "--at-bg",
+  surface: "--at-surface",
+  line: "--at-line",
+  text: "--at-text",
+  muted: "--at-muted",
+  accent: "--at-accent",
+  onAccent: "--at-on-accent",
+};
+
+/** Variables CSS d'un thème. */
+export function themeVars(theme: Theme): Record<string, string> {
+  return Object.fromEntries(
+    (Object.keys(VARS) as (keyof Theme)[]).map((key) => [VARS[key], theme[key]]),
+  );
+}
+
+/** Feuille de style : une règle `[data-theme="<id>"]` par thème, le portail sur `:root`. */
+export function themeCss(): string {
+  const rule = (selector: string, theme: Theme) =>
+    `${selector}{${Object.entries(themeVars(theme))
+      .map(([name, value]) => `${name}:${value};`)
+      .join("")}color-scheme:dark;}`;
+  return [
+    rule(":root", THEMES.portal),
+    ...THEME_IDS.map((id) => rule(`[data-theme="${id}"]`, THEMES[id])),
+  ].join("");
+}
