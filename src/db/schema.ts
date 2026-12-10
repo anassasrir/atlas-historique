@@ -33,11 +33,13 @@ export type WikipediaLinks = Partial<
 
 /**
  * MultiPolygone WGS 84. À l'écriture, la valeur est du GeoJSON (Polygon ou MultiPolygon),
- * converti par PostGIS ; à la lecture, passer par `ST_AsGeoJSON`.
+ * converti par PostGIS ; à la lecture, passer par `ST_AsGeoJSON`. La géométrie est rendue valide
+ * à l'écriture (auto-intersections des sources : `ST_MakeValid`, seules les surfaces sont gardées).
  */
 const multiPolygon = customType<{ data: string; driverData: string }>({
   dataType: () => "geometry(MultiPolygon, 4326)",
-  toDriver: (geojson) => sql`ST_Multi(ST_SetSRID(ST_GeomFromGeoJSON(${geojson}), 4326))`,
+  toDriver: (geojson) =>
+    sql`ST_Multi(ST_CollectionExtract(ST_MakeValid(ST_SetSRID(ST_GeomFromGeoJSON(${geojson}), 4326)), 3))`,
 });
 
 const timestamps = {
