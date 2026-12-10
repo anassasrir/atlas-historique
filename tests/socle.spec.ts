@@ -125,6 +125,7 @@ test.describe("atlas à venir et pages annexes", () => {
         status: "ok",
         postgis: expect.stringMatching(/^3\./),
         entities: expect.any(Number),
+        territories: expect.any(Number),
       },
     });
   });
