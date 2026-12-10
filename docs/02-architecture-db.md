@@ -12,47 +12,47 @@
 
 ### `entities` — nœuds du graphe
 
-| Colonne | Type | Note |
-|---|---|---|
-| `id` | uuid | |
-| `kind` | enum `polity`, `figure`, `event`, `place`, `work` | |
-| `subtype` | text | Ex. : `califat`, `emirat`, `bataille`, `siege`, `ville`, `monument`, `savant`, `souverain` |
-| `slug` | text unique par `kind` | |
-| `wikidata_id` | text unique, nullable | Clé de la mise à jour idempotente |
-| `name` | jsonb | Nom dans chaque langue |
-| `alt_names` | jsonb | Translittérations, autres noms (recherche) |
-| `summary` | jsonb | Résumé Wikipédia ou description Wikidata (popups) |
-| `body` | jsonb | Introduction Wikipédia (fiches) |
-| `start_year`, `end_year` | int, nullable | |
-| `start_precision`, `end_precision` | enum `year`, `decade`, `century`, `circa` | |
-| `location` | geometry(Point, 4326), nullable | Lieux et événements |
-| `spheres` | text[] | `muslim`, `european`, `asian`, `americas`, `african` ; rattachement aux atlas |
-| `color` | text, nullable | Couleur sur la carte (dynasties) |
-| `wikipedia` | jsonb | `{lang: {title, url, revision_id}}`, pour l'attribution |
-| `search_text` | text | Noms normalisés (sans accents ; en arabe : sans voyelles brèves, alef, ya et ta marbuta unifiés), index `pg_trgm` |
+| Colonne                            | Type                                              | Note                                                                                                              |
+| ---------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `id`                               | uuid                                              |                                                                                                                   |
+| `kind`                             | enum `polity`, `figure`, `event`, `place`, `work` |                                                                                                                   |
+| `subtype`                          | text                                              | Ex. : `califat`, `emirat`, `bataille`, `siege`, `ville`, `monument`, `savant`, `souverain`                        |
+| `slug`                             | text unique par `kind`                            |                                                                                                                   |
+| `wikidata_id`                      | text unique, nullable                             | Clé de la mise à jour idempotente                                                                                 |
+| `name`                             | jsonb                                             | Nom dans chaque langue                                                                                            |
+| `alt_names`                        | jsonb                                             | Translittérations, autres noms (recherche)                                                                        |
+| `summary`                          | jsonb                                             | Résumé Wikipédia ou description Wikidata (popups)                                                                 |
+| `body`                             | jsonb                                             | Introduction Wikipédia (fiches)                                                                                   |
+| `start_year`, `end_year`           | int, nullable                                     |                                                                                                                   |
+| `start_precision`, `end_precision` | enum `year`, `decade`, `century`, `circa`         |                                                                                                                   |
+| `location`                         | geometry(Point, 4326), nullable                   | Lieux et événements                                                                                               |
+| `spheres`                          | text[]                                            | `muslim`, `european`, `asian`, `americas`, `african` ; rattachement aux atlas                                     |
+| `color`                            | text, nullable                                    | Couleur sur la carte (dynasties)                                                                                  |
+| `wikipedia`                        | jsonb                                             | `{lang: {title, url, revision_id}}`, pour l'attribution                                                           |
+| `search_text`                      | text                                              | Noms normalisés (sans accents ; en arabe : sans voyelles brèves, alef, ya et ta marbuta unifiés), index `pg_trgm` |
 
 ### `relations` — arêtes typées et datées
 
-| Colonne | Type | Note |
-|---|---|---|
-| `subject_id`, `object_id` | uuid → `entities` | |
-| `predicate` | enum | `rules` (souverain → dynastie), `role_in`, `capital_of`, `located_in`, `participant`, `commander`, `victor`, `successor_of`, `vassal_of`, `founded`, `built`, `born_in`, `died_in`, `author_of`, `rival_of`, `ally_of` |
-| `qualifier` | jsonb | Titre (`{fr:"Émir"}`), camp (`attacker`, `defender`), etc. |
-| `start_year`, `end_year` | int, nullable | Le souverain à l'année Y se déduit de `rules` |
-| `source_id` | uuid → `sources`, nullable | |
+| Colonne                   | Type                       | Note                                                                                                                                                                                                                   |
+| ------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `subject_id`, `object_id` | uuid → `entities`          |                                                                                                                                                                                                                        |
+| `predicate`               | enum                       | `rules` (souverain → dynastie), `role_in`, `capital_of`, `located_in`, `participant`, `commander`, `victor`, `successor_of`, `vassal_of`, `founded`, `built`, `born_in`, `died_in`, `author_of`, `rival_of`, `ally_of` |
+| `qualifier`               | jsonb                      | Titre (`{fr:"Émir"}`), camp (`attacker`, `defender`), etc.                                                                                                                                                             |
+| `start_year`, `end_year`  | int, nullable              | Le souverain à l'année Y se déduit de `rules`                                                                                                                                                                          |
+| `source_id`               | uuid → `sources`, nullable |                                                                                                                                                                                                                        |
 
 ### `territories` — formes datées
 
-| Colonne | Type | Note |
-|---|---|---|
-| `polity_id` | uuid → `entities` | |
-| `from_year`, `to_year` | int | Indexés |
-| `control` | enum `direct`, `vassal`, `tributaire`, `nominal`, `conteste`, `occupe` | Rendu hachuré ou en pointillé selon le cas |
-| `overlord_id` | uuid → `entities`, nullable | |
-| `geom` | geometry(MultiPolygon, 4326) | Index GIST, simplifiée |
-| `dataset` | enum `cliopatria`, `cshapes`, `historical_basemaps`, `manual` | |
-| `dataset_ref` | text | Nom de la forme dans la source |
-| `confidence` | enum `haute`, `moyenne`, `faible` | Affichée sur la fiche |
+| Colonne                | Type                                                                   | Note                                       |
+| ---------------------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| `polity_id`            | uuid → `entities`                                                      |                                            |
+| `from_year`, `to_year` | int                                                                    | Indexés                                    |
+| `control`              | enum `direct`, `vassal`, `tributaire`, `nominal`, `conteste`, `occupe` | Rendu hachuré ou en pointillé selon le cas |
+| `overlord_id`          | uuid → `entities`, nullable                                            |                                            |
+| `geom`                 | geometry(MultiPolygon, 4326)                                           | Index GIST, simplifiée                     |
+| `dataset`              | enum `cliopatria`, `cshapes`, `historical_basemaps`, `manual`          |                                            |
+| `dataset_ref`          | text                                                                   | Nom de la forme dans la source             |
+| `confidence`           | enum `haute`, `moyenne`, `faible`                                      | Affichée sur la fiche                      |
 
 ### `sources`, `citations`, `disputes` — rigueur historique
 

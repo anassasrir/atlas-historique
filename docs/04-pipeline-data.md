@@ -3,6 +3,7 @@
 ## Objectif
 
 Remplir la base et produire les fichiers de la carte à partir de :
+
 - Wikidata et Wikipédia (FR, EN, AR) ;
 - Cliopatria et ses compléments géographiques ;
 - fichiers éditoriaux versionnés.
@@ -11,14 +12,14 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 
 ## Fichiers versionnés (`data/curated/`)
 
-| Fichier | Contenu |
-|---|---|
-| `polities.csv` | Liste de départ : environ 190 dynasties d'après *The New Islamic Dynasties* (Bosworth), avec `wikidata_id`, `slug` et `spheres` |
-| `geo-mapping.csv` | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant) |
-| `geo-overrides/*.geojson` | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections |
-| `overrides.yaml` | Corrections de dates, de slugs, d'images refusées (décision 0005) |
-| `sources.yaml` | Ouvrages de référence |
-| `citations/*.yaml` | Citations saisies à la main, avec leur emplacement précis |
+| Fichier                   | Contenu                                                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `polities.csv`            | Liste de départ : environ 190 dynasties d'après _The New Islamic Dynasties_ (Bosworth), avec `wikidata_id`, `slug` et `spheres` |
+| `geo-mapping.csv`         | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant)                                            |
+| `geo-overrides/*.geojson` | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                          |
+| `overrides.yaml`          | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                               |
+| `sources.yaml`            | Ouvrages de référence                                                                                                           |
+| `citations/*.yaml`        | Citations saisies à la main, avec leur emplacement précis                                                                       |
 
 `data/raw/` sert de cache des téléchargements et n'est pas versionné.
 
