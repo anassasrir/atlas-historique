@@ -27,3 +27,9 @@ public/tiles/*.pmtiles
 # Système
 .DS_Store
 Thumbs.db
+
+# Bases locales et rapports de test
+.pglite*
+playwright-report/
+test-results/
+!.env.example
