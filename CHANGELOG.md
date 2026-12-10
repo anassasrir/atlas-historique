@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Ajouté
+
+- Pipeline de données, première partie : liste de départ de 48 dynasties (`data/curated/polities.csv`), fiches depuis Wikidata (noms FR/EN/AR, alias, dates avec leur précision), chargement idempotent en base (`pnpm etl:fetch-wikidata`, `pnpm etl:seed`).
+- Normalisation de recherche latin et arabe (accents, voyelles brèves, alef, ya, ta marbuta).
+- `/api/health` indique le nombre d’entités en base.
+
 ## [0.1.0] — 2026-12-11 — Socle
 
 ### En bref
