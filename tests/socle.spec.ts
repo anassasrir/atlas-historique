@@ -1,0 +1,108 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("portail", () => {
+  test("/ redirige vers une langue et affiche 5 atlas dont 1 actif", async ({ page }) => {
+    await page.goto("/fr");
+    await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Atlas historique/i);
+    await expect(page.locator("[data-testid^=atlas-card-]")).toHaveCount(5);
+    await expect(page.locator("[data-status=active]")).toHaveCount(1);
+    await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
+    await expect(page.getByTestId("atlas-card-europeen")).toContainText("Bientôt disponible");
+  });
+
+  test("la racine redirige vers une langue préfixée", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveURL(/\/(fr|en|ar)$/);
+  });
+
+  test("le pied de page affiche la version", async ({ page }) => {
+    await page.goto("/fr");
+    await expect(page.getByTestId("app-version")).toHaveText(/Version \d+\.\d+\.\d+/);
+  });
+});
+
+test.describe("arabe", () => {
+  test("/ar passe en droite à gauche", async ({ page }) => {
+    await page.goto("/ar");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("أطلس التاريخ");
+  });
+
+  test("frise en arabe : année hégirienne et siècle", async ({ page }) => {
+    await page.goto("/ar/musulman?annee=1099");
+    // Les isolats bidirectionnels (U+2066…U+2069) gardent « 492-493 » dans le bon ordre.
+    const line = await page.getByTestId("year-line").textContent();
+    expect(line).toContain("\u2066492-493\u2069");
+    expect(line?.replace(/[\u2066-\u2069]/g, "")).toBe("سنة 1099 م / 492-493 هـ — القرن 11");
+  });
+});
+
+test.describe("atlas du monde musulman", () => {
+  test("frise : 1099 = 492-493 H, XIe siècle", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    await expect(page.getByTestId("year-line")).toHaveText(
+      "Année 1099 ap. J.-C. / 492-493 H — XIe siècle",
+    );
+    await expect(page.getByTestId("map-placeholder")).toBeVisible();
+  });
+
+  test("+10 ans mène à 1109", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    await page.getByRole("link", { name: "+10 ans" }).click();
+    await expect(page).toHaveURL(/annee=1109/);
+    await expect(page.getByTestId("year-line")).toContainText("1109");
+  });
+
+  test("saisie directe d'une année", async ({ page }) => {
+    await page.goto("/fr/musulman");
+    await page.getByLabel("Aller à l’année").fill("1453");
+    await page.getByRole("button", { name: "Aller" }).click();
+    await expect(page.getByTestId("year-line")).toContainText("856-857 H — XVe siècle");
+  });
+
+  test("avant l'Hégire, et bornage à 610", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=100");
+    await expect(page.getByTestId("year-line")).toHaveText(
+      "Année 610 ap. J.-C. — avant l’Hégire — VIIe siècle",
+    );
+  });
+
+  test("changer de langue garde l'année", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1250");
+    await page.getByRole("link", { name: "EN", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/musulman\?annee=1250/);
+    await expect(page.getByTestId("year-line")).toContainText("Year 1250 CE");
+  });
+});
+
+test.describe("atlas à venir et pages annexes", () => {
+  test("/fr/europeen : bientôt disponible", async ({ page }) => {
+    await page.goto("/fr/europeen");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bientôt disponible");
+  });
+
+  test("atlas inconnu : 404", async ({ page }) => {
+    const response = await page.goto("/fr/inconnu");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByText("Page introuvable")).toBeVisible();
+  });
+
+  test("sources et licences", async ({ page }) => {
+    await page.goto("/fr/sources");
+    await expect(page.getByText(/Cliopatria/)).toBeVisible();
+    await expect(page.getByText(/CC BY-NC-SA 4.0/)).toBeVisible();
+  });
+
+  test("page de design non indexée", async ({ page }) => {
+    await page.goto("/fr/design");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("/api/health", async ({ request }) => {
+    const response = await request.get("/api/health");
+    expect(await response.json()).toMatchObject({ status: "ok" });
+  });
+});
