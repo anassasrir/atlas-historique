@@ -1,30 +1,39 @@
 /**
- * Dernière étape du pipeline : charge data/build/*.json dans la base.
+ * Dernière étape du pipeline : charge data/build/ dans la base, dans l'ordre des dépendances
+ * (dynasties, puis leurs territoires). Un fichier absent est sauté avec un avertissement.
  *
  *   pnpm etl:seed   # PGlite (.pglite/) en local, Neon si DATABASE_URL est défini
  *
  * Idempotent : relancer donne la même base. Arrêter `pnpm dev` avant : deux processus ne
  * peuvent pas ouvrir la même base PGlite.
  */
-import { readFileSync } from "node:fs";
-import { count, eq } from "drizzle-orm";
+import { existsSync, readFileSync } from "node:fs";
 import { getDb } from "../../src/db";
-import { entities } from "../../src/db/schema";
+import type { Territory } from "./geo/cliopatria";
 import type { Polity } from "./polities";
 import { seedPolities } from "./seed-polities";
+import { seedTerritories } from "./seed-territories";
+
+function readBuild<T>(file: string): T | undefined {
+  const path = `data/build/${file}`;
+  if (existsSync(path)) return JSON.parse(readFileSync(path, "utf8")) as T;
+  console.warn(`${path} absent : étape sautée.`);
+  return undefined;
+}
 
 async function main() {
-  const db = await getDb();
-  const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8")) as Polity[];
-  // Les deux pilotes exposent la même API de requêtes ; le type commun est celui de seedPolities.
-  const written = await seedPolities(db as Parameters<typeof seedPolities>[0], polities);
-  const [total] = await (db as Parameters<typeof seedPolities>[0])
-    .select({ n: count() })
-    .from(entities)
-    .where(eq(entities.kind, "polity"));
-  console.info(
-    `${written} dynasties chargées (${process.env.DATABASE_URL ? "Neon" : "PGlite"}), ${total?.n ?? 0} en base.`,
-  );
+  // Les deux pilotes (Neon, PGlite) exposent la même API de requêtes.
+  const db = (await getDb()) as unknown as Parameters<typeof seedPolities>[0];
+  const target = process.env.DATABASE_URL ? "Neon" : "PGlite";
+
+  const polities = readBuild<Polity[]>("polities.json");
+  if (polities) console.info(`${await seedPolities(db, polities)} dynasties chargées (${target}).`);
+
+  const territories = readBuild<{ features: Territory[] }>("territories.geojson");
+  if (territories)
+    console.info(
+      `${await seedTerritories(db, territories.features)} territoires chargés (${target}).`,
+    );
 }
 
 main().then(
