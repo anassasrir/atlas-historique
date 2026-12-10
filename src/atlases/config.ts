@@ -20,21 +20,13 @@ export interface Atlas {
   defaultYear: number;
   /** Cadrage initial de la carte. */
   view: { center: readonly [number, number]; zoom: number };
+  /** Emprise de l'illustration (portail, aperçu) : ouest, sud, est, nord en degrés. */
+  frame: readonly [number, number, number, number];
   /** Calendriers affichés dans la frise. */
   calendars: readonly ("gregorian" | "hijri")[];
 }
 
 export const ATLASES: readonly Atlas[] = [
-  {
-    slug: "musulman",
-    status: "active",
-    theme: "muslim",
-    spheres: ["muslim"],
-    minYear: 610,
-    defaultYear: 1099,
-    view: { center: [30, 30], zoom: 3 },
-    calendars: ["gregorian", "hijri"],
-  },
   {
     slug: "mondial",
     status: "coming_soon",
@@ -43,7 +35,30 @@ export const ATLASES: readonly Atlas[] = [
     minYear: -3000,
     defaultYear: 1000,
     view: { center: [20, 25], zoom: 2 },
+    frame: [-180, -58, 180, 80],
     calendars: ["gregorian", "hijri"],
+  },
+  {
+    slug: "musulman",
+    status: "active",
+    theme: "muslim",
+    spheres: ["muslim"],
+    minYear: 610,
+    defaultYear: 1099,
+    view: { center: [30, 30], zoom: 3 },
+    frame: [-20, 0, 100, 50],
+    calendars: ["gregorian", "hijri"],
+  },
+  {
+    slug: "africain",
+    status: "coming_soon",
+    theme: "african",
+    spheres: ["african"],
+    minYear: -3000,
+    defaultYear: 1324,
+    view: { center: [18, 4], zoom: 2.6 },
+    frame: [-20, -36, 55, 38],
+    calendars: ["gregorian"],
   },
   {
     slug: "europeen",
@@ -53,6 +68,7 @@ export const ATLASES: readonly Atlas[] = [
     minYear: -800,
     defaultYear: 1000,
     view: { center: [12, 48], zoom: 3.5 },
+    frame: [-25, 34, 45, 71],
     calendars: ["gregorian"],
   },
   {
@@ -63,6 +79,7 @@ export const ATLASES: readonly Atlas[] = [
     minYear: -2000,
     defaultYear: 1000,
     view: { center: [100, 30], zoom: 3 },
+    frame: [60, -12, 150, 55],
     calendars: ["gregorian"],
   },
   {
@@ -73,6 +90,7 @@ export const ATLASES: readonly Atlas[] = [
     minYear: 250,
     defaultYear: 1500,
     view: { center: [-80, 10], zoom: 2.5 },
+    frame: [-170, -56, -30, 72],
     calendars: ["gregorian"],
   },
 ];

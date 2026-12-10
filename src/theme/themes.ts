@@ -53,6 +53,16 @@ export const THEMES = {
     accent: "#c8a05a",
     onAccent: "#161006",
   },
+  /** Africain : latérite, ocre du Sahel, sable. */
+  african: {
+    bg: "#120d0a",
+    surface: "#1d1611",
+    line: "#3a2c20",
+    text: "#f1e6d6",
+    muted: "#b3a28c",
+    accent: "#d98a3d",
+    onAccent: "#1a0e04",
+  },
   /** Européen : bleu nuit royal, argent, héraldique. */
   european: {
     bg: "#0d1430",

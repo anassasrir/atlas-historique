@@ -20,6 +20,35 @@ describe("atlas", () => {
     }
   });
 
+  it("ordre du portail : mondial, musulman, africain, puis les autres", () => {
+    expect(ATLASES.map((a) => a.slug)).toEqual([
+      "mondial",
+      "musulman",
+      "africain",
+      "europeen",
+      "asiatique",
+      "ameriques",
+    ]);
+  });
+
+  it("emprise d'illustration valide (ouest < est, sud < nord, dans le globe)", () => {
+    for (const { frame } of ATLASES) {
+      const [west, south, east, north] = frame;
+      expect(west).toBeLessThan(east);
+      expect(south).toBeLessThan(north);
+      expect(Math.min(west, east)).toBeGreaterThanOrEqual(-180);
+      expect(Math.max(west, east)).toBeLessThanOrEqual(180);
+      expect(Math.min(south, north)).toBeGreaterThanOrEqual(-90);
+      expect(Math.max(south, north)).toBeLessThanOrEqual(90);
+    }
+  });
+
+  it("monde africain : centré sur l'Afrique, sphère africaine", () => {
+    const atlas = findAtlas("africain");
+    expect(atlas?.spheres).toEqual(["african"]);
+    expect(atlas?.frame).toEqual([-20, -36, 55, 38]);
+  });
+
   it("monde musulman : 610 – aujourd'hui, double calendrier", () => {
     const atlas = findAtlas("musulman");
     expect(atlas?.minYear).toBe(610);
