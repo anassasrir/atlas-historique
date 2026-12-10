@@ -1,0 +1,65 @@
+# Publier une version
+
+La version unique est le champ `version` de `package.json` (SemVer). Elle est affichée dans le pied de page de l'application et renvoyée par `/api/health`.
+
+## Numéros de version
+
+| Étape                     | Version |
+| ------------------------- | ------- |
+| 0 — Cadrage               | v0.0.1  |
+| 1 — Socle                 | v0.1.0  |
+| 2 — Pipeline de données   | v0.2.0  |
+| 3 — Carte et frise        | v0.3.0  |
+| 4 — Fiches                | v0.4.0  |
+| 5 — Recherche et portail  | v0.5.0  |
+| 6 — Période contemporaine | v1.0.0  |
+
+Une correction entre deux étapes donne un correctif (`v0.3.1`).
+
+## Processus
+
+1. **Pendant l'étape** : chaque PR ajoute ce qu'elle change sous `## [Non publié]` dans `CHANGELOG.md`.
+2. **Dernière PR de l'étape** :
+   - monter `version` dans `package.json` ;
+   - renommer `## [Non publié]` en `## [X.Y.Z] — AAAA-MM-JJ — <titre>`, recréer une section `## [Non publié]` vide au-dessus, et mettre à jour les liens de bas de fichier ;
+   - rédiger les notes dans cette section, selon le modèle ci-dessous.
+3. **Fusion** : après la CI verte sur `main`, le workflow `release` (`.github/workflows/release.yml`) :
+   - s'arrête si le tag `vX.Y.Z` existe déjà ;
+   - extrait la section `## [X.Y.Z]` avec `tools/release-notes/release-notes.mjs` ;
+   - crée le tag et la release GitHub « vX.Y.Z — <titre> » avec ces notes.
+4. **Après la release** : mettre à jour la fiche projet et la roadmap (dépôt `projects-docs`).
+
+La CI échoue si la version de `package.json` n'a pas de section dans `CHANGELOG.md` : on ne peut pas publier sans notes.
+
+Vérifier les notes en local avant de fusionner :
+
+```sh
+node tools/release-notes/release-notes.mjs 0.1.0 --title   # titre de la release
+node tools/release-notes/release-notes.mjs 0.1.0           # notes
+```
+
+## Modèle de notes
+
+```md
+## [X.Y.Z] — AAAA-MM-JJ — <titre>
+
+### En bref
+
+Une ou deux phrases : ce que la version apporte.
+
+### Nouveautés
+
+Ce qui change pour l'utilisateur (pas la liste des fichiers).
+
+### Comment tester
+
+Commandes, URL, résultat attendu, et où voir les résultats des tests en localhost.
+
+### Limites connues
+
+Ce qui manque ou reste approximatif.
+
+### Détails
+
+PR, issues, décisions et documents liés.
+```
