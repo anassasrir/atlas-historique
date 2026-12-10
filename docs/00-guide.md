@@ -144,9 +144,10 @@ Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
 Hébergement : **Vercel** (offre Hobby, non commerciale), base **Neon** créée depuis Vercel. À faire une fois :
 
 1. **Projet Vercel** : https://vercel.com/new → importer `anassasrir/atlas-historique`. Framework détecté : Next.js (`vercel.json`). Node.js : 24 (Settings → Build and Deployment).
-2. **Base Neon** : dans le projet Vercel, onglet **Storage** → **Create Database** → **Neon** (offre gratuite, région Europe). Relier la base au projet pour tous les environnements : Vercel crée la variable `DATABASE_URL`.
+2. **Base Neon** : dans le projet Vercel, onglet **Storage** → **Create Database** → **Neon** (offre gratuite, région Europe). Relier la base au projet pour tous les environnements : Vercel crée la variable `DATABASE_URL`. Vérifier dans Settings → Environment Variables qu'elle est cochée pour **Production** : sans elle, le build passe mais `/api/health` répond `"database": { "status": "error" }`.
 3. **Redéployer** (Deployments → Redeploy). Le build lance `vercel-build` = `pnpm db:migrate && next build` : la migration `0000` crée PostGIS, `pg_trgm` et `unaccent` sur Neon, puis les tables.
-4. **Vérifier** : `https://<projet>.vercel.app/api/health` doit répondre `"database": { "status": "ok", "postgis": "3.x" }`, et `/fr` afficher le portail.
+4. **Domaine** : si le nom du projet est déjà pris, Vercel ajoute un suffixe (`atlas-historique-three.vercel.app`). Settings → Domains → Add Domain → `atlas-historique.vercel.app` (gratuit, sans DNS), puis le définir comme domaine principal.
+5. **Vérifier** : https://atlas-historique.vercel.app/api/health doit répondre `"database": { "status": "ok", "postgis": "3.x" }`, et `/fr` afficher le portail.
 
 Ensuite, chaque PR a son déploiement de prévisualisation, et chaque fusion sur `main` déploie la production. Aucune variable d'environnement n'est nécessaire en dehors de `DATABASE_URL`.
 
