@@ -137,7 +137,26 @@ Première fois : `pnpm exec playwright install chromium` pour installer le navig
 
 Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
 
-## 6. Lancer le pipeline de données _(à venir, étape 2)_
+## 6. Lancer le pipeline de données _(étape 2, en cours)_
+
+Spécification : `docs/specs/2026-12-11-pipeline.md`. Le pipeline lit des fichiers éditoriaux versionnés (`data/curated/`), télécharge les sources ouvertes dans `data/raw/` (cache, non versionné), écrit des fichiers intermédiaires dans `data/build/` (non versionné), puis charge la base.
+
+```sh
+pnpm db:migrate              # une fois : crée les tables
+pnpm etl:fetch-wikidata      # data/curated/polities.csv → data/build/polities.json
+pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou Neon si DATABASE_URL)
+```
+
+- **Arrêter `pnpm dev` avant `etl:seed`** : deux processus ne peuvent pas ouvrir la même base PGlite.
+- `etl:fetch-wikidata` n'appelle Wikidata que pour les entités absentes du cache (`data/raw/wikidata/<Q>.json`) ; `--refresh` force le téléchargement. Il signale les dynasties sans date ou sans nom dans une langue.
+- `etl:seed` est idempotent : le relancer donne la même base (mise à jour sur l'identifiant Wikidata).
+- Résultat visible : http://localhost:3000/api/health indique `"entities": 48`.
+
+### Ajouter une dynastie
+
+1. Trouver son identifiant Wikidata, de préférence celui que Cliopatria utilise pour ses formes (rapport `docs/05-couverture-cliopatria.md`).
+2. Ajouter une ligne à `data/curated/polities.csv` : `wikidata_id`, `slug` (français, minuscules et tirets, unique), `subtype` (califat, emirat, sultanat, empire, khanat, imamat), `spheres` (`muslim` et, au besoin, `african`, `european`, `asian`, séparés par `;`), `note` libre.
+3. `pnpm etl:fetch-wikidata && pnpm etl:seed`. Un test vérifie la validité du fichier (`pnpm test`).
 
 ## 7. Déployer
 
