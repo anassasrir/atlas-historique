@@ -1,0 +1,10 @@
+{
+  "$comment": "Jeux de données figés du pipeline : URL versionnée et empreinte SHA-256 vérifiée au téléchargement (docs/04-pipeline-data.md, Reproductibilité).",
+  "cliopatria": {
+    "version": "v0.2.2",
+    "license": "CC BY 4.0",
+    "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/raw/v0.2.2/cliopatria.geojson.zip",
+    "file": "cliopatria.geojson.zip",
+    "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003"
+  }
+}
