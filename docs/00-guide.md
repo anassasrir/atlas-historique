@@ -2,7 +2,7 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **étape 1 en cours (socle, v0.1.0)**. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
+> État actuel : **v0.1.0, socle** (application, langues, frise, base de données). Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 
@@ -70,8 +70,11 @@ Prérequis : Node.js 24 (`.nvmrc`) et pnpm 11 (`corepack enable` suffit).
 
 ```sh
 pnpm install
+pnpm db:migrate     # crée la base locale PGlite (dossier .pglite/) et applique les migrations
 pnpm dev            # http://localhost:3000
 ```
+
+En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAssembly) avec PostGIS, `pg_trgm` et `unaccent`, stocké dans `.pglite/`. Pour repartir de zéro : supprimer `.pglite/` puis relancer `pnpm db:migrate`. Pour viser une vraie base Postgres (Neon) : définir `DATABASE_URL` (voir `.env.example`).
 
 | URL                                          | Ce qu'on doit voir                                                                  |
 | -------------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -84,7 +87,7 @@ pnpm dev            # http://localhost:3000
 | http://localhost:3000/ar/africain            | Atlas africain « Bientôt disponible », en arabe                                     |
 | http://localhost:3000/fr/design              | Palettes des 7 thèmes et contrastes calculés                                        |
 | http://localhost:3000/fr/sources             | Sources et licences                                                                 |
-| http://localhost:3000/api/health             | `{"status":"ok","version":"…"}`                                                     |
+| http://localhost:3000/api/health             | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`      |
 
 Pour tester le build de production : `pnpm build && pnpm start`.
 
@@ -107,6 +110,13 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
 - `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
 - `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
 - `messages/{fr,en,ar}.json` : tous les libellés. Un test vérifie que les trois fichiers ont les mêmes clés.
+- `src/db/` : schéma Drizzle (`schema.ts`), connexion Neon ou PGlite (`index.ts`, `pglite.ts`), migrations (`migrate.ts`) ; les fichiers SQL sont dans `drizzle/`.
+
+### Modifier le schéma de la base
+
+1. Modifier `src/db/schema.ts` (le modèle est décrit dans [02-architecture-db.md](02-architecture-db.md)).
+2. `pnpm db:generate` : écrit une nouvelle migration SQL dans `drizzle/` (à relire et à versionner).
+3. `pnpm db:migrate` : l'applique à la base locale. En production, `vercel-build` l'applique avant le build.
 
 Détails techniques : [architecture.md](architecture.md).
 
@@ -114,7 +124,7 @@ Détails techniques : [architecture.md](architecture.md).
 
 | Commande               | Ce que ça fait                                                                    | Où voir le résultat                               |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `pnpm test`            | Tests unitaires (Vitest)                                                          | Terminal                                          |
+| `pnpm test`            | Tests unitaires et d'intégration de la base (Vitest, PGlite en mémoire)           | Terminal                                          |
 | `pnpm test:ui`         | Tests unitaires en continu, avec la couverture, dans le navigateur                | http://localhost:51204/__vitest__/ (s'ouvre seul) |
 | `pnpm test:coverage`   | Tests unitaires + seuils de couverture (95 %) ; rapport HTML dans `coverage/`     | Terminal, puis `coverage/index.html`              |
 | `pnpm test:e2e`        | Tests de bout en bout (Playwright) sur le build : faire `pnpm build` avant        | Terminal                                          |
@@ -129,7 +139,18 @@ Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
 
 ## 6. Lancer le pipeline de données _(à venir, étape 2)_
 
-## 7. Déployer _(à venir, étape 1.2 : Vercel + Neon)_
+## 7. Déployer
+
+Hébergement : **Vercel** (offre Hobby, non commerciale), base **Neon** créée depuis Vercel. À faire une fois :
+
+1. **Projet Vercel** : https://vercel.com/new → importer `anassasrir/atlas-historique`. Framework détecté : Next.js (`vercel.json`). Node.js : 24 (Settings → Build and Deployment).
+2. **Base Neon** : dans le projet Vercel, onglet **Storage** → **Create Database** → **Neon** (offre gratuite, région Europe). Relier la base au projet pour tous les environnements : Vercel crée la variable `DATABASE_URL`.
+3. **Redéployer** (Deployments → Redeploy). Le build lance `vercel-build` = `pnpm db:migrate && next build` : la migration `0000` crée PostGIS, `pg_trgm` et `unaccent` sur Neon, puis les tables.
+4. **Vérifier** : `https://<projet>.vercel.app/api/health` doit répondre `"database": { "status": "ok", "postgis": "3.x" }`, et `/fr` afficher le portail.
+
+Ensuite, chaque PR a son déploiement de prévisualisation, et chaque fusion sur `main` déploie la production. Aucune variable d'environnement n'est nécessaire en dehors de `DATABASE_URL`.
+
+En cas d'échec de `/api/health` (503) : consulter Vercel → Logs ; le plus souvent `DATABASE_URL` manque, ou la migration n'a pas tourné (relancer un déploiement).
 
 ## 8. Publier une release
 

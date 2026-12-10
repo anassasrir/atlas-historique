@@ -4,7 +4,7 @@ Carte historique interactive avec frise chronologique et fiches encyclopédiques
 
 **V1 : Atlas du monde musulman**, de 610 à aujourd'hui. Les autres atlas (mondial, africain, européen, asiatique, Amériques) viendront ensuite.
 
-> En développement : étape 1 (socle de l'application). Voir le [journal des modifications](CHANGELOG.md).
+> Version 0.1.0 (socle). Voir le [journal des modifications](CHANGELOG.md).
 
 ## Démarrer
 
@@ -12,7 +12,8 @@ Prérequis : Node.js 24 (`.nvmrc`) et pnpm 11 (`corepack enable`).
 
 ```sh
 pnpm install
-pnpm dev     # http://localhost:3000
+pnpm db:migrate   # base locale PGlite (Postgres + PostGIS embarqué)
+pnpm dev          # http://localhost:3000
 ```
 
 ## Commandes
@@ -21,6 +22,8 @@ pnpm dev     # http://localhost:3000
 | ---------------------- | --------------------------------------------------------------------- |
 | `pnpm dev`             | Serveur de développement                                              |
 | `pnpm build` / `start` | Build et serveur de production                                        |
+| `pnpm db:migrate`      | Applique les migrations (PGlite en local, Neon si `DATABASE_URL`)     |
+| `pnpm db:generate`     | Génère une migration après une modification de `src/db/schema.ts`     |
 | `pnpm check`           | Tout ce que vérifie la CI (types, lint, format, tests, outils, build) |
 | `pnpm test:ui`         | Tests unitaires et couverture dans le navigateur (localhost)          |
 | `pnpm test:e2e`        | Tests de bout en bout (après `pnpm build`)                            |
