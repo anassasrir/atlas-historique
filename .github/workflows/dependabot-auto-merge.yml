@@ -1,0 +1,21 @@
+# Modèle dev-standards (SEC-04) — appliqué par scripts/apply-automation.mjs.
+# Fusion automatique vers main de toute PR Dependabot (patch, minor, majeure, sécurité) dès que
+# la CI requise par la protection de branche est verte : c'est elle, et non une revue manuelle, qui
+# décide. Une PR vers une autre branche (ex. `main` en flux staging) n'est jamais fusionnée ici.
+name: dependabot-auto-merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$PR"
