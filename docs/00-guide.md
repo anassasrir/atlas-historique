@@ -144,13 +144,31 @@ Spécification : `docs/specs/2026-12-11-pipeline.md`. Le pipeline lit des fichie
 ```sh
 pnpm db:migrate              # une fois : crée les tables
 pnpm etl:fetch-wikidata      # data/curated/polities.csv → data/build/polities.json
+pnpm etl:build-geo           # Cliopatria → data/build/territories.geojson
 pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou Neon si DATABASE_URL)
 ```
 
 - **Arrêter `pnpm dev` avant `etl:seed`** : deux processus ne peuvent pas ouvrir la même base PGlite.
 - `etl:fetch-wikidata` n'appelle Wikidata que pour les entités absentes du cache (`data/raw/wikidata/<Q>.json`) ; `--refresh` force le téléchargement. Il signale les dynasties sans date ou sans nom dans une langue.
-- `etl:seed` est idempotent : le relancer donne la même base (mise à jour sur l'identifiant Wikidata).
-- Résultat visible : http://localhost:3000/api/health indique `"entities": 48`.
+- `etl:build-geo` télécharge Cliopatria une fois (≈ 47 Mo, version et empreinte figées dans `data/sources.lock.json`), garde les formes des dynasties de la liste (par identifiant Wikidata, plus les rattachements de `data/curated/geo-mapping.csv`), applique les suzerainetés de Cliopatria (« nominally subject to » → `nominal`, « subject to » → `vassal`, avec le suzerain) et simplifie la couche avec mapshaper. Il signale les dynasties sans forme.
+- `etl:seed` est idempotent : le relancer donne la même base (dynasties mises à jour sur l'identifiant Wikidata ; formes Cliopatria remplacées en bloc, formes manuelles gardées). Les géométries sont rendues valides à l'écriture.
+- Résultat visible : http://localhost:3000/api/health indique `"entities": 48, "territories": 718`.
+
+### Interroger les territoires
+
+Exemple, avec `pnpm exec tsx` et `getDb()` de `src/db` : les dynasties présentes en 1099 et celle qui tient Marrakech.
+
+```sql
+SELECT e.slug, t.control FROM territories t JOIN entities e ON e.id = t.polity_id
+WHERE 1099 BETWEEN t.from_year AND t.to_year;                       -- seldjoukides, almoravides, fatimides…
+SELECT e.slug FROM territories t JOIN entities e ON e.id = t.polity_id
+WHERE 1099 BETWEEN t.from_year AND t.to_year
+  AND ST_Contains(t.geom, ST_SetSRID(ST_Point(-8.0, 31.63), 4326)); -- almoravides
+```
+
+### Rattacher une forme Cliopatria à une dynastie
+
+Quand Cliopatria désigne une dynastie par un autre identifiant Wikidata que celui de `polities.csv` (la dynastie au lieu de l'État, par exemple), ajouter une ligne à `data/curated/geo-mapping.csv` : `wikidata_id` de la forme, `slug` de la dynastie, `note`. Puis `pnpm etl:build-geo && pnpm etl:seed`.
 
 ### Ajouter une dynastie
 
