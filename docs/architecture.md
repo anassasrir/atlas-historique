@@ -33,8 +33,9 @@ tests/                  E2E Playwright
 tools/                  commit-lint, extraction des notes de release
 scripts/spike/          essai de couverture de Cliopatria (étape 0)
 scripts/maps/           cartes d'illustration depuis Natural Earth (pnpm maps:generate)
-scripts/etl/            pipeline de données : fetch-wikidata, seed (étape 2)
-data/curated/           fichiers éditoriaux versionnés (polities.csv…)
+scripts/etl/            pipeline de données : fetch-wikidata, build-geo, seed (étape 2)
+data/curated/           fichiers éditoriaux versionnés (polities.csv, geo-mapping.csv…)
+data/sources.lock.json  jeux de données figés (URL versionnée, empreinte SHA-256)
 public/maps/            SVG générés, un par atlas
 ```
 
@@ -47,6 +48,7 @@ public/maps/            SVG générés, un par atlas
 - **Frise sans JavaScript (v0.1.0)** : l'année est dans l'URL (`?annee=`), chaque bouton est un lien. La lecture automatique arrive avec la carte.
 - **Illustrations** : SVG statiques (terres Natural Earth 110m/50m, domaine public, projection équirectangulaire corrigée de la latitude) utilisés en masque CSS et teints par l'accent du thème. Elles annoncent la zone de chaque atlas en attendant la carte MapLibre (v0.3.0) ; elles ne s'inversent pas en arabe.
 - **Pipeline sans LLM** : Wikidata par `wbgetentities` (dates telles que saisies, calendrier julien conservé, rang préféré), cache disque, chargement idempotent sur `wikidata_id`. Le pipeline réutilise le schéma et la connexion de l'app (`src/db`).
+- **Territoires** : Cliopatria filtrée par identifiant Wikidata, suzerainetés lues dans le nom des formes `RELATION`, simplification topologique mapshaper (500 m, `keep-shapes`, coordonnées à 0,0001°). Toute géométrie écrite passe par `ST_MakeValid` (type `multiPolygon` du schéma).
 - **Version** : lue dans `package.json`, affichée dans le pied de page et `/api/health` (REL-04).
 
 ## Base de données
