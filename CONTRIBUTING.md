@@ -5,6 +5,12 @@
 - Lire les spécifications dans `docs/` (01 à 05) et les maquettes de `docs/mockups/`.
 - Les maquettes fixent la hiérarchie visuelle et l'esthétique ; leurs textes sont factices.
 
+## Méthode
+
+- **Spec d’abord** : toute fonctionnalité majeure a une spec datée dans `docs/specs/AAAA-MM-JJ-<sujet>.md`, écrite avant le code.
+- **Tests** : la logique pure est testée unitairement (Vitest, seuils de couverture en cliquet) ; les pages par des E2E Playwright, avec au moins un parcours en arabe.
+- **Design** : couleurs uniquement via les jetons de `src/theme/themes.ts` (aucune couleur en dur dans une classe) ; contraste AA testé ; page `/design` à jour.
+
 ## Organisation
 
 - Une issue = une branche (`feat/…`, `fix/…`, `docs/…`) = une PR vers `main`. Pas de push direct sur `main`.
@@ -28,6 +34,7 @@
 ## Fin d'une étape
 
 Une étape n'est terminée que lorsque :
+
 1. la documentation de `docs/` décrit ce qui a été livré (le guide `docs/00-guide.md` reste juste de bout en bout) ;
 2. `CHANGELOG.md` a son entrée ;
 3. la release GitHub est publiée avec ses notes, selon la procédure de `docs/00-guide.md` §7.

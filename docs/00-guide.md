@@ -2,7 +2,7 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **v0.0.1, cadrage**. L'application n'est pas encore développée. Les sections marquées *(à venir)* seront remplies au fil des étapes.
+> État actuel : **étape 1 en cours (socle, v0.1.0)**. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 
@@ -23,6 +23,7 @@ data/curated (saisie manuelle : sources, citations, corrections, zones contesté
    - les fiches encyclopédiques, rendues côté serveur.
 
 Détails :
+
 - [01 — Vision produit](01-vision-produit.md) : périmètre, atlas, langues, calendriers ;
 - [02 — Architecture des données](02-architecture-db.md) : tables, graphe, sources et débats ;
 - [03 — Fonctionnalités et interface](03-features-ui.md) : portail, carte, frise, fiches, recherche ;
@@ -56,44 +57,68 @@ node --max-old-space-size=4096 scripts/spike/contemporary-extents.mjs ../cliopat
 ```
 
 **Résultat attendu de `coverage.mjs` :**
+
 - environ 1 170 entités dans la zone entre 610 et 2024, toutes avec un identifiant Wikidata ;
 - environ 314 années de changement ;
 - un tableau des dynasties témoins où seul l'État de Médine manque.
 
 `probe.mjs` cherche les dynasties périphériques et les zones contestées. `contemporary-extents.mjs` affiche l'emprise des États contemporains (latitude et longitude minimales et maximales) pour repérer les anomalies.
 
-## 4. Lancer l'application en local *(à venir, étape 1)*
+## 4. Lancer l'application en local
 
-## 5. Lancer le pipeline de données *(à venir, étape 2)*
+Prérequis : Node.js 24 (`.nvmrc`) et pnpm 11 (`corepack enable` suffit).
 
-## 6. Déployer *(à venir, étape 1)*
+```sh
+pnpm install
+pnpm dev            # http://localhost:3000
+```
 
-## 7. Publier une release
+| URL                                          | Ce qu'on doit voir                                                                  |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| http://localhost:3000                        | Redirection vers `/fr` (ou la langue du navigateur)                                 |
+| http://localhost:3000/fr                     | Portail : 5 atlas, seul « Atlas du monde musulman » est actif                       |
+| http://localhost:3000/ar                     | Même portail en arabe, de droite à gauche                                           |
+| http://localhost:3000/fr/musulman?annee=1099 | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10        |
+| http://localhost:3000/fr/musulman?annee=615  | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours |
+| http://localhost:3000/fr/europeen            | « Bientôt disponible »                                                              |
+| http://localhost:3000/fr/design              | Palettes des 6 thèmes et contrastes calculés                                        |
+| http://localhost:3000/fr/sources             | Sources et licences                                                                 |
+| http://localhost:3000/api/health             | `{"status":"ok","version":"…"}`                                                     |
 
-À la fin de chaque étape, une fois la PR fusionnée :
+Pour tester le build de production : `pnpm build && pnpm start`.
 
-1. **Version** (semver, en `0.x` jusqu'à la V1) :
+### Comment l'application est organisée
 
-   | Étape | Version |
-   |---|---|
-   | 0 — Cadrage | v0.0.1 |
-   | 1 — Socle | v0.1.0 |
-   | 2 — Pipeline | v0.2.0 |
-   | 3 — Carte et frise | v0.3.0 |
-   | 4 — Fiches | v0.4.0 |
-   | 5 — Recherche et portail | v0.5.0 |
-   | 6 — Période contemporaine | v1.0.0 |
+- `src/proxy.ts` : préfixe de langue (`next-intl`), `/` → `/fr`.
+- `src/app/[locale]/` : pages (portail, atlas, design, sources) ; `layout.tsx` pose `lang`, `dir`, les polices et les thèmes.
+- `src/atlases/config.ts` : la liste des atlas (statut, thème, période, cadrage).
+- `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
+- `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
+- `messages/{fr,en,ar}.json` : tous les libellés. Un test vérifie que les trois fichiers ont les mêmes clés.
 
-   Une correction entre deux étapes donne un correctif (`v0.3.1`).
-2. **`CHANGELOG.md`** : déplacer la section « Non publié » sous le nouveau numéro, avec la date.
-3. **Notes de release** (en français), toujours dans cet ordre :
-   - **En bref** : une ou deux phrases sur ce que la version apporte ;
-   - **Nouveautés** : ce qui change pour l'utilisateur, pas la liste des fichiers ;
-   - **Comment tester** : commandes, URL, résultat attendu ;
-   - **Limites connues** : ce qui manque ou reste approximatif ;
-   - **Détails** : PR, décisions et documents liés.
-4. **Publication** :
-   ```sh
-   gh release create vX.Y.Z --target main --title "vX.Y.Z — <titre>" --notes-file <notes.md>
-   ```
-5. **Documentation transverse** : mettre à jour la fiche projet et la roadmap (`projects-docs`).
+Détails techniques : [architecture.md](architecture.md).
+
+## 5. Tests et résultats en localhost
+
+| Commande               | Ce que ça fait                                                                    | Où voir le résultat                               |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `pnpm test`            | Tests unitaires (Vitest)                                                          | Terminal                                          |
+| `pnpm test:ui`         | Tests unitaires en continu, avec la couverture, dans le navigateur                | http://localhost:51204/__vitest__/ (s'ouvre seul) |
+| `pnpm test:coverage`   | Tests unitaires + seuils de couverture (95 %) ; rapport HTML dans `coverage/`     | Terminal, puis `coverage/index.html`              |
+| `pnpm test:e2e`        | Tests de bout en bout (Playwright) sur le build : faire `pnpm build` avant        | Terminal                                          |
+| `pnpm test:e2e:report` | Sert le rapport HTML du dernier passage E2E (traces, captures en cas d'échec)     | http://localhost:9323                             |
+| `pnpm test:e2e:ui`     | Mode interactif Playwright : lancer un test, voir chaque étape dans le navigateur | Fenêtre Playwright                                |
+| `pnpm test:tools`      | Tests des outils (`tools/` : commit-lint, notes de release)                       | Terminal                                          |
+| `pnpm check`           | Tout ce que fait la CI (types, lint, format, tests, outils, build)                | Terminal                                          |
+
+Première fois : `pnpm exec playwright install chromium` pour installer le navigateur des E2E.
+
+Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
+
+## 6. Lancer le pipeline de données _(à venir, étape 2)_
+
+## 7. Déployer _(à venir, étape 1.2 : Vercel + Neon)_
+
+## 8. Publier une release
+
+Les releases sont publiées **automatiquement** quand une PR qui monte la version arrive sur `main`, avec pour notes la section correspondante de `CHANGELOG.md`. Procédure complète, numéros de version par étape et modèle de notes : [releasing.md](releasing.md).
