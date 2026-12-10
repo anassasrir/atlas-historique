@@ -15,9 +15,11 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: `pnpm start --port ${PORT}`,
+    // Base PGlite jetable, migrée à chaque lancement.
+    command: `pnpm db:migrate && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 120_000,
+    env: { PGLITE_DATA_DIR: `.pglite-e2e-${Date.now()}` },
   },
 });
