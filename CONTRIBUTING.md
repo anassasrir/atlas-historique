@@ -24,3 +24,10 @@
 - Les références académiques sont saisies à la main dans `data/curated/`, avec un emplacement précis (volume, chapitre, page). Une référence non vérifiée garde le statut `a_verifier`.
 - Les divergences entre sources sont consignées (`disputes`), pas tranchées en silence.
 - Respecter la politique éditoriale (frontières contestées, images, terminologie) décrite dans `docs/`.
+
+## Fin d'une étape
+
+Une étape n'est terminée que lorsque :
+1. la documentation de `docs/` décrit ce qui a été livré (le guide `docs/00-guide.md` reste juste de bout en bout) ;
+2. `CHANGELOG.md` a son entrée ;
+3. la release GitHub est publiée avec ses notes, selon la procédure de `docs/00-guide.md` §7.
