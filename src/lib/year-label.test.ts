@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { isolateLtr, yearLabel } from "./year-label";
+
+describe("yearLabel", () => {
+  it("1099, double calendrier : 492-493 H, XIe siècle", () => {
+    expect(yearLabel(1099, ["gregorian", "hijri"])).toEqual({
+      key: "yearLine",
+      values: { year: "1099", hijri: "492-493" },
+      centuryValues: { roman: "XI", first: "no", n: 11 },
+    });
+  });
+
+  it("avant l'Hégire : phrase dédiée, sans année hégirienne", () => {
+    const label = yearLabel(610, ["gregorian", "hijri"]);
+    expect(label.key).toBe("yearLineBeforeHijra");
+    expect(label.values).toEqual({ year: "610" });
+    expect(label.centuryValues.roman).toBe("VII");
+  });
+
+  it("atlas au seul calendrier grégorien", () => {
+    expect(yearLabel(1099, ["gregorian"]).key).toBe("yearLineGregorian");
+  });
+
+  it("Ier siècle : marque le premier siècle", () => {
+    expect(yearLabel(50, ["gregorian"]).centuryValues).toEqual({ roman: "I", first: "yes", n: 1 });
+  });
+});
+
+describe("isolateLtr", () => {
+  it("entoure la valeur d'un isolat gauche-à-droite (LRI … PDI)", () => {
+    expect(isolateLtr("492-493")).toBe("⁦492-493⁩");
+  });
+});
