@@ -1,0 +1,29 @@
+# Instructions d'agent locales (GOV-03 : jamais versionnées)
+CLAUDE.md
+AGENTS.md
+.claude/
+.agents/
+.gemini/
+
+# Dépendances et builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Données téléchargées ou générées
+data/raw/
+data/build/
+public/tiles/*.pmtiles
+
+# Environnement
+.env
+.env*.local
+.vercel/
+
+# Système
+.DS_Store
+Thumbs.db
