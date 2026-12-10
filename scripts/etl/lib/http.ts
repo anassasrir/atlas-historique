@@ -1,0 +1,42 @@
+/**
+ * Appels HTTP du pipeline : User-Agent générique, une requête à la fois avec une pause entre deux,
+ * nouvelles tentatives sur 429 et 5xx (en respectant `Retry-After`).
+ */
+export const USER_AGENT = "historical-atlas-etl/0.2 (open data pipeline)";
+
+export interface HttpOptions {
+  /** Pause minimale entre deux requêtes, en millisecondes. */
+  delayMs?: number;
+  retries?: number;
+  sleep?: (ms: number) => Promise<void>;
+}
+
+const defaultSleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+export function createHttp({
+  delayMs = 1000,
+  retries = 3,
+  sleep = defaultSleep,
+}: HttpOptions = {}) {
+  let last = 0;
+  return async function getJson<T>(url: string): Promise<T> {
+    for (let attempt = 0; ; attempt++) {
+      const wait = last + delayMs - Date.now();
+      if (wait > 0) await sleep(wait);
+      last = Date.now();
+      const response = await fetch(url, {
+        headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+      });
+      if (response.ok) return (await response.json()) as T;
+      const retryable = response.status === 429 || response.status >= 500;
+      if (!retryable || attempt >= retries)
+        throw new Error(`HTTP ${response.status} pour ${url.slice(0, 120)}`);
+      const retryAfter = Number(response.headers.get("retry-after"));
+      await sleep(
+        Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2 ** attempt * 2000,
+      );
+    }
+  };
+}
+
+export type GetJson = ReturnType<typeof createHttp>;
