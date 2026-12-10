@@ -101,6 +101,34 @@ describe("schéma", () => {
     expect(result.rows[0]).toEqual({ inside: true, type: "MULTIPOLYGON" });
   });
 
+  it("territoire auto-intersecté : rendu valide à l'écriture", async () => {
+    const [polity] = await db
+      .insert(entities)
+      .values({ kind: "polity", slug: "noeud-papillon", name: { fr: "Test" } })
+      .returning();
+    // Nœud papillon : le contour se croise en (1, 1).
+    const bowtie = JSON.stringify({
+      type: "Polygon",
+      coordinates: [
+        [
+          [0, 0],
+          [2, 2],
+          [2, 0],
+          [0, 2],
+          [0, 0],
+        ],
+      ],
+    });
+    const [row] = await db
+      .insert(territories)
+      .values({ polityId: polity!.id, fromYear: 1, toYear: 2, geom: bowtie, dataset: "manual" })
+      .returning({ id: territories.id });
+    const result = await db.execute<{ valid: boolean; type: string; area: number }>(sql`
+      SELECT ST_IsValid(geom) AS valid, GeometryType(geom) AS type, ST_Area(geom) AS area
+      FROM territories WHERE id = ${row!.id}`);
+    expect(result.rows[0]).toEqual({ valid: true, type: "MULTIPOLYGON", area: 2 });
+  });
+
   it("relation datée : le souverain à une année", async () => {
     const [youssef] = await db
       .insert(entities)
