@@ -5,6 +5,9 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "src") } },
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
+    // PGlite + PostGIS : chargement WebAssembly de quelques secondes.
+    testTimeout: 30_000,
+    hookTimeout: 60_000,
     coverage: {
       // Logique pure, testable sans Next.js. Pages et composants : tests E2E (tests/).
       include: [
