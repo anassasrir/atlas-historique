@@ -5,6 +5,7 @@
 **Atlas historique** combine une **carte géopolitique dynamique**, une **frise chronologique** et une **base encyclopédique en graphe** (dynasties, personnages, batailles, villes, monuments).
 
 L'utilisateur :
+
 1. choisit un atlas depuis le portail ;
 2. fait glisser la frise pour voir les empires, royaumes, califats et États apparaître, s'étendre, reculer et disparaître ;
 3. survole un territoire ou une bataille pour en lire le résumé ;
@@ -12,14 +13,14 @@ L'utilisateur :
 
 ## Périmètre
 
-| Atlas | Chemin | V1 | Thème (`data-theme`) | Période |
-|---|---|---|---|---|
-| Portail | `/[locale]` | Actif | Noir ardoise et or antique | — |
-| Monde musulman | `/[locale]/musulman` | **Actif** | Noir profond, or, géométrie islamique | 610 – aujourd'hui |
-| Mondial | `/[locale]/mondial` | Bientôt (V2) | Bleu nuit, laiton, parchemin | Antiquité – aujourd'hui |
-| Européen | `/[locale]/europeen` | Bientôt | Bleu royal, argent, héraldique | Antiquité – aujourd'hui |
-| Asiatique | `/[locale]/asiatique` | Bientôt | Laque noire, vermillon, jade | Antiquité – aujourd'hui |
-| Amériques | `/[locale]/ameriques` | Bientôt | Obsidienne, turquoise, terre cuite | Période classique – aujourd'hui |
+| Atlas          | Chemin                | V1           | Thème (`data-theme`)                  | Période                         |
+| -------------- | --------------------- | ------------ | ------------------------------------- | ------------------------------- |
+| Portail        | `/[locale]`           | Actif        | Noir ardoise et or antique            | —                               |
+| Monde musulman | `/[locale]/musulman`  | **Actif**    | Noir profond, or, géométrie islamique | 610 – aujourd'hui               |
+| Mondial        | `/[locale]/mondial`   | Bientôt (V2) | Bleu nuit, laiton, parchemin          | Antiquité – aujourd'hui         |
+| Européen       | `/[locale]/europeen`  | Bientôt      | Bleu royal, argent, héraldique        | Antiquité – aujourd'hui         |
+| Asiatique      | `/[locale]/asiatique` | Bientôt      | Laque noire, vermillon, jade          | Antiquité – aujourd'hui         |
+| Amériques      | `/[locale]/ameriques` | Bientôt      | Obsidienne, turquoise, terre cuite    | Période classique – aujourd'hui |
 
 - **Une seule app** et une seule base. Un atlas est une configuration dans le code (thème, cadrage, période, sphères), pas un déploiement.
 - **Routage par chemin**, pas par sous-domaine. Un domaine dédié par atlas reste possible plus tard par réécriture dans `proxy.ts`.
@@ -47,6 +48,7 @@ L'utilisateur :
 ## Maquettes
 
 `docs/mockups/` :
+
 - `01-portal-landing.jpeg` : portail ;
 - `02-atlas-muslim-map.jpeg` : carte de l'Atlas musulman ;
 - `03-entity-detail-page.jpeg` : fiche d'une entité ;

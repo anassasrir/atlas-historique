@@ -20,40 +20,40 @@ node --max-old-space-size=4096 scripts/spike/contemporary-extents.mjs <chemin>/c
 
 ## Dynasties témoins
 
-| Dynastie | Cliopatria | Années | Formes | Remarque |
-|---|---|---|---|---|
-| État de Médine (622-632) | **absent** | | | Forme à dessiner à la main |
-| Rashidun | Q12490507 | 633 – 665 | 8 | Début à corriger (632) |
-| Omeyyades | Q8575586 | 656 – 756 | 15 | Bornes à vérifier (661-750) |
-| Omeyyades de Cordoue | émirat puis califat | 757 – 1033 | 27 | |
-| Abbassides | Q12536 | 750 – 1259 | 73 | Relations de souveraineté nominale présentes |
-| Aghlabides | Q207600 | 800 – 910 | 8 | |
-| Idrissides | Q431575 | 793 – 979 | 4 | Peu de formes |
-| Rostémides | Q940123 | 778 – 910 | 1 | Une seule forme |
-| Toulounides | | 875 – 910 | 2 | Ikhchidides **absents** |
-| Fatimides | Q160307 | 911 – 1176 | 20 | |
-| Zirides | Q205718 | 1056 – 1151 | 2 | Période 972-1056 absente |
-| Samanides | Q12150341 | 886 – 999 | 25 | |
-| Bouyides | Q273874 | 644 – 1055 | 14 | |
-| Ghaznévides | Q249578 | 962 – 1209 | 15 | |
-| Almoravides | Q75613 | 1056 – 1205 | 10 | Fin à vérifier (1147, puis Banu Ghaniya) |
-| Almohades | Q199688 | 1139 – 1259 | 14 | |
-| Seldjoukides | Q3708255, Q3708094 | 990 – 1201 | 20 | |
-| Ayyoubides | Q180114 | 1177 – 1249 | 14 | |
-| Mamelouks | Q282428 | 1210 – 1518 | 24 | |
-| Hafsides | Q752662 | 1236 – 1571 | 12 | |
-| Mérinides | Q582861 | 1250 – 1467 | 7 | |
-| Nasrides | Q238445 | jusqu'à 1492 | | Taïfas présentes (une vingtaine) |
-| Ottomans | Q12560 | 1305 – 1923 | 142 | |
-| Timourides | Q484195 | 1375 – 1528 | 32 | |
-| Safavides | Q161205 | 1502 – 1737 | 31 | |
-| Moghols | Q33296 | 1529 – 1858 | 51 | |
-| Sultanat de Delhi | Q229411 | 1210 – 1528 | 40 | |
-| Empire du Mali | Q184536 | dès 1236 | | |
-| Songhaï | Q202687 | 1463 – 1608 | 7 | |
-| Saadiens | Q1136188 | 1556 – 1669 | 7 | |
-| Alaouites (Maroc) | Q12183875 puis Q1028 | 1670 – 2024 | 19 | |
-| Périphéries | Kanem, Bornou, Sokoto, Adal, Malacca, Aceh, Mataram, Brunei, Bengale, Bahmanides, Qarakhanides, Khwarazm, Ilkhanat, Horde d'or, Hamdanides, Ghourides | | | Présents |
+| Dynastie                 | Cliopatria                                                                                                                                            | Années       | Formes | Remarque                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------ | -------------------------------------------- |
+| État de Médine (622-632) | **absent**                                                                                                                                            |              |        | Forme à dessiner à la main                   |
+| Rashidun                 | Q12490507                                                                                                                                             | 633 – 665    | 8      | Début à corriger (632)                       |
+| Omeyyades                | Q8575586                                                                                                                                              | 656 – 756    | 15     | Bornes à vérifier (661-750)                  |
+| Omeyyades de Cordoue     | émirat puis califat                                                                                                                                   | 757 – 1033   | 27     |                                              |
+| Abbassides               | Q12536                                                                                                                                                | 750 – 1259   | 73     | Relations de souveraineté nominale présentes |
+| Aghlabides               | Q207600                                                                                                                                               | 800 – 910    | 8      |                                              |
+| Idrissides               | Q431575                                                                                                                                               | 793 – 979    | 4      | Peu de formes                                |
+| Rostémides               | Q940123                                                                                                                                               | 778 – 910    | 1      | Une seule forme                              |
+| Toulounides              |                                                                                                                                                       | 875 – 910    | 2      | Ikhchidides **absents**                      |
+| Fatimides                | Q160307                                                                                                                                               | 911 – 1176   | 20     |                                              |
+| Zirides                  | Q205718                                                                                                                                               | 1056 – 1151  | 2      | Période 972-1056 absente                     |
+| Samanides                | Q12150341                                                                                                                                             | 886 – 999    | 25     |                                              |
+| Bouyides                 | Q273874                                                                                                                                               | 644 – 1055   | 14     |                                              |
+| Ghaznévides              | Q249578                                                                                                                                               | 962 – 1209   | 15     |                                              |
+| Almoravides              | Q75613                                                                                                                                                | 1056 – 1205  | 10     | Fin à vérifier (1147, puis Banu Ghaniya)     |
+| Almohades                | Q199688                                                                                                                                               | 1139 – 1259  | 14     |                                              |
+| Seldjoukides             | Q3708255, Q3708094                                                                                                                                    | 990 – 1201   | 20     |                                              |
+| Ayyoubides               | Q180114                                                                                                                                               | 1177 – 1249  | 14     |                                              |
+| Mamelouks                | Q282428                                                                                                                                               | 1210 – 1518  | 24     |                                              |
+| Hafsides                 | Q752662                                                                                                                                               | 1236 – 1571  | 12     |                                              |
+| Mérinides                | Q582861                                                                                                                                               | 1250 – 1467  | 7      |                                              |
+| Nasrides                 | Q238445                                                                                                                                               | jusqu'à 1492 |        | Taïfas présentes (une vingtaine)             |
+| Ottomans                 | Q12560                                                                                                                                                | 1305 – 1923  | 142    |                                              |
+| Timourides               | Q484195                                                                                                                                               | 1375 – 1528  | 32     |                                              |
+| Safavides                | Q161205                                                                                                                                               | 1502 – 1737  | 31     |                                              |
+| Moghols                  | Q33296                                                                                                                                                | 1529 – 1858  | 51     |                                              |
+| Sultanat de Delhi        | Q229411                                                                                                                                               | 1210 – 1528  | 40     |                                              |
+| Empire du Mali           | Q184536                                                                                                                                               | dès 1236     |        |                                              |
+| Songhaï                  | Q202687                                                                                                                                               | 1463 – 1608  | 7      |                                              |
+| Saadiens                 | Q1136188                                                                                                                                              | 1556 – 1669  | 7      |                                              |
+| Alaouites (Maroc)        | Q12183875 puis Q1028                                                                                                                                  | 1670 – 2024  | 19     |                                              |
+| Périphéries              | Kanem, Bornou, Sokoto, Adal, Malacca, Aceh, Mataram, Brunei, Bengale, Bahmanides, Qarakhanides, Khwarazm, Ilkhanat, Horde d'or, Hamdanides, Ghourides |              |        | Présents                                     |
 
 ## Manques et anomalies
 
@@ -75,5 +75,6 @@ node --max-old-space-size=4096 scripts/spike/contemporary-extents.mjs <chemin>/c
 **On poursuit avec Cliopatria comme source principale pour 610-1924.** La couverture est bonne, l'identifiant Wikidata est natif, la granularité suffit et la licence CC BY 4.0 ne demande qu'une attribution.
 
 Pour la période contemporaine, Cliopatria ne suffit pas :
+
 - après 1886, base CShapes 2.0 (jusqu'en 2019, CC BY-NC-SA) ;
 - puis des formes de 2020 à aujourd'hui et des zones contestées dessinées à la main, selon la décision 0005.
