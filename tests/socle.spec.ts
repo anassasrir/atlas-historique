@@ -119,6 +119,9 @@ test.describe("atlas à venir et pages annexes", () => {
 
   test("/api/health", async ({ request }) => {
     const response = await request.get("/api/health");
-    expect(await response.json()).toMatchObject({ status: "ok" });
+    expect(await response.json()).toMatchObject({
+      status: "ok",
+      database: { status: "ok", postgis: expect.stringMatching(/^3\./) },
+    });
   });
 });
