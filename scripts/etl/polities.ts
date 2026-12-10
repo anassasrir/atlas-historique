@@ -1,0 +1,91 @@
+/**
+ * Dynasties : liste de départ éditoriale (data/curated/polities.csv) et fiche construite depuis
+ * Wikidata (data/build/polities.json, entrée du seed).
+ */
+import type { Sphere } from "../../src/atlases/config";
+import type { Localized } from "../../src/db/schema";
+import { searchText } from "../../src/lib/normalize";
+import { parseCsv } from "./lib/csv";
+import type { Lang, WbEntity } from "./wikidata/entities";
+import {
+  aliases,
+  labels,
+  pickYear,
+  wikipediaTitles,
+  yearsOf,
+  type DatePrecision,
+} from "./wikidata/parse";
+
+const SPHERES: readonly Sphere[] = ["muslim", "european", "asian", "americas", "african"];
+
+export interface CuratedPolity {
+  wikidataId: string;
+  slug: string;
+  subtype: string;
+  spheres: Sphere[];
+}
+
+export interface Polity extends CuratedPolity {
+  name: Localized;
+  altNames: string[];
+  startYear: number | null;
+  startPrecision: DatePrecision;
+  endYear: number | null;
+  endPrecision: DatePrecision;
+  /** Années divergentes dans Wikidata, à verser dans `disputes` (2.5). */
+  variants: { startYears: number[]; endYears: number[] };
+  wikipediaTitles: Partial<Record<Lang, string>>;
+  searchText: string;
+}
+
+/** Lit et valide polities.csv : identifiants et slugs uniques et bien formés, sphères connues. */
+export function readCuratedPolities(csv: string): CuratedPolity[] {
+  const rows = parseCsv(csv);
+  const ids = new Set<string>();
+  const slugs = new Set<string>();
+  return rows.map((row, index) => {
+    const line = index + 2;
+    const wikidataId = row.wikidata_id ?? "";
+    const slug = row.slug ?? "";
+    if (!/^Q\d+$/.test(wikidataId))
+      throw new Error(`polities.csv ligne ${line} : identifiant « ${wikidataId} »`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+      throw new Error(`polities.csv ligne ${line} : slug « ${slug} »`);
+    if (ids.has(wikidataId))
+      throw new Error(`polities.csv ligne ${line} : ${wikidataId} en double`);
+    if (slugs.has(slug)) throw new Error(`polities.csv ligne ${line} : slug ${slug} en double`);
+    ids.add(wikidataId);
+    slugs.add(slug);
+    const spheres = (row.spheres ?? "").split(";").filter(Boolean);
+    const unknown = spheres.filter((s) => !SPHERES.includes(s as Sphere));
+    if (spheres.length === 0 || unknown.length > 0)
+      throw new Error(`polities.csv ligne ${line} : sphères « ${row.spheres} »`);
+    return { wikidataId, slug, subtype: row.subtype ?? "", spheres: spheres as Sphere[] };
+  });
+}
+
+/** Fiche d'une dynastie : liste éditoriale + Wikidata (P571 fondation, P576 dissolution). */
+export function buildPolity(curated: CuratedPolity, entity: WbEntity): Polity {
+  const name = labels(entity);
+  const altNames = aliases(entity);
+  const start = pickYear(entity, "P571", "earliest");
+  const end = pickYear(entity, "P576", "latest");
+  const distinct = (years: { year: number }[]) => [...new Set(years.map((y) => y.year))];
+  const startYears = distinct(yearsOf(entity, "P571"));
+  const endYears = distinct(yearsOf(entity, "P576"));
+  return {
+    ...curated,
+    name,
+    altNames,
+    startYear: start?.year ?? null,
+    startPrecision: start?.precision ?? "year",
+    endYear: end?.year ?? null,
+    endPrecision: end?.precision ?? "year",
+    variants: {
+      startYears: startYears.length > 1 ? startYears : [],
+      endYears: endYears.length > 1 ? endYears : [],
+    },
+    wikipediaTitles: wikipediaTitles(entity),
+    searchText: searchText([name.fr, name.en, name.ar, ...altNames]),
+  };
+}

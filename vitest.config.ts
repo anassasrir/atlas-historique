@@ -16,8 +16,16 @@ export default defineConfig({
         "src/theme/**/*.ts",
         "src/i18n/**/*.ts",
         "scripts/maps/project.ts",
+        "scripts/etl/**/*.ts",
       ],
-      exclude: ["src/**/*.test.ts", "src/i18n/request.ts", "src/i18n/navigation.ts"],
+      exclude: [
+        "**/*.test.ts",
+        // Points d'entrée en ligne de commande : lecture de fichiers et appels réseau, vérifiés à la main.
+        "scripts/etl/fetch-wikidata.ts",
+        "scripts/etl/seed.ts",
+        "src/i18n/request.ts",
+        "src/i18n/navigation.ts",
+      ],
       // Seuils en cliquet (CI-04) : on les relève, on ne les baisse jamais.
       thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 },
     },
