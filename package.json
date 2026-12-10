@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "vercel-build": "pnpm db:migrate && next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint . --max-warnings=0",
@@ -26,9 +27,15 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
     "maps:generate": "tsx scripts/maps/generate-atlas-maps.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:tools && pnpm build"
   },
   "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-postgis": "0.3.3",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "0.45.4",
     "next": "16.5.1",
     "next-intl": "4.17.2",
     "react": "19.3.1",
@@ -42,6 +49,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vitest/ui": "^5.1.2",
+    "drizzle-kit": "0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
     "prettier": "^3.10.2",
