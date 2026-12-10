@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/*
+ * Jetons du thème actif (UI-01). Les valeurs --at-* sont posées par thème (src/theme/themes.ts) :
+ * sur :root pour le portail, puis par [data-theme="…"] sur le conteneur d'un atlas.
+ */
+@theme inline {
+  --color-bg: var(--at-bg);
+  --color-surface: var(--at-surface);
+  --color-line: var(--at-line);
+  --color-text: var(--at-text);
+  --color-muted: var(--at-muted);
+  --color-accent: var(--at-accent);
+  --color-on-accent: var(--at-on-accent);
+  /* Police latine d'abord ; les glyphes arabes retombent sur la police arabe de la pile. */
+  --font-heading: var(--font-cinzel), var(--font-amiri), serif;
+  --font-body: var(--font-inter), var(--font-plex-arabic), sans-serif;
+}
+
+body {
+  margin: 0;
+}
