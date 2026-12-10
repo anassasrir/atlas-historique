@@ -16,12 +16,14 @@ L'utilisateur :
 | Atlas          | Chemin                | V1           | Thème (`data-theme`)                  | Période                         |
 | -------------- | --------------------- | ------------ | ------------------------------------- | ------------------------------- |
 | Portail        | `/[locale]`           | Actif        | Noir ardoise et or antique            | —                               |
-| Monde musulman | `/[locale]/musulman`  | **Actif**    | Noir profond, or, géométrie islamique | 610 – aujourd'hui               |
 | Mondial        | `/[locale]/mondial`   | Bientôt (V2) | Bleu nuit, laiton, parchemin          | Antiquité – aujourd'hui         |
+| Monde musulman | `/[locale]/musulman`  | **Actif**    | Noir profond, or, géométrie islamique | 610 – aujourd'hui               |
+| Africain       | `/[locale]/africain`  | Bientôt      | Brun nuit, ocre, terre                | Antiquité – aujourd'hui         |
 | Européen       | `/[locale]/europeen`  | Bientôt      | Bleu royal, argent, héraldique        | Antiquité – aujourd'hui         |
 | Asiatique      | `/[locale]/asiatique` | Bientôt      | Laque noire, vermillon, jade          | Antiquité – aujourd'hui         |
 | Amériques      | `/[locale]/ameriques` | Bientôt      | Obsidienne, turquoise, terre cuite    | Période classique – aujourd'hui |
 
+- L'atlas africain partage les entités du monde musulman (Mali, Songhaï, Almoravides…) par les étiquettes de sphère : une entité peut appartenir à plusieurs atlas.
 - **Une seule app** et une seule base. Un atlas est une configuration dans le code (thème, cadrage, période, sphères), pas un déploiement.
 - **Routage par chemin**, pas par sous-domaine. Un domaine dédié par atlas reste possible plus tard par réécriture dans `proxy.ts`.
 - **V2 :**

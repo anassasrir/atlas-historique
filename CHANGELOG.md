@@ -7,7 +7,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Ajouté
 
 - Socle de l’application : Next.js 16, langues FR/EN/AR avec passage de droite à gauche en arabe, thèmes par atlas.
-- Portail : cinq atlas, l’atlas du monde musulman actif, les autres « Bientôt disponible ».
+- Portail : six atlas (mondial en premier, puis musulman, africain, européen, asiatique, Amériques), l’atlas du monde musulman actif, les autres « Bientôt disponible ».
+- Atlas du monde africain annoncé (« Bientôt disponible »), avec son thème ocre.
+- Cartes d’illustration générées depuis Natural Earth (`pnpm maps:generate`), teintées aux couleurs de chaque atlas : cartes du portail, fond du titre, aperçu de la carte de l’atlas.
 - Atlas du monde musulman : frise en double calendrier (« Année 1099 ap. J.-C. / 492-493 H — XIe siècle »), pas de ±1 et ±10 ans, saisie directe, année dans l’URL.
 - Pages « Sources et licences » et `/design` (palettes et contrastes), sonde `/api/health`, version affichée dans le pied de page.
 - Tests unitaires (couverture 100 %) et E2E, résultats consultables en localhost (`pnpm test:ui`, `pnpm test:e2e:report`).
