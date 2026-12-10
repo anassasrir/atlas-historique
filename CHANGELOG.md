@@ -1,20 +1,51 @@
 # Journal des modifications
 
-Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [semver](https://semver.org/lang/fr/). Procédure de publication : [docs/00-guide.md §7](docs/00-guide.md#7-publier-une-release).
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions en [semver](https://semver.org/lang/fr/). Procédure de publication : [docs/releasing.md](docs/releasing.md).
 
 ## [Non publié]
 
-### Ajouté
+## [0.1.0] — 2026-12-10 — Socle
 
-- Socle de l’application : Next.js 16, langues FR/EN/AR avec passage de droite à gauche en arabe, thèmes par atlas.
-- Portail : six atlas (mondial en premier, puis musulman, africain, européen, asiatique, Amériques), l’atlas du monde musulman actif, les autres « Bientôt disponible ».
-- Atlas du monde africain annoncé (« Bientôt disponible »), avec son thème ocre.
-- Cartes d’illustration générées depuis Natural Earth (`pnpm maps:generate`), teintées aux couleurs de chaque atlas : cartes du portail, fond du titre, aperçu de la carte de l’atlas.
-- Atlas du monde musulman : frise en double calendrier (« Année 1099 ap. J.-C. / 492-493 H — XIe siècle »), pas de ±1 et ±10 ans, saisie directe, année dans l’URL.
-- Pages « Sources et licences » et `/design` (palettes et contrastes), sonde `/api/health`, version affichée dans le pied de page.
-- Tests unitaires (couverture 100 %) et E2E, résultats consultables en localhost (`pnpm test:ui`, `pnpm test:e2e:report`).
-- CI du standard et release automatique depuis `CHANGELOG.md`.
-- Documentation : guide de bout en bout complété, architecture, qualité, releases.
+### En bref
+
+L’application existe : un portail et l’atlas du monde musulman, en français, anglais et arabe (de droite à gauche), avec une frise en double calendrier et une base de données PostGIS prête à recevoir les données. Pas encore de carte (v0.3.0) ni de données historiques (v0.2.0).
+
+### Nouveautés
+
+- **Portail** : six atlas, l’atlas mondial en premier. L’atlas du monde musulman est ouvert ; mondial, africain (nouveau), européen, asiatique et Amériques sont annoncés « Bientôt disponible », chacun dans son thème.
+- **Cartes d’illustration** : chaque atlas montre sa zone (terres Natural Earth, teintées à ses couleurs) sur sa carte du portail, sur sa page et dans l’aperçu de la carte ; la carte du monde sert de fond au titre du portail. Régénération : `pnpm maps:generate`.
+- **Atlas du monde musulman** : frise « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10 ans, saisie d’une année, période bornée de 610 à aujourd’hui, mention « avant l’Hégire » avant 622. L’année est dans l’URL : un lien partagé ouvre la même année.
+- **Trois langues** : FR, EN, AR. En arabe, toute l’interface s’inverse, avec des polices arabes, et les nombres restent dans le bon ordre (« 492-493 »). Changer de langue garde la page et l’année.
+- **Base de données** : Postgres avec PostGIS (Neon en production, PGlite en local), schéma du graphe historique (entités, relations datées, territoires, sources, citations, débats, images), recherche floue sans accents.
+- **Pages annexes** : « Sources et licences », `/design` (palettes et contrastes des sept thèmes), `/api/health` (version de l’application et de PostGIS).
+
+### Comment tester
+
+```sh
+pnpm install
+pnpm db:migrate     # base locale PGlite dans .pglite/
+pnpm dev            # http://localhost:3000
+```
+
+- http://localhost:3000/fr : le portail, six atlas illustrés ; http://localhost:3000/fr/africain : l’atlas africain à venir ; http://localhost:3000/ar : le même en arabe, de droite à gauche.
+- http://localhost:3000/fr/musulman?annee=1099 : « 492-493 H — XIe siècle » ; cliquer « +10 ans » mène à 1109.
+- http://localhost:3000/api/health : `"database": { "status": "ok", "postgis": "3.x" }`.
+- Résultats des tests dans le navigateur : `pnpm test:ui` (tests unitaires et couverture), `pnpm build && pnpm test:e2e && pnpm test:e2e:report` (rapport Playwright sur http://localhost:9323).
+
+Toutes les URL et le résultat attendu : guide, §4.
+
+### Limites connues
+
+- Pas encore de carte interactive : la zone montre une illustration statique (carte MapLibre à la v0.3.0).
+- La base est vide : le pipeline de données arrive à la v0.2.0.
+- La frise n’a pas encore de lecture automatique ni de curseur glissant (avec la carte).
+- Les adresses des atlas sont en français dans toutes les langues (`/en/musulman`).
+
+### Détails
+
+- PR #4 (application) et #5 (base de données) ; issues #2 et #3.
+- Spec : `docs/specs/2026-12-10-socle.md`. Documentation : `docs/00-guide.md`, `docs/architecture.md`, `docs/quality.md`, `docs/releasing.md`.
+- Qualité : 90 tests unitaires (couverture 100 % de la logique), 6 tests d’intégration de la base, 15 tests E2E, CI complète.
 
 ## [0.0.1] — 2026-12-10 — Cadrage
 
@@ -30,5 +61,6 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.0.1...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.1.0
 [0.0.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.0.1
