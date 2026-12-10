@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("portail", () => {
-  test("/ redirige vers une langue et affiche 5 atlas dont 1 actif", async ({ page }) => {
+  test("affiche 6 atlas dont 1 actif, le mondial en premier", async ({ page }) => {
     await page.goto("/fr");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Atlas historique/i);
-    await expect(page.locator("[data-testid^=atlas-card-]")).toHaveCount(5);
+    const cards = page.locator("[data-testid^=atlas-card-]");
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
+    await expect(page.getByTestId("atlas-card-africain")).toContainText("Atlas du monde africain");
     await expect(page.locator("[data-status=active]")).toHaveCount(1);
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-europeen")).toContainText("Bientôt disponible");
@@ -15,6 +18,19 @@ test.describe("portail", () => {
   test("la racine redirige vers une langue préfixée", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveURL(/\/(fr|en|ar)$/);
+  });
+
+  test("chaque carte d'atlas a son illustration, servie depuis /maps", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/fr");
+    await expect(page.locator("[data-testid^=atlas-card-] [data-testid^=map-art-]")).toHaveCount(6);
+    for (const slug of ["mondial", "musulman", "africain"]) {
+      const response = await request.get(`/maps/${slug}.svg`);
+      expect(response.ok()).toBe(true);
+      expect(await response.text()).toContain("<svg");
+    }
   });
 
   test("le pied de page affiche la version", async ({ page }) => {
