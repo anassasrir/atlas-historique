@@ -1,0 +1,425 @@
+{
+  "entities": {
+    "Q75613": {
+      "type": "item",
+      "id": "Q75613",
+      "labels": {
+        "fr": {
+          "language": "fr",
+          "value": "Almoravides"
+        },
+        "en": {
+          "language": "en",
+          "value": "Almoravid dynasty"
+        },
+        "ar": {
+          "language": "ar",
+          "value": "الدولة المرابطية"
+        }
+      },
+      "aliases": {
+        "fr": [
+          {
+            "language": "fr",
+            "value": "Dynastie almoravide"
+          },
+          {
+            "language": "fr",
+            "value": "Almoravide"
+          }
+        ],
+        "ar": [
+          {
+            "language": "ar",
+            "value": "دولة المرابطين"
+          },
+          {
+            "language": "ar",
+            "value": "سلالة المرابطين"
+          },
+          {
+            "language": "ar",
+            "value": "مرابطون"
+          },
+          {
+            "language": "ar",
+            "value": "المرابطين"
+          },
+          {
+            "language": "ar",
+            "value": "سلالة المرابطون"
+          },
+          {
+            "language": "ar",
+            "value": "مرابطين"
+          }
+        ],
+        "en": [
+          {
+            "language": "en",
+            "value": "Almoravids"
+          },
+          {
+            "language": "en",
+            "value": "Almoravid Empire"
+          },
+          {
+            "language": "en",
+            "value": "Almoravides"
+          },
+          {
+            "language": "en",
+            "value": "Almoravid Emirate"
+          }
+        ]
+      },
+      "claims": {
+        "P571": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P571",
+              "hash": "2df85f91d3b53731d6335b8f0476e2e9d23aea68",
+              "datavalue": {
+                "value": {
+                  "time": "+1040-01-01T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q75613$CF650160-5F96-4318-B7CC-E96D39973809",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": ["P143"]
+              }
+            ]
+          }
+        ],
+        "P576": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P576",
+              "hash": "553c865a0d33ffe443cf57f3006feaa28c82908f",
+              "datavalue": {
+                "value": {
+                  "time": "+1147-01-01T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 9,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "qualifiers": {
+              "P31": [
+                {
+                  "snaktype": "value",
+                  "property": "P31",
+                  "hash": "d5ac6d02e7a8948b72184d9e39cf10acbc5e61ed",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 26961029,
+                      "id": "Q26961029"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "qualifiers-order": ["P31"],
+            "id": "Q75613$B0DA057D-B233-4CB6-87D7-34DB54164823",
+            "rank": "normal",
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": ["P143"]
+              }
+            ]
+          }
+        ],
+        "P31": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "e438b0957be454eddb27411af01c8b8998e93a16",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 164950,
+                  "id": "Q164950"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q75613$B67AD9B4-6169-40DB-A53B-27C04F222575",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "8ef72935bbd0850be07948cbc1801c5af7c1e7a7",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 3024240,
+                  "id": "Q3024240"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q75613$61a2bbde-4230-c41d-ff7f-c23c7b9899c5",
+            "rank": "normal"
+          }
+        ]
+      },
+      "sitelinks": {
+        "arwiki": {
+          "site": "arwiki",
+          "title": "الدولة المرابطية",
+          "badges": []
+        },
+        "enwiki": {
+          "site": "enwiki",
+          "title": "Almoravid dynasty",
+          "badges": []
+        },
+        "frwiki": {
+          "site": "frwiki",
+          "title": "Almoravides",
+          "badges": []
+        }
+      }
+    },
+    "Q12490507": {
+      "type": "item",
+      "id": "Q12490507",
+      "labels": {
+        "en": {
+          "language": "en",
+          "value": "Rashidun Caliphate"
+        },
+        "ar": {
+          "language": "ar",
+          "value": "الخلافة الراشدة"
+        },
+        "fr": {
+          "language": "fr",
+          "value": "califat rachidun"
+        }
+      },
+      "aliases": {
+        "ar": [
+          {
+            "language": "ar",
+            "value": "دولة الخلافة الراشدة"
+          },
+          {
+            "language": "ar",
+            "value": "دولة الخلفاء الراشدين"
+          },
+          {
+            "language": "ar",
+            "value": "الدولة العربية الإسلامية الأولى"
+          }
+        ],
+        "en": [
+          {
+            "language": "en",
+            "value": "al-Khilāfat ar-Rāshidah"
+          }
+        ],
+        "fr": [
+          {
+            "language": "fr",
+            "value": "califat Rachidun"
+          }
+        ]
+      },
+      "claims": {
+        "P571": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P571",
+              "hash": "696a3317eafa86951c082cf96a67bc421f3881aa",
+              "datavalue": {
+                "value": {
+                  "time": "+0632-06-00T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 10,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q12490507$3e88ca0b-48da-65f9-b668-243e4c93aff3",
+            "rank": "normal"
+          }
+        ],
+        "P576": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P576",
+              "hash": "11f24614af2e3b3c8f480f1fc1c8909999fe56df",
+              "datavalue": {
+                "value": {
+                  "time": "+0661-07-28T00:00:00Z",
+                  "timezone": 0,
+                  "before": 0,
+                  "after": 0,
+                  "precision": 11,
+                  "calendarmodel": "http://www.wikidata.org/entity/Q1985786"
+                },
+                "type": "time"
+              },
+              "datatype": "time"
+            },
+            "type": "statement",
+            "id": "Q12490507$EC7432B2-3D29-4B1D-88E2-4D09511DD1CD",
+            "rank": "normal"
+          }
+        ],
+        "P31": [
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "644f544cd0b551429d72143318065a59f3fad2be",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 4204060,
+                  "id": "Q4204060"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q12490507$12079F39-FE3F-4A1C-A6B1-1EA2DFFA1D68",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "8d2fcb8ceadd9d68eeb67028d5ebdfc9487e131c",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 1323642,
+                  "id": "Q1323642"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q12490507$4DB9C9EB-3B9D-41C9-91FC-9BBAA84EDC7B",
+            "rank": "normal"
+          },
+          {
+            "mainsnak": {
+              "snaktype": "value",
+              "property": "P31",
+              "hash": "8ef72935bbd0850be07948cbc1801c5af7c1e7a7",
+              "datavalue": {
+                "value": {
+                  "entity-type": "item",
+                  "numeric-id": 3024240,
+                  "id": "Q3024240"
+                },
+                "type": "wikibase-entityid"
+              },
+              "datatype": "wikibase-item"
+            },
+            "type": "statement",
+            "id": "Q12490507$384d7599-4e7b-5640-c436-ef6a76358c9b",
+            "rank": "preferred"
+          }
+        ]
+      },
+      "sitelinks": {
+        "arwiki": {
+          "site": "arwiki",
+          "title": "الخلافة الراشدة",
+          "badges": ["Q17437796"]
+        },
+        "enwiki": {
+          "site": "enwiki",
+          "title": "Rashidun Caliphate",
+          "badges": []
+        },
+        "frwiki": {
+          "site": "frwiki",
+          "title": "Califes bien guidés",
+          "badges": []
+        }
+      }
+    }
+  },
+  "success": 1
+}
