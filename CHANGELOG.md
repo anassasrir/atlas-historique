@@ -45,7 +45,7 @@ Toutes les URL et le résultat attendu : guide, §4.
 
 - PR #4 (application) et #5 (base de données) ; issues #2 et #3.
 - Spec : `docs/specs/2026-12-10-socle.md`. Documentation : `docs/00-guide.md`, `docs/architecture.md`, `docs/quality.md`, `docs/releasing.md`.
-- Qualité : 90 tests unitaires (couverture 100 % de la logique), 6 tests d’intégration de la base, 15 tests E2E, CI complète.
+- Qualité : 98 tests unitaires (couverture 100 % de la logique), 6 tests d’intégration de la base, 16 tests E2E, CI complète.
 
 ## [0.0.1] — 2026-12-10 — Cadrage
 
