@@ -24,15 +24,20 @@
     "available": "Available"
   },
   "atlases": {
+    "mondial": {
+      "name": "World Atlas",
+      "tagline": "Antiquity – today · Every civilization",
+      "description": "Every civilization on a single map, filtered by cultural sphere."
+    },
     "musulman": {
       "name": "Atlas of the Muslim World",
       "tagline": "610 – today · Caliphates, sultanates and dynasties",
       "description": "Expansion, empires, great battles, scholars and dynasties, from al-Andalus to Central Asia."
     },
-    "mondial": {
-      "name": "World Atlas",
-      "tagline": "Antiquity – today · Every civilization",
-      "description": "Every civilization on a single map, filtered by cultural sphere."
+    "africain": {
+      "name": "Atlas of the African World",
+      "tagline": "Antiquity – today · Kingdoms, empires and routes",
+      "description": "From pharaonic Egypt and Aksum to the Mali and Songhai empires, through to today's states."
     },
     "europeen": {
       "name": "European Atlas",
