@@ -4,6 +4,8 @@ Carte historique interactive avec frise chronologique et fiches encyclopédiques
 
 **V1 : Atlas du monde musulman**, de 610 à aujourd'hui. Les autres atlas (mondial, africain, européen, asiatique, Amériques) viendront ensuite.
 
+**En ligne : https://atlas-historique.vercel.app** (état : [/api/health](https://atlas-historique.vercel.app/api/health)).
+
 > Version 0.1.0 (socle). Voir le [journal des modifications](CHANGELOG.md).
 
 ## Démarrer
