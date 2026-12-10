@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Atlas historique",
+    "description": "Carte historique interactive, frise chronologique et fiches encyclopédiques des civilisations."
+  },
+  "languageNames": {
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "header": {
+    "title": "Atlas historique",
+    "titleAlt": "أطلس التاريخ",
+    "languages": "Langue",
+    "backToPortal": "Retour au portail"
+  },
+  "portal": {
+    "heading": "Atlas historique",
+    "lead": "Explorez l’évolution des civilisations à travers le temps et l’espace.",
+    "sublead": "Un voyage cartographique et chronologique à travers les époques, les empires et les figures marquantes.",
+    "explore": "Explorer l’atlas",
+    "comingSoon": "Bientôt disponible",
+    "soon": "Prochainement",
+    "available": "Disponible"
+  },
+  "atlases": {
+    "musulman": {
+      "name": "Atlas du monde musulman",
+      "tagline": "610 – aujourd’hui · Califats, sultanats et dynasties",
+      "description": "L’expansion, les empires, les grandes batailles, les savants et les dynasties, d’al-Andalus à l’Asie centrale."
+    },
+    "mondial": {
+      "name": "Atlas mondial",
+      "tagline": "Antiquité – aujourd’hui · Toutes les civilisations",
+      "description": "Toutes les civilisations sur une même carte, filtrables par aire culturelle."
+    },
+    "europeen": {
+      "name": "Atlas européen",
+      "tagline": "Antiquité – époque contemporaine",
+      "description": "Des cités-États grecques et de l’Empire romain jusqu’aux révolutions modernes."
+    },
+    "asiatique": {
+      "name": "Atlas asiatique",
+      "tagline": "Empires, dynasties et routes de la soie",
+      "description": "De la Chine impériale aux royaumes de l’Inde et d’Asie du Sud-Est."
+    },
+    "ameriques": {
+      "name": "Atlas des Amériques",
+      "tagline": "Civilisations précolombiennes et Nouveau Monde",
+      "description": "Des empires maya, aztèque et inca aux nations contemporaines."
+    }
+  },
+  "atlas": {
+    "mapPending": "La carte interactive arrive à la version 0.3.0.",
+    "comingSoonTitle": "Bientôt disponible",
+    "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
+    "back": "Retour au portail"
+  },
+  "timeline": {
+    "label": "Frise chronologique",
+    "yearLine": "Année {year} ap. J.-C. / {hijri} H — {century}",
+    "yearLineBeforeHijra": "Année {year} ap. J.-C. — avant l’Hégire — {century}",
+    "yearLineGregorian": "Année {year} ap. J.-C. — {century}",
+    "century": "{roman}{first, select, yes {er} other {e}} siècle",
+    "minus10": "−10 ans",
+    "minus1": "−1 an",
+    "plus1": "+1 an",
+    "plus10": "+10 ans",
+    "inputLabel": "Aller à l’année",
+    "go": "Aller"
+  },
+  "footer": {
+    "version": "Version {version}",
+    "sources": "Sources et licences"
+  },
+  "sources": {
+    "title": "Sources et licences",
+    "intro": "L’atlas repose sur des données ouvertes, citées ici avec leur licence. Le site est non commercial.",
+    "cliopatria": "Frontières historiques : Cliopatria, Seshat Global History Databank — CC BY 4.0.",
+    "cshapes": "Frontières contemporaines (1886-2019) : CShapes 2.0, ETH Zurich — CC BY-NC-SA 4.0.",
+    "naturalEarth": "Fond de carte : Natural Earth — domaine public.",
+    "wikipedia": "Textes : Wikipédia (CC BY-SA 4.0), avec un lien vers l’article et sa révision ; données Wikidata (CC0).",
+    "code": "Code source sous licence MIT."
+  },
+  "design": {
+    "title": "Système de design",
+    "intro": "Palette de chaque thème, contrastes calculés (WCAG AA : 4,5 minimum) et typographie.",
+    "contrast": "Contraste",
+    "typography": "Typographie",
+    "headingSample": "Califats, sultanats et dynasties",
+    "bodySample": "Les Almoravides unifient le Maghreb occidental et al-Andalus au XIe siècle."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou plus.",
+    "back": "Retour au portail"
+  }
+}

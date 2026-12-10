@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Historical Atlas",
+    "description": "Interactive historical map, timeline and encyclopedic entries on the world's civilizations."
+  },
+  "languageNames": {
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "header": {
+    "title": "Historical Atlas",
+    "titleAlt": "أطلس التاريخ",
+    "languages": "Language",
+    "backToPortal": "Back to the portal"
+  },
+  "portal": {
+    "heading": "Historical Atlas",
+    "lead": "Explore how civilizations evolved across time and space.",
+    "sublead": "A cartographic and chronological journey through eras, empires and key figures.",
+    "explore": "Explore the atlas",
+    "comingSoon": "Coming soon",
+    "soon": "Coming soon",
+    "available": "Available"
+  },
+  "atlases": {
+    "musulman": {
+      "name": "Atlas of the Muslim World",
+      "tagline": "610 – today · Caliphates, sultanates and dynasties",
+      "description": "Expansion, empires, great battles, scholars and dynasties, from al-Andalus to Central Asia."
+    },
+    "mondial": {
+      "name": "World Atlas",
+      "tagline": "Antiquity – today · Every civilization",
+      "description": "Every civilization on a single map, filtered by cultural sphere."
+    },
+    "europeen": {
+      "name": "European Atlas",
+      "tagline": "Antiquity – modern era",
+      "description": "From the Greek city-states and the Roman Empire to the modern revolutions."
+    },
+    "asiatique": {
+      "name": "Asian Atlas",
+      "tagline": "Empires, dynasties and silk roads",
+      "description": "From imperial China to the kingdoms of India and Southeast Asia."
+    },
+    "ameriques": {
+      "name": "Atlas of the Americas",
+      "tagline": "Pre-Columbian civilizations and the New World",
+      "description": "From the Maya, Aztec and Inca empires to today's nations."
+    }
+  },
+  "atlas": {
+    "mapPending": "The interactive map arrives in version 0.3.0.",
+    "comingSoonTitle": "Coming soon",
+    "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
+    "back": "Back to the portal"
+  },
+  "timeline": {
+    "label": "Timeline",
+    "yearLine": "Year {year} CE / {hijri} AH — {century}",
+    "yearLineBeforeHijra": "Year {year} CE — before the Hijra — {century}",
+    "yearLineGregorian": "Year {year} CE — {century}",
+    "century": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
+    "minus10": "−10 years",
+    "minus1": "−1 year",
+    "plus1": "+1 year",
+    "plus10": "+10 years",
+    "inputLabel": "Go to year",
+    "go": "Go"
+  },
+  "footer": {
+    "version": "Version {version}",
+    "sources": "Sources and licenses"
+  },
+  "sources": {
+    "title": "Sources and licenses",
+    "intro": "The atlas is built on open data, credited here with their licenses. The site is non-commercial.",
+    "cliopatria": "Historical borders: Cliopatria, Seshat Global History Databank — CC BY 4.0.",
+    "cshapes": "Contemporary borders (1886-2019): CShapes 2.0, ETH Zurich — CC BY-NC-SA 4.0.",
+    "naturalEarth": "Base map: Natural Earth — public domain.",
+    "wikipedia": "Texts: Wikipedia (CC BY-SA 4.0), linked to the article and its revision; Wikidata data (CC0).",
+    "code": "Source code under the MIT license."
+  },
+  "design": {
+    "title": "Design system",
+    "intro": "Palette of each theme, computed contrast ratios (WCAG AA: 4.5 minimum) and typography.",
+    "contrast": "Contrast",
+    "typography": "Typography",
+    "headingSample": "Caliphates, sultanates and dynasties",
+    "bodySample": "The Almoravids unified the western Maghreb and al-Andalus in the 11th century."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or no longer exists.",
+    "back": "Back to the portal"
+  }
+}
