@@ -5,3 +5,7 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+overrides:
+  "esbuild@0.18.20": "^0.25.0"
+minimumReleaseAgeExclude:
+  - "esbuild@0.25.0"
