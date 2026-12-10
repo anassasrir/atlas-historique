@@ -76,22 +76,34 @@ pnpm dev            # http://localhost:3000
 | URL                                          | Ce qu'on doit voir                                                                  |
 | -------------------------------------------- | ----------------------------------------------------------------------------------- |
 | http://localhost:3000                        | Redirection vers `/fr` (ou la langue du navigateur)                                 |
-| http://localhost:3000/fr                     | Portail : 5 atlas, seul « Atlas du monde musulman » est actif                       |
+| http://localhost:3000/fr                     | Portail : 6 atlas illustrés, mondial en premier, seul le musulman est actif         |
 | http://localhost:3000/ar                     | Même portail en arabe, de droite à gauche                                           |
 | http://localhost:3000/fr/musulman?annee=1099 | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10        |
 | http://localhost:3000/fr/musulman?annee=615  | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours |
-| http://localhost:3000/fr/europeen            | « Bientôt disponible »                                                              |
-| http://localhost:3000/fr/design              | Palettes des 6 thèmes et contrastes calculés                                        |
+| http://localhost:3000/fr/europeen            | « Bientôt disponible », carte de l'Europe en fond                                   |
+| http://localhost:3000/ar/africain            | Atlas africain « Bientôt disponible », en arabe                                     |
+| http://localhost:3000/fr/design              | Palettes des 7 thèmes et contrastes calculés                                        |
 | http://localhost:3000/fr/sources             | Sources et licences                                                                 |
 | http://localhost:3000/api/health             | `{"status":"ok","version":"…"}`                                                     |
 
 Pour tester le build de production : `pnpm build && pnpm start`.
 
+### Cartes d'illustration
+
+Les SVG de `public/maps/<atlas>.svg` sont versionnés. Pour les régénérer (après l'ajout d'un atlas ou un changement de cadrage `frame` dans `src/atlases/config.ts`) :
+
+```sh
+pnpm maps:generate   # télécharge Natural Earth dans data/raw/ (non versionné), écrit public/maps/
+```
+
+Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thème, une seule image suffit pour tous les thèmes.
+
 ### Comment l'application est organisée
 
 - `src/proxy.ts` : préfixe de langue (`next-intl`), `/` → `/fr`.
 - `src/app/[locale]/` : pages (portail, atlas, design, sources) ; `layout.tsx` pose `lang`, `dir`, les polices et les thèmes.
-- `src/atlases/config.ts` : la liste des atlas (statut, thème, période, cadrage).
+- `src/atlases/config.ts` : la liste des atlas, dans l'ordre du portail (statut, thème, période, cadrage de la carte `view`, cadrage de l'illustration `frame`).
+- `scripts/maps/` : génération des cartes d'illustration ; `src/components/MapArt.tsx` les affiche.
 - `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
 - `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
 - `messages/{fr,en,ar}.json` : tous les libellés. Un test vérifie que les trois fichiers ont les mêmes clés.

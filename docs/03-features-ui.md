@@ -6,7 +6,7 @@
 - Hero section : Présentation du projet et invitation à l'exploration.
 - Grille de cartes interactives des Atlas :
   - Carte active (`Atlas du Monde Musulman`) avec bordure lumineuse, aperçu cartographique et bouton _"Explorer l'Atlas →"_.
-  - Cartes futures (`Atlas Mondial`, `Atlas Européen`, `Atlas Asiatique`, `Atlas des Amériques`) en style verrouillé avec badge _"Bientôt disponible"_.
+  - Cartes futures (`Atlas Mondial` en premier, `Atlas du monde africain`, `Atlas Européen`, `Atlas Asiatique`, `Atlas des Amériques`) en style verrouillé avec badge _"Bientôt disponible"_.
 
 ## 2. Carte (`/[locale]/musulman?annee=1099&z=4&c=lng,lat`, état partageable dans l'URL)
 
