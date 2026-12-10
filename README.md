@@ -4,10 +4,11 @@ Carte historique interactive avec frise chronologique et fiches encyclopédiques
 
 **V1 : Atlas du monde musulman**, de 610 à aujourd'hui. Les autres atlas (mondial, européen, asiatique, Amériques) viendront ensuite.
 
-> Projet en cadrage : l'application n'est pas encore développée.
+> Projet en cadrage (v0.0.1) : l'application n'est pas encore développée. Voir le [journal des modifications](CHANGELOG.md).
 
 ## Documentation
 
+- [00 — Guide de bout en bout](docs/00-guide.md) : point d'entrée
 - [01 — Vision produit](docs/01-vision-produit.md)
 - [02 — Architecture des données](docs/02-architecture-db.md)
 - [03 — Fonctionnalités et interface](docs/03-features-ui.md)
