@@ -514,7 +514,7 @@ export function AtlasMap({
           aria-label={pinned ? t("pinnedLabel") : undefined}
           data-testid="map-tooltip"
           data-pinned={pinned ? "true" : undefined}
-          className={`border-line bg-surface/95 absolute z-10 max-w-80 rounded-lg border px-3 py-2 text-sm shadow-xl backdrop-blur ${
+          className={`border-line bg-surface/95 absolute z-10 w-80 max-w-[90vw] rounded-lg border px-3 py-2.5 text-sm shadow-xl backdrop-blur ${
             pinned ? "pointer-events-auto" : "pointer-events-none"
           }`}
           // Position en pixels du canvas (repère gauche-haut, identique en LTR et en RTL).
@@ -536,90 +536,145 @@ export function AtlasMap({
             </button>
           )}
           {tip.kind === "polity" ? (
-            <>
-              {polities[tip.props.slug]?.emblem && (
-                // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  data-testid="map-emblem"
-                  src={polities[tip.props.slug]!.emblem!.src}
-                  alt={t("emblemAlt", { name: nameOf(tip.props.slug) })}
-                  // Pastille claire : les emblèmes au trait noir ou sur fond transparent restent lisibles.
-                  className="float-end ms-3 mb-1 size-10 rounded bg-white/90 object-contain p-0.5"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-              )}
-              <p className="text-text flex items-center gap-2 font-semibold">
-                <span
-                  aria-hidden="true"
-                  className="inline-block size-3 shrink-0 rounded-sm"
-                  style={{ backgroundColor: POLITY_PALETTE[tip.props.color] }}
-                />
-                {nameOf(tip.props.slug)}
-              </p>
-              {datesOf(tip.props.slug) && (
-                <p data-testid="map-dates" className="text-muted">
-                  <span dir="ltr">{datesOf(tip.props.slug)}</span>
-                  {hijriOf(tip.props.slug) && (
-                    <>
-                      {" · "}
-                      <span dir="ltr">{hijriOf(tip.props.slug)}</span>
-                    </>
+            (() => {
+              const slug = tip.props.slug;
+              const detail = details[slug];
+              const emblem = polities[slug]?.emblem;
+              const now = rulersAt(detail?.rulers ?? [], year);
+              // Figures notables : les plus longs règnes, hors souverain de l'année.
+              const notable = (detail?.rulers ?? [])
+                .filter((r) => !now.includes(r))
+                .sort((a, b) => b[2] - b[1] - (a[2] - a[1]))
+                .slice(0, 2)
+                .map(([name]) => name);
+              return (
+                <>
+                  <div className="flex items-start gap-3">
+                    {emblem ? (
+                      // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        data-testid="map-emblem"
+                        src={emblem.src}
+                        alt={t("emblemAlt", { name: nameOf(slug) })}
+                        // Médaillon clair : emblèmes au trait noir ou sur fond transparent lisibles.
+                        className="ring-accent/70 size-12 shrink-0 rounded-full bg-white/90 object-contain p-1 ring-2"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="ring-accent/70 size-12 shrink-0 rounded-full ring-2"
+                        style={{ backgroundColor: POLITY_PALETTE[tip.props.color] }}
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-text text-base leading-tight font-bold">{nameOf(slug)}</p>
+                      {datesOf(slug) && (
+                        <p data-testid="map-dates" className="text-muted text-xs">
+                          (
+                          {hijriOf(slug) && (
+                            <>
+                              <span dir="ltr">{hijriOf(slug)}</span>
+                              {" / "}
+                            </>
+                          )}
+                          <span dir="ltr">{datesOf(slug)}</span>)
+                        </p>
+                      )}
+                      {detail?.capitals && (
+                        <p data-testid="map-capitals" className="text-muted text-xs">
+                          {detail.capitals.join(" / ")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  {tip.props.overlord &&
+                    (tip.props.control === "vassal" || tip.props.control === "nominal") && (
+                      <p className="text-muted mt-1 text-xs">
+                        {t(tip.props.control, { overlord: nameOf(tip.props.overlord) })}
+                      </p>
+                    )}
+                  {tip.props.control === "occupe" && (
+                    <p className="text-muted mt-1 text-xs">{t("occupe")}</p>
                   )}
-                </p>
-              )}
-              {rulersAt(details[tip.props.slug]?.rulers ?? [], year).map(([name, from, to]) => (
-                <p key={`${name}-${from}`} data-testid="map-ruler" className="text-text mt-1">
-                  {t("ruler", { name })}{" "}
-                  <span className="text-muted" dir="ltr">
-                    ({t("dates", { start: from, end: to })})
-                  </span>
-                </p>
-              ))}
-              {tip.props.overlord &&
-                (tip.props.control === "vassal" || tip.props.control === "nominal") && (
-                  <p className="text-muted">
-                    {t(tip.props.control, { overlord: nameOf(tip.props.overlord) })}
+                  {tip.props.beyondEnd !== undefined && (
+                    <p data-testid="map-beyond-end" className="text-muted mt-1 text-xs">
+                      {t("beyondEnd", { end: tip.props.beyondEnd, to: tip.props.to })}
+                    </p>
+                  )}
+                  {tip.props.note && (
+                    <p data-testid="map-note" className="text-muted mt-1 text-xs">
+                      {t(`notes.${tip.props.note}`)}
+                    </p>
+                  )}
+                  {(now.length > 0 || detail?.summary || notable.length > 0) && (
+                    <div className="border-line mt-2 space-y-1.5 border-t pt-2 text-xs">
+                      {now.length > 0 && (
+                        <div>
+                          <p className="text-text font-semibold">{t("currentRuler")}</p>
+                          {now.map(([name, from, to, arabic]) => (
+                            <p
+                              key={`${name}-${from}`}
+                              data-testid="map-ruler"
+                              className="text-text/90"
+                            >
+                              {name}
+                              {arabic && (
+                                <>
+                                  {" ("}
+                                  <bdi lang="ar">{arabic}</bdi>)
+                                </>
+                              )}{" "}
+                              <span className="text-muted" dir="ltr">
+                                ({t("dates", { start: from, end: to })})
+                              </span>
+                            </p>
+                          ))}
+                        </div>
+                      )}
+                      {detail?.summary && (
+                        <div>
+                          <p className="text-text font-semibold">{t("summaryTitle")}</p>
+                          <p data-testid="map-summary" className="text-text/90 leading-snug">
+                            {detail.summary}
+                          </p>
+                        </div>
+                      )}
+                      {notable.length > 0 && (
+                        <p>
+                          <span className="text-text font-semibold">{t("notableFigures")}</span>{" "}
+                          <span className="text-text/90">{notable.join(", ")}</span>
+                        </p>
+                      )}
+                    </div>
+                  )}
+                  <p className="text-muted mt-2 text-[0.6rem] leading-tight">
+                    {detail?.summary &&
+                      (detail.lang
+                        ? t("summarySourceIn", { lang: t(`langs.${detail.lang}`) })
+                        : t("summarySource"))}
+                    {emblem && (
+                      <>
+                        {detail?.summary && " · "}
+                        {t("emblemCredit", {
+                          author: emblem.author || t("unknownAuthor"),
+                          license: emblem.license,
+                        })}
+                        {(polities[slug]?.start ?? RECONSTRUCTED_BEFORE) < RECONSTRUCTED_BEFORE &&
+                          ` ${t("emblemReconstructed")}`}
+                      </>
+                    )}
                   </p>
-                )}
-              {tip.props.control === "occupe" && <p className="text-muted">{t("occupe")}</p>}
-              {tip.props.beyondEnd !== undefined && (
-                <p data-testid="map-beyond-end" className="text-muted mt-1 text-xs">
-                  {t("beyondEnd", { end: tip.props.beyondEnd, to: tip.props.to })}
-                </p>
-              )}
-              {details[tip.props.slug]?.summary && (
-                <p data-testid="map-summary" className="text-text/90 mt-1 text-xs leading-snug">
-                  {details[tip.props.slug]!.summary}
-                </p>
-              )}
-              {tip.props.note && (
-                <p data-testid="map-note" className="text-muted mt-1 text-xs">
-                  {t(`notes.${tip.props.note}`)}
-                </p>
-              )}
-              {polities[tip.props.slug]?.emblem && (
-                <p className="text-muted clear-both mt-1 text-[0.65rem] leading-tight">
-                  {t("emblemCredit", {
-                    author: polities[tip.props.slug]!.emblem!.author || t("unknownAuthor"),
-                    license: polities[tip.props.slug]!.emblem!.license,
-                  })}
-                  {(polities[tip.props.slug]?.start ?? RECONSTRUCTED_BEFORE) <
-                    RECONSTRUCTED_BEFORE && ` ${t("emblemReconstructed")}`}
-                </p>
-              )}
-              {details[tip.props.slug]?.summary && (
-                <p className="text-muted clear-both mt-1 text-[0.65rem] leading-tight">
-                  {details[tip.props.slug]!.lang
-                    ? t("summarySourceIn", { lang: t(`langs.${details[tip.props.slug]!.lang}`) })
-                    : t("summarySource")}
-                </p>
-              )}
-              {selected !== tip.props.slug && (
-                <p className="text-muted mt-1 text-[0.65rem]">{t("panelHint")}</p>
-              )}
-            </>
+                  {selected !== slug && (
+                    <p className="border-line text-accent mt-2 border-t pt-1.5 text-end text-xs">
+                      {t("seeFull")}
+                    </p>
+                  )}
+                </>
+              );
+            })()
           ) : tip.kind === "point" ? (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">

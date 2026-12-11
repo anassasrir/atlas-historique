@@ -129,8 +129,10 @@
       "imageAlt": "صورة: {name}",
       "imageCredit": "الصورة: {author}، {license} (ويكيميديا كومنز)"
     },
-    "ruler": "الحاكم: {name}",
-    "panelHint": "انقر لفتح بطاقة الدولة."
+    "currentRuler": "الحاكم في هذه السنة",
+    "summaryTitle": "نبذة",
+    "notableFigures": "شخصيات بارزة:",
+    "seeFull": "عرض البطاقة كاملة ←"
   },
   "timeline": {
     "label": "الخط الزمني",
