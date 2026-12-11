@@ -34,7 +34,7 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
         data-theme={atlas.theme}
         className="bg-bg text-text flex min-h-[calc(100vh-3.5rem)] flex-col"
       >
-        <SiteHeader title={name} />
+        <SiteHeader atlas={atlas.slug} />
         <main className="relative isolate mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-24 text-center">
           <MapArt slug={atlas.slug} fit="contain" className="absolute inset-0 -z-10 opacity-15" />
           <h1 className="font-heading text-accent text-3xl">{t("atlas.comingSoonTitle")}</h1>
@@ -61,7 +61,7 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
       data-theme={atlas.theme}
       className="bg-bg text-text flex min-h-[calc(100vh-3.5rem)] flex-col"
     >
-      <SiteHeader title={name} />
+      <SiteHeader atlas={atlas.slug} />
       <main className="flex flex-1 flex-col">
         <h1 className="sr-only">{name}</h1>
         <AtlasExplorer atlas={atlas} initialYear={year} max={max} />
