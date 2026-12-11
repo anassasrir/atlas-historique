@@ -64,7 +64,11 @@
     "label": "Carte des territoires",
     "legend": "Territoires en {year}",
     "loading": "Chargement de la carte…",
-    "empty": "Aucun territoire connu cette année."
+    "empty": "Aucun territoire connu cette année.",
+    "dates": "{start} – {end}",
+    "vassal": "Vassale de {overlord}",
+    "nominal": "Sous la suzeraineté nominale de {overlord}",
+    "hint": "Survolez un territoire pour voir sa dynastie."
   },
   "timeline": {
     "label": "Frise chronologique",

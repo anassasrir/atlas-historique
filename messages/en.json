@@ -64,7 +64,11 @@
     "label": "Map of territories",
     "legend": "Territories in {year}",
     "loading": "Loading the map…",
-    "empty": "No known territory this year."
+    "empty": "No known territory this year.",
+    "dates": "{start} – {end}",
+    "vassal": "Vassal of {overlord}",
+    "nominal": "Nominally subject to {overlord}",
+    "hint": "Hover over a territory to see its dynasty."
   },
   "timeline": {
     "label": "Timeline",

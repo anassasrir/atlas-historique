@@ -80,6 +80,26 @@ test.describe("atlas du monde musulman", () => {
     expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(1);
   });
 
+  test("survol : l'infobulle nomme la dynastie (Égypte en 1099 : Fatimides)", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true");
+    // Projection Web Mercator du cadrage initial (centre 30° E, 30° N, zoom 3, tuiles de 512 px).
+    const box = (await map.boundingBox())!;
+    const world = 512 * 2 ** 3;
+    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((31 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(27) - merc(30)) / (2 * Math.PI)) * world;
+    await page.mouse.move(x, y);
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(tooltip).toContainText("Califat fatimide");
+    await expect(tooltip).toContainText("–");
+    await page.getByTestId("map-legend").locator('[data-slug="almoravides"]').hover();
+    await expect(page.getByTestId("map-legend").locator('[data-slug="almoravides"]')).toHaveClass(
+      /bg-surface/,
+    );
+  });
+
   test("+10 ans mène à 1109", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await page.getByRole("link", { name: "+10 ans" }).click();
