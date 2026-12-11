@@ -36,8 +36,13 @@ export function AtlasExplorer({
 
   return (
     <>
-      <AtlasMap atlas={atlas} year={year} onYear={onYear} />
-      <Timeline atlas={atlas} year={year} max={max} onYear={onYear} />
+      {/* Frise posée sur la carte, en bas, comme la maquette 02. */}
+      <AtlasMap
+        atlas={atlas}
+        year={year}
+        onYear={onYear}
+        overlay={<Timeline atlas={atlas} year={year} max={max} onYear={onYear} />}
+      />
     </>
   );
 }
