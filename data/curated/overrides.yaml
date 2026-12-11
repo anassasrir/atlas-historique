@@ -79,21 +79,15 @@ dates:
   - wikidata_id: Q851
     name: Arabie saoudite
     field: start_year
-    value: 1902
+    value: 1932
     source: wikidata
-    note: Prise de Riyad, début du troisième État saoudien (formes Cliopatria dès 1924) ; Wikidata retient 1727, premier État saoudien, déjà dans la liste (AV-6-002).
+    note: Proclamation du royaume d'Arabie saoudite ; le troisième État saoudien (1902-1932) est une entrée à part ; Wikidata retient 1727, premier État saoudien (AV-6-002).
   - wikidata_id: Q889
     name: Afghanistan
     field: start_year
-    value: 1926
-    source: wikidata
-    note: Royaume d'Afghanistan ; l'émirat (1823-1926) est une entrée à part ; Wikidata retient 1709 (Hotaki) (AV-6-002).
-  - wikidata_id: Q842
-    name: Oman
-    field: start_year
-    value: 1744
-    source: bosworth-nid
-    note: Dynastie Al Bou Saïd, au pouvoir sans interruption (sultanat de Mascate et Oman, puis d'Oman) ; Wikidata retient 1970, changement de nom (AV-6-002).
+    value: 1979
+    source: cliopatria
+    note: Forme Cliopatria « Afghanistan » 1979-2024, qui couvre plusieurs régimes (République démocratique, État islamique, République islamique, Émirat islamique depuis 2021) ; royaume, république et émirat des talibans sont des entrées à part ; Wikidata retient 1709 (AV-6-002).
   - wikidata_id: Q3057606
     name: Dynastie de Méhémet Ali
     field: start_year
@@ -118,3 +112,270 @@ dates:
     value: 1984
     source: wikidata
     note: Indépendance ; Wikidata retient 1368, sultanat historique déjà dans la liste (AV-6-002).
+
+  - wikidata_id: Q1028
+    name: Royaume du Maroc
+    field: start_year
+    value: 1956
+    source: wikidata
+    note: Indépendance ; Wikidata retient 789 (Idrissides) ; les dynasties antérieures sont des entrées à part (AV-6-002).
+  - wikidata_id: Q79
+    name: République arabe d'Égypte
+    field: start_year
+    value: 1971
+    source: wikidata
+    note: Adoption du nom ; royaume, République d'Égypte et République arabe unie sont des entrées à part ; Wikidata retient 1922 (AV-6-002).
+  - wikidata_id: Q858
+    name: République arabe syrienne
+    field: start_year
+    value: 1961
+    source: wikidata
+    note: Sortie de la République arabe unie et adoption du nom ; la République syrienne (1930-1958) est une entrée à part ; Wikidata retient 1920 (AV-6-002).
+  - wikidata_id: Q796
+    name: République d'Iraq
+    field: start_year
+    value: 1958
+    source: wikidata
+    note: Révolution du 14 juillet ; le royaume d'Irak est une entrée à part ; Wikidata retient 1932 (AV-6-002).
+  - wikidata_id: Q1016
+    name: État de Libye
+    field: start_year
+    value: 2011
+    source: wikidata
+    note: Chute de la Jamahiriya (entrée à part) ; Wikidata retient 1951 (AV-6-002).
+  - wikidata_id: Q2011891
+    name: Troisième État saoudien
+    field: end_year
+    value: 1932
+    source: wikidata
+    note: Proclamation du royaume d'Arabie saoudite ; Wikidata ne donne pas de fin (AV-6-002).
+
+names:
+  - wikidata_id: Q1005
+    name: Gambie
+    fr: "République de Gambie"
+    en: "Republic of the Gambia"
+    ar: "جمهورية غامبيا"
+    source: unterm
+  - wikidata_id: Q1041
+    name: Sénégal
+    fr: "République du Sénégal"
+    en: "Republic of Senegal"
+    ar: "جمهورية السنغال"
+    source: unterm
+  - wikidata_id: Q1044
+    name: Sierra Leone
+    fr: "République de Sierra Leone"
+    en: "Republic of Sierra Leone"
+    ar: "جمهورية سيراليون"
+    source: unterm
+  - wikidata_id: Q1025
+    name: Mauritanie
+    fr: "République islamique de Mauritanie"
+    en: "Islamic Republic of Mauritania"
+    ar: "الجمهورية الإسلامية الموريتانية"
+    source: unterm
+  - wikidata_id: Q1006
+    name: Guinée
+    fr: "République de Guinée"
+    en: "Republic of Guinea"
+    ar: "جمهورية غينيا"
+    source: unterm
+  - wikidata_id: Q912
+    name: Mali
+    fr: "République du Mali"
+    en: "Republic of Mali"
+    ar: "جمهورية مالي"
+    source: unterm
+  - wikidata_id: Q262
+    name: Algérie
+    fr: "République algérienne démocratique et populaire"
+    en: "People's Democratic Republic of Algeria"
+    ar: "الجمهورية الجزائرية الديمقراطية الشعبية"
+    source: unterm
+  - wikidata_id: Q1032
+    name: Niger
+    fr: "République du Niger"
+    en: "Republic of the Niger"
+    ar: "جمهورية النيجر"
+    source: unterm
+  - wikidata_id: Q948
+    name: Tunisie
+    fr: "République tunisienne"
+    en: "Republic of Tunisia"
+    ar: "الجمهورية التونسية"
+    source: unterm
+  - wikidata_id: Q1016
+    name: Libye
+    fr: "État de Libye"
+    en: "State of Libya"
+    ar: "دولة ليبيا"
+    source: unterm
+  - wikidata_id: Q657
+    name: Tchad
+    fr: "République du Tchad"
+    en: "Republic of Chad"
+    ar: "جمهورية تشاد"
+    source: unterm
+  - wikidata_id: Q1049
+    name: Soudan
+    fr: "République du Soudan"
+    en: "Republic of the Sudan"
+    ar: "جمهورية السودان"
+    source: unterm
+  - wikidata_id: Q79
+    name: Égypte
+    fr: "République arabe d'Égypte"
+    en: "Arab Republic of Egypt"
+    ar: "جمهورية مصر العربية"
+    source: unterm
+  - wikidata_id: Q977
+    name: Djibouti
+    fr: "République de Djibouti"
+    en: "Republic of Djibouti"
+    ar: "جمهورية جيبوتي"
+    source: unterm
+  - wikidata_id: Q43
+    name: Turquie
+    fr: "République de Turquie"
+    en: "Republic of Türkiye"
+    ar: "الجمهورية التركية"
+    source: unterm
+  - wikidata_id: Q822
+    name: Liban
+    fr: "République libanaise"
+    en: "Lebanese Republic"
+    ar: "الجمهورية اللبنانية"
+    source: unterm
+  - wikidata_id: Q810
+    name: Jordanie
+    fr: "Royaume hachémite de Jordanie"
+    en: "Hashemite Kingdom of Jordan"
+    ar: "المملكة الأردنية الهاشمية"
+    source: unterm
+  - wikidata_id: Q858
+    name: Syrie
+    fr: "République arabe syrienne"
+    en: "Syrian Arab Republic"
+    ar: "الجمهورية العربية السورية"
+    source: unterm
+  - wikidata_id: Q796
+    name: Irak
+    fr: "République d'Iraq"
+    en: "Republic of Iraq"
+    ar: "جمهورية العراق"
+    source: unterm
+  - wikidata_id: Q851
+    name: Arabie saoudite
+    fr: "Royaume d'Arabie saoudite"
+    en: "Kingdom of Saudi Arabia"
+    ar: "المملكة العربية السعودية"
+    source: unterm
+  - wikidata_id: Q805
+    name: Yémen
+    fr: "République du Yémen"
+    en: "Republic of Yemen"
+    ar: "الجمهورية اليمنية"
+    source: unterm
+  - wikidata_id: Q398
+    name: Bahreïn
+    fr: "Royaume de Bahreïn"
+    en: "Kingdom of Bahrain"
+    ar: "مملكة البحرين"
+    source: unterm
+  - wikidata_id: Q846
+    name: Qatar
+    fr: "État du Qatar"
+    en: "State of Qatar"
+    ar: "دولة قطر"
+    source: unterm
+  - wikidata_id: Q817
+    name: Koweït
+    fr: "État du Koweït"
+    en: "State of Kuwait"
+    ar: "دولة الكويت"
+    source: unterm
+  - wikidata_id: Q842
+    name: Oman
+    fr: "Sultanat d'Oman"
+    en: "Sultanate of Oman"
+    ar: "سلطنة عُمان"
+    source: unterm
+  - wikidata_id: Q794
+    name: Iran
+    fr: "République islamique d'Iran"
+    en: "Islamic Republic of Iran"
+    ar: "جمهورية إيران الإسلامية"
+    source: unterm
+  - wikidata_id: Q227
+    name: Azerbaïdjan
+    fr: "République d'Azerbaïdjan"
+    en: "Republic of Azerbaijan"
+    ar: "جمهورية أذربيجان"
+    source: unterm
+  - wikidata_id: Q265
+    name: Ouzbékistan
+    fr: "République d'Ouzbékistan"
+    en: "Republic of Uzbekistan"
+    ar: "جمهورية أوزبكستان"
+    source: unterm
+  - wikidata_id: Q232
+    name: Kazakhstan
+    fr: "République du Kazakhstan"
+    en: "Republic of Kazakhstan"
+    ar: "جمهورية كازاخستان"
+    source: unterm
+  - wikidata_id: Q863
+    name: Tadjikistan
+    fr: "République du Tadjikistan"
+    en: "Republic of Tajikistan"
+    ar: "جمهورية طاجيكستان"
+    source: unterm
+  - wikidata_id: Q813
+    name: Kirghizistan
+    fr: "République kirghize"
+    en: "Kyrgyz Republic"
+    ar: "الجمهورية القيرغيزية"
+    source: unterm
+  - wikidata_id: Q843
+    name: Pakistan
+    fr: "République islamique du Pakistan"
+    en: "Islamic Republic of Pakistan"
+    ar: "جمهورية باكستان الإسلامية"
+    source: unterm
+  - wikidata_id: Q902
+    name: Bangladesh
+    fr: "République populaire du Bangladesh"
+    en: "People's Republic of Bangladesh"
+    ar: "جمهورية بنغلاديش الشعبية"
+    source: unterm
+  - wikidata_id: Q252
+    name: Indonésie
+    fr: "République d'Indonésie"
+    en: "Republic of Indonesia"
+    ar: "جمهورية إندونيسيا"
+    source: unterm
+  - wikidata_id: Q921
+    name: Brunei
+    fr: "Brunéi Darussalam"
+    en: "Brunei Darussalam"
+    ar: "بروني دار السلام"
+    source: unterm
+  - wikidata_id: Q1028
+    name: Maroc
+    fr: "Royaume du Maroc"
+    en: "Kingdom of Morocco"
+    ar: "المملكة المغربية"
+    source: unterm
+  - wikidata_id: Q219060
+    name: Palestine
+    fr: "État de Palestine"
+    en: "State of Palestine"
+    ar: "دولة فلسطين"
+    source: unterm
+  - wikidata_id: Q1246
+    name: Kosovo
+    fr: "République du Kosovo"
+    en: "Republic of Kosovo"
+    ar: "جمهورية كوسوفو"
+    source: wikidata
