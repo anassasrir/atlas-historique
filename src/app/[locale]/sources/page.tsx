@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
+import { atlasCredits, type Lang } from "@/lib/credits";
 
 export async function generateMetadata({
   params,
@@ -11,17 +14,40 @@ export async function generateMetadata({
   return { title: t("title") };
 }
 
-const ITEMS = ["cliopatria", "cshapes", "naturalEarth", "wikipedia", "code"] as const;
+const ITEMS = ["cliopatria", "cshapes", "naturalEarth", "wikipedia", "commons", "code"] as const;
 
-/** Attributions des données et licences (décision 0004). */
+/** Données publiées de la carte, lues au build (page statique). */
+const atlasFile = (name: string) =>
+  JSON.parse(readFileSync(join(process.cwd(), "public", "atlas", "musulman", name), "utf8"));
+
+/**
+ * Attributions des données et licences (décision 0004), et crédits de chaque dynastie : les
+ * fiches et l'infobulle de la carte renvoient ici au lieu de répéter ces mentions.
+ */
 export default async function SourcesPage({ params }: PageProps<"/[locale]/sources">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("sources");
+  const credits = atlasCredits(
+    atlasFile("polities.json"),
+    atlasFile(`details.${locale}.json`),
+    atlasFile(`panel.${locale}.json`),
+    locale as Lang,
+  );
+  const media = (m: { author: string; license: string; page: string | null }) => {
+    const label = `${m.author || t("unknownAuthor")}, ${m.license}`;
+    return m.page ? (
+      <a href={m.page} target="_blank" rel="noopener noreferrer" className="underline">
+        {label}
+      </a>
+    ) : (
+      label
+    );
+  };
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-6 py-16">
+      <main className="mx-auto max-w-5xl px-6 py-16">
         <h1 className="font-heading text-accent text-3xl">{t("title")}</h1>
         <p className="text-muted mt-4">{t("intro")}</p>
         <ul className="mt-8 list-disc space-y-3 ps-6">
@@ -29,6 +55,57 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
             <li key={key}>{t(key)}</li>
           ))}
         </ul>
+
+        <h2 className="font-heading text-accent mt-14 text-2xl">{t("creditsTitle")}</h2>
+        <p className="text-muted mt-3 text-sm">{t("creditsIntro")}</p>
+        <p className="text-muted mt-2 text-sm">{t("reconstructed")}</p>
+        <div className="mt-6 overflow-x-auto">
+          <table data-testid="credits" className="w-full text-start text-sm">
+            <thead className="text-muted border-line border-b text-xs">
+              <tr>
+                <th className="py-2 pe-4 text-start font-normal">{t("polity")}</th>
+                <th className="py-2 pe-4 text-start font-normal">{t("text")}</th>
+                <th className="py-2 pe-4 text-start font-normal">{t("image")}</th>
+                <th className="py-2 text-start font-normal">{t("emblem")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-line/60 divide-y">
+              {credits.map((c) => (
+                <tr key={c.slug} data-slug={c.slug} className="align-top">
+                  <td className="py-2 pe-4">
+                    <span className="text-text">{c.name}</span>
+                    {c.start !== null && (
+                      <span className="text-muted block text-xs" dir="ltr">
+                        {c.start} – {c.end ?? "…"}
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-2 pe-4">
+                    {c.text && (
+                      <a
+                        href={c.text.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-accent underline"
+                      >
+                        {t("wikipediaIn", { lang: t(`langs.${c.text.lang}`) })}
+                      </a>
+                    )}
+                  </td>
+                  <td className="text-muted py-2 pe-4 text-xs">{c.image && media(c.image)}</td>
+                  <td className="text-muted py-2 text-xs">
+                    {c.emblem && (
+                      <>
+                        {media(c.emblem)}
+                        {c.emblem.reconstructed && " *"}
+                      </>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </main>
     </>
   );

@@ -170,7 +170,22 @@
     "cshapes": "Contemporary borders (1886-2019): CShapes 2.0, ETH Zurich — CC BY-NC-SA 4.0.",
     "naturalEarth": "Base map: Natural Earth — public domain.",
     "wikipedia": "Texts: Wikipedia (CC BY-SA 4.0), linked to the article and its revision; Wikidata data (CC0).",
-    "code": "Source code under the MIT license."
+    "commons": "Images: Wikimedia Commons, each with its author and licence (list below); emblems are coats of arms or, failing that, flags.",
+    "code": "Source code under the MIT license.",
+    "creditsTitle": "Atlas of the Muslim world: credits by dynasty",
+    "creditsIntro": "The map’s tooltip and profiles do not repeat these notices: here, for each dynasty, are the Wikipedia article the summary comes from (CC BY-SA 4.0), the profile illustration and the emblem, with their author and licence.",
+    "reconstructed": "* Emblem of a period before 1800: often later or reconstructed.",
+    "polity": "Dynasty",
+    "text": "Summary",
+    "image": "Illustration",
+    "emblem": "Emblem",
+    "wikipediaIn": "Wikipedia ({lang})",
+    "unknownAuthor": "unknown author",
+    "langs": {
+      "fr": "French",
+      "en": "English",
+      "ar": "Arabic"
+    }
   },
   "design": {
     "title": "Design system",
