@@ -2,7 +2,7 @@
  * Libellé de la frise : quelle phrase afficher et avec quelles valeurs.
  * Les phrases elles-mêmes sont dans messages/*.json (clés `timeline.*`).
  */
-import { century, hijriLabel, toRoman } from "./calendar";
+import { century, hijriLabel, hijriYears, toRoman } from "./calendar";
 
 export type Calendar = "gregorian" | "hijri";
 
@@ -11,17 +11,27 @@ export interface YearLabel {
   /** Valeurs de la phrase ; `year` en texte pour éviter le séparateur de milliers (« 1 099 »). */
   values: { year: string; hijri?: string };
   /** Valeurs de `timeline.century` : chiffres romains (fr), ordinal (en), nombre (ar). */
-  centuryValues: { roman: string; first: "yes" | "no"; n: number };
+  centuryValues: CenturyValues;
+  /** Siècle hégirien (de la première année hégirienne), pour `timeline.hijriCentury`. */
+  hijriCenturyValues?: CenturyValues;
 }
 
+type CenturyValues = { roman: string; first: "yes" | "no"; n: number };
+
+const centuryValuesOf = (n: number): CenturyValues => ({
+  roman: toRoman(Math.abs(n)),
+  first: n === 1 ? "yes" : "no",
+  n,
+});
+
 export function yearLabel(year: number, calendars: readonly Calendar[]): YearLabel {
-  const n = century(year);
-  const centuryValues = { roman: toRoman(Math.abs(n)), first: n === 1 ? "yes" : "no", n } as const;
+  const centuryValues = centuryValuesOf(century(year));
   const values = { year: String(year) };
   if (!calendars.includes("hijri")) return { key: "yearLineGregorian", values, centuryValues };
   const hijri = hijriLabel(year);
   if (hijri === null) return { key: "yearLineBeforeHijra", values, centuryValues };
-  return { key: "yearLine", values: { ...values, hijri }, centuryValues };
+  const hijriCenturyValues = centuryValuesOf(century(hijriYears(year)![0]));
+  return { key: "yearLine", values: { ...values, hijri }, centuryValues, hijriCenturyValues };
 }
 
 const LRI = "⁦";
