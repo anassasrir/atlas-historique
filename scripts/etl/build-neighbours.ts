@@ -1,0 +1,102 @@
+/**
+ * Voisins en gris de la carte (étape 3) : États de Cliopatria proches des territoires de l'atlas.
+ *
+ *   pnpm etl:build-neighbours   # Cliopatria + data/build/territories.geojson → data/build/neighbours.geojson
+ *
+ * Noms FR/EN/AR depuis Wikidata (libellés, cache data/raw/wikidata/), à défaut le nom Cliopatria.
+ * À lancer après etl:build-geo ; Cliopatria vient du cache de build-geo.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { unzipSync } from "fflate";
+import type { ClioFeature, Territory } from "./geo/cliopatria";
+import mapshaper from "mapshaper";
+import { bbox, sampleSlices, selectNeighbours, type Neighbour } from "./geo/neighbours";
+import { createCache } from "./lib/cache";
+import { downloadLocked, type LockedSource } from "./lib/download";
+import { createHttp } from "./lib/http";
+import { fetchEntities } from "./wikidata/entities";
+
+const MIN_YEAR = 610;
+/** Zone de la carte de l'atlas (ouest, sud, est, nord) : les empires coloniaux y sont découpés. */
+const CLIP = [-30, -40, 150, 65].join(",");
+/** Une forme par État et par décennie. */
+const STEP = 10;
+
+async function main() {
+  const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as {
+    cliopatria: LockedSource;
+  };
+  const zip = await downloadLocked(lock.cliopatria, "data/raw/cliopatria");
+  const entry = Object.values(unzipSync(zip, { filter: (f) => f.name.endsWith(".geojson") }))[0];
+  if (!entry) throw new Error("Archive Cliopatria sans fichier .geojson");
+  const { features } = JSON.parse(new TextDecoder().decode(entry)) as { features: ClioFeature[] };
+
+  const territories = (
+    JSON.parse(readFileSync("data/build/territories.geojson", "utf8")) as { features: Territory[] }
+  ).features;
+  const atlas = territories.map((t) => ({
+    box: bbox(t.geometry),
+    from: t.properties.from,
+    to: t.properties.to,
+  }));
+  const ownNames = new Set(territories.map((t) => t.properties.ref));
+  const selected = selectNeighbours(features, atlas, ownNames, {
+    minYear: MIN_YEAR,
+    margin: 3,
+    minAreaKm2: 20_000,
+  });
+  // Contexte seulement : une forme par décennie, découpée à la zone de l'atlas, simplification
+  // forte (10 km), coordonnées au centième de degré.
+  const output = await mapshaper.applyCommands(
+    `-i in.json -clip bbox=${CLIP} -simplify interval=10000 -filter-slivers -o out.json precision=0.01`,
+    { "in.json": { type: "FeatureCollection", features: sampleSlices(selected, STEP) } },
+  );
+  const simplified = (
+    JSON.parse(String(output["out.json"])) as {
+      features: (Neighbour & { geometry: Neighbour["geometry"] | null })[];
+    }
+  ).features.filter((f): f is Neighbour => f.geometry !== null);
+
+  const ids = [...new Set(simplified.map((f) => f.properties.wikidata).filter((q) => q !== null))];
+  const entities = await fetchEntities(ids, {
+    getJson: createHttp(),
+    cache: createCache("data/raw/wikidata"),
+  });
+  const span = new Map<string, { start: number; end: number }>();
+  for (const { properties: p } of simplified) {
+    const s = span.get(p.name);
+    span.set(p.name, {
+      start: Math.min(s?.start ?? p.from, p.from),
+      end: Math.max(s?.end ?? p.to, p.to),
+    });
+  }
+  const out = simplified.map((f) => {
+    const labels = f.properties.wikidata ? entities.get(f.properties.wikidata)?.labels : undefined;
+    const name = f.properties.name;
+    return {
+      type: "Feature",
+      properties: {
+        name,
+        fr: labels?.fr?.value ?? name,
+        en: labels?.en?.value ?? name,
+        ar: labels?.ar?.value ?? labels?.en?.value ?? name,
+        from: f.properties.from,
+        to: f.properties.to,
+        ...span.get(name)!,
+      },
+      geometry: f.geometry,
+    };
+  });
+  writeFileSync(
+    "data/build/neighbours.geojson",
+    JSON.stringify({ type: "FeatureCollection", features: out }),
+  );
+  console.info(
+    `${out.length} formes pour ${span.size} États voisins → data/build/neighbours.geojson.`,
+  );
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

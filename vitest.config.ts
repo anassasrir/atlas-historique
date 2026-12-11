@@ -24,6 +24,7 @@ export default defineConfig({
         "scripts/etl/fetch-wikidata.ts",
         "scripts/etl/build-geo.ts",
         "scripts/etl/export-map.ts",
+        "scripts/etl/build-neighbours.ts",
         "scripts/etl/fetch-graph.ts",
         "scripts/etl/fetch-wikipedia.ts",
         "scripts/etl/run-check.ts",
