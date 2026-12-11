@@ -24,6 +24,8 @@ export function LanguageSwitcher() {
           <Link
             href={{ pathname, query }}
             locale={locale}
+            // Pas de préchargement : il referait un appel serveur à chaque changement d'année.
+            prefetch={false}
             lang={locale}
             hrefLang={locale}
             aria-current={locale === current ? "true" : undefined}
