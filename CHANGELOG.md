@@ -22,6 +22,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Hachures** : les territoires vassaux (hachures serrées) et sous suzeraineté nominale (hachures espacées) se distinguent sur la carte, avec une clé dans la légende.
 - **Dynasties prolongées par la source** : quand la carte de Cliopatria prolonge une dynastie après sa fin (califat fatimide jusqu'en 1176 au lieu de 1171), la forme reste mais en couleur atténuée, sort de la légende, et l'infobulle le dit. Les phases tardives reconnues (Songhaï du Dendi, Almoravides des Banu Ghaniya…) restent normales.
 - **Sultanat de Delhi** : une forme par dynastie (Mamelouks, Khaljis, Tughluqides, Sayyides, Lodis) au lieu de deux formes superposées.
+- **Noms sur la carte** : chaque dynastie a son nom écrit sur son territoire, en capitales, avec son nom arabe en dessous sur les grands empires ; les voisins en gris et les mers (Méditerranée, mer Rouge, golfe Persique…) sont nommés aussi. Les noms suivent le zoom, ne se chevauchent pas, évitent la légende et s'écrivent dans la langue de la page.
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
 ### Détails
