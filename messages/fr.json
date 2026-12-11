@@ -71,7 +71,11 @@
     "hint": "Survolez un territoire pour voir sa dynastie.",
     "neighbour": "Hors de l’atlas du monde musulman",
     "others": "Autres États",
-    "extentUnknown": "Étendue inconnue : repère au centre attesté"
+    "extentUnknown": "Étendue inconnue : repère au centre attesté",
+    "since": "depuis {start}",
+    "notes": {
+      "sahara-occidental": "Administré par le Maroc. Statut contesté : territoire non autonome selon l’ONU, revendiqué par le Front Polisario."
+    }
   },
   "timeline": {
     "label": "Frise chronologique",

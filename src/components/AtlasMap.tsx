@@ -187,9 +187,13 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const capitalize = (name: string) => name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   const nameOf = (slug: string) =>
     capitalize(polities[slug]?.name[locale] ?? polities[slug]?.name.en ?? slug);
+  // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
   const datesOf = (slug: string) => {
     const p = polities[slug];
-    return p?.start != null && p.end != null ? t("dates", { start: p.start, end: p.end }) : null;
+    if (p?.start == null) return null;
+    return p.end != null
+      ? t("dates", { start: p.start, end: p.end })
+      : t("since", { start: p.start });
   };
 
   return (
@@ -237,6 +241,11 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                     {t(hover.props.control, { overlord: nameOf(hover.props.overlord) })}
                   </p>
                 )}
+              {hover.props.note && (
+                <p data-testid="map-note" className="text-muted mt-1 text-xs">
+                  {t(`notes.${hover.props.note}`)}
+                </p>
+              )}
             </>
           ) : hover.kind === "point" ? (
             <>
