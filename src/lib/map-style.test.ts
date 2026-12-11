@@ -13,7 +13,12 @@ import {
   visiblePolities,
   yearFilter,
   RELIEF_MAX_ZOOM,
+  LAYER_HOVER,
+  LAYER_IDS,
+  LAYER_SOURCES,
+  layerFilters,
 } from "./map-style";
+import { battleOpacity } from "./map-layers";
 
 const feature = (slug: string, from: number, to: number) => ({
   properties: { slug, from, to, control: "direct", overlord: null, color: 0 },
@@ -118,6 +123,36 @@ describe("visiblePoints", () => {
   });
 });
 
+describe("calques (3.4)", () => {
+  it("sources vides au départ, filtrées par année, icônes au-dessus des territoires", () => {
+    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099);
+    for (const id of LAYER_SOURCES)
+      expect(style.sources[id]).toEqual({
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      });
+    const byId = new Map(style.layers.map((l) => [l.id, l]));
+    for (const [id, filter] of Object.entries(layerFilters(1099)))
+      expect(byId.get(id)).toMatchObject({ filter });
+    expect(byId.get("battles")).toMatchObject({
+      type: "symbol",
+      source: "battles",
+      layout: { "icon-image": "icon-battle", "icon-allow-overlap": true },
+      paint: { "icon-opacity": battleOpacity(1099) },
+    });
+    expect(byId.get("naval")).toMatchObject({ layout: { "icon-image": "icon-naval" } });
+    expect(byId.get("monuments")).toMatchObject({ layout: { "icon-image": "icon-monument" } });
+    expect(byId.get("routes")).toMatchObject({ paint: { "line-color": THEMES.muslim.accent } });
+  });
+
+  it("chaque bouton de calque pilote des couches qui existent", () => {
+    const ids = new Set(mapStyle(THEMES.muslim, "/atlas/land.json", 1099).layers.map((l) => l.id));
+    for (const layers of Object.values(LAYER_IDS))
+      for (const id of layers) expect(ids).toContain(id);
+    for (const id of LAYER_HOVER) expect(ids).toContain(id);
+  });
+});
+
 describe("mapStyle", () => {
   it("assemble mer, terres et territoires filtrés par année", () => {
     const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099);
@@ -132,7 +167,13 @@ describe("mapStyle", () => {
       "territories-line",
       "territories-occupied",
       "territories-highlight",
+      "routes-casing",
+      "routes",
+      "cities",
       "points",
+      "monuments",
+      "naval",
+      "battles",
     ]);
     expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
     const fill = style.layers.find((l) => l.id === "territories-fill");
@@ -161,7 +202,9 @@ describe("mapStyle", () => {
       borders: "/atlas/borders.json",
     });
     const ids = style.layers.map((l) => l.id);
-    expect(ids.slice(ids.indexOf("territories-occupied") + 1, -2)).toEqual([...BORDER_LAYERS]);
+    expect(
+      ids.slice(ids.indexOf("territories-occupied") + 1, ids.indexOf("territories-highlight")),
+    ).toEqual([...BORDER_LAYERS]);
     expect(style.sources.borders).toMatchObject({ data: "/atlas/borders.json" });
     const disputed = style.layers.find((l) => l.id === "borders-disputed");
     expect(disputed).toMatchObject({ filter: ["has", "d"], paint: { "line-dasharray": [3, 3] } });
