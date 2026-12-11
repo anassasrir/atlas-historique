@@ -261,6 +261,11 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                   </p>
                 )}
               {hover.props.control === "occupe" && <p className="text-muted">{t("occupe")}</p>}
+              {hover.props.beyondEnd !== undefined && (
+                <p data-testid="map-beyond-end" className="text-muted mt-1 text-xs">
+                  {t("beyondEnd", { end: hover.props.beyondEnd, to: hover.props.to })}
+                </p>
+              )}
               {hover.props.note && (
                 <p data-testid="map-note" className="text-muted mt-1 text-xs">
                   {t(`notes.${hover.props.note}`)}

@@ -85,7 +85,8 @@
     "emblemAlt": "Emblème : {name}",
     "emblemCredit": "Emblème : {author}, {license} (Wikimedia Commons).",
     "emblemReconstructed": "Pour les périodes anciennes, emblème souvent tardif ou reconstitué.",
-    "unknownAuthor": "auteur inconnu"
+    "unknownAuthor": "auteur inconnu",
+    "beyondEnd": "Dynastie finie en {end} selon les sources retenues ; la carte de Cliopatria prolonge sa forme jusqu’en {to}."
   },
   "timeline": {
     "label": "Frise chronologique",

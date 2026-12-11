@@ -85,7 +85,8 @@
     "emblemAlt": "Emblem: {name}",
     "emblemCredit": "Emblem: {author}, {license} (Wikimedia Commons).",
     "emblemReconstructed": "For early periods, the emblem is often later or a reconstruction.",
-    "unknownAuthor": "unknown author"
+    "unknownAuthor": "unknown author",
+    "beyondEnd": "Dynasty ended in {end} according to the retained sources; the Cliopatria map extends its shape until {to}."
   },
   "timeline": {
     "label": "Timeline",
