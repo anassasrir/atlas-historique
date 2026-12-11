@@ -68,7 +68,9 @@
     "dates": "{start} – {end}",
     "vassal": "Vassal of {overlord}",
     "nominal": "Nominally subject to {overlord}",
-    "hint": "Hover over a territory to see its dynasty."
+    "hint": "Hover over a territory to see its dynasty.",
+    "neighbour": "Outside the atlas of the Muslim world",
+    "others": "Other states"
   },
   "timeline": {
     "label": "Timeline",
