@@ -56,10 +56,15 @@
     }
   },
   "atlas": {
-    "mapPending": "La carte interactive arrive à la version 0.3.0.",
     "comingSoonTitle": "Bientôt disponible",
     "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
     "back": "Retour au portail"
+  },
+  "map": {
+    "label": "Carte des territoires",
+    "legend": "Territoires en {year}",
+    "loading": "Chargement de la carte…",
+    "empty": "Aucun territoire connu cette année."
   },
   "timeline": {
     "label": "Frise chronologique",

@@ -62,7 +62,22 @@ test.describe("atlas du monde musulman", () => {
     await expect(page.getByTestId("year-line")).toHaveText(
       "Année 1099 ap. J.-C. / 492-493 H — XIe siècle",
     );
-    await expect(page.getByTestId("map-placeholder")).toBeVisible();
+  });
+
+  test("carte : territoires de 1099, puis 1109 sans recharger les données", async ({ page }) => {
+    const requests: string[] = [];
+    page.on("request", (r) => requests.push(r.url()));
+    await page.goto("/fr/musulman?annee=1099");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true");
+    const legend = page.getByTestId("map-legend");
+    for (const slug of ["almoravides", "fatimides", "seldjoukides"])
+      await expect(legend.locator(`[data-slug="${slug}"]`)).toBeVisible();
+    await expect(legend).toContainText("Almoravides");
+
+    await page.getByRole("link", { name: "+10 ans" }).click();
+    await expect(page.getByRole("heading", { name: "Territoires en 1109" })).toBeVisible();
+    await expect(legend.locator('[data-slug="almoravides"]')).toBeVisible();
+    expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(1);
   });
 
   test("+10 ans mène à 1109", async ({ page }) => {

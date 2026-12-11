@@ -20,3 +20,16 @@
 body {
   margin: 0;
 }
+
+/* Attribution MapLibre aux couleurs du thème (fond sombre). */
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: color-mix(in srgb, var(--at-bg) 85%, transparent);
+  color: var(--at-muted);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--at-muted);
+}
+.maplibregl-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
