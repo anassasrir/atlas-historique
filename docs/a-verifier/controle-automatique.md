@@ -6,11 +6,11 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 244, souverains : 748, batailles et sièges : 2032, lieux : 1518
+- Dynasties : 248, souverains : 751, batailles et sièges : 2032, lieux : 1519
 - Dates disputées : 82
-- Sans résumé Wikipédia : 434 entités (FR 1815, EN 653, AR 1692)
-- Sans nom français : 135 souverains, 1008 batailles, 194 lieux
-- Sans nom arabe : 81 souverains, 1123 batailles, 361 lieux
+- Sans résumé Wikipédia : 435 entités (FR 1817, EN 653, AR 1692)
+- Sans nom français : 136 souverains, 1008 batailles, 195 lieux
+- Sans nom arabe : 80 souverains, 1123 batailles, 362 lieux
 - Sans position : 149 batailles et lieux
 - Images introuvables sur Commons : 1
 
@@ -41,8 +41,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | ghourides |  | 6 | 1 | oui | oui | oui |  |
 | ayyoubides | oui | 9 | 29 | oui | oui | oui |  |
 | mamelouks | oui | 17 | 28 | oui | oui | oui |  |
-| mamelouks-de-delhi |  | 7 | 12 | oui | oui | oui |  |
-| sultanat-de-delhi | oui | 27 | 11 | oui | oui | oui |  |
+| mamelouks-de-delhi |  | 7 | 11 | oui | oui | oui |  |
+| sultanat-de-delhi | oui | 27 | 4 | oui | oui | oui |  |
 | hafsides |  | 12 | 28 | oui | oui | oui | 1352-1362 |
 | merinides | oui | 7 | 23 | oui | oui | oui |  |
 | wattassides |  | 8 | 6 | oui | oui | oui |  |
@@ -262,6 +262,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | republique-populaire-d-albanie |  | 3 | **0** | oui | oui | oui |  |
 | palestine |  | 2 | 1 | oui | oui | oui | 1949-1966 |
 | gouvernement-de-toute-la-palestine |  | 3 | **0** | **non** | oui | oui |  |
+| khaljis |  | 3 | 3 | oui | oui | oui |  |
+| tughluqides |  | 9 | 5 | oui | oui | oui |  |
+| sayyides-de-delhi |  | 1 | 2 | oui | oui | oui |  |
+| lodis |  | 7 | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
