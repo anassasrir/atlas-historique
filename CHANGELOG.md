@@ -7,6 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Nouveautés
 
 - **Carte des territoires** : l'atlas du monde musulman affiche une carte MapLibre (fond Natural Earth, sans frontières modernes) avec les territoires de l'année choisie et leur légende. Changer d'année ne recharge rien : les formes sont filtrées dans le navigateur. Deux dynasties voisines et contemporaines ont des couleurs différentes.
+- **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
 ### Détails
 
