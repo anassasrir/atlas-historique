@@ -23,6 +23,7 @@ export default defineConfig({
         // Points d'entrée en ligne de commande : lecture de fichiers et appels réseau, vérifiés à la main.
         "scripts/etl/fetch-wikidata.ts",
         "scripts/etl/build-geo.ts",
+        "scripts/etl/fetch-graph.ts",
         "scripts/etl/seed.ts",
         "src/i18n/request.ts",
         "src/i18n/navigation.ts",

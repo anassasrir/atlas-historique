@@ -1,0 +1,128 @@
+/**
+ * Étape 2 du pipeline : souverains, batailles et sièges, capitales et lieux des dynasties.
+ *
+ *   pnpm etl:fetch-graph             # polities.json + ruler-positions.csv → data/build/graph.json
+ *   pnpm etl:fetch-graph --refresh   # ignore le cache data/raw/wikidata/
+ *
+ * Découverte par SPARQL (titulaires des fonctions, événements avec la dynastie en participant),
+ * puis détail de chaque entité par wbgetentities (cache par entité).
+ */
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
+import { createCache } from "./lib/cache";
+import { createHttp } from "./lib/http";
+import type { Polity } from "./polities";
+import { readRulerPositions } from "./ruler-positions";
+import { fetchEntities } from "./wikidata/entities";
+import { qid, runSparql, values } from "./wikidata/sparql";
+
+const MIN_YEAR = 610;
+const BATTLE = "Q178561";
+const SIEGE = "Q188055";
+
+async function main() {
+  const refresh = process.argv.includes("--refresh");
+  const getJson = createHttp();
+  const cache = createCache("data/raw/wikidata");
+  const options = { getJson, cache, refresh };
+
+  const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8")) as Polity[];
+  const refsList: PolityRef[] = polities.map((p) => ({
+    wikidataId: p.wikidataId,
+    startYear: p.startYear,
+    endYear: p.endYear,
+    spheres: p.spheres,
+  }));
+  const bySlug = new Map(polities.map((p) => [p.slug, p.wikidataId]));
+  const positions = readRulerPositions(
+    readFileSync("data/curated/ruler-positions.csv", "utf8"),
+    bySlug,
+  );
+  const polityEntities = await fetchEntities(
+    polities.map((p) => p.wikidataId),
+    options,
+  );
+
+  // Titulaires des fonctions de souverain (toutes déclarations sauf dépréciées).
+  const holders = new Map<string, string[]>();
+  const positionIds = [...positions.keys()];
+  for (let i = 0; i < positionIds.length; i += 40) {
+    const rows = await runSparql(
+      `SELECT DISTINCT ?person ?pos WHERE { ${values("pos", positionIds.slice(i, i + 40))}
+        ?person p:P39 ?st . ?st ps:P39 ?pos ; wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) }`,
+      options,
+    );
+    for (const row of rows) {
+      const person = qid(row.person!.value);
+      holders.set(person, [...(holders.get(person) ?? []), qid(row.pos!.value)]);
+    }
+  }
+
+  // Batailles et sièges où la dynastie est participante (P710), par lots de dynasties.
+  const events = new Map<string, { polities: string[]; siege: boolean }>();
+  const ids = polities.map((p) => p.wikidataId);
+  for (let i = 0; i < ids.length; i += 8) {
+    const rows = await runSparql(
+      `SELECT DISTINCT ?polity ?ev ?c WHERE { ${values("polity", ids.slice(i, i + 8))}
+        ?ev wdt:P710 ?polity ; wdt:P31/wdt:P279* ?c . VALUES ?c { wd:${BATTLE} wd:${SIEGE} } }`,
+      options,
+    );
+    for (const row of rows) {
+      const id = qid(row.ev!.value);
+      const current = events.get(id) ?? { polities: [], siege: false };
+      const polity = qid(row.polity!.value);
+      if (!current.polities.includes(polity)) current.polities.push(polity);
+      current.siege ||= qid(row.c!.value) === SIEGE;
+      events.set(id, current);
+    }
+  }
+
+  // Détail des personnes et événements, puis des lieux (capitales, lieux des événements).
+  const heads = [...polityEntities.values()].flatMap((p) => headsOfState(p).map((h) => h.person));
+  const entities = new Map(
+    await fetchEntities([...holders.keys(), ...events.keys(), ...heads], options),
+  );
+  const placeIds = new Set<string>();
+  for (const polity of polityEntities.values())
+    capitals(polity).forEach((c) => placeIds.add(c.place));
+  for (const id of events.keys())
+    for (const claim of entities.get(id)?.claims?.P276 ?? []) {
+      const place = (claim.mainsnak.datavalue?.value as { id?: string } | undefined)?.id;
+      if (place) placeIds.add(place);
+    }
+  for (const [id, entity] of await fetchEntities([...placeIds], options)) entities.set(id, entity);
+
+  const { graph, dropped } = buildGraph({
+    polities: refsList,
+    polityEntities,
+    positions,
+    holders,
+    events,
+    entities,
+    minYear: MIN_YEAR,
+  });
+
+  mkdirSync("data/build", { recursive: true });
+  writeFileSync("data/build/graph.json", JSON.stringify(graph, null, 1));
+  const count = (kind: string) => graph.entities.filter((e) => e.kind === kind).length;
+  const ruled = new Set(
+    graph.relations.filter((r) => r.predicate === "rules").map((r) => r.object),
+  );
+  console.info(
+    `${count("figure")} souverains, ${count("event")} batailles et sièges, ${count("place")} lieux, ${graph.relations.length} relations → data/build/graph.json.`,
+  );
+  const withoutRulers = polities.filter((p) => !ruled.has(p.wikidataId)).map((p) => p.slug);
+  if (withoutRulers.length > 0)
+    console.warn(
+      `Dynasties sans souverain (${withoutRulers.length}) : ${withoutRulers.join(", ")}`,
+    );
+  if (dropped.events.length > 0)
+    console.warn(`${dropped.events.length} événements écartés (sans date ou avant ${MIN_YEAR}).`);
+  if (dropped.missing.length > 0)
+    console.warn(`Entités introuvables : ${dropped.missing.join(", ")}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
