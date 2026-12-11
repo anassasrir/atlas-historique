@@ -69,14 +69,21 @@ describe("mapTerritories", () => {
         geometry: { type: "Polygon", coordinates: [square(5, 5, 0.0001)] },
       },
       { type: "Feature", properties: { ...built, from: 1148, to: 1150, note: "x" }, geometry },
+      {
+        type: "Feature",
+        properties: { ...built, from: 1151, to: 1155, beyondEnd: 1147 },
+        geometry,
+      },
     ]);
-    expect(result.features).toHaveLength(2);
-    expect(result.features.map((f) => f.id)).toEqual([0, 1]);
+    expect(result.features).toHaveLength(3);
+    expect(result.features.map((f) => f.id)).toEqual([0, 1, 2]);
     expect(result.features[0]?.properties).toEqual({
       ...built,
       color: 0,
     });
     expect(result.features[1]?.properties.note).toBe("x");
+    expect(result.features[1]?.properties).not.toHaveProperty("beyondEnd");
+    expect(result.features[2]?.properties.beyondEnd).toBe(1147);
   });
 });
 
