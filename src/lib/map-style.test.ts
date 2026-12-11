@@ -7,6 +7,7 @@ import {
   mapStyle,
   neighbourHighlightFilter,
   occupiedFilter,
+  subordinateFilter,
   visiblePoints,
   visiblePolities,
   yearFilter,
@@ -85,6 +86,16 @@ describe("visiblePolities", () => {
   });
 });
 
+describe("subordinateFilter", () => {
+  it("territoires vassaux ou sous suzeraineté nominale de l'année", () => {
+    expect(subordinateFilter(1100)).toEqual([
+      "all",
+      yearFilter(1100),
+      ["in", ["get", "control"], ["literal", ["vassal", "nominal"]]],
+    ]);
+  });
+});
+
 describe("occupiedFilter", () => {
   it("territoires occupés de l'année", () => {
     expect(occupiedFilter(1990)).toEqual([
@@ -115,6 +126,7 @@ describe("mapStyle", () => {
       "neighbours-line",
       "neighbours-highlight",
       "territories-fill",
+      "territories-hatch",
       "territories-line",
       "territories-occupied",
       "territories-highlight",
