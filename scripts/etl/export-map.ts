@@ -3,6 +3,7 @@
  *
  *   pnpm etl:export-map   # data/build/{territories,neighbours}.geojson, polities.json, polity-points.json,
  *                         #   graph.json, wikipedia.json + Natural Earth → public/atlas/
+ *                         #   (territoires, dynasties, détails et panneau par langue, voisins)
  *
  * Même entrée que le seed : la carte et la base décrivent les mêmes territoires.
  */
@@ -10,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { gzipSync } from "node:zlib";
 import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
+import { mapPanel } from "./map/panel";
 import { mapLand, mapNeighbours, mapPoints, mapPolities, mapTerritories } from "./map/export";
 
 /** Début de l'atlas du monde musulman. */
@@ -50,6 +52,9 @@ async function main() {
       `public/atlas/musulman/details.${locale}.json`,
       mapDetails(polities, texts, graph, locale),
     );
+  // Panneau latéral : introduction, capitales et batailles, chargé au premier clic (3.6b).
+  for (const locale of LOCALES)
+    write(`public/atlas/musulman/panel.${locale}.json`, mapPanel(polities, texts, graph, locale));
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points));
   write("public/atlas/land.json", mapLand(await landFeatures()));
