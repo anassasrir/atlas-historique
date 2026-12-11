@@ -6,8 +6,18 @@
 
 /** Capitale : [nom, début, fin] (années inconnues : `null`). */
 export type Capital = [string, number | null, number | null];
-/** Bataille ou siège : [nom, année, longitude, latitude] (position inconnue : `null`). */
-export type Battle = [string, number, number | null, number | null];
+/**
+ * Bataille ou siège : [nom, année, longitude, latitude, belligérants ou lieu] (inconnus : `null`).
+ */
+export type Battle = [string, number, number | null, number | null, string | null];
+
+/** Illustration de la dynastie (Commons) : vignette, auteur, licence et page de description. */
+export interface PanelImage {
+  src: string;
+  author: string;
+  license: string;
+  page: string;
+}
 
 export interface PolityPanelData {
   /** Premier paragraphe de Wikipédia (CC BY-SA), quelques phrases. */
@@ -17,42 +27,7 @@ export interface PolityPanelData {
   battles: Battle[];
   /** Nombre total de batailles connues (les autres ne sont pas listées). */
   battleCount: number;
-}
-
-/** Règne placé sur la frise de la dynastie : position et largeur en pourcentage. */
-export interface ReignSegment {
-  name: string;
-  from: number;
-  to: number;
-  start: number;
-  width: number;
-}
-
-/**
- * Règnes placés sur la frise de la dynastie, de `start` à `end`. Un règne qui déborde de la
- * dynastie est rogné ; un règne d'un an garde une largeur visible.
- */
-export function reignSegments(
-  rulers: readonly [string, number, number][],
-  start: number,
-  last: number,
-): ReignSegment[] {
-  // Fin antérieure au début (données contradictoires) : frise d'un an.
-  const end = Math.max(start, last);
-  const span = end - start + 1;
-  return rulers
-    .filter(([, from, to]) => to >= start && from <= end)
-    .map(([name, from, to]) => {
-      const a = Math.max(from, start);
-      const b = Math.min(to, end);
-      return {
-        name,
-        from,
-        to,
-        start: ((a - start) / span) * 100,
-        width: Math.max(0.8, ((b - a + 1) / span) * 100),
-      };
-    });
+  image?: PanelImage;
 }
 
 /** Position (%) d'une année sur la frise, bornée à la frise. */

@@ -43,7 +43,9 @@ async function main() {
   write("public/atlas/musulman/territories.json", mapTerritories(territories.features));
   const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8"));
   // Emblèmes (armoiries ou drapeau Commons) affichés dans l'infobulle.
-  const { media, texts } = JSON.parse(readFileSync("data/build/wikipedia.json", "utf8"));
+  const { media, texts, participants } = JSON.parse(
+    readFileSync("data/build/wikipedia.json", "utf8"),
+  );
   write("public/atlas/musulman/polities.json", mapPolities(polities, media));
   // Infobulle : résumé court, lien Wikipédia et souverains, un fichier par langue (3.3).
   const graph = JSON.parse(readFileSync("data/build/graph.json", "utf8"));
@@ -54,7 +56,10 @@ async function main() {
     );
   // Panneau latéral : introduction, capitales et batailles, chargé au premier clic (3.6b).
   for (const locale of LOCALES)
-    write(`public/atlas/musulman/panel.${locale}.json`, mapPanel(polities, texts, graph, locale));
+    write(
+      `public/atlas/musulman/panel.${locale}.json`,
+      mapPanel(polities, texts, graph, locale, media, participants),
+    );
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points));
   write("public/atlas/land.json", mapLand(await landFeatures()));
