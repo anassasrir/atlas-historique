@@ -69,10 +69,11 @@ Format et statuts : voir [README.md](README.md).
 - **Action :** vérifier les emblèmes des dynasties témoins ; prévoir un masquage par dynastie si un emblème est jugé fantaisiste.
 - **Statut :** à vérifier
 
-### AV-3-009 — Califat fatimide affiché jusqu'en 1176
+### AV-3-009 — Formes prolongées après la fin de la dynastie
 
-- **Entité :** Fatimides (`fatimides`)
-- **Constat :** relevé par l'utilisateur dans la légende de 1176. La dernière forme Cliopatria va de 1169 à 1176, alors que le califat fatimide prend fin en 1171 (mort d'al-Adid, Saladin rétablit la prière au nom du calife abbasside). Wikidata donne bien 1171.
-- **Ce qui trancherait :** règle générale à décider : couper les formes Cliopatria à la date de fin retenue pour la dynastie quand elles la dépassent (les écarts de plus de 25 ans sont déjà signalés comme dates disputées), ou corriger au cas par cas.
-- **Action :** à décider (proposition : couper à la date retenue, avec une trace dans `disputes`).
-- **Statut :** à vérifier
+- **Entité :** Fatimides (`fatimides`) et 86 autres dynasties (liste dans `controle-automatique.md`, « Formes prolongées après la date de fin »)
+- **Constat :** relevé par l'utilisateur dans la légende de 1176. La dernière forme Cliopatria des Fatimides (Hedjaz) va de 1169 à 1176, alors que le califat prend fin en 1171 (mort d'al-Adid). 87 dynasties ont des formes qui dépassent leur date de fin retenue, de 1 à 146 ans.
+- **Tranché (2026-12-11, option B) :** couper laissait un trou de quelques années dans 85 cas sur 87 (le successeur commence souvent plus tard dans Cliopatria : Égypte vide de 1172 à 1176), et le « remplacé par » de Wikidata ne couvre que 23 cas, avec des erreurs. Les formes sont donc gardées mais atténuées, hors légende, avec au survol « Dynastie finie en … ; la carte de Cliopatria prolonge sa forme jusqu'en … ». Phases tardives reconnues, affichées normalement (`data/curated/late-phases.csv`) : Almoravides des Banu Ghaniya, Timourides de Kaboul, Songhaï du Dendi, Malacca en exil, deuxièmes et troisièmes taïfas (Valence, Dénia, Cordoue), imamat du Yémen jusqu'en 1872. Les dates disputées ne changent pas (écart de plus de 25 ans seulement) ; la trace complète est dans le rapport automatique.
+- **Ce qui trancherait :** relecture des écarts de plus de 10 ans (Ahmadnagar, Régence d'Alger, Sarbedariens, émirat du Nejd, Saadiens, sultanat d'Aceh) : erreur de la source, ou phase tardive à ajouter à `late-phases.csv`.
+- **Action :** relecture.
+- **Statut :** tranché (règle) ; à vérifier (cas de plus de 10 ans)
