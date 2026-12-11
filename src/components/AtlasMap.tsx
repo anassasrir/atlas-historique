@@ -3,7 +3,15 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import type { Atlas } from "@/atlases/config";
 import {
   BORDER_LAYERS,
@@ -69,11 +77,14 @@ export function AtlasMap({
   atlas,
   year,
   onYear,
+  overlay,
 }: {
   atlas: Atlas;
   year: number;
   /** Changer d'année depuis la carte (souverain ou bataille cliqués dans le panneau). */
   onYear?: (year: number) => void;
+  /** Bandeau posé en bas de la carte (la frise, comme la maquette 02). */
+  overlay?: ReactNode;
 }) {
   const t = useTranslations("map");
   const locale = useLocale() as Lang;
@@ -107,6 +118,17 @@ export function AtlasMap({
   const [panelBox, setPanelBox] = useState<Box | null>(null);
   // Frontières actuelles en repère (3.6c), masquables depuis la légende.
   const [showBorders, setShowBorders] = useState(true);
+  // Hauteur du bandeau du bas (frise) : les noms, la fiche et l'attribution restent au-dessus.
+  const [bottomInset, setBottomInset] = useState(0);
+  const overlayRef = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const observer = new ResizeObserver(() => setBottomInset(el.getBoundingClientRect().height));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      setBottomInset(0);
+    };
+  }, []);
   const panelRef = useCallback((el: HTMLElement | null) => {
     if (!el) return;
     const observer = new ResizeObserver(() => {
@@ -268,7 +290,7 @@ export function AtlasMap({
   const tip = pinned ?? hover;
   // Infobulle de l'autre côté du pointeur près des bords droit et bas.
   const flipX = tip ? tip.x > tip.width - 330 : false;
-  const flipY = tip ? tip.y > tip.height - 220 : false;
+  const flipY = tip ? tip.y > tip.height - bottomInset - 320 : false;
 
   const highlighted = legendSlug ?? (tip?.kind === "polity" ? tip.props.slug : selected);
   const highlightedNeighbour = tip?.kind === "neighbour" ? tip.props.en : null;
@@ -423,11 +445,26 @@ export function AtlasMap({
       focusAt.x + 80,
       focusAt.y + 34,
     ];
-    const obstacles = [legendBox, panelBox, focusBox].filter((b): b is Box => b !== null);
+    const bottomBox: Box | null =
+      bottomInset > 0 ? [0, camera.height - bottomInset, camera.width, camera.height] : null;
+    const obstacles = [legendBox, panelBox, focusBox, bottomBox].filter(
+      (b): b is Box => b !== null,
+    );
     return placeLabels(candidates, camera.width, camera.height, obstacles);
     // nameOf et capitalize ne dépendent que de polities et locale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [camera, territories, neighbours, year, polities, locale, legendBox, panelBox, focus]);
+  }, [
+    camera,
+    territories,
+    neighbours,
+    year,
+    polities,
+    locale,
+    legendBox,
+    panelBox,
+    focus,
+    bottomInset,
+  ]);
 
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
   const datesOf = (slug: string) => {
@@ -461,6 +498,8 @@ export function AtlasMap({
       data-testid="atlas-map"
       data-ready={ready}
       className="relative min-h-[28rem] flex-1"
+      // Contrôles MapLibre du bas (attribution) au-dessus de la frise (globals.css).
+      style={{ "--map-bottom": `${bottomInset}px` } as CSSProperties}
     >
       {/* MapLibre impose position: relative à son conteneur : il remplit donc un parent absolu. */}
       <div className="absolute inset-0">
@@ -798,6 +837,7 @@ export function AtlasMap({
       {selected && (
         <PolityPanel
           ref={panelRef}
+          bottomInset={bottomInset}
           slug={selected}
           year={year}
           name={nameOf(selected)}
@@ -819,6 +859,14 @@ export function AtlasMap({
             instance?.flyTo({ center: position, zoom: Math.max(instance.getZoom(), 4.5) });
           }}
         />
+      )}
+      {overlay && (
+        <div
+          ref={overlayRef}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 *:pointer-events-auto"
+        >
+          {overlay}
+        </div>
       )}
     </section>
   );

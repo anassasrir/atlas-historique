@@ -91,7 +91,7 @@ export function Timeline({
 
   return (
     <section aria-label={t("label")} className="px-3 pt-2 pb-3">
-      <div className="border-line bg-surface/95 mx-auto flex max-w-7xl items-center gap-4 rounded-lg border px-4 py-2 shadow-xl">
+      <div className="border-line bg-surface/90 mx-auto flex max-w-7xl items-center gap-4 rounded-lg border px-4 py-2 shadow-xl backdrop-blur">
         <button
           type="button"
           data-testid="play"

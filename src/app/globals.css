@@ -43,3 +43,9 @@ body {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--at-accent) 55%, transparent) transparent;
 }
+
+/* Contrôles MapLibre du bas au-dessus de la frise posée sur la carte (AtlasMap, --map-bottom). */
+.maplibregl-map .maplibregl-ctrl-bottom-right,
+.maplibregl-map .maplibregl-ctrl-bottom-left {
+  bottom: var(--map-bottom, 0);
+}

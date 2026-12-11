@@ -23,6 +23,8 @@ export interface PolityPanelProps {
   onYear?: (year: number) => void;
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
   ref?: Ref<HTMLElement>;
+  /** Hauteur du bandeau posé en bas de la carte (frise) : la fiche s'arrête au-dessus. */
+  bottomInset?: number;
 }
 
 /** Épées croisées (batailles), au trait, couleur du texte courant. */
@@ -138,7 +140,8 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
       data-testid="polity-panel"
       data-slug={p.slug}
       aria-label={t("label", { name: p.name })}
-      className="border-line bg-surface absolute end-3 top-3 z-20 flex max-h-[calc(100%-1.5rem)] w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
+      style={{ maxHeight: `calc(100% - 1.5rem - ${p.bottomInset ?? 0}px)` }}
+      className="border-line bg-surface absolute end-3 top-3 z-20 flex w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
     >
       <header className="border-line flex items-center gap-2 border-b px-3 py-2">
         <h2 className="text-text min-w-0 flex-1 truncate font-semibold">
