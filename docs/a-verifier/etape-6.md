@@ -16,8 +16,8 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 
 ### AV-6-002 — Dates des États contemporains
 
-- **Entité :** Arabie saoudite (Q851), Afghanistan (Q889), Oman (Q842), dynastie de Méhémet Ali (Q3057606), Qatar (Q846)
-- **Constat :** Wikidata donne la plus ancienne date de fondation, souvent celle d'un État antérieur déjà dans la liste. Corrigé dans `overrides.yaml` : Arabie saoudite 1902 (et non 1727), Afghanistan 1926 (et non 1709 ; l'émirat est une entrée à part), Oman 1744 (dynastie Al Bou Saïd, et non 1970), dynastie de Méhémet Ali 1805-1953 (sans dates sur Wikidata), Koweït 1961 (et non 1991, libération), Brunei 1984 (et non 1368, sultanat historique). Laissé tel quel : Qatar 1870 (les Al Thani). Les États sans date de fin s'affichent « depuis … ».
+- **Entité :** Arabie saoudite (Q851), Afghanistan (Q889), dynastie de Méhémet Ali (Q3057606), Qatar (Q846)
+- **Constat :** Wikidata donne la plus ancienne date de fondation, souvent celle d'un État antérieur déjà dans la liste. Corrigé dans `overrides.yaml` : Arabie saoudite 1932 (et non 1727 ; le troisième État saoudien est une entrée à part), Afghanistan 1979 (forme Cliopatria générique ; royaume, république et émirat des talibans sont des entrées à part), dynastie de Méhémet Ali 1805-1953 (sans dates sur Wikidata), Koweït 1961 (et non 1991, libération), Brunei 1984 (et non 1368, sultanat historique), royaume du Maroc 1956 (et non 789), République arabe d'Égypte 1971, République arabe syrienne 1961, République d'Iraq 1958, État de Libye 2011, troisième État saoudien jusqu'en 1932 : chaque régime commence à son changement de nom. Laissé tel quel : Qatar 1870 (les Al Thani). Les États sans date de fin s'affichent « depuis … ».
   - Quand l'État moderne et la dynastie n'ont pas les mêmes dates, ce sont deux entrées : Koweït (Q817) et émirat de Koweït, Brunei (Q921) et sultanat de Brunei, royaume mutawakkilite du Yémen (Q580188) et imamat zaydite. La forme « Kingdom of Egypt » (1922-1952) reste rattachée à la dynastie de Méhémet Ali, dont le libellé français Wikidata « Égypte sous les Alaouites » prête à confusion avec le Maroc : à corriger sur Wikidata ou par une correction de nom dans `overrides.yaml` (à créer).
 - **Ce qui trancherait :** Bosworth, _The New Islamic Dynasties_ ; les constitutions et proclamations d'indépendance.
 - **Action :** `overrides.yaml` (dates), `polities.csv`.
@@ -25,7 +25,7 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 
 ### AV-6-003 — Sahara occidental
 
-- **Entité :** Alaouites (`alaouites`), forme manuelle `data/curated/geo-overrides/sahara-occidental.geojson`
+- **Entité :** royaume du Maroc (Q1028, `maroc`), forme manuelle `data/curated/geo-overrides/sahara-occidental.geojson`
 - **Constat :** décision de l'utilisateur (2026-12-11), décision 0005 mise à jour : tout le territoire dans la couleur du Maroc depuis 1979, au titre du contrôle de fait, avec au survol « Administré par le Maroc. Statut contesté : territoire non autonome selon l'ONU, revendiqué par le Front Polisario. » Contour : Natural Earth 50 m (domaine public), qui range dans « Morocco » la partie à l'ouest du mur et dans « Western Sahara » la bande à l'est : les deux sont réunies au sud de 27°40' N. Non tracés : le partage de 1976-1979 (nord marocain, sud mauritanien, Tiris al-Gharbiyya), la bande à l'est du mur de défense tenue par le Front Polisario.
 - **Ce qui trancherait :** accords de Madrid (1975) et accord maroco-mauritanien de 1976 pour la ligne de partage ; cartes de la MINURSO pour le mur.
 - **Action :** ajouter une forme 1976-1978 (nord) quand la ligne de partage sera sourcée.
@@ -37,4 +37,27 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 - **Constat :** la forme des États-Unis couvre dans Cliopatria le Liberia (XIXe siècle), Guam et l'Irak occupé (2003-2011) ; la prise des voisins par décennie la prolongeait sur l'Irak jusqu'en 2019. Les autres sont des zones contestées ou des groupes armés que la décision 0005 traite à part : en gris, ils auraient été marqués « hors de l'atlas du monde musulman ». Ils ne sont plus dessinés ; leur tracé suivra la décision 0005 (Palestine, Golan, nord de Chypre, Cachemire). Le contrôle des talibans (1996-2005) est rattaché à l'Afghanistan. Reste à corriger : le Royaume-Uni s'appelle « Commonwealth » dans Cliopatria après 2000.
 - **Ce qui trancherait :** la décision 0005, zone par zone.
 - **Action :** liste `EXCLUDED` de `scripts/etl/build-neighbours.ts`.
+- **Statut :** à vérifier
+
+### AV-6-005 — Une entrée par État et par régime, sous son nom officiel
+
+- **Entité :** plusieurs (lignes « régime distinct dans Cliopatria » de `polities.csv`, section `names` d'`overrides.yaml`)
+- **Constat :** règle adoptée le 2026-12-11 à la demande de l'utilisateur. Avant l'époque contemporaine, l'atlas nomme les dynasties (Almoravides, Ottomans), comme les historiens. Après, chaque État a son entrée et son nom officiel : royaume du Maroc depuis 1956 (la dynastie alaouite reste une entrée, reliée au royaume dans les fiches à l'étape 4), royaume de Libye puis République arabe libyenne, Jamahiriya et État de Libye, royaume d'Égypte, République d'Égypte, République arabe unie puis République arabe d'Égypte, Iran pahlavi puis République islamique d'Iran, etc. Les noms officiels des États actuels viennent d'UNTERM (Nations unies, FR/EN/AR) ; le libellé court de Wikidata reste un autre nom pour la recherche. Limites :
+  - le nom actuel s'applique à toute la forme Cliopatria : Royaume de Bahreïn dès 1973 (État de Bahreïn jusqu'en 2002), République de Turquie dès 1923 ;
+  - « Afghanistan » (1979-2024) et « Albanie » gardent un nom court : leur forme couvre plusieurs régimes ;
+  - Kosovo : nom de Wikidata (pas membre de l'ONU).
+- **Ce qui trancherait :** UNTERM pour chaque nom ; découper les formes Cliopatria aux changements de nom.
+- **Action :** section `names` d'`overrides.yaml`.
+- **Statut :** à vérifier
+
+### AV-6-006 — Palestine
+
+- **Entité :** État de Palestine (Q219060, `palestine`), gouvernement de toute la Palestine (Q29075570), formes manuelles `data/curated/geo-overrides/palestine.geojson`
+- **Constat :** décision 0005 appliquée. De 1967 à aujourd'hui, la Cisjordanie avec Jérusalem-Est et la bande de Gaza forment le Territoire palestinien occupé : couleur de la Palestine, contour en pointillés, « Sous occupation militaire » et une note au survol (terminologie de l'ONU, proclamation de 1988, État observateur depuis 2012). La bande de Gaza reste « occupée » après le retrait israélien de 2005, comme pour l'ONU. Avant :
+  - 1948 : zones tenues par les Palestiniens pendant la guerre (forme Cliopatria « Palestinians ») ;
+  - 1949-1966 : Cisjordanie dans la Jordanie (Cliopatria, contrôle de fait, annexion de 1950 reconnue par très peu d'États) ; Gaza sous administration égyptienne, avec le gouvernement de toute la Palestine sous protection de l'Égypte jusqu'en 1959 (formes manuelles, Cliopatria n'a rien) ;
+  - 1920-1947 : Palestine mandataire, dans le gris de l'Empire britannique.
+    Contours Natural Earth, sans les zones A, B et C des accords d'Oslo. Non tracé : le Golan occupé (contour à sourcer, Natural Earth le range dans Israël). Le plan de partage de 1947 (résolution 181), jamais appliqué, n'est pas un contrôle de fait : il pourra être un calque historique (étape 3.4).
+- **Ce qui trancherait :** cartes de l'OCHA et de l'ONU (ligne verte, Oslo) ; résolution 181 pour le calque du plan de partage.
+- **Action :** `geo-overrides/palestine.geojson`, messages `map.notes.palestine` et `map.notes.gaza-egypte`.
 - **Statut :** à vérifier
