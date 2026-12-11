@@ -16,6 +16,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Palestine** : la Cisjordanie avec Jérusalem-Est et la bande de Gaza forment le Territoire palestinien occupé depuis 1967, en couleur avec un contour en pointillés et une note (terminologie de l'ONU) ; Gaza sous administration égyptienne de 1948 à 1967.
 - **Sahara occidental** : dans la couleur du Maroc depuis 1979 (contrôle de fait), avec au survol une note sur son statut contesté selon l'ONU.
 - **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani…, plus les Midrarides (174 au total).
+- **Emblème au survol** : l'infobulle montre les armoiries ou le drapeau de l'État (Wikimedia Commons), avec auteur et licence, et prévient quand l'emblème d'une période ancienne est tardif ou reconstitué.
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
 ### Détails

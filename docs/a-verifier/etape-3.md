@@ -60,3 +60,11 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** signaler l'erreur à Cliopatria (Seshat) ; Bosworth, _The New Islamic Dynasties_, pour le découpage Rassides et Qasimides.
 - **Action :** `data/curated/polities.csv` et `data/curated/geo-mapping.csv`.
 - **Statut :** à vérifier
+
+### AV-3-008 — Emblèmes dans l'infobulle
+
+- **Entité :** plusieurs (133 entrées sur 244 ont un emblème ; `public/atlas/musulman/polities.json`)
+- **Constat :** décision de l'utilisateur (2026-12-11) : l'emblème (armoiries Wikidata P94, à défaut drapeau P41, image Commons autorisée par la décision 0005) s'affiche dans l'infobulle avec son auteur et sa licence ; les couleurs de la carte restent la palette neutre (lisibilité, voisins distincts, daltonisme, neutralité politique). Avant 1800, l'infobulle précise que l'emblème est souvent tardif ou reconstitué : par exemple les armoiries ottomanes de 1882 montrées en 1520, des drapeaux nommés « reconstruction » ou « possible flag » sur Commons (sultanat du Bengale, royaume d'Alodia). Trois images n'ont pas d'auteur sur Commons (« auteur inconnu »).
+- **Ce qui trancherait :** pour chaque dynastie ancienne, une source sur ses bannières (chroniques, numismatique, Bosworth) ; à défaut, masquer l'emblème dans `overrides.yaml`.
+- **Action :** vérifier les emblèmes des dynasties témoins ; prévoir un masquage par dynastie si un emblème est jugé fantaisiste.
+- **Statut :** à vérifier
