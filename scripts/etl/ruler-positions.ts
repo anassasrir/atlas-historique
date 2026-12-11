@@ -41,3 +41,17 @@ export function readRulerPositions(csv: string, wikidataBySlug: ReadonlyMap<stri
 export function readRulerFamilies(csv: string, wikidataBySlug: ReadonlyMap<string, string>) {
   return readSlugMap(csv, "ruler-families.csv", "family_id", wikidataBySlug);
 }
+
+/**
+ * Chaque dynastie est aussi sa propre famille : sur Wikidata, les souverains d'une dynastie
+ * renvoient souvent à elle par « famille » (P53), avec le même identifiant (Zengides, Rassoulides…).
+ * Les familles de ruler-families.csv restent prioritaires.
+ */
+export function withSelfFamilies(
+  families: ReadonlyMap<string, string[]>,
+  polityIds: readonly string[],
+): Map<string, string[]> {
+  const result = new Map(families);
+  for (const id of polityIds) if (!result.has(id)) result.set(id, [id]);
+  return result;
+}
