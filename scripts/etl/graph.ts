@@ -20,6 +20,7 @@ import {
   labels,
   parseTime,
   pickYear,
+  wikipediaTitles,
   type DatePrecision,
 } from "./wikidata/parse";
 
@@ -41,6 +42,8 @@ export interface GraphEntity {
   location: [number, number] | null;
   spheres: Sphere[];
   searchText: string;
+  /** Titres des articles Wikipédia (fr, en, ar) : liens des popups de la carte (3.4). */
+  wikipedia?: Partial<Record<"fr" | "en" | "ar", string>>;
 }
 
 export interface GraphRelation {
@@ -437,6 +440,7 @@ export function buildGraph(input: GraphInput): {
         location: d.location,
         spheres: [...(spheres.get(d.entity.id) ?? [])].sort(),
         searchText: searchText([name.fr, name.en, name.ar, ...alt]),
+        wikipedia: wikipediaTitles(d.entity),
       });
     }
   }
