@@ -138,7 +138,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
       data-testid="polity-panel"
       data-slug={p.slug}
       aria-label={t("label", { name: p.name })}
-      className="border-line bg-surface absolute end-3 top-3 z-20 flex max-h-[calc(100%-1.5rem)] w-[18.5rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
+      className="border-line bg-surface absolute end-3 top-3 z-20 flex max-h-[calc(100%-1.5rem)] w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
     >
       <header className="border-line flex items-center gap-2 border-b px-3 py-2">
         <h2 className="text-text min-w-0 flex-1 truncate font-semibold">
@@ -155,7 +155,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
         </button>
       </header>
 
-      <div className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-y-auto p-3">
+      <div className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-x-hidden overflow-y-auto p-3">
         <figure>
           <div className="border-accent/40 bg-bg/60 rounded-md border p-1 shadow-inner">
             {image ? (
