@@ -263,6 +263,9 @@ test.describe("atlas du monde musulman", () => {
       /^https:\/\/fr\.wikipedia\.org\/wiki\//,
     );
     await expect(panel.getByTestId("panel-capitals")).toContainText("Marrakech");
+    // Illustration d'époque (Commons), créditée : qoubba almoravide de Marrakech.
+    await expect(panel.getByTestId("panel-image")).toHaveAttribute("src", /Koubba/);
+    await expect(panel.getByTestId("panel-battles")).toContainText("Castille");
     // Un souverain mène à son avènement ; une bataille à son année, située sur la carte.
     await panel.getByTestId("panel-ruler").filter({ hasText: "Ali ben Youssef" }).click();
     await expect(page.getByTestId("year-line")).toContainText("1106");
@@ -289,7 +292,7 @@ test.describe("atlas du monde musulman", () => {
     await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
     const panel = page.getByTestId("polity-panel");
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
-    await expect(panel).toContainText("الحكام");
+    await expect(panel).toContainText("أبرز المعارك");
     await expect(panel.getByTestId("panel-battles")).toContainText("الزلاقة");
     await panel.getByTestId("panel-close").click();
     await expect(panel).toHaveCount(0);
