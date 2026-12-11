@@ -9,6 +9,7 @@
  * puis détail de chaque entité par wbgetentities (cache par entité).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readCuratedEvents } from "./curated-events";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
@@ -99,11 +100,26 @@ async function main() {
     }
   }
 
+  // Batailles ajoutées à la main : sans belligérant sur Wikidata, ou citées sous un autre
+  // identifiant de la dynastie (data/curated/events.csv, 3.4).
+  const curatedEvents = readCuratedEvents(readFileSync("data/curated/events.csv", "utf8"), bySlug);
+  for (const c of curatedEvents) {
+    const current = events.get(c.wikidataId) ?? { polities: [], siege: false };
+    for (const polity of c.polities)
+      if (!current.polities.includes(polity)) current.polities.push(polity);
+    events.set(c.wikidataId, current);
+  }
+
   // Détail des personnes et événements, puis des lieux (capitales, lieux des événements).
   const heads = [...polityEntities.values()].flatMap((p) => headsOfState(p).map((h) => h.person));
   const entities = new Map(
     await fetchEntities([...holders.keys(), ...events.keys(), ...heads], options),
   );
+  for (const c of curatedEvents) {
+    const types = entities.get(c.wikidataId)?.claims?.P31 ?? [];
+    if (types.some((t) => (t.mainsnak.datavalue?.value as { id?: string })?.id === SIEGE))
+      events.get(c.wikidataId)!.siege = true;
+  }
   const placeIds = new Set<string>();
   for (const polity of polityEntities.values())
     capitals(polity).forEach((c) => placeIds.add(c.place));
@@ -136,6 +152,10 @@ async function main() {
     monumentEntities,
   );
   const { dropped } = built;
+  for (const c of curatedEvents) {
+    const entity = graph.entities.find((e) => e.wikidataId === c.wikidataId);
+    if (entity && c.location) entity.location = c.location;
+  }
 
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/graph.json", JSON.stringify(graph, null, 1));
