@@ -323,13 +323,22 @@ test.describe("atlas du monde musulman", () => {
     });
   });
 
-  test("frontières actuelles en repère, masquables", async ({ page }) => {
+  test("fond de carte : relief ombré, frontières actuelles masquables", async ({ page }) => {
+    const failed: string[] = [];
+    page.on("response", (r) => {
+      if (r.url().includes("/atlas/relief/") && !r.ok()) failed.push(r.url());
+    });
+    const relief = page.waitForResponse((r) =>
+      /\/atlas\/relief\/\d+\/\d+\/\d+\.webp$/.test(r.url()),
+    );
     const loaded = page.waitForResponse((r) => r.url().endsWith("/atlas/borders.json") && r.ok());
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
       timeout: MAP_READY,
     });
     await loaded;
+    expect((await relief).ok()).toBe(true);
+    expect(failed).toEqual([]);
     const toggle = page.getByTestId("borders-toggle");
     await expect(toggle).toBeChecked();
     await page.getByText("Frontières actuelles").click();
