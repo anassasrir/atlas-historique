@@ -135,8 +135,52 @@ export function highlightFilter(year: number, slug: string | null): ExpressionSp
   return ["all", yearFilter(year), ["==", ["get", "slug"], slug ?? ""]];
 }
 
-/** Style complet : mer (fond), terres, territoires de l'année. */
-export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpecification {
+/** Couches des frontières actuelles, masquables depuis la légende (3.6c). */
+export const BORDER_LAYERS = ["borders", "borders-disputed"] as const;
+
+/**
+ * Style complet : mer (fond), terres, territoires de l'année et, si `bordersUrl` est donné,
+ * frontières actuelles en traits fins par-dessus les dynasties (pointillés quand contestées).
+ */
+export function mapStyle(
+  theme: Theme,
+  landUrl: string,
+  year: number,
+  bordersUrl?: string,
+): StyleSpecification {
+  // Trait fin, plus épais en zoomant : repère discret, la couleur des dynasties reste lisible.
+  const borderWidth: ExpressionSpecification = [
+    "interpolate",
+    ["linear"],
+    ["zoom"],
+    2,
+    0.5,
+    7,
+    1.2,
+  ];
+  const borders: StyleSpecification["layers"] = bordersUrl
+    ? [
+        {
+          id: "borders",
+          type: "line",
+          source: "borders",
+          filter: ["!", ["has", "d"]],
+          paint: { "line-color": theme.text, "line-opacity": 0.45, "line-width": borderWidth },
+        },
+        {
+          id: "borders-disputed",
+          type: "line",
+          source: "borders",
+          filter: ["has", "d"],
+          paint: {
+            "line-color": theme.text,
+            "line-opacity": 0.45,
+            "line-width": borderWidth,
+            "line-dasharray": [3, 3],
+          },
+        },
+      ]
+    : [];
   const color: ExpressionSpecification = [
     "to-color",
     ["at", ["get", "color"], ["literal", [...POLITY_PALETTE]]],
@@ -156,6 +200,15 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         attribution: "Cliopatria (Seshat, CC BY 4.0)",
       },
       points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      ...(bordersUrl
+        ? {
+            borders: {
+              type: "geojson" as const,
+              data: bordersUrl,
+              attribution: "Natural Earth",
+            },
+          }
+        : {}),
     },
     layers: [
       { id: "sea", type: "background", paint: { "background-color": theme.sea ?? theme.bg } },
@@ -227,6 +280,7 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         filter: occupiedFilter(year),
         paint: { "line-color": theme.text, "line-width": 1.5, "line-dasharray": [2, 2] },
       },
+      ...borders,
       {
         id: "territories-highlight",
         type: "line",

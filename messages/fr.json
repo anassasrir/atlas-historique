@@ -120,7 +120,8 @@
     "summaryTitle": "Résumé",
     "notableFigures": "Figures notables :",
     "seeFull": "Voir la fiche complète →",
-    "credits": "Sources et crédits"
+    "credits": "Sources et crédits",
+    "borders": "Frontières actuelles (pointillés : contestées)"
   },
   "timeline": {
     "label": "Frise chronologique",
@@ -156,7 +157,7 @@
     "intro": "L’atlas repose sur des données ouvertes, citées ici avec leur licence. Le site est non commercial.",
     "cliopatria": "Frontières historiques : Cliopatria, Seshat Global History Databank — CC BY 4.0.",
     "cshapes": "Frontières contemporaines (1886-2019) : CShapes 2.0, ETH Zurich — CC BY-NC-SA 4.0.",
-    "naturalEarth": "Fond de carte : Natural Earth — domaine public.",
+    "naturalEarth": "Fond de carte et frontières actuelles : Natural Earth — domaine public.",
     "wikipedia": "Textes : Wikipédia (CC BY-SA 4.0), avec un lien vers l’article et sa révision ; données Wikidata (CC0).",
     "commons": "Images : Wikimedia Commons, chacune avec son auteur et sa licence (liste ci-dessous) ; emblèmes en armoiries ou, à défaut, en drapeau.",
     "code": "Code source sous licence MIT.",
