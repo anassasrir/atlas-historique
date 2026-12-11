@@ -1,0 +1,451 @@
+import { describe, expect, it, vi } from "vitest";
+import {
+  buildGraph,
+  capitals,
+  coordinates,
+  headsOfState,
+  qualifierYears,
+  reigns,
+  refs,
+  type PolityRef,
+} from "./graph";
+import type { Cache } from "./lib/cache";
+import { assignSlugs, slugify } from "./lib/slug";
+import { readRulerPositions } from "./ruler-positions";
+import type { WbClaim, WbEntity, WbSnak } from "./wikidata/entities";
+import { qid, runSparql, sparqlUrl, values } from "./wikidata/sparql";
+
+// --- Constructeurs de déclarations Wikidata ---------------------------------------------------
+const time = (year: number): WbSnak => ({
+  snaktype: "value",
+  property: "P",
+  datavalue: {
+    type: "time",
+    value: { time: `+${String(year).padStart(4, "0")}-00-00T00:00:00Z`, precision: 9 },
+  },
+});
+const item = (
+  id: string,
+  qualifiers: Record<string, WbSnak[]> = {},
+  rank: WbClaim["rank"] = "normal",
+): WbClaim => ({
+  rank,
+  mainsnak: {
+    snaktype: "value",
+    property: "P",
+    datavalue: { type: "wikibase-entityid", value: { id } },
+  },
+  qualifiers,
+});
+const dated = (id: string, start?: number, end?: number) =>
+  item(id, {
+    ...(start !== undefined ? { P580: [time(start)] } : {}),
+    ...(end !== undefined ? { P582: [time(end)] } : {}),
+  });
+/** Déclaration de type élément sans cible (valeur malformée). */
+const noTarget: WbClaim = {
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P",
+    datavalue: { type: "wikibase-entityid", value: {} },
+  },
+};
+const timeClaim = (year: number): WbClaim => ({ rank: "normal", mainsnak: time(year) });
+const coord = (lon: number, lat: number, globe = "http://www.wikidata.org/entity/Q2"): WbClaim => ({
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P625",
+    datavalue: { type: "globecoordinate", value: { latitude: lat, longitude: lon, globe } },
+  },
+});
+
+const abbasids: PolityRef = {
+  wikidataId: "Q12536",
+  startYear: 750,
+  endYear: 1258,
+  spheres: ["muslim"],
+};
+const mamluks: PolityRef = {
+  wikidataId: "Q282428",
+  startYear: 1250,
+  endYear: 1517,
+  spheres: ["muslim", "african"],
+};
+
+describe("slugs", () => {
+  it("slugify : accents, apostrophes, ponctuation", () => {
+    expect(slugify("Bataille de Las Navas de Tolosa")).toBe("bataille-de-las-navas-de-tolosa");
+    expect(slugify("Hârûn ar-Rachîd")).toBe("harun-ar-rachid");
+    expect(slugify("Siège d'Acre (1291)")).toBe("siege-d-acre-1291");
+    expect(slugify("القاهرة")).toBe("");
+  });
+
+  it("assignSlugs : nom français, puis anglais, puis identifiant ; doublons départagés", () => {
+    const slugs = assignSlugs(
+      [
+        { wikidataId: "Q30", name: { fr: "Siège de Bagdad" }, year: 1258 },
+        { wikidataId: "Q10", name: { fr: "Siège de Bagdad" }, year: 812 },
+        { wikidataId: "Q20", name: { fr: "Siège de Bagdad" }, year: 812 },
+        { wikidataId: "Q40", name: { en: "Battle of Talas" }, year: null },
+        { wikidataId: "Q50", name: {}, year: null },
+        { wikidataId: "Q60", name: { fr: "Talas" }, year: null },
+      ],
+      ["talas"],
+    );
+    expect(slugs.get("Q10")).toBe("siege-de-bagdad");
+    expect(slugs.get("Q20")).toBe("siege-de-bagdad-812");
+    expect(slugs.get("Q30")).toBe("siege-de-bagdad-1258");
+    expect(slugs.get("Q40")).toBe("battle-of-talas");
+    expect(slugs.get("Q50")).toBe("q50");
+    expect(slugs.get("Q60")).toBe("talas-q60");
+  });
+});
+
+describe("sparql", () => {
+  it("URL, identifiants et bloc VALUES", () => {
+    expect(sparqlUrl("SELECT 1")).toContain("format=json&query=SELECT%201");
+    expect(qid("http://www.wikidata.org/entity/Q75613")).toBe("Q75613");
+    expect(values("x", ["Q1", "Q2"])).toBe("VALUES ?x { wd:Q1 wd:Q2 }");
+  });
+
+  it("met la réponse en cache par requête", async () => {
+    const store: Record<string, unknown> = {};
+    const cache: Cache = {
+      read: <T>(k: string) => store[k] as T | undefined,
+      write: (k, v) => void (store[k] = v),
+    };
+    const response = { results: { bindings: [{ x: { type: "uri", value: "Q1" } }] } };
+    const getJson = vi.fn().mockResolvedValue(response);
+    expect(await runSparql("SELECT ?x", { getJson: getJson as never, cache })).toEqual(
+      response.results.bindings,
+    );
+    await runSparql("SELECT ?x", { getJson: getJson as never, cache });
+    expect(getJson).toHaveBeenCalledTimes(1);
+    await runSparql("SELECT ?x", { getJson: getJson as never, cache, refresh: true });
+    expect(getJson).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("readRulerPositions", () => {
+  const bySlug = new Map([
+    ["ayyoubides", "Q180114"],
+    ["mamelouks", "Q282428"],
+  ]);
+  const header = "position_id,slug,note\n";
+
+  it("regroupe les dynasties d'une fonction partagée", () => {
+    const map = readRulerPositions(
+      `${header}Q1,ayyoubides,\nQ1,mamelouks,\nQ2,mamelouks,\n`,
+      bySlug,
+    );
+    expect(map.get("Q1")).toEqual(["Q180114", "Q282428"]);
+    expect(map.get("Q2")).toEqual(["Q282428"]);
+  });
+
+  it("rejette identifiant, slug inconnu et doublon", () => {
+    expect(() => readRulerPositions(`${header}X,ayyoubides,\n`, bySlug)).toThrow("identifiant");
+    expect(() => readRulerPositions(`${header}Q1,inconnu,\n`, bySlug)).toThrow("absent");
+    expect(() => readRulerPositions(`${header}Q1,mamelouks,\nQ1,mamelouks,\n`, bySlug)).toThrow(
+      "déjà",
+    );
+    // Colonnes absentes.
+    expect(() => readRulerPositions("slug\nmamelouks\n", bySlug)).toThrow("identifiant");
+    expect(() => readRulerPositions("position_id\nQ1\n", bySlug)).toThrow("absent");
+  });
+});
+
+describe("lecture des déclarations", () => {
+  it("coordonnées terrestres seulement", () => {
+    expect(coordinates({ id: "Q1", claims: { P625: [coord(44.4, 33.3)] } })).toEqual([44.4, 33.3]);
+    expect(
+      coordinates({
+        id: "Q1",
+        claims: { P625: [coord(1, 2, "http://www.wikidata.org/entity/Q405")] },
+      }),
+    ).toBeNull();
+    expect(coordinates({ id: "Q1" })).toBeNull();
+  });
+
+  it("références, années des qualificatifs, chefs d'État et capitales", () => {
+    const polity: WbEntity = {
+      id: "Q12536",
+      claims: {
+        P35: [dated("Q100", 786, 809), item("Q101")],
+        P36: [dated("Q1530", 762, 836), item("Q999", {}, "deprecated"), item("Q131")],
+        P276: [item("Q5")],
+      },
+    };
+    expect(refs(polity, "P276")).toEqual(["Q5"]);
+    expect(qualifierYears(dated("Q1", 762))).toEqual({ start: 762, end: null });
+    expect(headsOfState(polity)).toEqual([
+      { person: "Q100", start: 786, end: 809 },
+      { person: "Q101", start: null, end: null },
+    ]);
+    expect(capitals(polity)).toEqual([
+      { place: "Q1530", start: 762, end: 836 },
+      { place: "Q131", start: null, end: null },
+    ]);
+    // Cible manquante ou entité sans déclaration : ignorées.
+    const empty: WbEntity = { id: "Q2", claims: { P35: [noTarget], P36: [noTarget] } };
+    expect(headsOfState(empty)).toEqual([]);
+    expect(capitals(empty)).toEqual([]);
+    expect(capitals({ id: "Q3" })).toEqual([]);
+  });
+
+  it("règnes : fonction propre ou partagée, recoupement des années", () => {
+    const person: WbEntity = {
+      id: "Q7",
+      claims: {
+        P39: [
+          dated("Qsultan", 1260, 1277),
+          item("Qcaliph"),
+          dated("Qcaliph", 1300),
+          item("Qautre"),
+          item("Qcaliph", {}, "deprecated"),
+        ],
+      },
+    };
+    const positions = new Map([
+      ["Qsultan", { shared: true }],
+      ["Qcaliph", { shared: false }],
+    ]);
+    expect(reigns(person, positions, mamluks)).toEqual([
+      { start: 1260, end: 1277, position: "Qsultan" },
+      { start: null, end: null, position: "Qcaliph" },
+      { start: 1300, end: null, position: "Qcaliph" },
+    ]);
+    // Partagée et sans dates : écartée ; dates hors période : écartées.
+    expect(
+      reigns(
+        { id: "Q8", claims: { P39: [item("Qsultan"), dated("Qcaliph", 1600, 1610)] } },
+        positions,
+        mamluks,
+      ),
+    ).toEqual([]);
+    expect(reigns({ id: "Q9", claims: { P39: [noTarget] } }, positions, mamluks)).toEqual([]);
+    expect(reigns({ id: "Q10" }, positions, mamluks)).toEqual([]);
+    // Dynastie sans bornes : tout règne daté la recoupe.
+    expect(reigns(person, positions, { ...mamluks, startYear: null, endYear: null })).toHaveLength(
+      3,
+    );
+  });
+});
+
+describe("buildGraph", () => {
+  const entities = new Map<string, WbEntity>([
+    [
+      "Q100",
+      {
+        id: "Q100",
+        labels: { fr: { value: "Hâroun ar-Rachîd" }, ar: { value: "هارون الرشيد" } },
+        claims: {
+          P569: [timeClaim(763)],
+          P570: [timeClaim(809)],
+          P39: [dated("Qcaliph", 786, 809)],
+        },
+      },
+    ],
+    [
+      "Q101",
+      {
+        id: "Q101",
+        labels: { en: { value: "Baybars" } },
+        claims: { P39: [dated("Qsultan", 1260, 1277)] },
+      },
+    ],
+    [
+      "Q102",
+      {
+        id: "Q102",
+        labels: { en: { value: "Hors période" } },
+        claims: { P39: [dated("Qsultan", 1100, 1110)] },
+      },
+    ],
+    ["Q103", { id: "Q103", labels: { en: { value: "Chef déclaré" } } }],
+    [
+      "Q200",
+      {
+        id: "Q200",
+        labels: { fr: { value: "Siège de Bagdad" } },
+        claims: { P585: [timeClaim(1258)], P276: [item("Q1530"), item("Q404")] },
+      },
+    ],
+    [
+      "Q201",
+      {
+        id: "Q201",
+        labels: { fr: { value: "Bataille d'Aïn Djalout" } },
+        claims: { P585: [timeClaim(1260)], P625: [coord(35.3, 32.5)] },
+      },
+    ],
+    [
+      "Q202",
+      {
+        id: "Q202",
+        labels: { en: { value: "Battle of Yarmouk" } },
+        claims: { P585: [timeClaim(600)] },
+      },
+    ],
+    ["Q203", { id: "Q203", labels: { en: { value: "Sans date" } } }],
+    [
+      "Q1530",
+      {
+        id: "Q1530",
+        labels: { fr: { value: "Bagdad" } },
+        claims: { P625: [coord(44.4, 33.3)], P571: [timeClaim(762)] },
+      },
+    ],
+    ["Q404", { id: "Q404", missing: "" }],
+  ]);
+  const input = {
+    polities: [abbasids, mamluks],
+    polityEntities: new Map<string, WbEntity>([
+      [
+        "Q12536",
+        { id: "Q12536", claims: { P36: [dated("Q1530", 762)], P35: [item("Q103"), item("Q999")] } },
+      ],
+    ]),
+    positions: new Map([
+      ["Qcaliph", ["Q12536"]],
+      ["Qsultan", ["Q282428", "Q180114"]],
+    ]),
+    holders: new Map([
+      ["Q100", ["Qcaliph"]],
+      ["Q101", ["Qsultan"]],
+      ["Q102", ["Qsultan"]],
+      ["Q998", ["Qcaliph"]],
+    ]),
+    events: new Map([
+      ["Q200", { polities: ["Q12536", "Qinconnue"], siege: true }],
+      ["Q201", { polities: ["Q282428"], siege: false }],
+      ["Q202", { polities: ["Q12536"], siege: false }],
+      ["Q203", { polities: ["Q12536"], siege: false }],
+    ]),
+    entities,
+    minYear: 610,
+  };
+
+  const { graph, dropped } = buildGraph(input);
+  const byId = new Map(graph.entities.map((e) => [e.wikidataId, e]));
+
+  it("crée souverains, événements et lieux avec slugs, dates, position et sphères", () => {
+    expect(byId.get("Q100")).toMatchObject({
+      kind: "figure",
+      subtype: "souverain",
+      slug: "haroun-ar-rachid",
+      startYear: 763,
+      endYear: 809,
+      spheres: ["muslim"],
+    });
+    expect(byId.get("Q100")?.searchText).toContain("هارون الرشيد");
+    expect(byId.get("Q101")).toMatchObject({
+      kind: "figure",
+      slug: "baybars",
+      spheres: ["african", "muslim"],
+    });
+    expect(byId.get("Q103")).toMatchObject({ kind: "figure", slug: "chef-declare" });
+    expect(byId.has("Q102")).toBe(false);
+    expect(byId.get("Q200")).toMatchObject({
+      kind: "event",
+      subtype: "siege",
+      startYear: 1258,
+      location: [44.4, 33.3],
+    });
+    expect(byId.get("Q201")).toMatchObject({
+      subtype: "bataille",
+      location: [35.3, 32.5],
+      spheres: ["african", "muslim"],
+    });
+    expect(byId.get("Q1530")).toMatchObject({
+      kind: "place",
+      slug: "bagdad",
+      location: [44.4, 33.3],
+      startYear: 762,
+      spheres: ["muslim"],
+    });
+  });
+
+  it("écarte les événements avant la période ou sans date, signale les entités introuvables", () => {
+    expect(dropped.events).toEqual(["Q202", "Q203"]);
+    expect(dropped.missing).toEqual(["Q404", "Q998", "Q999"]);
+  });
+
+  it("produit les relations datées, sans bout inconnu", () => {
+    const rel = graph.relations.map(
+      (r) => `${r.subject} ${r.predicate} ${r.object} ${r.startYear ?? ""}-${r.endYear ?? ""}`,
+    );
+    expect(rel).toEqual(
+      expect.arrayContaining([
+        "Q100 rules Q12536 786-809",
+        "Q101 rules Q282428 1260-1277",
+        "Q103 rules Q12536 -",
+        "Q1530 capital_of Q12536 762-",
+        "Q12536 participant Q200 1258-",
+        "Q282428 participant Q201 1260-",
+        "Q200 located_in Q1530 1258-",
+      ]),
+    );
+    expect(rel).toHaveLength(7);
+    expect(graph.relations.every((r) => r.qualifier.origin === "wikidata")).toBe(true);
+  });
+
+  it("une dynastie citée comme lieu n'est pas recréée ni signalée introuvable", () => {
+    const { graph: g, dropped: d } = buildGraph({
+      ...input,
+      holders: new Map(),
+      polityEntities: new Map(),
+      events: new Map([["Q201", { polities: ["Q282428"], siege: false }]]),
+      entities: new Map([
+        [
+          "Q201",
+          {
+            id: "Q201",
+            labels: { fr: { value: "Bataille" } },
+            claims: { P585: [timeClaim(1260)], P276: [item("Q12536")] },
+          },
+        ],
+      ]),
+    });
+    expect(g.entities.map((e) => e.wikidataId)).toEqual(["Q201"]);
+    expect(d.missing).toEqual([]);
+  });
+
+  it("ne duplique pas un règne déclaré par la fonction (P39) et sur la dynastie (P35)", () => {
+    const twice = buildGraph({
+      ...input,
+      holders: new Map([["Q100", ["Qcaliph"]]]),
+      polityEntities: new Map([
+        ["Q12536", { id: "Q12536", claims: { P35: [dated("Q100", 786)] } }],
+      ]),
+      events: new Map(),
+    });
+    expect(twice.graph.relations.filter((r) => r.predicate === "rules")).toHaveLength(1);
+  });
+
+  it("événement sans dynastie connue : gardé sans sphère, comme son lieu", () => {
+    const { graph: g } = buildGraph({
+      ...input,
+      holders: new Map(),
+      polityEntities: new Map(),
+      events: new Map([["Q204", { polities: ["Qinconnue"], siege: false }]]),
+      entities: new Map<string, WbEntity>([
+        [
+          "Q204",
+          {
+            id: "Q204",
+            labels: { en: { value: "Skirmish" } },
+            claims: { P585: [timeClaim(900)], P276: [item("Q206")] },
+          },
+        ],
+        ["Q206", { id: "Q206", labels: { en: { value: "Somewhere" } } }],
+      ]),
+    });
+    expect(g.entities.map((e) => [e.wikidataId, e.spheres, e.location])).toEqual([
+      ["Q204", [], null],
+      ["Q206", [], null],
+    ]);
+    expect(g.relations.map((r) => r.predicate)).toEqual(["located_in"]);
+  });
+});

@@ -1,0 +1,387 @@
+/**
+ * Graphe autour des dynasties : souverains (`figure`), batailles et sièges (`event`), capitales et
+ * lieux (`place`), et leurs relations datées. Lecture des entités Wikidata déjà téléchargées.
+ *
+ * Relations produites (sujet → objet) :
+ * - `rules`      : souverain → dynastie, années du règne (qualificatifs P580/P582 de P39 ou P35) ;
+ * - `capital_of` : lieu → dynastie (P36 de la dynastie, avec ses années) ;
+ * - `participant`: dynastie → événement (P710 de l'événement) ;
+ * - `located_in` : événement → lieu (P276).
+ */
+import type { Sphere } from "../../src/atlases/config";
+import type { Localized } from "../../src/db/schema";
+import { searchText } from "../../src/lib/normalize";
+import { assignSlugs } from "./lib/slug";
+import type { WbClaim, WbEntity, WbTime } from "./wikidata/entities";
+import {
+  aliases,
+  bestClaims,
+  labels,
+  parseTime,
+  pickYear,
+  type DatePrecision,
+} from "./wikidata/parse";
+
+export type GraphKind = "figure" | "event" | "place";
+export type Predicate = "rules" | "capital_of" | "participant" | "located_in";
+
+export interface GraphEntity {
+  kind: GraphKind;
+  subtype: string;
+  wikidataId: string;
+  slug: string;
+  name: Localized;
+  altNames: string[];
+  startYear: number | null;
+  startPrecision: DatePrecision;
+  endYear: number | null;
+  endPrecision: DatePrecision;
+  /** Longitude, latitude (WGS 84). */
+  location: [number, number] | null;
+  spheres: Sphere[];
+  searchText: string;
+}
+
+export interface GraphRelation {
+  subject: string;
+  predicate: Predicate;
+  object: string;
+  startYear: number | null;
+  endYear: number | null;
+  qualifier: Record<string, unknown>;
+}
+
+export interface Graph {
+  entities: GraphEntity[];
+  relations: GraphRelation[];
+}
+
+/** Dynastie telle que connue du graphe : identifiant, années et sphères. */
+export interface PolityRef {
+  wikidataId: string;
+  startYear: number | null;
+  endYear: number | null;
+  spheres: Sphere[];
+}
+
+const EARTH = "http://www.wikidata.org/entity/Q2";
+
+/** Coordonnées terrestres (P625) d'une entité, ou null. */
+export function coordinates(entity: WbEntity): [number, number] | null {
+  for (const claim of bestClaims(entity, "P625")) {
+    const v = claim.mainsnak.datavalue?.value as
+      { latitude: number; longitude: number; globe?: string } | undefined;
+    if (v && (!v.globe || v.globe === EARTH)) return [v.longitude, v.latitude];
+  }
+  return null;
+}
+
+/** Identifiants des entités visées par une propriété (déclarations retenues). */
+export function refs(entity: WbEntity, property: string): string[] {
+  return bestClaims(entity, property)
+    .map((c) => (c.mainsnak.datavalue?.value as { id?: string } | undefined)?.id)
+    .filter((id): id is string => Boolean(id));
+}
+
+/** Années d'une déclaration d'après ses qualificatifs de début et de fin. */
+export function qualifierYears(
+  claim: WbClaim,
+  startProperty = "P580",
+  endProperty = "P582",
+): { start: number | null; end: number | null } {
+  const year = (property: string) => {
+    const snak = claim.qualifiers?.[property]?.find((q) => q.snaktype === "value");
+    return snak ? parseTime(snak.datavalue?.value as WbTime).year : null;
+  };
+  return { start: year(startProperty), end: year(endProperty) };
+}
+
+function overlaps(start: number | null, end: number | null, polity: PolityRef): boolean {
+  const from = polity.startYear ?? Number.NEGATIVE_INFINITY;
+  const to = polity.endYear ?? Number.POSITIVE_INFINITY;
+  const s = start ?? end;
+  const e = end ?? start;
+  if (s === null || e === null) return false;
+  return s <= to && e >= from;
+}
+
+/**
+ * Règnes d'une personne sur une dynastie : déclarations P39 visant l'une des fonctions de la
+ * dynastie. Une fonction partagée entre dynasties (« Sultan of Egypt ») ne compte que si le règne
+ * recoupe les années de la dynastie ; une fonction propre à la dynastie compte même sans dates.
+ */
+export function reigns(
+  person: WbEntity,
+  positions: ReadonlyMap<string, { shared: boolean }>,
+  polity: PolityRef,
+): { start: number | null; end: number | null; position: string }[] {
+  return (person.claims?.P39 ?? [])
+    .filter((c) => c.rank !== "deprecated" && c.mainsnak.snaktype === "value")
+    .flatMap((c) => {
+      const position = (c.mainsnak.datavalue?.value as { id?: string } | undefined)?.id;
+      const info = position ? positions.get(position) : undefined;
+      if (!position || !info) return [];
+      const years = qualifierYears(c);
+      if (info.shared || years.start !== null || years.end !== null)
+        if (!overlaps(years.start, years.end, polity)) return [];
+      return [{ ...years, position }];
+    });
+}
+
+/** Chefs d'État déclarés sur la dynastie elle-même (P35), avec leurs années. */
+export function headsOfState(
+  polity: WbEntity,
+): { person: string; start: number | null; end: number | null }[] {
+  return bestClaims(polity, "P35").flatMap((c) => {
+    const person = (c.mainsnak.datavalue?.value as { id?: string } | undefined)?.id;
+    return person ? [{ person, ...qualifierYears(c) }] : [];
+  });
+}
+
+/** Capitales de la dynastie (P36), avec leurs années quand elles sont connues. */
+export function capitals(
+  polity: WbEntity,
+): { place: string; start: number | null; end: number | null }[] {
+  return (polity.claims?.P36 ?? [])
+    .filter((c) => c.rank !== "deprecated" && c.mainsnak.snaktype === "value")
+    .flatMap((c) => {
+      const place = (c.mainsnak.datavalue?.value as { id?: string } | undefined)?.id;
+      return place ? [{ place, ...qualifierYears(c) }] : [];
+    });
+}
+
+interface Draft {
+  kind: GraphKind;
+  subtype: string;
+  entity: WbEntity;
+  start: { year: number; precision: DatePrecision } | undefined;
+  end: { year: number; precision: DatePrecision } | undefined;
+  location: [number, number] | null;
+}
+
+function draft(kind: GraphKind, entity: WbEntity, siege = false): Draft {
+  if (kind === "figure")
+    return {
+      kind,
+      subtype: "souverain",
+      entity,
+      start: pickYear(entity, "P569", "earliest"),
+      end: pickYear(entity, "P570", "latest"),
+      location: null,
+    };
+  if (kind === "event")
+    return {
+      kind,
+      subtype: siege ? "siege" : "bataille",
+      entity,
+      start: pickYear(entity, "P585", "earliest") ?? pickYear(entity, "P580", "earliest"),
+      end: pickYear(entity, "P582", "latest") ?? pickYear(entity, "P585", "latest"),
+      location: coordinates(entity),
+    };
+  return {
+    kind,
+    subtype: "lieu",
+    entity,
+    start: pickYear(entity, "P571", "earliest"),
+    end: pickYear(entity, "P576", "latest"),
+    location: coordinates(entity),
+  };
+}
+
+export interface GraphInput {
+  polities: readonly PolityRef[];
+  /** Entités Wikidata des dynasties (pour P35 et P36). */
+  polityEntities: ReadonlyMap<string, WbEntity>;
+  /** Fonction de souverain → dynastie (slug ignoré ici : identifiant Wikidata de la dynastie). */
+  positions: ReadonlyMap<string, string[]>;
+  /** Titulaires trouvés par SPARQL : personne → fonctions. */
+  holders: ReadonlyMap<string, string[]>;
+  /** Événements trouvés par SPARQL : événement → { dynasties participantes, siège ? }. */
+  events: ReadonlyMap<string, { polities: string[]; siege: boolean }>;
+  /** Toutes les entités téléchargées (personnes, événements, lieux). */
+  entities: ReadonlyMap<string, WbEntity>;
+  /** Première année gardée pour les événements (période des atlas). */
+  minYear: number;
+}
+
+/** Assemble entités et relations, attribue les slugs et les sphères (celles des dynasties liées). */
+export function buildGraph(input: GraphInput): {
+  graph: Graph;
+  dropped: { events: string[]; missing: string[] };
+} {
+  const polityById = new Map(input.polities.map((p) => [p.wikidataId, p]));
+  const drafts = new Map<string, Draft>();
+  const spheres = new Map<string, Set<Sphere>>();
+  const relations: GraphRelation[] = [];
+  const missing = new Set<string>();
+  const droppedEvents: string[] = [];
+
+  const link = (id: string, polity: PolityRef) => {
+    const set = spheres.get(id) ?? new Set<Sphere>();
+    polity.spheres.forEach((s) => set.add(s));
+    spheres.set(id, set);
+  };
+  const get = (id: string) => {
+    // Une dynastie est déjà une entité (polity) : elle reste un bout de relation, jamais recréée.
+    if (polityById.has(id)) return undefined;
+    const entity = input.entities.get(id);
+    if (!entity || entity.missing !== undefined) {
+      missing.add(id);
+      return undefined;
+    }
+    return entity;
+  };
+
+  // Souverains : fonctions de la dynastie (P39), puis P35 sur la dynastie.
+  const positionInfo = new Map<string, Map<string, { shared: boolean }>>();
+  for (const [position, polities] of input.positions)
+    for (const polity of polities) {
+      const map = positionInfo.get(polity) ?? new Map<string, { shared: boolean }>();
+      map.set(position, { shared: polities.length > 1 });
+      positionInfo.set(polity, map);
+    }
+  const rulerKeys = new Set<string>();
+  const ruled = new Set<string>();
+  const addRule = (
+    person: string,
+    polity: PolityRef,
+    start: number | null,
+    end: number | null,
+    via: string,
+  ) => {
+    const key = `${person}|${polity.wikidataId}|${start}`;
+    if (rulerKeys.has(key)) return;
+    rulerKeys.add(key);
+    ruled.add(person);
+    relations.push({
+      subject: person,
+      predicate: "rules",
+      object: polity.wikidataId,
+      startYear: start,
+      endYear: end,
+      qualifier: { origin: "wikidata", via },
+    });
+    link(person, polity);
+  };
+  for (const [person, held] of input.holders) {
+    const entity = get(person);
+    if (!entity) continue;
+    for (const polity of input.polities) {
+      const positions = positionInfo.get(polity.wikidataId);
+      if (!positions || !held.some((p) => positions.has(p))) continue;
+      for (const r of reigns(entity, positions, polity))
+        addRule(person, polity, r.start, r.end, r.position);
+    }
+    if (ruled.has(person) && !drafts.has(person)) drafts.set(person, draft("figure", entity));
+  }
+  for (const polity of input.polities) {
+    const polityEntity = input.polityEntities.get(polity.wikidataId);
+    if (!polityEntity) continue;
+    for (const h of headsOfState(polityEntity)) {
+      const entity = get(h.person);
+      if (!entity) continue;
+      addRule(h.person, polity, h.start, h.end, "P35");
+      if (!drafts.has(h.person)) drafts.set(h.person, draft("figure", entity));
+    }
+    for (const c of capitals(polityEntity)) {
+      const entity = get(c.place);
+      if (!entity) continue;
+      relations.push({
+        subject: c.place,
+        predicate: "capital_of",
+        object: polity.wikidataId,
+        startYear: c.start,
+        endYear: c.end,
+        qualifier: { origin: "wikidata" },
+      });
+      link(c.place, polity);
+      if (!drafts.has(c.place)) drafts.set(c.place, draft("place", entity));
+    }
+  }
+
+  // Batailles et sièges, avec leur lieu.
+  for (const [id, info] of input.events) {
+    const entity = get(id);
+    if (!entity) continue;
+    const d = draft("event", entity, info.siege);
+    if (!d.start || d.start.year < input.minYear) {
+      droppedEvents.push(id);
+      continue;
+    }
+    drafts.set(id, d);
+    for (const polityId of info.polities) {
+      const polity = polityById.get(polityId);
+      if (!polity) continue;
+      relations.push({
+        subject: polityId,
+        predicate: "participant",
+        object: id,
+        startYear: d.start.year,
+        endYear: null,
+        qualifier: { origin: "wikidata" },
+      });
+      link(id, polity);
+    }
+    for (const placeId of refs(entity, "P276")) {
+      const place = get(placeId);
+      if (!place) continue;
+      relations.push({
+        subject: id,
+        predicate: "located_in",
+        object: placeId,
+        startYear: d.start.year,
+        endYear: null,
+        qualifier: { origin: "wikidata" },
+      });
+      const placeSpheres = spheres.get(placeId) ?? new Set<Sphere>();
+      spheres.get(id)?.forEach((sphere) => placeSpheres.add(sphere));
+      spheres.set(placeId, placeSpheres);
+      if (!drafts.has(placeId)) drafts.set(placeId, draft("place", place));
+      // Un événement sans coordonnées prend celles de son lieu.
+      d.location ??= coordinates(place);
+    }
+  }
+
+  const entities: GraphEntity[] = [];
+  for (const kind of ["figure", "event", "place"] as const) {
+    const ofKind = [...drafts.values()].filter((d) => d.kind === kind);
+    const slugs = assignSlugs(
+      ofKind.map((d) => ({
+        wikidataId: d.entity.id,
+        name: labels(d.entity),
+        year: d.start?.year ?? null,
+      })),
+    );
+    for (const d of ofKind) {
+      const name = labels(d.entity);
+      const alt = aliases(d.entity);
+      entities.push({
+        kind,
+        subtype: d.subtype,
+        wikidataId: d.entity.id,
+        slug: slugs.get(d.entity.id)!,
+        name,
+        altNames: alt,
+        startYear: d.start?.year ?? null,
+        startPrecision: d.start?.precision ?? "year",
+        endYear: d.end?.year ?? null,
+        endPrecision: d.end?.precision ?? "year",
+        location: d.location,
+        spheres: [...(spheres.get(d.entity.id) ?? [])].sort(),
+        searchText: searchText([name.fr, name.en, name.ar, ...alt]),
+      });
+    }
+  }
+  // Relations dont les deux bouts sont connus (un lieu manquant écarte sa relation).
+  const known = new Set([
+    ...entities.map((e) => e.wikidataId),
+    ...input.polities.map((p) => p.wikidataId),
+  ]);
+  return {
+    graph: {
+      entities,
+      relations: relations.filter((r) => known.has(r.subject) && known.has(r.object)),
+    },
+    dropped: { events: droppedEvents.sort(), missing: [...missing].sort() },
+  };
+}
