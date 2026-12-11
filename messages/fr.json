@@ -114,21 +114,25 @@
     "panelHint": "Cliquez pour ouvrir la fiche de la dynastie.",
     "panel": {
       "label": "Fiche de la dynastie : {name}",
-      "kind": "Dynastie",
       "close": "Fermer la fiche",
       "loading": "Chargement…",
-      "rulers": "Souverains",
       "rulerNow": "En {year} : {name}",
       "noRuler": "Aucun souverain connu en {year}.",
       "noRulers": "Souverains non renseignés dans Wikidata.",
       "goTo": "Aller en {year}",
       "capitals": "Capitales",
       "capitalDates": "{start} – {end}",
-      "battles": "Batailles et sièges",
+      "battles": "Batailles principales",
       "locate": "Situer sur la carte et aller en {year}",
       "moreBattles": "{count, plural, one {# autre bataille connue} other {# autres batailles connues}}",
       "noBattles": "Aucune bataille référencée.",
-      "dataSource": "Souverains, capitales et batailles : Wikidata (CC0)."
+      "dataSource": "Souverains, capitales et batailles : Wikidata (CC0).",
+      "title": "Fiche dynastie : {name}",
+      "reigns": "Frise interactive des souverains",
+      "figures": "Figures historiques liées",
+      "ruler": "Souverain",
+      "imageAlt": "Illustration : {name}",
+      "imageCredit": "Illustration : {author}, {license} (Wikimedia Commons)"
     }
   },
   "timeline": {

@@ -514,7 +514,7 @@ export function AtlasMap({
           aria-label={pinned ? t("pinnedLabel") : undefined}
           data-testid="map-tooltip"
           data-pinned={pinned ? "true" : undefined}
-          className={`border-line bg-bg/95 absolute z-10 max-w-80 rounded-md border px-3 py-2 text-sm shadow-lg ${
+          className={`border-line bg-surface/95 absolute z-10 max-w-80 rounded-lg border px-3 py-2 text-sm shadow-xl backdrop-blur ${
             pinned ? "pointer-events-auto" : "pointer-events-none"
           }`}
           // Position en pixels du canvas (repère gauche-haut, identique en LTR et en RTL).
@@ -657,7 +657,7 @@ export function AtlasMap({
 
       <div
         ref={legend}
-        className="border-line bg-bg/85 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-md border p-3 text-sm backdrop-blur"
+        className="border-line bg-surface/90 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-lg border p-3 text-sm shadow-xl backdrop-blur"
       >
         <h2 className="text-accent font-heading mb-2">{t("legend", { year })}</h2>
         {shown.length === 0 && shownPoints.length === 0 ? (
