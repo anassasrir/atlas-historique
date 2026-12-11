@@ -129,8 +129,10 @@
       "imageAlt": "Illustration: {name}",
       "imageCredit": "Illustration: {author}, {license} (Wikimedia Commons)"
     },
-    "ruler": "Ruler: {name}",
-    "panelHint": "Click to open the dynasty profile."
+    "currentRuler": "Ruler that year",
+    "summaryTitle": "Summary",
+    "notableFigures": "Notable figures:",
+    "seeFull": "See the full profile →"
   },
   "timeline": {
     "label": "Timeline",

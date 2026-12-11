@@ -129,8 +129,10 @@
       "imageAlt": "Illustration : {name}",
       "imageCredit": "Illustration : {author}, {license} (Wikimedia Commons)"
     },
-    "ruler": "Souverain : {name}",
-    "panelHint": "Cliquez pour ouvrir la fiche de la dynastie."
+    "currentRuler": "Souverain de l’année",
+    "summaryTitle": "Résumé",
+    "notableFigures": "Figures notables :",
+    "seeFull": "Voir la fiche complète →"
   },
   "timeline": {
     "label": "Frise chronologique",
