@@ -5,9 +5,10 @@
  *
  * Sort en erreur s'il y a un manque bloquant (dynastie témoin sans forme ou sans souverain).
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { renderReport, runCheck } from "./check";
 import type { Enrichment } from "./enrich";
+import type { BeyondEnd } from "./geo/beyond-end";
 import type { Territory } from "./geo/cliopatria";
 import type { Graph } from "./graph";
 import type { Polity } from "./polities";
@@ -21,6 +22,7 @@ const report = runCheck({
     (f) => f.properties,
   ),
   enrichment: read<Enrichment>("wikipedia.json"),
+  beyond: existsSync("data/build/beyond-end.json") ? read<BeyondEnd[]>("beyond-end.json") : [],
 });
 writeFileSync("data/build/disputes.json", JSON.stringify(report.disputes, null, 1));
 writeFileSync("docs/a-verifier/controle-automatique.md", renderReport(report));

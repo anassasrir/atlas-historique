@@ -7,6 +7,7 @@
  */
 import type { Localized } from "../../src/db/schema";
 import type { Enrichment } from "./enrich";
+import type { BeyondEnd } from "./geo/beyond-end";
 import type { TerritoryProperties } from "./geo/cliopatria";
 import type { Graph } from "./graph";
 import type { DateField } from "./overrides";
@@ -66,11 +67,16 @@ export interface DisputeRecord {
   note: Localized;
 }
 
-/** Dates divergentes d'une dynastie : correction éditoriale, Wikidata, formes Cliopatria. */
+/**
+ * Dates divergentes d'une dynastie : correction éditoriale, Wikidata, formes Cliopatria. Pour la
+ * fin, les formes signalées au-delà de la date retenue comptent aussi (`beyond`, AV-3-009).
+ */
 export function buildDisputes(
   polities: readonly Polity[],
   territories: readonly TerritoryProperties[],
+  beyond: readonly BeyondEnd[] = [],
 ): DisputeRecord[] {
+  const sourceEnds = new Map(beyond.map((c) => [c.slug, c.sourceEnd]));
   const disputes: DisputeRecord[] = [];
   for (const polity of polities) {
     const shapes = territories.filter((t) => t.slug === polity.slug);
@@ -95,7 +101,7 @@ export function buildDisputes(
       if (shapes.length > 0 && retained !== null) {
         const shapeYear = start
           ? Math.min(...shapes.map((s) => s.from))
-          : Math.max(...shapes.map((s) => s.to));
+          : Math.max(...shapes.map((s) => s.to), sourceEnds.get(polity.slug) ?? -Infinity);
         if (Math.abs(shapeYear - retained) > SHAPE_GAP) {
           add(shapeYear, "cliopatria");
           notes.push(
@@ -144,6 +150,8 @@ export interface CheckReport {
   polities: PolityCheck[];
   blocking: string[];
   disputes: DisputeRecord[];
+  /** Dynasties aux formes prolongées après la date de fin retenue (AV-3-009). */
+  beyond: BeyondEnd[];
   counts: Record<"figure" | "event" | "place", number>;
   missingNames: Record<"fr" | "ar", Record<"figure" | "event" | "place", number>>;
   missingSummaries: Record<"fr" | "en" | "ar" | "all", number>;
@@ -156,8 +164,9 @@ export function runCheck(input: {
   graph: Graph;
   territories: readonly TerritoryProperties[];
   enrichment: Enrichment;
+  beyond?: readonly BeyondEnd[];
 }): CheckReport {
-  const { polities, graph, territories, enrichment } = input;
+  const { polities, graph, territories, enrichment, beyond = [] } = input;
   const rulers = new Map<string, Set<string>>();
   for (const r of graph.relations)
     if (r.predicate === "rules")
@@ -200,7 +209,8 @@ export function runCheck(input: {
   return {
     polities: checks,
     blocking,
-    disputes: buildDisputes(polities, territories),
+    disputes: buildDisputes(polities, territories, beyond),
+    beyond: [...beyond],
     counts: count(() => true),
     missingNames: { fr: count((e) => !e.name.fr), ar: count((e) => !e.name.ar) },
     missingSummaries: {
@@ -236,6 +246,7 @@ export function renderReport(report: CheckReport): string {
     `- Manques bloquants (dynasties témoins) : ${report.blocking.length === 0 ? "aucun" : report.blocking.length}`,
     `- Dynasties : ${report.polities.length}, souverains : ${report.counts.figure}, batailles et sièges : ${report.counts.event}, lieux : ${report.counts.place}`,
     `- Dates disputées : ${report.disputes.length}`,
+    `- Dynasties aux formes prolongées après leur date de fin : ${report.beyond.length}`,
     `- Sans résumé Wikipédia : ${report.missingSummaries.all} entités (FR ${report.missingSummaries.fr}, EN ${report.missingSummaries.en}, AR ${report.missingSummaries.ar})`,
     `- Sans nom français : ${report.missingNames.fr.figure} souverains, ${report.missingNames.fr.event} batailles, ${report.missingNames.fr.place} lieux`,
     `- Sans nom arabe : ${report.missingNames.ar.figure} souverains, ${report.missingNames.ar.event} batailles, ${report.missingNames.ar.place} lieux`,
@@ -266,6 +277,16 @@ export function renderReport(report: CheckReport): string {
       (d) =>
         `| ${d.slug} (${wd(d.wikidataId)}) | ${d.field} | ${d.variants.map((v) => `${v.value} (${v.source})`).join(", ")} | ${d.note.fr ?? ""} |`,
     ),
+    "",
+    "## Formes prolongées après la date de fin",
+    "",
+    "Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées pour ne pas laisser de trou, mais atténuées sur la carte avec une mention au survol (sauf phases tardives de `data/curated/late-phases.csv`). Un écart de plus de " +
+      SHAPE_GAP +
+      " ans figure aussi dans les dates disputées.",
+    "",
+    "| Dynastie | Fin retenue | Fin des formes | Formes signalées |",
+    "| --- | --- | --- | --- |",
+    ...report.beyond.map((c) => `| ${c.slug} | ${c.end} | ${c.sourceEnd} | ${c.flagged} |`),
     "",
     "## Batailles et lieux sans position",
     "",
