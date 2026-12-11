@@ -1,6 +1,6 @@
 /**
  * Dernière étape du pipeline : charge data/build/ dans la base, dans l'ordre des dépendances
- * (dynasties, puis leurs territoires, puis souverains, événements et lieux). Un fichier absent est sauté avec un avertissement.
+ * (dynasties, souverains, événements et lieux, puis textes et images, puis territoires). Un fichier absent est sauté avec un avertissement.
  *
  *   pnpm etl:seed   # PGlite (.pglite/) en local, Neon si DATABASE_URL est défini
  *
@@ -11,10 +11,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { getDb } from "../../src/db";
 import type { Territory } from "./geo/cliopatria";
 import type { Graph } from "./graph";
+import type { Enrichment } from "./enrich";
 import { seedGraph } from "./seed-graph";
 import type { Polity } from "./polities";
 import { seedPolities } from "./seed-polities";
 import { seedTerritories } from "./seed-territories";
+import { seedWikipedia } from "./seed-wikipedia";
 
 function readBuild<T>(file: string): T | undefined {
   const path = `data/build/${file}`;
@@ -37,6 +39,12 @@ async function main() {
     console.info(
       `${loaded.entities} souverains, événements et lieux, ${loaded.relations} relations chargés (${target}).`,
     );
+  }
+
+  const enrichment = readBuild<Enrichment>("wikipedia.json");
+  if (enrichment) {
+    const loaded = await seedWikipedia(db, enrichment);
+    console.info(`${loaded.texts} résumés et ${loaded.media} images chargés (${target}).`);
   }
 
   const territories = readBuild<{ features: Territory[] }>("territories.geojson");
