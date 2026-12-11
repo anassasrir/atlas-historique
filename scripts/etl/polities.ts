@@ -6,7 +6,7 @@ import type { Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { searchText } from "../../src/lib/normalize";
 import { parseCsv } from "./lib/csv";
-import type { DateOverride } from "./overrides";
+import type { DateOverride, NameOverride } from "./overrides";
 import type { Lang, WbEntity } from "./wikidata/entities";
 import {
   aliases,
@@ -125,4 +125,38 @@ export function applyDateOverrides(
     polity[precision] = "year";
   }
   return polities.map((p) => byId.get(p.wikidataId)!);
+}
+
+/**
+ * Applique les noms officiels d'overrides.yaml. Le libellé Wikidata remplacé reste un autre nom
+ * (recherche). Un nom visant une dynastie absente ou citant une source inconnue est une erreur.
+ */
+export function applyNameOverrides(
+  polities: readonly Polity[],
+  names: readonly NameOverride[],
+  sourceSlugs: ReadonlySet<string>,
+): Polity[] {
+  const byId = new Map(names.map((n) => [n.wikidataId, n]));
+  const ids = new Set(polities.map((p) => p.wikidataId));
+  for (const n of names) {
+    if (!ids.has(n.wikidataId))
+      throw new Error(`overrides.yaml : ${n.wikidataId} absent de polities.csv`);
+    if (!sourceSlugs.has(n.source))
+      throw new Error(`overrides.yaml : source « ${n.source} » absente de sources.yaml`);
+  }
+  return polities.map((p) => {
+    const override = byId.get(p.wikidataId);
+    if (!override) return p;
+    const previous = [p.name.fr, p.name.en, p.name.ar].filter((v): v is string => Boolean(v));
+    const altNames = [...new Set([...p.altNames, ...previous])].filter(
+      (v) => !Object.values(override.name).includes(v),
+    );
+    const name = override.name;
+    return {
+      ...p,
+      name,
+      altNames,
+      searchText: searchText([name.fr, name.en, name.ar, ...altNames]),
+    };
+  });
 }

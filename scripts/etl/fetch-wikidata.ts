@@ -8,7 +8,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import { readOverrides } from "./overrides";
-import { applyDateOverrides, buildPolity, readCuratedPolities, type Polity } from "./polities";
+import {
+  applyDateOverrides,
+  applyNameOverrides,
+  buildPolity,
+  readCuratedPolities,
+  type Polity,
+} from "./polities";
 import { readSources } from "./sources";
 import { fetchEntities } from "./wikidata/entities";
 
@@ -35,15 +41,20 @@ async function main() {
       if (!polity.name[lang]) problems.push(`${row.slug} : pas de nom en ${lang}`);
     built.push(polity);
   }
-  // Dates corrigées à la main, avec leur source (overrides.yaml, sources.yaml).
-  const { dates } = readOverrides(readFileSync("data/curated/overrides.yaml", "utf8"));
+  // Dates et noms officiels corrigés à la main, avec leur source (overrides.yaml, sources.yaml).
+  const { dates, names } = readOverrides(readFileSync("data/curated/overrides.yaml", "utf8"));
   const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
-  const polities = applyDateOverrides(built, dates, new Set(sources.map((s) => s.slug)));
+  const sourceSlugs = new Set(sources.map((s) => s.slug));
+  const polities = applyNameOverrides(
+    applyDateOverrides(built, dates, sourceSlugs),
+    names,
+    sourceSlugs,
+  );
 
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/polities.json", JSON.stringify(polities, null, 2));
   console.info(
-    `${polities.length} dynasties écrites dans data/build/polities.json (${dates.length} dates corrigées).`,
+    `${polities.length} dynasties écrites dans data/build/polities.json (${dates.length} dates et ${names.length} noms corrigés).`,
   );
   if (problems.length > 0)
     console.warn(`À vérifier (${problems.length}) :\n- ${problems.join("\n- ")}`);
