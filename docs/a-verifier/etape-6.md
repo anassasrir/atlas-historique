@@ -61,3 +61,11 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 - **Ce qui trancherait :** cartes de l'OCHA et de l'ONU (ligne verte, Oslo) ; résolution 181 pour le calque du plan de partage.
 - **Action :** `geo-overrides/palestine.geojson`, messages `map.notes.palestine` et `map.notes.gaza-egypte`.
 - **Statut :** à vérifier
+
+### AV-6-007 — Précision des frontières contemporaines
+
+- **Entité :** plusieurs (formes Cliopatria après 1946 ; voisins en gris)
+- **Constat :** relevé par l'utilisateur en zoomant sur la Palestine : les formes manuelles (Territoire palestinien occupé, Sahara occidental) viennent de Natural Earth et sont précises, mais leurs voisins non. Les formes contemporaines de Cliopatria sont grossières (Jordanie : 36 points), et les voisins en gris étaient simplifiés à 10 km. D'où des contours en escalier et des bandes vides entre formes. Correctif rapide : voisins simplifiés à 2 km à partir de 1900 (Israël, Liban…).
+- **Ce qui trancherait :** à l'étape 6, prendre les frontières de Natural Earth (50 m, puis 10 m) pour les États actuels, depuis leur indépendance, à la place de Cliopatria, comme pour la Palestine et le Sahara occidental.
+- **Action :** étape 6.
+- **Statut :** à vérifier
