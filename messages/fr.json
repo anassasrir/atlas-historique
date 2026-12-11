@@ -10,9 +10,10 @@
   },
   "header": {
     "title": "Atlas historique",
-    "titleAlt": "أطلس التاريخ",
     "languages": "Langue",
-    "backToPortal": "Retour au portail"
+    "backToPortal": "Retour au portail",
+    "search": "Rechercher",
+    "searchSoon": "Rechercher… (bientôt)"
   },
   "portal": {
     "heading": "Atlas historique",

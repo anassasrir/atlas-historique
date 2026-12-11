@@ -5,7 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-/** Sélecteur FR | EN | AR : garde la page et ses paramètres (ex. l'année de la frise). */
+/** Ordre de la maquette : français, arabe, anglais. */
+const ORDER = ["fr", "ar", "en"] as const;
+
+/** Sélecteur FR / AR / EN (maquette 02) : garde la page et ses paramètres (ex. l'année). */
 export function LanguageSwitcher() {
   const t = useTranslations();
   const current = useLocale();
@@ -13,12 +16,15 @@ export function LanguageSwitcher() {
   const query = Object.fromEntries(useSearchParams().entries());
 
   return (
-    <nav aria-label={t("header.languages")} className="flex items-center gap-1 text-sm">
-      {routing.locales.map((locale, index) => (
+    <nav
+      aria-label={t("header.languages")}
+      className="border-line bg-bg/60 flex items-center gap-0.5 rounded-md border px-2 py-1 text-sm"
+    >
+      {ORDER.filter((l) => routing.locales.includes(l)).map((locale, index) => (
         <span key={locale} className="flex items-center gap-1">
           {index > 0 && (
-            <span aria-hidden="true" className="text-line">
-              |
+            <span aria-hidden="true" className="text-muted/60">
+              /
             </span>
           )}
           <Link
@@ -32,8 +38,8 @@ export function LanguageSwitcher() {
             title={t(`languageNames.${locale}`)}
             className={
               locale === current
-                ? "text-accent px-1 font-semibold"
-                : "text-muted hover:text-text px-1"
+                ? "text-text px-0.5 font-bold"
+                : "text-muted hover:text-text px-0.5"
             }
           >
             {locale.toUpperCase()}
