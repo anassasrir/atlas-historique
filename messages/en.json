@@ -101,7 +101,17 @@
     "pinHint": "Click to keep this card open.",
     "close": "Close",
     "pinnedLabel": "Territory card",
-    "hatchKey": "Hatching: vassal or nominal suzerainty"
+    "hatchKey": "Hatching: vassal or nominal suzerainty",
+    "seas": {
+      "atlantique": "Atlantic Ocean",
+      "mediterranee": "Mediterranean Sea",
+      "noire": "Black Sea",
+      "caspienne": "Caspian Sea",
+      "rouge": "Red Sea",
+      "golfe-persique": "Persian Gulf",
+      "arabie": "Arabian Sea",
+      "indien": "Indian Ocean"
+    }
   },
   "timeline": {
     "label": "Timeline",

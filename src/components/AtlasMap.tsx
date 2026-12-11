@@ -22,7 +22,16 @@ import {
   type PointProps,
   type TerritoryProps,
 } from "@/lib/map-style";
+import {
+  placeLabels,
+  projectPoint,
+  pxPerDegree,
+  type Box,
+  type Camera,
+  type LabelCandidate,
+} from "@/lib/map-labels";
 import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/polity-details";
+import { SEAS } from "@/atlases/seas";
 import { THEMES } from "@/theme/themes";
 
 type Lang = "fr" | "en" | "ar";
@@ -45,6 +54,7 @@ type Hover = (
   | { kind: "point"; props: PointProps }
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
+type Neighbours = { type: "FeatureCollection"; features: { properties: NeighbourProps }[] };
 type Points = { type: "FeatureCollection"; features: { properties: PointProps }[] };
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
 const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
@@ -74,6 +84,30 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   }, [year]);
   // Résumés, liens et souverains de la langue affichée, chargés après la carte (3.3).
   const [details, setDetails] = useState<Record<string, PolityDetail>>({});
+  // Voisins du siècle affiché (pour écrire leurs noms) et compteur de mouvements de la carte.
+  const [neighbours, setNeighbours] = useState<Neighbours | null>(null);
+  const [camera, setCamera] = useState<Camera | null>(null);
+  // Emplacement de la légende sur la carte : aucun nom n'est écrit dessous.
+  const legend = useRef<HTMLDivElement>(null);
+  const [legendBox, setLegendBox] = useState<Box | null>(null);
+  useEffect(() => {
+    const box = legend.current;
+    const frame = container.current?.parentElement;
+    if (!box || !frame) return;
+    const observer = new ResizeObserver(() => {
+      const outer = frame.getBoundingClientRect();
+      const r = box.getBoundingClientRect();
+      setLegendBox([
+        r.left - outer.left,
+        r.top - outer.top,
+        r.right - outer.left,
+        r.bottom - outer.top,
+      ]);
+    });
+    observer.observe(box);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
   const base = `/atlas/${atlas.slug}`;
   // Voisins chargés, par siècle : un fichier statique par siècle, gardé une fois lu.
@@ -134,6 +168,18 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
             : { kind: "neighbour", props: feature.properties as NeighbourProps, ...at };
       };
       instance.on("mousemove", (event) => setHover(hit(event)));
+      // Noms écrits sur la carte : replacés à chaque image du déplacement ou du zoom.
+      let frame = 0;
+      const moved = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const { lng, lat } = instance.getCenter();
+          const { clientWidth: width, clientHeight: height } = instance.getCanvas();
+          setCamera({ zoom: instance.getZoom(), center: [lng, lat], width, height });
+        });
+      };
+      instance.on("move", moved);
+      instance.on("resize", moved);
       // Clic ou appui : épingle l'infobulle (lien cliquable) ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
         const target = hit(event);
@@ -148,7 +194,10 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       instance.on("load", () => {
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
-        instance.once("idle", () => setReady(true));
+        instance.once("idle", () => {
+          moved();
+          setReady(true);
+        });
       });
       map.current = instance;
     })();
@@ -176,8 +225,9 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     if (!ready) return;
     let current = true;
     void loadNeighbours(century).then((data) => {
-      if (current)
-        (map.current?.getSource("neighbours") as GeoJSONSource | undefined)?.setData(data as never);
+      if (!current) return;
+      (map.current?.getSource("neighbours") as GeoJSONSource | undefined)?.setData(data as never);
+      setNeighbours(data as Neighbours);
     });
     void loadNeighbours(century + 100);
     return () => {
@@ -246,6 +296,55 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const capitalize = (name: string) => name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   const nameOf = (slug: string) =>
     capitalize(polities[slug]?.name[locale] ?? polities[slug]?.name.en ?? slug);
+  // Noms des dynasties, des voisins et des mers, placés sans chevauchement (3.6).
+  const labels = useMemo(() => {
+    if (!camera || !territories) return [];
+    const scale = pxPerDegree(camera.zoom);
+    const candidates: LabelCandidate[] = [];
+    const add = (
+      key: string,
+      at: [number, number],
+      radius: number,
+      lines: string[],
+      kind: LabelCandidate["kind"],
+      priority: number,
+    ) => {
+      const { x, y } = projectPoint(at, camera);
+      candidates.push({ key, x, y, radius, lines, kind, priority });
+    };
+    // Une dynastie : sa plus grande forme de l'année (hors formes prolongées après sa fin).
+    const largest = new Map<string, TerritoryProps>();
+    for (const { properties: p } of territories.features)
+      if (p.from <= year && year <= p.to && p.beyondEnd === undefined && p.lr !== undefined)
+        if ((largest.get(p.slug)?.lr ?? -1) < p.lr) largest.set(p.slug, p);
+    for (const [slug, p] of largest) {
+      const radius = p.lr! * scale;
+      const arabic = polities[slug]?.name.ar;
+      const lines = [nameOf(slug).toLocaleUpperCase(locale)];
+      // Grand territoire : nom arabe en second, comme sur les cartes historiques bilingues.
+      if (locale !== "ar" && arabic && radius > 70) lines.push(arabic);
+      add(`p:${slug}`, [p.lx!, p.ly!], radius, lines, "polity", 1_000_000 + radius);
+    }
+    const neighbourLargest = new Map<string, NeighbourProps>();
+    for (const { properties: p } of neighbours?.features ?? [])
+      if (p.from <= year && year <= p.to && p.lr !== undefined)
+        if ((neighbourLargest.get(p.en)?.lr ?? -1) < p.lr) neighbourLargest.set(p.en, p);
+    for (const [en, p] of neighbourLargest)
+      add(
+        `n:${en}`,
+        [p.lx!, p.ly!],
+        p.lr! * scale,
+        [capitalize(p[locale] || p.en).toLocaleUpperCase(locale)],
+        "neighbour",
+        p.lr! * scale,
+      );
+    for (const sea of SEAS)
+      add(`s:${sea.key}`, [...sea.at], 0, [t(`seas.${sea.key}`)], "sea", 500_000);
+    return placeLabels(candidates, camera.width, camera.height, legendBox ? [legendBox] : []);
+    // nameOf et capitalize ne dépendent que de polities et locale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [camera, territories, neighbours, year, polities, locale, legendBox]);
+
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
   const datesOf = (slug: string) => {
     const p = polities[slug];
@@ -274,6 +373,40 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       {/* MapLibre impose position: relative à son conteneur : il remplit donc un parent absolu. */}
       <div className="absolute inset-0">
         <div ref={container} className="h-full w-full" />
+      </div>
+
+      {/* Noms sur la carte : HTML aux polices du site (l'arabe est mis en forme par le navigateur). */}
+      <div
+        data-testid="map-labels"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        {labels.map((label) => (
+          <div
+            key={label.key}
+            data-label={label.key}
+            className={`absolute text-center leading-tight whitespace-nowrap ${
+              label.kind === "sea"
+                ? "font-body text-muted/80 italic"
+                : label.kind === "neighbour"
+                  ? "font-heading text-muted/70 tracking-wide"
+                  : "font-heading text-text tracking-wider"
+            }`}
+            style={{
+              left: label.x,
+              top: label.y,
+              fontSize: label.size,
+              transform: "translate(-50%, -50%)",
+              textShadow: "0 0 3px rgb(0 0 0 / 0.9), 0 0 8px rgb(0 0 0 / 0.6)",
+            }}
+          >
+            {label.lines.map((line, i) => (
+              <div key={i} dir="auto" style={i > 0 ? { fontSize: "0.75em" } : undefined}>
+                {line}
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
 
       {tip && (
@@ -435,7 +568,10 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
         </div>
       )}
 
-      <div className="border-line bg-bg/85 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-md border p-3 text-sm backdrop-blur">
+      <div
+        ref={legend}
+        className="border-line bg-bg/85 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-md border p-3 text-sm backdrop-blur"
+      >
         <h2 className="text-accent font-heading mb-2">{t("legend", { year })}</h2>
         {shown.length === 0 && shownPoints.length === 0 ? (
           <p className="text-muted">{territories ? t("empty") : t("loading")}</p>
