@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { Ref } from "react";
+import type { Ref, RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
 import { battlesNear, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
@@ -23,6 +23,8 @@ export interface PolityPanelProps {
   onYear?: (year: number) => void;
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
   ref?: Ref<HTMLElement>;
+  /** Titre de la fiche, focalisable (lien « Voir la fiche complète » de l'infobulle). */
+  titleRef?: RefObject<HTMLHeadingElement | null>;
   /** Hauteur du bandeau posé en bas de la carte (frise) : la fiche s'arrête au-dessus. */
   bottomInset?: number;
 }
@@ -110,7 +112,7 @@ const ITEMS_MAX = 3;
  * interactive des souverains, batailles principales et figures liées (le souverain de l'année
  * et ses voisins). Les années sont cliquables : la carte et la frise y vont.
  */
-export function PolityPanel({ ref, ...p }: PolityPanelProps) {
+export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
   const t = useTranslations("map.panel");
   const tm = useTranslations("map");
   const tl = useTranslations("timeline");
@@ -144,7 +146,11 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
       className="border-line bg-surface absolute end-3 top-3 z-20 flex w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
     >
       <header className="border-line flex items-center gap-2 border-b px-3 py-2">
-        <h2 className="text-text min-w-0 flex-1 truncate font-semibold">
+        <h2
+          ref={titleRef}
+          tabIndex={-1}
+          className="text-text min-w-0 flex-1 truncate font-semibold outline-none"
+        >
           {t("title", { name: p.name })}
         </h2>
         <button

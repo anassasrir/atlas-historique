@@ -129,6 +129,7 @@ export function AtlasMap({
       setBottomInset(0);
     };
   }, []);
+  const panelTitle = useRef<HTMLHeadingElement>(null);
   const panelRef = useCallback((el: HTMLElement | null) => {
     if (!el) return;
     const observer = new ResizeObserver(() => {
@@ -251,15 +252,15 @@ export function AtlasMap({
       };
       instance.on("move", moved);
       instance.on("resize", moved);
-      // Clic ou appui sur une dynastie : ouvre son panneau. Sur un voisin ou un repère : épingle
-      // l'infobulle ; hors d'une forme, la ferme.
+      // Clic ou appui : épingle l'infobulle (son lien « Voir la fiche complète » devient
+      // cliquable) et, sur une dynastie, ouvre aussi son panneau ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
         const target = hit(event);
         if (target?.kind === "polity") {
           setSelected(target.props.slug);
           setFocus(null);
-          setPin(null);
-        } else setPin(target ? { ...target, year: yearRef.current } : null);
+        }
+        setPin(target ? { ...target, year: yearRef.current } : null);
       });
       // Hachures des territoires sous suzeraineté, dessinées à la demande.
       instance.on("styleimagemissing", ({ id }) => {
@@ -705,7 +706,23 @@ export function AtlasMap({
                       )}
                     </div>
                   )}
-                  {selected !== slug && (
+                  {pinned ? (
+                    <div className="border-line mt-2 border-t pt-1.5 text-end text-xs">
+                      {/* Étape 4 : lien vers la page de la dynastie ; d'ici là, sa fiche latérale. */}
+                      <button
+                        type="button"
+                        data-testid="map-see-full"
+                        onClick={() => {
+                          setSelected(slug);
+                          setPin(null);
+                          panelTitle.current?.focus();
+                        }}
+                        className="text-accent hover:text-text underline-offset-2 hover:underline"
+                      >
+                        {t("seeFull")}
+                      </button>
+                    </div>
+                  ) : (
                     <p className="border-line text-accent mt-2 border-t pt-1.5 text-end text-xs">
                       {t("seeFull")}
                     </p>
@@ -837,6 +854,7 @@ export function AtlasMap({
       {selected && (
         <PolityPanel
           ref={panelRef}
+          titleRef={panelTitle}
           bottomInset={bottomInset}
           slug={selected}
           year={year}
