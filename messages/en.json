@@ -56,10 +56,15 @@
     }
   },
   "atlas": {
-    "mapPending": "The interactive map arrives in version 0.3.0.",
     "comingSoonTitle": "Coming soon",
     "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
     "back": "Back to the portal"
+  },
+  "map": {
+    "label": "Map of territories",
+    "legend": "Territories in {year}",
+    "loading": "Loading the map…",
+    "empty": "No known territory this year."
   },
   "timeline": {
     "label": "Timeline",

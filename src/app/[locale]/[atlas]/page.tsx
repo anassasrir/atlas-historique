@@ -6,6 +6,7 @@ import { findAtlas, maxYear } from "@/atlases/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MapArt } from "@/components/MapArt";
 import { Timeline } from "@/components/Timeline";
+import { AtlasMap } from "@/components/AtlasMap";
 import { Link } from "@/i18n/navigation";
 import { clampYear } from "@/lib/calendar";
 
@@ -19,7 +20,7 @@ export async function generateMetadata({
   return { title: t(`${atlas.slug}.name`), description: t(`${atlas.slug}.description`) };
 }
 
-/** Vue d'un atlas (maquette 02). v0.1.0 : en-tête et frise ; la carte arrive à la v0.3.0. */
+/** Vue d'un atlas (maquette 02). carte des territoires de l'année et frise. */
 export default async function AtlasPage({ params, searchParams }: PageProps<"/[locale]/[atlas]">) {
   const { locale, atlas: slug } = await params;
   setRequestLocale(locale as Locale);
@@ -64,15 +65,7 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
       <SiteHeader title={name} />
       <main className="flex flex-1 flex-col">
         <h1 className="sr-only">{name}</h1>
-        <section
-          data-testid="map-placeholder"
-          className="border-line bg-surface/50 text-muted relative m-6 flex min-h-80 flex-1 items-center justify-center overflow-hidden rounded-lg border border-dashed p-12 text-center"
-        >
-          <MapArt slug={atlas.slug} fit="contain" className="absolute inset-4 opacity-35" />
-          <p className="border-line bg-bg/80 relative rounded-md border px-4 py-2">
-            {t("atlas.mapPending")}
-          </p>
-        </section>
+        <AtlasMap atlas={atlas} year={year} />
         <Timeline atlas={atlas} year={year} max={max} />
       </main>
     </div>
