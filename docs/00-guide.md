@@ -137,7 +137,7 @@ Première fois : `pnpm exec playwright install chromium` pour installer le navig
 
 Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
 
-## 6. Lancer le pipeline de données _(étape 2, en cours)_
+## 6. Lancer le pipeline de données
 
 Spécification : `docs/specs/2026-12-11-pipeline.md`. Le pipeline lit des fichiers éditoriaux versionnés (`data/curated/`), télécharge les sources ouvertes dans `data/raw/` (cache, non versionné), écrit des fichiers intermédiaires dans `data/build/` (non versionné), puis charge la base.
 
@@ -230,6 +230,16 @@ Hébergement : **Vercel** (offre Hobby, non commerciale), base **Neon** créée 
 5. **Vérifier** : https://atlas-historique.vercel.app/api/health doit répondre `"database": { "status": "ok", "postgis": "3.x" }`, et `/fr` afficher le portail.
 
 Ensuite, chaque PR a son déploiement de prévisualisation, et chaque fusion sur `main` déploie la production. Aucune variable d'environnement n'est nécessaire en dehors de `DATABASE_URL`.
+
+### Charger les données en production
+
+Le pipeline ne tourne jamais au build Vercel. Pour remplir ou mettre à jour la base Neon :
+
+1. Une fois : GitHub → Settings → Environments → **production** (créé par le premier lancement, ou à la main) → Add secret `DATABASE_URL`, avec la chaîne de connexion Neon (Vercel → Storage → la base → `.env.local`, ou console Neon → Connection string).
+2. GitHub → Actions → **seed-production** → Run workflow (cocher « Retélécharger » pour ignorer le cache). Le premier passage dure environ une heure (une requête par seconde vers Wikimedia) ; les suivants, quelques minutes.
+3. Vérifier https://atlas-historique.vercel.app/api/health (`entities`, `territories`) et lire le rapport joint au workflow (artefact `controle-automatique`).
+
+En local, `DATABASE_URL=… pnpm etl:seed` charge Neon depuis `data/build/`.
 
 En cas d'échec de `/api/health` (503) : consulter Vercel → Logs ; le plus souvent `DATABASE_URL` manque, ou la migration n'a pas tourné (relancer un déploiement).
 
