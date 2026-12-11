@@ -1,6 +1,6 @@
 /**
  * Dernière étape du pipeline : charge data/build/ dans la base, dans l'ordre des dépendances
- * (dynasties, puis leurs territoires). Un fichier absent est sauté avec un avertissement.
+ * (dynasties, puis leurs territoires, puis souverains, événements et lieux). Un fichier absent est sauté avec un avertissement.
  *
  *   pnpm etl:seed   # PGlite (.pglite/) en local, Neon si DATABASE_URL est défini
  *
@@ -10,6 +10,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { getDb } from "../../src/db";
 import type { Territory } from "./geo/cliopatria";
+import type { Graph } from "./graph";
+import { seedGraph } from "./seed-graph";
 import type { Polity } from "./polities";
 import { seedPolities } from "./seed-polities";
 import { seedTerritories } from "./seed-territories";
@@ -28,6 +30,14 @@ async function main() {
 
   const polities = readBuild<Polity[]>("polities.json");
   if (polities) console.info(`${await seedPolities(db, polities)} dynasties chargées (${target}).`);
+
+  const graph = readBuild<Graph>("graph.json");
+  if (graph) {
+    const loaded = await seedGraph(db, graph);
+    console.info(
+      `${loaded.entities} souverains, événements et lieux, ${loaded.relations} relations chargés (${target}).`,
+    );
+  }
 
   const territories = readBuild<{ features: Territory[] }>("territories.geojson");
   if (territories)
