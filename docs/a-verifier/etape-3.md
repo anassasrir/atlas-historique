@@ -93,3 +93,11 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** une liste choisie à la main pour les dynasties témoins (batailles décisives selon Bosworth ou Kennedy), prioritaire sur le critère automatique.
 - **Action :** relecture des dynasties témoins ; prévoir `data/curated/key-battles.csv` si des manques sont relevés.
 - **Statut :** à vérifier
+
+### AV-3-012 — Illustrations des dynasties
+
+- **Entité :** 74 dynasties (`panel.<langue>.json`, champ `image`) ; choix à la main dans `data/curated/polity-images.csv` (17 dynasties témoins)
+- **Constat :** les illustrations automatiques viennent de Wikidata (P18) ou de l'image de tête de Wikipédia, après tri (cartes, drapeaux, blasons, catégories « Maps… », et tout fichier ou catégorie qui nomme le Prophète, décision 0005). Le tri laisse passer des images discutables : photos contemporaines pour des sultanats anciens (sultan actuel de Perak, Andi Maddusila pour Gowa), vues modernes pour les États contemporains (gratte-ciel de Doha), cartes au nom peu explicite (« Uyunids.jpg », cartes aux noms arabes pour Bani Khalid et le troisième État saoudien). Les catégories Commons ne sont pas toujours renseignées.
+- **Ce qui trancherait :** relecture de la liste des 74 ; pour chaque image discutable, une œuvre ou un monument d'époque dans `polity-images.csv`, ou rien (bandeau orné).
+- **Action :** relecture ; compléter `polity-images.csv` pour les dynasties sans illustration les plus consultées.
+- **Statut :** à vérifier
