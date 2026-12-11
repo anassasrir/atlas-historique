@@ -6,6 +6,7 @@ import type { Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { searchText } from "../../src/lib/normalize";
 import { parseCsv } from "./lib/csv";
+import type { DateOverride } from "./overrides";
 import type { Lang, WbEntity } from "./wikidata/entities";
 import {
   aliases,
@@ -36,6 +37,8 @@ export interface Polity extends CuratedPolity {
   variants: { startYears: number[]; endYears: number[] };
   wikipediaTitles: Partial<Record<Lang, string>>;
   searchText: string;
+  /** Dates corrigées par overrides.yaml, avec la valeur de Wikidata remplacée. */
+  overrides?: (Omit<DateOverride, "wikidataId"> & { wikidataValue: number | null })[];
 }
 
 /** Lit et valide polities.csv : identifiants et slugs uniques et bien formés, sphères connues. */
@@ -88,4 +91,38 @@ export function buildPolity(curated: CuratedPolity, entity: WbEntity): Polity {
     wikipediaTitles: wikipediaTitles(entity),
     searchText: searchText([name.fr, name.en, name.ar, ...altNames]),
   };
+}
+
+/**
+ * Applique les dates corrigées d'overrides.yaml. Chaque correction garde la valeur de Wikidata
+ * (versée ensuite dans `disputes`). Une correction visant une dynastie absente ou citant une
+ * source inconnue est une erreur.
+ */
+export function applyDateOverrides(
+  polities: readonly Polity[],
+  dates: readonly DateOverride[],
+  sourceSlugs: ReadonlySet<string>,
+): Polity[] {
+  const byId = new Map(polities.map((p) => [p.wikidataId, { ...p }]));
+  for (const override of dates) {
+    const polity = byId.get(override.wikidataId);
+    if (!polity) throw new Error(`overrides.yaml : ${override.wikidataId} absent de polities.csv`);
+    if (!sourceSlugs.has(override.source))
+      throw new Error(`overrides.yaml : source « ${override.source} » absente de sources.yaml`);
+    const key = override.field === "start_year" ? "startYear" : "endYear";
+    const precision = override.field === "start_year" ? "startPrecision" : "endPrecision";
+    polity.overrides = [
+      ...(polity.overrides ?? []),
+      {
+        field: override.field,
+        value: override.value,
+        source: override.source,
+        note: override.note,
+        wikidataValue: polity[key],
+      },
+    ];
+    polity[key] = override.value;
+    polity[precision] = "year";
+  }
+  return polities.map((p) => byId.get(p.wikidataId)!);
 }

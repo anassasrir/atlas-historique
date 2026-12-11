@@ -7,7 +7,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
-import { buildPolity, readCuratedPolities, type Polity } from "./polities";
+import { readOverrides } from "./overrides";
+import { applyDateOverrides, buildPolity, readCuratedPolities, type Polity } from "./polities";
+import { readSources } from "./sources";
 import { fetchEntities } from "./wikidata/entities";
 
 async function main() {
@@ -18,7 +20,7 @@ async function main() {
     { getJson: createHttp(), cache: createCache("data/raw/wikidata"), refresh },
   );
 
-  const polities: Polity[] = [];
+  const built: Polity[] = [];
   const problems: string[] = [];
   for (const row of curated) {
     const entity = entities.get(row.wikidataId);
@@ -31,12 +33,18 @@ async function main() {
     if (polity.endYear === null) problems.push(`${row.slug} : pas de date de fin (P576)`);
     for (const lang of ["fr", "en", "ar"] as const)
       if (!polity.name[lang]) problems.push(`${row.slug} : pas de nom en ${lang}`);
-    polities.push(polity);
+    built.push(polity);
   }
+  // Dates corrigées à la main, avec leur source (overrides.yaml, sources.yaml).
+  const { dates } = readOverrides(readFileSync("data/curated/overrides.yaml", "utf8"));
+  const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
+  const polities = applyDateOverrides(built, dates, new Set(sources.map((s) => s.slug)));
 
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/polities.json", JSON.stringify(polities, null, 2));
-  console.info(`${polities.length} dynasties écrites dans data/build/polities.json.`);
+  console.info(
+    `${polities.length} dynasties écrites dans data/build/polities.json (${dates.length} dates corrigées).`,
+  );
   if (problems.length > 0)
     console.warn(`À vérifier (${problems.length}) :\n- ${problems.join("\n- ")}`);
 }

@@ -1,27 +1,53 @@
 /**
- * Corrections éditoriales relues à la main (data/curated/overrides.yaml).
- * Pour l'instant : la liste des personnes sans représentation figurative (décision 0005).
+ * Corrections éditoriales relues à la main (data/curated/overrides.yaml) :
+ * - `no_figurative_images` : personnes et scènes dont les images figuratives sont masquées
+ *   (décision 0005) ;
+ * - `dates` : dates de dynasties corrigées, avec leur source ; la valeur de Wikidata devient une
+ *   variante dans `disputes`.
  */
 import { parse } from "yaml";
 
 /** `scene` : événement dont l'illustration représente une personne des autres groupes. */
 export const GROUPS = ["prophete", "compagnon", "ahl-al-bayt", "scene"] as const;
+export const DATE_FIELDS = ["start_year", "end_year"] as const;
+export type DateField = (typeof DATE_FIELDS)[number];
+
+export interface DateOverride {
+  wikidataId: string;
+  field: DateField;
+  value: number;
+  /** Slug d'un ouvrage de data/curated/sources.yaml. */
+  source: string;
+  note: string;
+}
 
 export interface Overrides {
   /** Identifiants Wikidata des personnes et scènes dont les images figuratives sont masquées. */
   noFigurative: Set<string>;
+  dates: DateOverride[];
+}
+
+type Entry = Record<string, unknown>;
+
+function list(data: Entry, key: string): Entry[] {
+  const value = data[key] ?? [];
+  if (!Array.isArray(value)) throw new Error(`overrides.yaml : ${key} doit être une liste`);
+  return value as Entry[];
+}
+
+function wikidataId(entry: Entry, where: string): string {
+  const id = String(entry?.wikidata_id ?? "");
+  if (!/^Q\d+$/.test(id)) throw new Error(`${where} : identifiant « ${id} »`);
+  return id;
 }
 
 export function readOverrides(text: string): Overrides {
-  const data = (parse(text) ?? {}) as { no_figurative_images?: unknown };
-  const list = data.no_figurative_images ?? [];
-  if (!Array.isArray(list))
-    throw new Error("overrides.yaml : no_figurative_images doit être une liste");
+  const data = (parse(text) ?? {}) as Entry;
+
   const noFigurative = new Set<string>();
-  list.forEach((entry: { wikidata_id?: unknown; group?: unknown }, index) => {
+  list(data, "no_figurative_images").forEach((entry, index) => {
     const where = `overrides.yaml, no_figurative_images[${index}]`;
-    const id = String(entry?.wikidata_id ?? "");
-    if (!/^Q\d+$/.test(id)) throw new Error(`${where} : identifiant « ${id} »`);
+    const id = wikidataId(entry, where);
     if (!GROUPS.includes(entry.group as (typeof GROUPS)[number]))
       throw new Error(
         `${where} : groupe « ${String(entry.group)} » (attendu : ${GROUPS.join(", ")})`,
@@ -29,5 +55,27 @@ export function readOverrides(text: string): Overrides {
     if (noFigurative.has(id)) throw new Error(`${where} : ${id} en double`);
     noFigurative.add(id);
   });
-  return { noFigurative };
+
+  const seen = new Set<string>();
+  const dates = list(data, "dates").map((entry, index): DateOverride => {
+    const where = `overrides.yaml, dates[${index}]`;
+    const id = wikidataId(entry, where);
+    const field = entry.field as DateField;
+    if (!DATE_FIELDS.includes(field)) throw new Error(`${where} : champ « ${String(field)} »`);
+    if (!Number.isInteger(entry.value))
+      throw new Error(`${where} : année « ${String(entry.value)} »`);
+    if (typeof entry.source !== "string" || !entry.source)
+      throw new Error(`${where} : source manquante`);
+    if (seen.has(`${id}|${field}`)) throw new Error(`${where} : ${id} ${field} en double`);
+    seen.add(`${id}|${field}`);
+    return {
+      wikidataId: id,
+      field,
+      value: entry.value as number,
+      source: entry.source,
+      note: typeof entry.note === "string" ? entry.note : "",
+    };
+  });
+
+  return { noFigurative, dates };
 }
