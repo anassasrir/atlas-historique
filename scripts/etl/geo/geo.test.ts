@@ -183,6 +183,11 @@ describe("slugByWikidata", () => {
     expect(map.get("Q3708094")).toBe("seldjoukides");
   });
 
+  it("le slug « - » retire la forme d'une entrée de la liste", () => {
+    const map = slugByWikidata(polities, "wikidata_id,slug,note\nQ3708094,-,retirée\n");
+    expect(map.has("Q3708094")).toBe(false);
+  });
+
   it("rejette identifiant invalide, slug inconnu et doublon", () => {
     expect(() => slugByWikidata(polities, "wikidata_id,slug,note\nX,seldjoukides,\n")).toThrow(
       "identifiant",
