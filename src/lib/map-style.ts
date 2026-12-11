@@ -138,16 +138,28 @@ export function highlightFilter(year: number, slug: string | null): ExpressionSp
 /** Couches des frontières actuelles, masquables depuis la légende (3.6c). */
 export const BORDER_LAYERS = ["borders", "borders-disputed"] as const;
 
+/** Couches facultatives du fond de carte (3.6c). */
+export interface Basemap {
+  /** Frontières actuelles (GeoJSON) : traits fins par-dessus les dynasties. */
+  borders?: string;
+  /** Tuiles du relief ombré (`…/{z}/{x}/{y}.webp`) : ombres et lumières sur les couleurs. */
+  relief?: string;
+}
+
+/** Dernier zoom des tuiles du relief ; au-delà, la carte les agrandit. */
+export const RELIEF_MAX_ZOOM = 4;
+
 /**
- * Style complet : mer (fond), terres, territoires de l'année et, si `bordersUrl` est donné,
- * frontières actuelles en traits fins par-dessus les dynasties (pointillés quand contestées).
+ * Style complet : mer (fond), terres, territoires de l'année, puis, selon `basemap`, relief
+ * ombré sur les couleurs et frontières actuelles (pointillés quand contestées).
  */
 export function mapStyle(
   theme: Theme,
   landUrl: string,
   year: number,
-  bordersUrl?: string,
+  basemap: Basemap = {},
 ): StyleSpecification {
+  const bordersUrl = basemap.borders;
   // Trait fin, plus épais en zoomant : repère discret, la couleur des dynasties reste lisible.
   const borderWidth: ExpressionSpecification = [
     "interpolate",
@@ -200,6 +212,18 @@ export function mapStyle(
         attribution: "Cliopatria (Seshat, CC BY 4.0)",
       },
       points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      ...(basemap.relief
+        ? {
+            relief: {
+              type: "raster" as const,
+              tiles: [basemap.relief],
+              tileSize: 256,
+              minzoom: 1,
+              maxzoom: RELIEF_MAX_ZOOM,
+              attribution: "Natural Earth",
+            },
+          }
+        : {}),
       ...(bordersUrl
         ? {
             borders: {
@@ -266,6 +290,16 @@ export function mapStyle(
           "fill-pattern": ["match", ["get", "control"], "vassal", HATCH.vassal, HATCH.nominal],
         },
       },
+      ...(basemap.relief
+        ? [
+            {
+              id: "relief",
+              type: "raster" as const,
+              source: "relief",
+              paint: { "raster-fade-duration": 0 },
+            },
+          ]
+        : []),
       {
         id: "territories-line",
         type: "line",

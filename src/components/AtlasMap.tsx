@@ -186,7 +186,10 @@ export function AtlasMap({
       setPoints(marks);
       const instance = new Map({
         container: container.current,
-        style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year, "/atlas/borders.json"),
+        style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year, {
+          borders: "/atlas/borders.json",
+          relief: "/atlas/relief/{z}/{x}/{y}.webp",
+        }),
         center: [...atlas.view.center],
         zoom: atlas.view.zoom,
         minZoom: 1.5,
