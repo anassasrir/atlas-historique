@@ -2,7 +2,14 @@ import { existsSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { POLITY_PALETTE } from "../../../src/lib/map-style";
-import { assignColors, mapLand, mapPolities, mapTerritories, roundGeometry } from "./export";
+import {
+  assignColors,
+  mapLand,
+  mapNeighbours,
+  mapPolities,
+  mapTerritories,
+  roundGeometry,
+} from "./export";
 
 const square = (x: number, y: number, size = 1) => [
   [x, y],
@@ -128,6 +135,38 @@ describe("mapLand", () => {
   });
 });
 
+describe("mapNeighbours", () => {
+  it("arrondit au centième et retire le nom Cliopatria", () => {
+    const props = {
+      name: "(Byzantine Empire)",
+      fr: "Empire byzantin",
+      en: "Byzantine Empire",
+      ar: "الإمبراطورية البيزنطية",
+      from: 700,
+      to: 750,
+      start: 610,
+      end: 1453,
+    };
+    const result = mapNeighbours([
+      {
+        type: "Feature",
+        properties: props,
+        geometry: { type: "Polygon", coordinates: [square(0.004, 0)] },
+      },
+      {
+        type: "Feature",
+        properties: props,
+        geometry: { type: "Polygon", coordinates: [square(0, 0, 0.001)] },
+      },
+    ]);
+    expect(result.features).toHaveLength(1);
+    const { name: _name, ...rest } = props;
+    void _name;
+    expect(result.features[0]?.properties).toEqual(rest);
+    expect(result.features[0]?.geometry.coordinates[0]?.[0]).toEqual([0, 0]);
+  });
+});
+
 describe("mapPolities", () => {
   it("indexe nom et dates par slug", () => {
     expect(
@@ -152,6 +191,18 @@ describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atl
     const { features } = JSON.parse(text) as { features: { properties: { slug: string } }[] };
     expect(features.length).toBeGreaterThan(500);
     for (const { properties } of features) expect(polities).toHaveProperty(properties.slug);
+  });
+
+  it("voisins : un fichier par siècle depuis 600, chacun sous 300 Ko compressés", () => {
+    const dir = "public/atlas/musulman/neighbours";
+    for (let c = 600; c <= 2000; c += 100) {
+      const text = read(`${dir}/${c}.json`);
+      expect(gzipSync(text).length).toBeLessThan(300 * 1024);
+      const { features } = JSON.parse(text) as {
+        features: { properties: { from: number; to: number } }[];
+      };
+      for (const { properties: p } of features) expect(p.to >= c && p.from < c + 100).toBe(true);
+    }
   });
 
   it("fond de carte : moins de 600 Ko compressés", () => {
