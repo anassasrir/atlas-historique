@@ -8,6 +8,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 - Manques bloquants (dynasties témoins) : aucun
 - Dynasties : 248, souverains : 751, batailles et sièges : 2032, lieux : 1519
 - Dates disputées : 82
+- Dynasties aux formes prolongées après leur date de fin : 87
 - Sans résumé Wikipédia : 435 entités (FR 1817, EN 653, AR 1692)
 - Sans nom français : 136 souverains, 1008 batailles, 195 lieux
 - Sans nom arabe : 80 souverains, 1123 batailles, 362 lieux
@@ -18,114 +19,114 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 
 | Dynastie | Témoin | Formes | Souverains | Résumé FR | EN | AR | Périodes sans forme |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| rashidun | oui | 8 | 5 | oui | oui | oui |  |
+| rashidun | oui | 9 | 5 | oui | oui | oui |  |
 | omeyyades | oui | 15 | 14 | oui | oui | oui |  |
-| emirat-de-cordoue |  | 18 | 12 | oui | oui | oui |  |
-| califat-de-cordoue |  | 9 | 12 | oui | oui | oui |  |
-| abbassides | oui | 39 | 43 | oui | oui | oui | 970-1201 |
-| aghlabides | oui | 8 | 11 | oui | oui | oui |  |
-| idrissides | oui | 4 | 13 | oui | oui | oui | 936-946 |
-| rostemides |  | 1 | 6 | oui | oui | oui |  |
-| toulounides |  | 2 | 3 | oui | oui | oui |  |
-| fatimides | oui | 20 | 14 | oui | oui | oui |  |
-| zirides |  | 2 | 6 | oui | oui | oui |  |
+| emirat-de-cordoue |  | 19 | 12 | oui | oui | oui |  |
+| califat-de-cordoue |  | 10 | 12 | oui | oui | oui |  |
+| abbassides | oui | 40 | 43 | oui | oui | oui | 970-1201 |
+| aghlabides | oui | 9 | 11 | oui | oui | oui |  |
+| idrissides | oui | 5 | 13 | oui | oui | oui | 936-946 |
+| rostemides |  | 2 | 6 | oui | oui | oui |  |
+| toulounides |  | 3 | 3 | oui | oui | oui |  |
+| fatimides | oui | 21 | 14 | oui | oui | oui |  |
+| zirides |  | 3 | 6 | oui | oui | oui |  |
 | samanides |  | 12 | 11 | **non** | oui | oui |  |
 | bouyides |  | 8 | 17 | oui | oui | oui | 947-969 |
-| hamdanides |  | 7 | 2 | oui | oui | oui |  |
+| hamdanides |  | 8 | 2 | oui | oui | oui |  |
 | ghaznevides |  | 15 | 17 | oui | oui | oui | 1192-1201 |
 | qarakhanides |  | 18 | 2 | oui | oui | oui |  |
-| almoravides | oui | 10 | 8 | oui | oui | oui |  |
+| almoravides | oui | 11 | 8 | oui | oui | oui |  |
 | almohades | oui | 14 | 13 | oui | oui | oui |  |
-| seldjoukides | oui | 20 | 18 | oui | oui | oui |  |
-| khwarazmchahs |  | 11 | 7 | oui | oui | oui |  |
+| seldjoukides | oui | 21 | 18 | oui | oui | oui |  |
+| khwarazmchahs |  | 12 | 7 | oui | oui | oui |  |
 | ghourides |  | 6 | 1 | oui | oui | oui |  |
 | ayyoubides | oui | 9 | 29 | oui | oui | oui |  |
-| mamelouks | oui | 17 | 28 | oui | oui | oui |  |
-| mamelouks-de-delhi |  | 7 | 11 | oui | oui | oui |  |
-| sultanat-de-delhi | oui | 27 | 4 | oui | oui | oui |  |
+| mamelouks | oui | 18 | 28 | oui | oui | oui |  |
+| mamelouks-de-delhi |  | 8 | 11 | oui | oui | oui |  |
+| sultanat-de-delhi | oui | 32 | 4 | oui | oui | oui |  |
 | hafsides |  | 12 | 28 | oui | oui | oui | 1352-1362 |
-| merinides | oui | 7 | 23 | oui | oui | oui |  |
-| wattassides |  | 8 | 6 | oui | oui | oui |  |
+| merinides | oui | 8 | 23 | oui | oui | oui |  |
+| wattassides |  | 9 | 6 | oui | oui | oui |  |
 | nasrides | oui | 14 | 4 | oui | oui | oui |  |
-| ilkhanat |  | 4 | 2 | oui | oui | oui |  |
+| ilkhanat |  | 5 | 2 | oui | oui | oui |  |
 | horde-d-or |  | 16 | **0** | oui | oui | oui | 1363-1384 |
-| ottomans | oui | 135 | 43 | oui | oui | oui |  |
-| timourides |  | 19 | 1 | oui | oui | oui |  |
-| safavides | oui | 31 | 11 | oui | oui | oui |  |
-| moghols | oui | 51 | 20 | oui | oui | oui |  |
+| ottomans | oui | 136 | 43 | oui | oui | oui |  |
+| timourides |  | 20 | 1 | oui | oui | oui |  |
+| safavides | oui | 32 | 11 | oui | oui | oui |  |
+| moghols | oui | 52 | 20 | oui | oui | oui |  |
 | bahmanides |  | 5 | 7 | oui | oui | oui |  |
 | sultanat-du-bengale |  | 10 | 12 | oui | oui | oui |  |
 | empire-du-mali | oui | 8 | 1 | oui | oui | oui |  |
-| songhai | oui | 7 | 1 | oui | oui | oui |  |
+| songhai | oui | 8 | 1 | oui | oui | oui |  |
 | kanem-bornou |  | 12 | **0** | oui | oui | oui |  |
-| sultanat-d-adal |  | 6 | 9 | oui | oui | oui |  |
-| califat-de-sokoto |  | 8 | 12 | oui | oui | oui |  |
-| saadiens | oui | 7 | 15 | oui | oui | oui |  |
+| sultanat-d-adal |  | 7 | 9 | oui | oui | oui |  |
+| califat-de-sokoto |  | 9 | 12 | oui | oui | oui |  |
+| saadiens | oui | 8 | 15 | oui | oui | oui |  |
 | alaouites | oui | 11 | 24 | oui | oui | oui |  |
 | sultanat-de-malacca |  | 3 | 7 | oui | oui | oui |  |
-| sultanat-d-aceh |  | 12 | 35 | oui | oui | oui |  |
-| sultanat-de-brunei |  | 19 | 25 | oui | oui | oui |  |
+| sultanat-d-aceh |  | 13 | 35 | oui | oui | oui |  |
+| sultanat-de-brunei |  | 20 | 25 | oui | oui | oui |  |
 | sultanat-de-mataram |  | 6 | 8 | oui | oui | oui |  |
-| emirat-de-nekor |  | 4 | **0** | oui | oui | oui |  |
+| emirat-de-nekor |  | 5 | **0** | oui | oui | oui |  |
 | fihrides |  | 3 | **0** | oui | oui | oui |  |
-| berghouata |  | 3 | **0** | oui | oui | oui |  |
+| berghouata |  | 4 | **0** | oui | oui | oui |  |
 | chirvanchahs |  | 16 | **0** | oui | oui | oui | 840-865, 1085-1125, 1236-1343, 1385-1414 |
 | emirat-de-crete |  | 1 | **0** | oui | oui | oui |  |
-| emirat-de-sicile |  | 9 | **0** | **non** | oui | oui | 911-959 |
+| emirat-de-sicile |  | 10 | **0** | **non** | oui | oui | 911-959 |
 | saffarides |  | 11 | **0** | oui | oui | oui |  |
 | habbarides |  | 12 | **0** | oui | oui | oui |  |
-| alides-du-tabaristan |  | 7 | **0** | oui | oui | oui | 911-921 |
-| sajides |  | 2 | **0** | oui | oui | oui |  |
+| alides-du-tabaristan |  | 8 | **0** | oui | oui | oui | 911-921 |
+| sajides |  | 3 | **0** | oui | oui | oui |  |
 | qarmates |  | 3 | **0** | oui | oui | oui |  |
 | ziyarides |  | 2 | **0** | oui | oui | oui |  |
-| taifa-de-grenade |  | 6 | **0** | oui | oui | oui |  |
-| taifa-de-seville |  | 5 | **0** | oui | oui | oui |  |
+| taifa-de-grenade |  | 7 | **0** | oui | oui | oui |  |
+| taifa-de-seville |  | 6 | **0** | oui | oui | oui |  |
 | taifa-de-saragosse |  | 9 | **0** | oui | oui | oui |  |
-| taifa-de-tolede |  | 8 | **0** | oui | oui | oui |  |
+| taifa-de-tolede |  | 9 | **0** | oui | oui | oui |  |
 | taifa-de-badajoz |  | 10 | **0** | oui | oui | oui | 1094-1146 |
-| taifa-de-valence |  | 7 | **0** | oui | oui | oui | 1066-1084, 1099-1146, 1152-1235 |
+| taifa-de-valence |  | 8 | **0** | oui | oui | oui | 1066-1084, 1099-1146, 1152-1235 |
 | taifa-de-denia |  | 10 | **0** | oui | oui | oui | 1126-1146, 1152-1235 |
 | taifa-d-almeria |  | 5 | **0** | oui | oui | oui |  |
-| taifa-de-cordoue |  | 2 | **0** | oui | oui | oui | 1072-1146 |
+| taifa-de-cordoue |  | 3 | **0** | oui | oui | oui | 1072-1146 |
 | taifa-de-murcie |  | 6 | **0** | oui | oui | oui | 1034-1065, 1085-1146, 1177-1235 |
 | uqaylides |  | 5 | **0** | oui | oui | oui |  |
 | hammadides |  | 5 | 1 | oui | oui | oui |  |
 | tekrour |  | 3 | **0** | oui | oui | oui |  |
 | sulayhides |  | 1 | **0** | oui | oui | oui |  |
-| najahides |  | 5 | **0** | oui | oui | oui |  |
+| najahides |  | 6 | **0** | oui | oui | oui |  |
 | uyunides |  | 2 | 5 | **non** | oui | oui |  |
 | zurayides |  | 1 | **0** | oui | oui | oui |  |
-| sultanat-de-roum |  | 15 | **0** | oui | oui | oui | 1260-1304 |
-| danichmendides |  | 5 | **0** | oui | oui | oui |  |
-| zengides |  | 14 | **0** | oui | oui | oui |  |
+| sultanat-de-roum |  | 16 | **0** | oui | oui | oui | 1260-1304 |
+| danichmendides |  | 6 | **0** | oui | oui | oui |  |
+| zengides |  | 15 | **0** | oui | oui | oui |  |
 | mahdides |  | 1 | **0** | oui | oui | oui |  |
-| rassoulides |  | 1 | **0** | oui | oui | oui |  |
+| rassoulides |  | 2 | **0** | oui | oui | oui |  |
 | zianides |  | 7 | 22 | oui | oui | oui | 1344-1362 |
 | sultanat-de-pasai |  | 4 | **0** | oui | oui | oui | 1352-1362 |
 | sultanat-d-ifat |  | 3 | **0** | oui | oui | oui |  |
 | khanat-de-djaghatai |  | 15 | **0** | oui | oui | oui |  |
-| aydinides |  | 2 | **0** | oui | oui | oui |  |
+| aydinides |  | 3 | **0** | oui | oui | oui |  |
 | karasides |  | 2 | **0** | oui | oui | oui |  |
 | hamidides |  | 4 | **0** | oui | oui | oui |  |
-| isfendiyarides |  | 10 | **0** | oui | oui | oui |  |
-| germiyanides |  | 12 | **0** | oui | oui | oui |  |
+| isfendiyarides |  | 11 | **0** | oui | oui | oui |  |
+| germiyanides |  | 13 | **0** | oui | oui | oui |  |
 | mentechides |  | 1 | **0** | oui | oui | oui |  |
 | karamanides |  | 12 | **0** | oui | oui | oui |  |
-| saroukhanides |  | 2 | **0** | oui | oui | oui |  |
-| tekkeogullari |  | 3 | **0** | oui | oui | oui |  |
+| saroukhanides |  | 3 | **0** | oui | oui | oui |  |
+| tekkeogullari |  | 4 | **0** | oui | oui | oui |  |
 | dulkadirides |  | 4 | **0** | oui | oui | oui |  |
 | ramazanides |  | 4 | **0** | oui | oui | oui |  |
-| sarbedariens |  | 5 | **0** | oui | oui | oui |  |
+| sarbedariens |  | 6 | **0** | oui | oui | oui |  |
 | sultanat-du-cachemire |  | 13 | **0** | **non** | oui | oui |  |
-| indjouides |  | 1 | **0** | oui | oui | oui |  |
-| tchoupanides |  | 1 | **0** | oui | oui | oui |  |
-| sammas |  | 4 | 3 | **non** | oui | oui |  |
-| djalayirides |  | 6 | **0** | oui | oui | oui | 1402-1414 |
-| muzaffarides |  | 4 | **0** | oui | oui | oui |  |
-| kartides |  | 3 | **0** | oui | oui | oui |  |
+| indjouides |  | 2 | **0** | oui | oui | oui |  |
+| tchoupanides |  | 2 | **0** | oui | oui | oui |  |
+| sammas |  | 5 | 3 | **non** | oui | oui |  |
+| djalayirides |  | 7 | **0** | oui | oui | oui | 1402-1414 |
+| muzaffarides |  | 5 | **0** | oui | oui | oui |  |
+| kartides |  | 4 | **0** | oui | oui | oui |  |
 | qara-qoyunlu |  | 10 | 1 | oui | oui | oui |  |
-| aq-qoyunlu |  | 8 | **0** | oui | oui | oui |  |
-| sultanat-de-jaunpur |  | 2 | **0** | oui | oui | oui |  |
+| aq-qoyunlu |  | 9 | **0** | oui | oui | oui |  |
+| sultanat-de-jaunpur |  | 3 | **0** | oui | oui | oui |  |
 | khanat-de-sibir |  | 15 | **0** | oui | oui | oui |  |
 | khanat-de-kazan |  | 4 | **0** | oui | oui | oui |  |
 | khanat-de-crimee |  | 22 | **0** | oui | oui | oui |  |
@@ -135,10 +136,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-sulu |  | 6 | **0** | oui | oui | oui | 1507-1528 |
 | sultanat-de-palembang |  | 3 | **0** | oui | oui | oui |  |
 | khanat-kazakh |  | 43 | **0** | oui | oui | oui |  |
-| sultanat-de-demak |  | 2 | **0** | oui | oui | oui |  |
+| sultanat-de-demak |  | 3 | **0** | oui | oui | oui |  |
 | sultanat-de-cirebon |  | 2 | **0** | oui | oui | oui |  |
-| sultanat-d-ahmadnagar |  | 8 | **0** | oui | oui | oui |  |
-| sultanat-de-berar |  | 4 | **0** | oui | oui | oui |  |
+| sultanat-d-ahmadnagar |  | 9 | **0** | oui | oui | oui |  |
+| sultanat-de-berar |  | 5 | **0** | oui | oui | oui |  |
 | sultanat-de-bijapur |  | 13 | **0** | oui | oui | oui |  |
 | sultanat-de-bidar |  | 7 | **0** | oui | oui | oui |  |
 | sultanat-de-golconde |  | 9 | **0** | oui | oui | oui |  |
@@ -148,40 +149,40 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-gowa |  | 1 | **0** | oui | oui | oui |  |
 | sultanat-de-bone |  | 2 | **0** | oui | oui | oui |  |
 | khanat-de-khiva |  | 19 | **0** | oui | oui | oui | 1873-1917 |
-| khanat-de-boukhara |  | 20 | **0** | oui | oui | oui |  |
+| khanat-de-boukhara |  | 21 | **0** | oui | oui | oui |  |
 | sultanat-de-maguindanao |  | 2 | **0** | oui | oui | oui |  |
 | sultanat-de-banjar |  | 1 | **0** | **non** | oui | oui |  |
 | sultanat-de-banten |  | 5 | **0** | oui | oui | oui |  |
 | sultanat-de-perak |  | 4 | **0** | **non** | oui | oui |  |
 | sultanat-de-johor |  | 19 | **0** | **non** | oui | oui |  |
-| sultanat-de-kedah |  | 11 | **0** | **non** | oui | oui | 1822-1841 |
+| sultanat-de-kedah |  | 12 | **0** | **non** | oui | oui | 1822-1841 |
 | sultanat-de-patani |  | 3 | **0** | oui | oui | oui |  |
 | sultanat-du-darfour |  | 4 | **0** | oui | oui | oui |  |
 | qasimides |  | 8 | **0** | **non** | oui | oui |  |
-| empire-du-ouaddai |  | 4 | **0** | oui | oui | oui |  |
+| empire-du-ouaddai |  | 5 | **0** | oui | oui | oui |  |
 | sultanat-de-jambi |  | 2 | **0** | **non** | oui | oui |  |
 | bani-khalid |  | 3 | 4 | **non** | oui | oui |  |
-| regence-d-alger |  | 6 | **0** | oui | oui | oui |  |
-| beylicat-de-tunis |  | 2 | **0** | oui | oui | oui |  |
+| regence-d-alger |  | 7 | **0** | oui | oui | oui |  |
+| beylicat-de-tunis |  | 3 | **0** | oui | oui | oui |  |
 | karamanli |  | 3 | **0** | oui | oui | oui |  |
 | hotaki |  | 6 | 2 | oui | oui | oui |  |
 | khanat-de-kokand |  | 11 | 1 | oui | oui | oui |  |
 | afcharides |  | 6 | **0** | **non** | oui | oui |  |
-| nawabs-du-bengale |  | 5 | **0** | **non** | oui | oui |  |
+| nawabs-du-bengale |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-d-awadh |  | 11 | **0** | **non** | oui | oui |  |
 | etat-d-hyderabad |  | 13 | **0** | oui | oui | oui | 1799-1946 |
 | sultanat-d-oman |  | 18 | 1 | oui | oui | oui | 1900-1972 |
-| emirat-de-diriyah |  | 22 | 4 | oui | oui | oui |  |
+| emirat-de-diriyah |  | 23 | 4 | oui | oui | oui |  |
 | sultanat-de-yogyakarta |  | 1 | **0** | oui | oui | oui |  |
-| empire-durrani |  | 16 | **0** | oui | oui | oui |  |
+| empire-durrani |  | 17 | **0** | oui | oui | oui |  |
 | zand |  | 10 | **0** | oui | oui | oui |  |
 | emirat-du-koweit |  | 9 | 3 | oui | oui | oui | 1873-1899 |
 | emirat-de-boukhara |  | 9 | **0** | **non** | oui | oui | 1868-1917 |
 | qadjars |  | 27 | 8 | oui | oui | oui |  |
 | dynastie-de-mehemet-ali |  | 7 | **0** | oui | oui | oui |  |
-| imamat-du-yemen |  | 3 | **0** | oui | oui | oui |  |
+| imamat-du-yemen |  | 4 | **0** | oui | oui | oui |  |
 | empire-du-macina |  | 2 | **0** | oui | oui | oui |  |
-| emirat-du-nejd |  | 15 | **0** | oui | oui | oui |  |
+| emirat-du-nejd |  | 16 | **0** | oui | oui | oui |  |
 | emirat-de-hail |  | 12 | **0** | oui | oui | oui | 1828-1839, 1846-1865 |
 | emirat-d-afghanistan |  | 14 | **0** | oui | oui | oui |  |
 | imamat-du-caucase |  | 2 | **0** | oui | oui | oui |  |
@@ -219,7 +220,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | yemen-du-sud |  | 2 | 5 | oui | oui | oui |  |
 | bahrein |  | 1 | 1 | oui | oui | oui |  |
 | qatar |  | 8 | 1 | oui | oui | oui |  |
-| etats-de-la-treve |  | 8 | **0** | oui | oui | oui |  |
+| etats-de-la-treve |  | 9 | **0** | oui | oui | oui |  |
 | emirats-arabes-unis |  | 1 | 1 | oui | oui | oui |  |
 | iran-pahlavi |  | 7 | **0** | oui | oui | oui |  |
 | iran |  | 7 | 1 | oui | oui | oui |  |
@@ -230,42 +231,42 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | kazakhstan |  | 3 | 1 | oui | oui | oui |  |
 | tadjikistan |  | 3 | 1 | oui | oui | oui |  |
 | kirghizistan |  | 1 | 1 | oui | oui | oui |  |
-| republique-du-turkestan-oriental |  | 1 | **0** | oui | oui | oui |  |
+| republique-du-turkestan-oriental |  | 2 | **0** | oui | oui | oui |  |
 | pakistan |  | 10 | 1 | oui | oui | oui |  |
 | bangladesh |  | 1 | 1 | oui | oui | oui |  |
 | indonesie |  | 8 | 1 | oui | oui | oui |  |
 | malaisie |  | 3 | 1 | oui | oui | oui |  |
 | albanie |  | 11 | 1 | oui | oui | oui | 1946-1990 |
 | kosovo |  | 2 | 1 | oui | oui | oui |  |
-| royaume-mutawakkilite-du-yemen |  | 6 | 2 | oui | oui | oui |  |
+| royaume-mutawakkilite-du-yemen |  | 7 | 2 | oui | oui | oui |  |
 | koweit |  | 3 | 1 | oui | oui | oui |  |
 | brunei |  | 1 | 1 | oui | oui | oui |  |
 | maroc |  | 7 | 1 | oui | oui | oui |  |
 | federation-du-mali |  | 1 | **0** | oui | oui | oui |  |
 | royaume-de-libye |  | 4 | **0** | oui | oui | oui |  |
 | republique-arabe-libyenne |  | 2 | **0** | **non** | oui | oui |  |
-| jamahiriya-arabe-libyenne |  | 1 | **0** | oui | oui | oui |  |
+| jamahiriya-arabe-libyenne |  | 2 | **0** | oui | oui | oui |  |
 | royaume-d-egypte |  | 12 | **0** | oui | oui | oui |  |
 | republique-d-egypte |  | 3 | **0** | oui | oui | oui |  |
-| republique-arabe-unie |  | 6 | 1 | oui | oui | oui |  |
+| republique-arabe-unie |  | 7 | 1 | oui | oui | oui |  |
 | republique-syrienne |  | 4 | **0** | oui | oui | oui |  |
 | royaume-d-irak |  | 4 | **0** | oui | oui | oui |  |
-| federation-arabe |  | 1 | **0** | oui | oui | oui |  |
-| troisieme-etat-saoudien |  | 9 | **0** | oui | oui | oui |  |
+| federation-arabe |  | 2 | **0** | oui | oui | oui |  |
+| troisieme-etat-saoudien |  | 10 | **0** | oui | oui | oui |  |
 | republique-arabe-du-yemen |  | 1 | **0** | oui | oui | oui |  |
-| bahrein-et-dependances |  | 13 | **0** | **non** | oui | oui |  |
-| sultanat-de-mascate-et-oman |  | 7 | **0** | oui | oui | oui |  |
+| bahrein-et-dependances |  | 15 | **0** | **non** | oui | oui |  |
+| sultanat-de-mascate-et-oman |  | 8 | **0** | oui | oui | oui |  |
 | royaume-d-afghanistan |  | 6 | **0** | oui | oui | oui |  |
 | republique-d-afghanistan |  | 2 | 1 | oui | oui | oui |  |
-| emirat-islamique-d-afghanistan |  | 2 | 1 | oui | oui | oui |  |
+| emirat-islamique-d-afghanistan |  | 3 | 1 | oui | oui | oui |  |
 | federation-de-malaisie |  | 1 | 1 | oui | oui | oui |  |
 | republique-populaire-d-albanie |  | 3 | **0** | oui | oui | oui |  |
 | palestine |  | 2 | 1 | oui | oui | oui | 1949-1966 |
 | gouvernement-de-toute-la-palestine |  | 3 | **0** | **non** | oui | oui |  |
-| khaljis |  | 3 | 3 | oui | oui | oui |  |
-| tughluqides |  | 9 | 5 | oui | oui | oui |  |
-| sayyides-de-delhi |  | 1 | 2 | oui | oui | oui |  |
-| lodis |  | 7 | **0** | oui | oui | oui |  |
+| khaljis |  | 4 | 3 | oui | oui | oui |  |
+| tughluqides |  | 10 | 5 | oui | oui | oui |  |
+| sayyides-de-delhi |  | 2 | 2 | oui | oui | oui |  |
+| lodis |  | 8 | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -355,6 +356,100 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | republique-syrienne ([Q146885](https://www.wikidata.org/wiki/Q146885)) | end_year | 1963 (wikidata), 1958 (wikidata) |  |
 | sultanat-de-mascate-et-oman ([Q157734](https://www.wikidata.org/wiki/Q157734)) | start_year | 1820 (wikidata), 1900 (cliopatria) | Les formes de Cliopatria commencent en 1900. |
 | palestine ([Q219060](https://www.wikidata.org/wiki/Q219060)) | start_year | 1988 (wikidata), 1948 (cliopatria) | Les formes de Cliopatria commencent en 1948. |
+
+## Formes prolongées après la date de fin
+
+Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées pour ne pas laisser de trou, mais atténuées sur la carte avec une mention au survol (sauf phases tardives de `data/curated/late-phases.csv`). Un écart de plus de 25 ans figure aussi dans les dates disputées.
+
+| Dynastie | Fin retenue | Fin des formes | Formes signalées |
+| --- | --- | --- | --- |
+| abbassides | 1258 | 1259 | 1 |
+| aghlabides | 909 | 910 | 1 |
+| alides-du-tabaristan | 928 | 935 | 1 |
+| almoravides | 1147 | 1151 | 1 |
+| aq-qoyunlu | 1508 | 1511 | 1 |
+| aydinides | 1426 | 1428 | 1 |
+| bahrein-et-dependances | 1971 | 1972 | 2 |
+| berghouata | 1058 | 1065 | 1 |
+| beylicat-de-tunis | 1881 | 1884 | 1 |
+| califat-de-cordoue | 1031 | 1033 | 1 |
+| califat-de-sokoto | 1903 | 1904 | 1 |
+| danichmendides | 1178 | 1187 | 1 |
+| djalayirides | 1432 | 1439 | 1 |
+| emirat-de-cordoue | 929 | 935 | 1 |
+| emirat-de-diriyah | 1818 | 1819 | 1 |
+| emirat-de-nekor | 1019 | 1027 | 1 |
+| emirat-de-sicile | 1091 | 1093 | 1 |
+| emirat-du-nejd | 1891 | 1904 | 2 |
+| emirat-islamique-d-afghanistan | 2001 | 2005 | 1 |
+| empire-du-ouaddai | 1909 | 1910 | 1 |
+| empire-durrani | 1826 | 1827 | 1 |
+| etats-de-la-treve | 1971 | 1972 | 1 |
+| fatimides | 1171 | 1176 | 1 |
+| federation-arabe | 1958 | 1959 | 1 |
+| germiyanides | 1429 | 1439 | 1 |
+| ghaznevides | 1187 | 1209 | 2 |
+| hamdanides | 1004 | 1009 | 1 |
+| idrissides | 974 | 979 | 1 |
+| ilkhanat | 1335 | 1343 | 1 |
+| imamat-du-yemen | 1849 | 1869 | 1 |
+| indjouides | 1357 | 1362 | 1 |
+| isfendiyarides | 1461 | 1462 | 1 |
+| jamahiriya-arabe-libyenne | 2011 | 2013 | 1 |
+| kartides | 1381 | 1384 | 1 |
+| khaljis | 1320 | 1325 | 1 |
+| khanat-de-boukhara | 1785 | 1787 | 1 |
+| khwarazmchahs | 1231 | 1235 | 1 |
+| lodis | 1526 | 1528 | 1 |
+| mamelouks | 1517 | 1518 | 1 |
+| mamelouks-de-delhi | 1290 | 1293 | 1 |
+| merinides | 1465 | 1467 | 1 |
+| moghols | 1857 | 1858 | 1 |
+| muzaffarides | 1393 | 1394 | 1 |
+| najahides | 1158 | 1168 | 1 |
+| nawabs-du-bengale | 1757 | 1761 | 1 |
+| omeyyades | 750 | 756 | 2 |
+| ottomans | 1922 | 1923 | 1 |
+| rashidun | 661 | 665 | 1 |
+| rassoulides | 1454 | 1458 | 1 |
+| regence-d-alger | 1830 | 1845 | 4 |
+| republique-arabe-unie | 1971 | 1972 | 1 |
+| republique-du-turkestan-oriental | 1946 | 1949 | 1 |
+| rostemides | 909 | 910 | 1 |
+| royaume-mutawakkilite-du-yemen | 1970 | 1972 | 1 |
+| saadiens | 1659 | 1669 | 1 |
+| safavides | 1736 | 1737 | 1 |
+| sajides | 929 | 935 | 1 |
+| sammas | 1520 | 1525 | 1 |
+| sarbedariens | 1381 | 1394 | 2 |
+| saroukhanides | 1412 | 1414 | 1 |
+| sayyides-de-delhi | 1451 | 1452 | 1 |
+| seldjoukides | 1194 | 1201 | 1 |
+| songhai | 1591 | 1594 | 1 |
+| sultanat-d-aceh | 1903 | 1913 | 1 |
+| sultanat-d-adal | 1577 | 1578 | 1 |
+| sultanat-d-ahmadnagar | 1636 | 1652 | 2 |
+| sultanat-de-berar | 1574 | 1578 | 1 |
+| sultanat-de-brunei | 1888 | 1889 | 1 |
+| sultanat-de-demak | 1548 | 1551 | 1 |
+| sultanat-de-jaunpur | 1479 | 1481 | 1 |
+| sultanat-de-kedah | 1909 | 1910 | 1 |
+| sultanat-de-mascate-et-oman | 1970 | 1972 | 1 |
+| sultanat-de-roum | 1307 | 1313 | 1 |
+| taifa-de-cordoue | 1070 | 1071 | 1 |
+| taifa-de-grenade | 1090 | 1093 | 1 |
+| taifa-de-seville | 1091 | 1093 | 1 |
+| taifa-de-tolede | 1085 | 1093 | 1 |
+| taifa-de-valence | 1094 | 1098 | 1 |
+| tchoupanides | 1357 | 1362 | 1 |
+| tekkeogullari | 1423 | 1428 | 1 |
+| timourides | 1507 | 1511 | 1 |
+| toulounides | 905 | 910 | 1 |
+| troisieme-etat-saoudien | 1932 | 1935 | 1 |
+| tughluqides | 1413 | 1414 | 1 |
+| wattassides | 1554 | 1555 | 1 |
+| zengides | 1250 | 1259 | 1 |
+| zirides | 1148 | 1151 | 1 |
 
 ## Batailles et lieux sans position
 
