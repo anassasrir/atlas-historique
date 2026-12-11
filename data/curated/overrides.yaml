@@ -76,3 +76,45 @@ dates:
     value: 977
     source: bosworth-nid
     note: Prise de Sijilmassa par les Maghraouas (366-367 H) ; à vérifier (AV-3-005).
+  - wikidata_id: Q851
+    name: Arabie saoudite
+    field: start_year
+    value: 1902
+    source: wikidata
+    note: Prise de Riyad, début du troisième État saoudien (formes Cliopatria dès 1924) ; Wikidata retient 1727, premier État saoudien, déjà dans la liste (AV-6-002).
+  - wikidata_id: Q889
+    name: Afghanistan
+    field: start_year
+    value: 1926
+    source: wikidata
+    note: Royaume d'Afghanistan ; l'émirat (1823-1926) est une entrée à part ; Wikidata retient 1709 (Hotaki) (AV-6-002).
+  - wikidata_id: Q842
+    name: Oman
+    field: start_year
+    value: 1744
+    source: bosworth-nid
+    note: Dynastie Al Bou Saïd, au pouvoir sans interruption (sultanat de Mascate et Oman, puis d'Oman) ; Wikidata retient 1970, changement de nom (AV-6-002).
+  - wikidata_id: Q3057606
+    name: Dynastie de Méhémet Ali
+    field: start_year
+    value: 1805
+    source: bosworth-nid
+    note: Méhémet Ali wali d'Égypte ; Wikidata ne donne pas de date (AV-6-002).
+  - wikidata_id: Q3057606
+    name: Dynastie de Méhémet Ali
+    field: end_year
+    value: 1953
+    source: bosworth-nid
+    note: Proclamation de la République ; Wikidata ne donne pas de date (AV-6-002).
+  - wikidata_id: Q817
+    name: Koweït
+    field: start_year
+    value: 1961
+    source: wikidata
+    note: Indépendance (fin du protectorat britannique) ; Wikidata retient 1991, libération après l'invasion irakienne (AV-6-002).
+  - wikidata_id: Q921
+    name: Brunei
+    field: start_year
+    value: 1984
+    source: wikidata
+    note: Indépendance ; Wikidata retient 1368, sultanat historique déjà dans la liste (AV-6-002).
