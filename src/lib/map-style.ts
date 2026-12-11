@@ -58,6 +58,14 @@ export function visiblePolities(
   return [...seen];
 }
 
+/** Noms des motifs de hachures (images de la carte) par type de suzeraineté. */
+export const HATCH = { vassal: "hatch-vassal", nominal: "hatch-nominal" } as const;
+
+/** Territoires de l'année sous suzeraineté (vassal ou nominale) : hachurés. */
+export function subordinateFilter(year: number): ExpressionSpecification {
+  return ["all", yearFilter(year), ["in", ["get", "control"], ["literal", ["vassal", "nominal"]]]];
+}
+
 /** Couches filtrées par année : voisins en gris, territoires de l'atlas, repères nommés. */
 export const TERRITORY_LAYERS = [
   "neighbours-fill",
@@ -184,6 +192,17 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
             0.18,
             ["match", ["get", "control"], "direct", 0.55, 0.3],
           ],
+        },
+      },
+      {
+        // Hachures : vassal (serrées) ou sous suzeraineté nominale (espacées). Motifs ajoutés par
+        // la carte à la demande (événement styleimagemissing), voir hatchPattern.
+        id: "territories-hatch",
+        type: "fill",
+        source: "territories",
+        filter: subordinateFilter(year),
+        paint: {
+          "fill-pattern": ["match", ["get", "control"], "vassal", HATCH.vassal, HATCH.nominal],
         },
       },
       {
