@@ -37,5 +37,3 @@ test-results/
 # Rapport gitleaks produit par la CI
 *.sarif
 
-# Worker MapLibre copié au build (scripts/vendor/copy-maplibre-worker.mjs)
-public/vendor/

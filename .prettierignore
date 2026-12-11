@@ -12,3 +12,5 @@ docs/a-verifier/controle-automatique.md
 # Données de carte générées par pnpm etl:export-map (JSON compact, non reformaté)
 public/atlas/
 public/vendor/
+# Worker MapLibre versionné tel quel (scripts/vendor/copy-maplibre-worker.mjs)
+public/vendor/
