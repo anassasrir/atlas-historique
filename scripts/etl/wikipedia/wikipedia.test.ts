@@ -272,6 +272,7 @@ describe("buildEnrichment", () => {
       },
       { wikidataId: "Q1", summary: {}, wikipedia: {} },
     ]);
+    expect(result.missingFiles).toEqual([{ wikidataId: "Q1", file: "Absent.jpg" }]);
     expect(result.media.map((m) => [m.wikidataId, m.kind, m.allowed])).toEqual([
       ["Q75613", "embleme", true],
       ["Q8467", "portrait", false],
@@ -293,6 +294,7 @@ describe("seedWikipedia", () => {
   });
 
   const data: Enrichment = {
+    missingFiles: [],
     texts: [
       {
         wikidataId: "Q75613",
@@ -347,7 +349,11 @@ describe("seedWikipedia", () => {
 
   it("refuse une image d'entité absente", async () => {
     await expect(
-      seedWikipedia(db, { texts: [], media: [{ ...data.media[0]!, wikidataId: "Q404" }] }),
+      seedWikipedia(db, {
+        texts: [],
+        missingFiles: [],
+        media: [{ ...data.media[0]!, wikidataId: "Q404" }],
+      }),
     ).rejects.toThrow("Q404");
   });
 });

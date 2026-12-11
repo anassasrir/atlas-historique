@@ -68,8 +68,8 @@ async function main() {
   );
   const none = data.texts.filter((t) => Object.keys(t.summary).length === 0).length;
   if (none > 0) console.warn(`${none} entités sans aucun résumé Wikipédia.`);
-  if (files.length > commons.size)
-    console.warn(`${files.length - commons.size} fichiers Commons introuvables ou sans licence.`);
+  if (data.missingFiles.length > 0)
+    console.warn(`${data.missingFiles.length} images introuvables sur Commons ou sans licence.`);
 }
 
 main().catch((error) => {
