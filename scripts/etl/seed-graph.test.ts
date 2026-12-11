@@ -135,6 +135,31 @@ describe("seedGraph", () => {
     expect(row).toMatchObject({ kind: "polity", slug: "abbassides" });
   });
 
+  it("un slug peut passer d'une entité à l'autre d'un chargement au suivant", async () => {
+    const battle = (wikidataId: string, slug: string) =>
+      entity({ wikidataId, slug, kind: "event", subtype: "bataille" });
+    await seedGraph(db as never, {
+      entities: [battle("Q500", "bataille-d-iconium")],
+      relations: [],
+    });
+    await seedGraph(db as never, {
+      entities: [battle("Q501", "bataille-d-iconium"), battle("Q500", "bataille-d-iconium-1190")],
+      relations: [],
+    });
+    const rows = await db
+      .select({ wikidataId: entities.wikidataId, slug: entities.slug })
+      .from(entities)
+      .where(eq(entities.kind, "event"))
+      .orderBy(asc(entities.wikidataId));
+    expect(rows).toEqual([
+      { wikidataId: "Q500", slug: "bataille-d-iconium-1190" },
+      { wikidataId: "Q501", slug: "bataille-d-iconium" },
+    ]);
+    // Les entités hors du graphe retrouvent leur slug.
+    const [harun] = await db.select().from(entities).where(eq(entities.wikidataId, "Q100"));
+    expect(harun?.slug).toBe("haroun-ar-rachid");
+  });
+
   it("refuse une relation vers une entité absente", async () => {
     await expect(
       seedGraph(db as never, {
