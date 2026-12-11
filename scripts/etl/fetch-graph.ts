@@ -8,6 +8,7 @@
  * puis détail de chaque entité par wbgetentities (cache par entité).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
@@ -69,9 +70,17 @@ async function main() {
     for (const row of rows) holders.add(qid(row.person!.value));
   }
 
+  // Autres identifiants des dynasties (geo-mapping.csv), pour les batailles citées avec eux.
+  const aliases = new Map<string, string>();
+  for (const [id, slug] of slugByWikidata(
+    polities,
+    readFileSync("data/curated/geo-mapping.csv", "utf8"),
+  ))
+    if (bySlug.get(slug) !== id) aliases.set(id, bySlug.get(slug)!);
+
   // Batailles et sièges où la dynastie est participante (P710), par lots de dynasties.
   const events = new Map<string, { polities: string[]; siege: boolean }>();
-  const ids = polities.map((p) => p.wikidataId);
+  const ids = [...polities.map((p) => p.wikidataId), ...aliases.keys()];
   for (let i = 0; i < ids.length; i += 8) {
     const rows = await runSparql(
       `SELECT DISTINCT ?polity ?ev ?c WHERE { ${values("polity", ids.slice(i, i + 8))}
@@ -112,6 +121,7 @@ async function main() {
     events,
     entities,
     minYear: MIN_YEAR,
+    aliases,
   });
 
   mkdirSync("data/build", { recursive: true });

@@ -501,4 +501,22 @@ describe("buildGraph", () => {
       { subject: "Q100", startYear: 786, endYear: 809 },
     ]);
   });
+  it("bataille citée avec un autre identifiant de la dynastie, dans ses dates", () => {
+    const battle = (id: string, year: number): [string, WbEntity] => [
+      id,
+      { id, labels: { en: { value: id } }, claims: { P585: [timeClaim(year)] } },
+    ];
+    const { graph: g } = buildGraph({
+      ...input,
+      holders: new Set<string>(),
+      polityEntities: new Map(),
+      aliases: new Map([["Qetat", "Q282428"]]),
+      events: new Map([
+        ["Q301", { polities: ["Qetat"], siege: false }],
+        ["Q302", { polities: ["Qetat"], siege: false }],
+      ]),
+      entities: new Map([battle("Q301", 1300), battle("Q302", 1600)]),
+    });
+    expect(g.relations.map((r) => `${r.subject} ${r.object}`)).toEqual(["Q282428 Q301"]);
+  });
 });

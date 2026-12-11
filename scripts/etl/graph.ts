@@ -80,6 +80,8 @@ export const GENERIC_TITLES: ReadonlySet<string> = new Set([
   "Q65997", // caliph
   "Q12097", // king
   "Q1097498", // ruler
+  "Q116", // monarch
+  "Q39018", // emperor
 ]);
 
 /** Fonction de souverain pour une dynastie : partagée avec d'autres, ou rattachée par la famille. */
@@ -233,6 +235,12 @@ export interface GraphInput {
   entities: ReadonlyMap<string, WbEntity>;
   /** Première année gardée pour les événements (période des atlas). */
   minYear: number;
+  /**
+   * Autres identifiants d'une dynastie (geo-mapping.csv : l'État au lieu de la dynastie, par
+   * exemple) → identifiant de la dynastie. Un événement cité avec l'un d'eux est rattaché à la
+   * dynastie s'il tombe dans ses dates.
+   */
+  aliases?: ReadonlyMap<string, string>;
 }
 
 /** Assemble entités et relations, attribue les slugs et les sphères (celles des dynasties liées). */
@@ -359,9 +367,12 @@ export function buildGraph(input: GraphInput): {
       continue;
     }
     drafts.set(id, d);
-    for (const polityId of info.polities) {
-      const polity = polityById.get(polityId);
+    for (const cited of info.polities) {
+      const alias = input.aliases?.get(cited);
+      const polity = polityById.get(alias ?? cited);
       if (!polity) continue;
+      if (alias && !overlaps(d.start.year, null, polity)) continue;
+      const polityId = polity.wikidataId;
       relations.push({
         subject: polityId,
         predicate: "participant",
