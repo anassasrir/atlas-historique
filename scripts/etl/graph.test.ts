@@ -304,6 +304,14 @@ describe("buildGraph", () => {
       },
     ],
     [
+      "Q204",
+      {
+        id: "Q204",
+        labels: { fr: { value: "Bataille des Mâts" } },
+        claims: { P31: [item("Q1261499")], P585: [timeClaim(655)], P625: [coord(30.5, 36.2)] },
+      },
+    ],
+    [
       "Q202",
       {
         id: "Q202",
@@ -341,6 +349,7 @@ describe("buildGraph", () => {
       ["Q201", { polities: ["Q282428"], siege: false }],
       ["Q202", { polities: ["Q12536"], siege: false }],
       ["Q203", { polities: ["Q12536"], siege: false }],
+      ["Q204", { polities: ["Q12536"], siege: false }],
     ]),
     entities,
     minYear: 610,
@@ -377,6 +386,7 @@ describe("buildGraph", () => {
       location: [35.3, 32.5],
       spheres: ["african", "muslim"],
     });
+    expect(byId.get("Q204")).toMatchObject({ subtype: "bataille_navale", startYear: 655 });
     expect(byId.get("Q1530")).toMatchObject({
       kind: "place",
       slug: "bagdad",
@@ -404,9 +414,10 @@ describe("buildGraph", () => {
         "Q12536 participant Q200 1258-",
         "Q282428 participant Q201 1260-",
         "Q200 located_in Q1530 1258-",
+        "Q12536 participant Q204 655-",
       ]),
     );
-    expect(rel).toHaveLength(7);
+    expect(rel).toHaveLength(8);
     expect(graph.relations.every((r) => r.qualifier.origin === "wikidata")).toBe(true);
   });
 

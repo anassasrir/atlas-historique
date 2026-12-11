@@ -190,6 +190,9 @@ interface Draft {
   location: [number, number] | null;
 }
 
+/** Bataille navale sur Wikidata (P31) : affichée à part sur la carte (3.4). */
+const NAVAL_BATTLE = "Q1261499";
+
 function draft(kind: GraphKind, entity: WbEntity, siege = false): Draft {
   if (kind === "figure")
     return {
@@ -203,7 +206,11 @@ function draft(kind: GraphKind, entity: WbEntity, siege = false): Draft {
   if (kind === "event")
     return {
       kind,
-      subtype: siege ? "siege" : "bataille",
+      subtype: siege
+        ? "siege"
+        : refs(entity, "P31").includes(NAVAL_BATTLE)
+          ? "bataille_navale"
+          : "bataille",
       entity,
       start: pickYear(entity, "P585", "earliest") ?? pickYear(entity, "P580", "earliest"),
       end: pickYear(entity, "P582", "latest") ?? pickYear(entity, "P585", "latest"),
