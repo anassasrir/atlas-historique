@@ -1,0 +1,176 @@
+# Routes commerciales (étape 3.4), tracées à la main : aucun jeu de données libre ne les donne datées.
+# Tracés indicatifs : étapes principales, pas d'itinéraire exact. Dates et sources à vérifier (AV-3-021).
+#
+# kind : terrestre | maritime
+# from, to : années où la route est montrée sur la carte
+# sources : slugs de data/curated/sources.yaml
+# path : étapes dans l'ordre ; une étape nommée { at: [lon, lat], fr, en, ar }, un point de passage
+#        sans nom (en mer, pour ne pas couper les terres) [lon, lat]
+
+- slug: route-de-la-soie
+  kind: terrestre
+  from: 650
+  to: 1500
+  name:
+    fr: Route de la soie
+    en: Silk Road
+    ar: طريق الحرير
+  sources: [frankopan-silk-roads, abu-lughod-hegemony]
+  path:
+    - { at: [108.94, 34.26], fr: Chang'an, en: Chang'an, ar: تشانغآن }
+    - { at: [103.83, 36.06], fr: Lanzhou, en: Lanzhou, ar: لانتشو }
+    - { at: [94.66, 40.14], fr: Dunhuang, en: Dunhuang, ar: دونهوانغ }
+    - { at: [89.19, 42.95], fr: Tourfan, en: Turpan, ar: تورفان }
+    - { at: [82.96, 41.72], fr: Koutcha, en: Kucha, ar: كوتشا }
+    - { at: [75.99, 39.47], fr: Kachgar, en: Kashgar, ar: كاشغر }
+    - { at: [72.8, 40.53], fr: Och, en: Osh, ar: أوش }
+    - { at: [66.96, 39.65], fr: Samarcande, en: Samarkand, ar: سمرقند }
+    - { at: [64.42, 39.77], fr: Boukhara, en: Bukhara, ar: بخارى }
+    - { at: [61.84, 37.66], fr: Merv, en: Merv, ar: مرو }
+    - { at: [58.8, 36.21], fr: Nichapour, en: Nishapur, ar: نيسابور }
+    - { at: [51.43, 35.59], fr: Rey, en: Rey, ar: الري }
+    - { at: [48.51, 34.8], fr: Hamadan, en: Hamadan, ar: همدان }
+    - { at: [44.37, 33.31], fr: Bagdad, en: Baghdad, ar: بغداد }
+    - { at: [39.01, 35.95], fr: Raqqa, en: Raqqa, ar: الرقة }
+    - { at: [37.16, 36.2], fr: Alep, en: Aleppo, ar: حلب }
+    - { at: [36.16, 36.2], fr: Antioche, en: Antioch, ar: أنطاكية }
+
+- slug: route-sijilmassa-ghana
+  kind: terrestre
+  from: 750
+  to: 1100
+  name:
+    fr: "Route transsaharienne : Sijilmassa – Ghana"
+    en: "Trans-Saharan route: Sijilmasa – Ghana"
+    ar: "الطريق عبر الصحراء: سجلماسة – غانة"
+  sources: [levtzion-hopkins-corpus, bovill-golden-trade]
+  path:
+    - { at: [-4.27, 31.28], fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة }
+    - { at: [-4.98, 23.6], fr: Teghazza, en: Taghaza, ar: تغازى }
+    - { at: [-10.41, 17.43], fr: Aoudaghost, en: Awdaghust, ar: أودغست }
+    - { at: [-7.99, 15.77], fr: Koumbi Saleh, en: Koumbi Saleh, ar: كومبي صالح }
+
+- slug: route-sijilmassa-tombouctou
+  kind: terrestre
+  from: 1100
+  to: 1600
+  name:
+    fr: "Route transsaharienne : Sijilmassa – Tombouctou"
+    en: "Trans-Saharan route: Sijilmasa – Timbuktu"
+    ar: "الطريق عبر الصحراء: سجلماسة – تمبكتو"
+  sources: [levtzion-hopkins-corpus, ibn-battuta-rihla]
+  path:
+    - { at: [-4.27, 31.28], fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة }
+    - { at: [-4.98, 23.6], fr: Teghazza, en: Taghaza, ar: تغازى }
+    - { at: [-7.03, 17.29], fr: Oualata, en: Oualata, ar: ولاتة }
+    - { at: [-3.0, 16.77], fr: Tombouctou, en: Timbuktu, ar: تمبكتو }
+
+- slug: route-tripoli-kanem
+  kind: terrestre
+  from: 800
+  to: 1900
+  name:
+    fr: "Route transsaharienne : Tripoli – Kanem"
+    en: "Trans-Saharan route: Tripoli – Kanem"
+    ar: "الطريق عبر الصحراء: طرابلس – كانم"
+  sources: [bovill-golden-trade, levtzion-hopkins-corpus]
+  path:
+    - { at: [13.18, 32.89], fr: Tripoli, en: Tripoli, ar: طرابلس }
+    - { at: [15.12, 26.17], fr: Zouila, en: Zawila, ar: زويلة }
+    - { at: [12.92, 18.69], fr: Bilma, en: Bilma, ar: بلما }
+    - { at: [14.0, 14.3], fr: Kanem, en: Kanem, ar: كانم }
+
+- slug: route-de-l-ocean-indien
+  kind: maritime
+  from: 750
+  to: 1500
+  name:
+    fr: Route maritime de l'océan Indien
+    en: Indian Ocean sea route
+    ar: الطريق البحري في المحيط الهندي
+  sources: [chaudhuri-indian-ocean, abu-lughod-hegemony]
+  path:
+    - { at: [47.81, 30.51], fr: Bassora, en: Basra, ar: البصرة }
+    - [48.9, 29.6]
+    - { at: [52.34, 27.67], fr: Siraf, en: Siraf, ar: سيراف }
+    - [56.3, 26.6]
+    - { at: [56.75, 24.36], fr: Sohar, en: Sohar, ar: صحار }
+    - [58.9, 22.9]
+    - [62.0, 20.0]
+    - [66.5, 16.0]
+    - { at: [76.59, 8.89], fr: Quilon, en: Quilon, ar: كولم }
+    - [79.5, 5.6]
+    - [86.0, 5.5]
+    - [95.5, 6.0]
+    - { at: [99.6, 6.0], fr: Kalah, en: Kalah, ar: كله }
+    - [100.6, 3.6]
+    - [101.8, 2.3]
+    - [103.5, 1.15]
+    - [104.6, 1.4]
+    - [107.5, 6.0]
+    - [110.0, 12.0]
+    - [111.8, 18.0]
+    - [113.3, 21.8]
+    - { at: [113.26, 23.12], fr: Canton, en: Guangzhou, ar: كانتون }
+
+- slug: route-de-la-mer-rouge
+  kind: maritime
+  from: 1060
+  to: 1500
+  name:
+    fr: Route de la mer Rouge
+    en: Red Sea route
+    ar: طريق البحر الأحمر
+  sources: [abu-lughod-hegemony, chaudhuri-indian-ocean]
+  path:
+    - { at: [45.03, 12.79], fr: Aden, en: Aden, ar: عدن }
+    - [43.4, 12.6]
+    - [41.5, 15.0]
+    - [38.8, 19.5]
+    - [36.9, 22.2]
+    - { at: [36.49, 22.33], fr: Aydhab, en: Aydhab, ar: عيذاب }
+    - { at: [32.76, 25.91], fr: Qûs, en: Qus, ar: قوص }
+    - [31.18, 27.18]
+    - { at: [31.23, 30.01], fr: Fostat, en: Fustat, ar: الفسطاط }
+    - { at: [29.92, 31.2], fr: Alexandrie, en: Alexandria, ar: الإسكندرية }
+
+- slug: route-de-la-cote-swahilie
+  kind: maritime
+  from: 900
+  to: 1500
+  name:
+    fr: Route de la côte swahilie
+    en: Swahili coast route
+    ar: طريق الساحل السواحلي
+  sources: [horton-middleton-swahili, ibn-battuta-rihla]
+  path:
+    - { at: [45.03, 12.79], fr: Aden, en: Aden, ar: عدن }
+    - [48.0, 12.3]
+    - [52.0, 11.6]
+    - [51.5, 8.0]
+    - [49.0, 5.0]
+    - { at: [45.34, 2.04], fr: Mogadiscio, en: Mogadishu, ar: مقديشو }
+    - [42.5, -1.5]
+    - { at: [39.67, -4.04], fr: Mombasa, en: Mombasa, ar: ممباسا }
+    - [40.0, -6.5]
+    - { at: [39.51, -8.96], fr: Kilwa, en: Kilwa, ar: كلوة }
+    - [41.2, -12.0]
+    - [41.3, -15.0]
+    - [38.0, -18.8]
+    - { at: [34.75, -20.17], fr: Sofala, en: Sofala, ar: سفالة }
+
+- slug: route-de-la-volga
+  kind: terrestre
+  from: 900
+  to: 1240
+  name:
+    fr: Route de la Volga
+    en: Volga trade route
+    ar: طريق الفولغا
+  sources: [ibn-fadlan-risala, frankopan-silk-roads]
+  path:
+    - { at: [64.42, 39.77], fr: Boukhara, en: Bukhara, ar: بخارى }
+    - { at: [59.15, 42.32], fr: Gourgandj, en: Gurganj, ar: الجرجانية }
+    - [55.5, 45.5]
+    - [51.5, 51.2]
+    - { at: [49.06, 54.98], fr: Bolghar, en: Bolghar, ar: بلغار }
