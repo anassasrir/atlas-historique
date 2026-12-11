@@ -40,15 +40,21 @@ export interface TerritoryProps {
   color: number;
   /** Clé d'une note au survol (`map.notes.<clé>`), par exemple un territoire au statut contesté. */
   note?: string;
+  /** Date de fin retenue quand la source prolonge la forme au-delà (AV-3-009) : forme atténuée. */
+  beyondEnd?: number;
 }
 
-/** Dynasties présentes à une année, dans l'ordre de première apparition. */
+/**
+ * Dynasties présentes à une année, dans l'ordre de première apparition. Une forme prolongée après
+ * la fin de la dynastie (`beyondEnd`) reste sur la carte mais ne compte pas dans la légende.
+ */
 export function visiblePolities(
   features: readonly { properties: TerritoryProps }[],
   year: number,
 ): string[] {
   const seen = new Set<string>();
-  for (const { properties: p } of features) if (p.from <= year && p.to >= year) seen.add(p.slug);
+  for (const { properties: p } of features)
+    if (p.from <= year && p.to >= year && p.beyondEnd === undefined) seen.add(p.slug);
   return [...seen];
 }
 
@@ -171,7 +177,13 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         filter,
         paint: {
           "fill-color": color,
-          "fill-opacity": ["match", ["get", "control"], "direct", 0.55, 0.3],
+          // Atténuée : sous suzeraineté, ou prolongée par la source après la fin de la dynastie.
+          "fill-opacity": [
+            "case",
+            ["has", "beyondEnd"],
+            0.18,
+            ["match", ["get", "control"], "direct", 0.55, 0.3],
+          ],
         },
       },
       {

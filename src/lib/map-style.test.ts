@@ -74,6 +74,15 @@ describe("visiblePolities", () => {
     expect(visiblePolities(features, 1100)).toEqual(["b", "a"]);
     expect(visiblePolities(features, 900)).toEqual([]);
   });
+
+  it("ignore les formes prolongées après la fin de la dynastie", () => {
+    const beyond = {
+      properties: { ...feature("fatimides", 1172, 1176).properties, beyondEnd: 1171 },
+    };
+    expect(visiblePolities([feature("ayyoubides", 1171, 1250), beyond], 1174)).toEqual([
+      "ayyoubides",
+    ]);
+  });
 });
 
 describe("occupiedFilter", () => {
