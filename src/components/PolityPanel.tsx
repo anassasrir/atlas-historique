@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { Ref, RefObject } from "react";
+import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
 import { battlesNear, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
@@ -87,6 +87,7 @@ function Ornament({ color, emblem, label }: { color: string; emblem?: Emblem; la
         <img
           src={emblem.src}
           alt={label}
+          onError={(event) => (event.currentTarget.style.visibility = "hidden")}
           className="relative size-24 rounded bg-white/90 object-contain p-1.5 shadow-lg"
           loading="lazy"
           referrerPolicy="no-referrer"
@@ -127,7 +128,9 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
     n,
   });
   const reign = current[0];
-  const image = p.panel?.image;
+  // Image disparue de Commons : bandeau orné à la place, la fiche ne casse pas.
+  const [broken, setBroken] = useState<string | null>(null);
+  const image = p.panel?.image && p.panel.image.src !== broken ? p.panel.image : undefined;
   // Figures : le souverain de l'année (ou le plus proche) entouré de son prédécesseur et successeur.
   const pivot = Math.max(
     0,
@@ -173,6 +176,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
               <img
                 data-testid="panel-image"
                 src={image.src}
+                onError={() => setBroken(image.src)}
                 alt={t("imageAlt", { name: p.name })}
                 className="aspect-[16/10] w-full rounded-sm object-cover"
                 loading="lazy"

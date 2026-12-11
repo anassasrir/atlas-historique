@@ -612,6 +612,8 @@ export function AtlasMap({
                       <img
                         data-testid="map-emblem"
                         src={emblem.src}
+                        // Fichier disparu de Commons : médaillon vide plutôt qu'une image cassée.
+                        onError={(event) => (event.currentTarget.style.visibility = "hidden")}
                         alt={t("emblemAlt", { name: nameOf(slug) })}
                         // Médaillon clair : emblèmes au trait noir ou sur fond transparent lisibles.
                         className="ring-accent/70 size-12 shrink-0 rounded-full bg-white/90 object-contain p-1 ring-2"
