@@ -120,3 +120,59 @@ export async function fetchCommonsFiles(
   }
   return result;
 }
+
+const CATEGORY_BATCH = 20;
+const catKey = (file: string) =>
+  `cats-${createHash("sha1").update(file).digest("hex").slice(0, 16)}`;
+
+interface CategoriesResponse {
+  query?: {
+    normalized?: { from: string; to: string }[];
+    pages?: { title: string; categories?: { title: string }[] }[];
+  };
+  error?: { info: string };
+}
+
+export function categoriesUrl(files: readonly string[]): string {
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    maxlag: "5",
+    prop: "categories",
+    clshow: "!hidden",
+    cllimit: "max",
+    titles: files.map((f) => `File:${f}`).join("|"),
+  });
+  return `${API}?${params}`;
+}
+
+/** Catégories visibles de chaque fichier Commons (sans le préfixe `Category:`). */
+export async function fetchCommonsCategories(
+  files: readonly string[],
+  { getJson, cache, refresh = false }: { getJson: GetJson; cache: Cache; refresh?: boolean },
+): Promise<Map<string, string[]>> {
+  const result = new Map<string, string[]>();
+  const toFetch: string[] = [];
+  for (const file of new Set(files)) {
+    const cached = refresh ? undefined : cache.read<string[]>(catKey(file));
+    if (cached === undefined) toFetch.push(file);
+    else result.set(file, cached);
+  }
+  for (let i = 0; i < toFetch.length; i += CATEGORY_BATCH) {
+    const batch = toFetch.slice(i, i + CATEGORY_BATCH);
+    const response = await getJson<CategoriesResponse>(categoriesUrl(batch));
+    if (!response.query) throw new Error(`Commons : ${response.error?.info ?? "réponse vide"}`);
+    const normalized = new Map((response.query.normalized ?? []).map((n) => [n.from, n.to]));
+    const pages = new Map((response.query.pages ?? []).map((p) => [p.title, p]));
+    for (const file of batch) {
+      const title = `File:${file}`;
+      const categories = (pages.get(normalized.get(title) ?? title)?.categories ?? []).map((c) =>
+        c.title.replace(/^Category:/, ""),
+      );
+      cache.write(catKey(file), categories);
+      result.set(file, categories);
+    }
+  }
+  return result;
+}
