@@ -6,11 +6,24 @@
 import type { Localized } from "../../../src/db/schema";
 import type { Battle, Capital, PolityPanelData } from "../../../src/lib/polity-panel";
 import { fallbacks, firstParagraph, shortSummary, type Locale } from "./details";
+import { emblemThumb, shortCredit, type BuiltMedia } from "./export";
 
 /** Longueur maximale de l'introduction du panneau (caractères). */
 export const INTRO_MAX = 600;
 /** Nombre de batailles listées par dynastie. */
 export const BATTLES_MAX = 8;
+/** Belligérants nommés sous une bataille. */
+export const SIDES_MAX = 3;
+/** Largeur de l'illustration (pixels) : une des largeurs standard de Wikimedia (640 est refusé). */
+export const IMAGE_WIDTH = 500;
+
+/** Belligérants des batailles (P710) et leurs noms, lus par fetch-wikipedia. */
+export interface PanelParticipants {
+  events: Record<string, string[]>;
+  names: Record<string, Localized>;
+}
+
+type PanelMedia = BuiltMedia & { sourceUrl: string };
 
 interface PanelPolity {
   wikidataId: string;
@@ -61,7 +74,17 @@ export function mapPanel(
   texts: readonly PanelText[],
   graph: PanelGraph,
   locale: Locale,
+  media: readonly PanelMedia[] = [],
+  participants: PanelParticipants = { events: {}, names: {} },
 ): Record<string, PolityPanelData> {
+  const imageOf = new Map(
+    media.filter((m) => m.kind === "illustration" && m.allowed).map((m) => [m.wikidataId, m]),
+  );
+  const localName = (name: Localized | undefined) =>
+    name &&
+    fallbacks(locale)
+      .map((l) => name[l])
+      .find((n) => n);
   const textOf = new Map(texts.map((t) => [t.wikidataId, t]));
   const entityOf = new Map(graph.entities.map((e) => [e.wikidataId, e]));
   const label = (id: string) => {
@@ -120,13 +143,34 @@ export function mapPanel(
         // Deux décimales (1 km environ) : assez pour centrer la carte.
         const round = (n: number | undefined) =>
           n === undefined ? null : Math.round(n * 100) / 100;
-        return [capitalize(label(id)!), year, round(at?.[0]), round(at?.[1])];
+        // Belligérants (sans camp : Wikidata ne les sépare pas), à défaut le lieu.
+        const sides = (participants.events[id] ?? [])
+          .map((s) => localName(participants.names[s]) ?? label(s))
+          .filter((n): n is string => !!n)
+          .map(capitalize);
+        const detail =
+          sides.length > 1
+            ? sides.slice(0, SIDES_MAX).join(" · ") + (sides.length > SIDES_MAX ? " …" : "")
+            : place
+              ? (label(place) ?? null)
+              : null;
+        return [capitalize(label(id)!), year, round(at?.[0]), round(at?.[1]), detail];
       });
     out[p.slug] = {
       ...(lang && text ? { intro: intro(text.summary[lang]!) } : {}),
       capitals,
       battles,
       battleCount: all.length,
+      ...(imageOf.has(p.wikidataId)
+        ? {
+            image: {
+              src: emblemThumb(imageOf.get(p.wikidataId)!.url, IMAGE_WIDTH),
+              author: shortCredit(imageOf.get(p.wikidataId)!.author),
+              license: imageOf.get(p.wikidataId)!.license,
+              page: imageOf.get(p.wikidataId)!.sourceUrl,
+            },
+          }
+        : {}),
     };
   }
   return out;

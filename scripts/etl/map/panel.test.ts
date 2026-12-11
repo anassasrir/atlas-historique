@@ -99,10 +99,56 @@ describe("mapPanel", () => {
     expect(alm.battleCount).toBe(BATTLES_MAX + 4);
     expect(alm.battles).toHaveLength(BATTLES_MAX);
     // Les plus connues d'abord (noms en plusieurs langues), puis rangées par année.
-    expect(alm.battles[0]).toEqual(["Battle of Sagrajas", 1086, -7, 38.9]);
-    expect(alm.battles[1]).toEqual(["Siège 0", 1100, null, null]);
-    expect(alm.battles.at(-1)).toEqual(["Battle of Uclés", 1108, -3, 40]);
+    expect(alm.battles[0]).toEqual(["Battle of Sagrajas", 1086, -7, 38.9, "Badajoz"]);
+    expect(alm.battles[1]).toEqual(["Siège 0", 1100, null, null, null]);
+    expect(alm.battles.at(-1)).toEqual(["Battle of Uclés", 1108, -3, 40, null]);
     expect(out.vide).toEqual({ capitals: [], battles: [], battleCount: 0 });
+  });
+
+  it("belligérants (trois au plus) et illustration autorisée", () => {
+    const media = [
+      {
+        wikidataId: "Q1",
+        kind: "illustration",
+        url: "https://upload.wikimedia.org/thumb/a/ab/Koubba.jpg/800px-Koubba.jpg",
+        author: "Unknown author",
+        license: "CC BY-SA 4.0",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Koubba.jpg",
+        allowed: true,
+      },
+      {
+        ...{
+          wikidataId: "Q2",
+          kind: "illustration",
+          url: "u",
+          author: null,
+          license: "PD",
+          sourceUrl: "s",
+        },
+        allowed: false,
+      },
+    ];
+    const participants = {
+      events: { E2: ["Q1", "C", "L", "B"], E1: ["Q1"] },
+      names: {
+        Q1: { en: "Almoravids" },
+        C: { fr: "castille" },
+        L: { en: "León" },
+        B: { ar: "برشلونة" },
+      },
+    };
+    const out = mapPanel(polities, texts, graph, "en", media, participants);
+    const ucles = out.almoravides!.battles.at(-1)!;
+    expect(ucles[4]).toBe("Almoravids · Castille · León …");
+    // Un seul belligérant connu : le lieu.
+    expect(out.almoravides!.battles[0]![4]).toBe("Badajoz");
+    expect(out.almoravides!.image).toEqual({
+      src: "https://upload.wikimedia.org/thumb/a/ab/Koubba.jpg/500px-Koubba.jpg",
+      author: "",
+      license: "CC BY-SA 4.0",
+      page: "https://commons.wikimedia.org/wiki/File:Koubba.jpg",
+    });
+    expect(out.vide!.image).toBeUndefined();
   });
 
   it("en arabe : noms arabes, repli sur une autre langue", () => {
