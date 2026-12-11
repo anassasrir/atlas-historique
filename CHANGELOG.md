@@ -10,7 +10,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Frise interactive** : un curseur de 610 à aujourd'hui fait défiler les années, la carte suit en direct. Bouton Lecture (5, 10 ou 25 ans par seconde), flèches du clavier, pas de ±1 et ±10 ans, saisie directe. Des bandes repèrent les grandes ères (califat omeyyade, apogée abbasside, émirats et sultanats…) ; un clic sur une bande y mène. L'adresse garde l'année, sans recharger la page.
 - **Voisins en gris** : les États hors de l'atlas (Empire byzantin, Francs, Tang, royaumes indiens…) apparaissent en gris, avec leur nom et leurs dates au survol ; la carte n'a plus de grands vides là où existaient des États.
 - **Repères nommés** : les royaumes dont on ne connaît pas l'étendue, comme le royaume berbère de l'Aurès (610-703) ou l'émirat midraride de Sijilmassa (757-977), sont marqués d'un rond à leur centre, avec « étendue inconnue » au survol, plutôt que par des frontières inventées.
-- **Maroc alaouite après 1956** : le royaume indépendant prolonge les Alaouites sur la carte (sans le Sahara occidental, en attendant l'étape 6 sur les frontières contestées).
+- **Maroc alaouite après 1956** : le royaume indépendant prolonge les Alaouites sur la carte.
+- **États contemporains** (étape 6 avancée) : les 46 États à majorité musulmane, du Sénégal à l'Indonésie, sont en couleur après leur indépendance (Algérie depuis 1962, Mali depuis 1960…), au lieu d'apparaître en gris « hors de l'atlas ». Plus la république du Rif (1921-1926) et le Turkestan oriental (1944-1946).
+- **Sahara occidental** : dans la couleur du Maroc depuis 1979 (contrôle de fait), avec au survol une note sur son statut contesté selon l'ONU.
 - **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani…, plus les Midrarides (174 au total).
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
@@ -18,6 +20,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
 - Le worker de MapLibre est copié dans `public/vendor/` au build.
+- Les États-Unis ne sont plus dessinés en voisin : Cliopatria y range l'Irak occupé (2003-2011), qui restait affiché jusqu'en 2019. Les zones contestées encore non tracées (Gaza, nord de Chypre…) attendent la décision 0005.
 - Les Berghouata portaient l'identifiant Wikidata de Casablanca (erreur reprise de Cliopatria) : corrigé (AV-3-007).
 
 ## [0.2.0] — 2026-12-11 — Pipeline de données
