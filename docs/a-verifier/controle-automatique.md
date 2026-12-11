@@ -206,13 +206,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | libye |  | 1 | 1 | oui | oui | oui |  |
 | tchad |  | 1 | 1 | oui | oui | oui |  |
 | soudan |  | 9 | 1 | oui | oui | oui |  |
-| egypte |  | 3 | 1 | oui | oui | oui |  |
+| egypte |  | 4 | 1 | oui | oui | oui |  |
 | djibouti |  | 2 | 1 | oui | oui | oui |  |
 | somalie |  | 2 | 1 | oui | oui | oui |  |
 | turquie |  | 13 | 1 | oui | oui | oui |  |
 | liban |  | 9 | 1 | oui | oui | oui |  |
 | jordanie |  | 11 | 1 | oui | oui | oui |  |
-| syrie |  | 8 | 1 | oui | oui | oui |  |
+| syrie |  | 9 | 1 | oui | oui | oui |  |
 | irak |  | 7 | 1 | oui | oui | oui |  |
 | arabie-saoudite |  | 12 | 1 | oui | oui | oui |  |
 | yemen |  | 1 | 1 | oui | oui | oui |  |
@@ -246,8 +246,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | republique-arabe-libyenne |  | 2 | **0** | **non** | oui | oui |  |
 | jamahiriya-arabe-libyenne |  | 1 | **0** | oui | oui | oui |  |
 | royaume-d-egypte |  | 12 | **0** | oui | oui | oui |  |
-| republique-d-egypte |  | 2 | **0** | oui | oui | oui |  |
-| republique-arabe-unie |  | 5 | 1 | oui | oui | oui |  |
+| republique-d-egypte |  | 3 | **0** | oui | oui | oui |  |
+| republique-arabe-unie |  | 6 | 1 | oui | oui | oui |  |
 | republique-syrienne |  | 4 | **0** | oui | oui | oui |  |
 | royaume-d-irak |  | 4 | **0** | oui | oui | oui |  |
 | federation-arabe |  | 1 | **0** | oui | oui | oui |  |
