@@ -188,6 +188,26 @@ test.describe("atlas du monde musulman", () => {
     await expect(page.getByTestId("map-legend")).toContainText("République islamique d'Iran");
   });
 
+  test("Sinaï occupé en 1979 : territoire égyptien, avec sa note", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1979");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    const box = (await map.boundingBox())!;
+    const world = 512 * 2 ** 3;
+    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((33.8 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(29.5) - merc(30)) / (2 * Math.PI)) * world;
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await page.mouse.move(x, y + 1);
+      await page.mouse.move(x, y);
+      await expect(tooltip.getByTestId("map-note")).toContainText("Territoire égyptien occupé", {
+        timeout: 500,
+      });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Sous occupation militaire");
+  });
+
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
