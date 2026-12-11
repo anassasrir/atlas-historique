@@ -66,9 +66,20 @@ describe("readGeoOverrides", () => {
         from: 1979,
       },
     );
-    expect(shapes.find((t) => t.properties.control === "occupe")?.properties).toMatchObject({
+    expect(shapes.find((t) => t.properties.note === "palestine")?.properties).toMatchObject({
       slug: "palestine",
       from: 1967,
     });
+    expect(
+      shapes.filter((t) => t.properties.note === "golan").map((t) => t.properties.slug),
+    ).toEqual(["syrie"]);
+    // Chaque note a son texte dans les trois langues (map.notes.<clé>).
+    const notes = [...new Set(shapes.map((t) => t.properties.note).filter((n) => n))];
+    for (const locale of ["fr", "en", "ar"]) {
+      const messages = JSON.parse(readFileSync(`messages/${locale}.json`, "utf8")) as {
+        map: { notes: Record<string, string> };
+      };
+      expect(notes.filter((n) => !messages.map.notes[n!])).toEqual([]);
+    }
   });
 });
