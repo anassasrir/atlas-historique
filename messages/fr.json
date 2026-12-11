@@ -89,7 +89,6 @@
     "beyondEnd": "Dynastie finie en {end} selon les sources retenues ; la carte de Cliopatria prolonge sa forme jusqu’en {to}.",
     "datesHijri": "{start} – {end} H",
     "sinceHijri": "depuis {start} H",
-    "ruler": "Souverain : {name}",
     "summarySource": "Résumé : Wikipédia (CC BY-SA 4.0)",
     "summarySourceIn": "Résumé : Wikipédia en {lang} (CC BY-SA 4.0)",
     "langs": {
@@ -111,7 +110,6 @@
       "arabie": "Mer d’Arabie",
       "indien": "Océan Indien"
     },
-    "panelHint": "Cliquez pour ouvrir la fiche de la dynastie.",
     "panel": {
       "label": "Fiche de la dynastie : {name}",
       "close": "Fermer la fiche",
@@ -133,25 +131,22 @@
       "ruler": "Souverain",
       "imageAlt": "Illustration : {name}",
       "imageCredit": "Illustration : {author}, {license} (Wikimedia Commons)"
-    }
+    },
+    "ruler": "Souverain : {name}",
+    "panelHint": "Cliquez pour ouvrir la fiche de la dynastie."
   },
   "timeline": {
     "label": "Frise chronologique",
-    "yearLine": "Année {year} ap. J.-C. / {hijri} H — {century}",
-    "yearLineBeforeHijra": "Année {year} ap. J.-C. — avant l’Hégire — {century}",
-    "yearLineGregorian": "Année {year} ap. J.-C. — {century}",
+    "yearLine": "Année {year} ap. J.-C. / {hijri} H ({century} / {hijriCentury})",
+    "yearLineBeforeHijra": "Année {year} ap. J.-C. ({century}) — avant l’Hégire",
+    "yearLineGregorian": "Année {year} ap. J.-C. ({century})",
     "century": "{roman}{first, select, yes {er} other {e}} siècle",
-    "minus10": "−10 ans",
-    "minus1": "−1 an",
-    "plus1": "+1 an",
-    "plus10": "+10 ans",
     "inputLabel": "Aller à l’année",
-    "go": "Aller",
     "slider": "Année",
-    "play": "▶ Lecture",
-    "pause": "❚❚ Pause",
-    "speed": "Vitesse de lecture",
-    "speedValue": "{n} ans/s"
+    "play": "Lecture",
+    "pause": "Pause",
+    "hijriCentury": "{roman}{first, select, yes {er} other {e}} siècle H.",
+    "editYear": "Saisir une année"
   },
   "eras": {
     "musulman": {
@@ -190,5 +185,17 @@
     "title": "Page introuvable",
     "text": "Cette page n’existe pas ou plus.",
     "back": "Retour au portail"
+  },
+  "erasShort": {
+    "musulman": {
+      "origins": "Rachidoune",
+      "umayyads": "Omeyyades",
+      "abbasids": "Abbassides",
+      "sultanates": "Sultanats",
+      "postMongol": "Après les Mongols",
+      "empires": "Grands empires",
+      "colonial": "Réformes",
+      "contemporary": "Moderne"
+    }
   }
 }

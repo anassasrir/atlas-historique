@@ -89,7 +89,6 @@
     "beyondEnd": "Dynasty ended in {end} according to the retained sources; the Cliopatria map extends its shape until {to}.",
     "datesHijri": "{start} – {end} AH",
     "sinceHijri": "since {start} AH",
-    "ruler": "Ruler: {name}",
     "summarySource": "Summary: Wikipedia (CC BY-SA 4.0)",
     "summarySourceIn": "Summary: {lang} Wikipedia (CC BY-SA 4.0)",
     "langs": {
@@ -111,7 +110,6 @@
       "arabie": "Arabian Sea",
       "indien": "Indian Ocean"
     },
-    "panelHint": "Click to open the dynasty profile.",
     "panel": {
       "label": "Dynasty profile: {name}",
       "close": "Close the profile",
@@ -133,25 +131,22 @@
       "ruler": "Ruler",
       "imageAlt": "Illustration: {name}",
       "imageCredit": "Illustration: {author}, {license} (Wikimedia Commons)"
-    }
+    },
+    "ruler": "Ruler: {name}",
+    "panelHint": "Click to open the dynasty profile."
   },
   "timeline": {
     "label": "Timeline",
-    "yearLine": "Year {year} CE / {hijri} AH — {century}",
-    "yearLineBeforeHijra": "Year {year} CE — before the Hijra — {century}",
-    "yearLineGregorian": "Year {year} CE — {century}",
+    "yearLine": "Year {year} CE / {hijri} AH ({century} / {hijriCentury})",
+    "yearLineBeforeHijra": "Year {year} CE ({century}) — before the Hijra",
+    "yearLineGregorian": "Year {year} CE ({century})",
     "century": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
-    "minus10": "−10 years",
-    "minus1": "−1 year",
-    "plus1": "+1 year",
-    "plus10": "+10 years",
     "inputLabel": "Go to year",
-    "go": "Go",
     "slider": "Year",
-    "play": "▶ Play",
-    "pause": "❚❚ Pause",
-    "speed": "Playback speed",
-    "speedValue": "{n} yrs/s"
+    "play": "Play",
+    "pause": "Pause",
+    "hijriCentury": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century AH",
+    "editYear": "Enter a year"
   },
   "eras": {
     "musulman": {
@@ -190,5 +185,17 @@
     "title": "Page not found",
     "text": "This page does not exist or no longer exists.",
     "back": "Back to the portal"
+  },
+  "erasShort": {
+    "musulman": {
+      "origins": "Rashidun",
+      "umayyads": "Umayyads",
+      "abbasids": "Abbasids",
+      "sultanates": "Sultanates",
+      "postMongol": "Post-Mongol",
+      "empires": "Great empires",
+      "colonial": "Reforms",
+      "contemporary": "Modern"
+    }
   }
 }
