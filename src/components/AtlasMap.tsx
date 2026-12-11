@@ -12,6 +12,7 @@ import {
   highlightFilter,
   mapStyle,
   neighbourHighlightFilter,
+  occupiedFilter,
   visiblePoints,
   visiblePolities,
   yearFilter,
@@ -167,6 +168,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     if (!instance?.isStyleLoaded()) return;
     for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(year));
     instance.setFilter("territories-highlight", highlightFilter(year, highlighted));
+    instance.setFilter("territories-occupied", occupiedFilter(year));
     instance.setFilter(
       "neighbours-highlight",
       neighbourHighlightFilter(year, highlightedNeighbour),
@@ -241,6 +243,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                     {t(hover.props.control, { overlord: nameOf(hover.props.overlord) })}
                   </p>
                 )}
+              {hover.props.control === "occupe" && <p className="text-muted">{t("occupe")}</p>}
               {hover.props.note && (
                 <p data-testid="map-note" className="text-muted mt-1 text-xs">
                   {t(`notes.${hover.props.note}`)}

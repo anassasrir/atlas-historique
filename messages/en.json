@@ -74,8 +74,11 @@
     "extentUnknown": "Extent unknown: marker at the attested centre",
     "since": "since {start}",
     "notes": {
-      "sahara-occidental": "Administered by Morocco. Disputed status: non-self-governing territory according to the UN, claimed by the Polisario Front."
-    }
+      "sahara-occidental": "Administered by Morocco. Disputed status: non-self-governing territory according to the UN, claimed by the Polisario Front.",
+      "palestine": "Palestinian territory occupied by Israel since 1967, including East Jerusalem (UN terminology). State of Palestine proclaimed in 1988, UN observer state since 2012.",
+      "gaza-egypte": "Gaza Strip under Egyptian administration (1948-1967); All-Palestine Government until 1959."
+    },
+    "occupe": "Under military occupation (UN terminology)"
   },
   "timeline": {
     "label": "Timeline",

@@ -169,7 +169,15 @@ test.describe("atlas du monde musulman", () => {
         timeout: 500,
       });
     }).toPass({ timeout: 10_000 });
-    await expect(tooltip).toContainText("alaouite");
+    await expect(tooltip).toContainText("Royaume du Maroc");
+  });
+
+  test("Palestine : territoire occupé en 1990, avec la note de l'ONU", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1990");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(page.getByTestId("map-legend").locator('[data-slug="palestine"]')).toBeVisible();
+    await expect(page.getByTestId("map-legend")).toContainText("République islamique d'Iran");
   });
 
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
