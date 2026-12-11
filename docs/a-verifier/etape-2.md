@@ -269,3 +269,45 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Ce qui trancherait :** Wikidata (qualificatifs P580/P582 sur P39) ; Bosworth
 - **Action :** Ajouter les dates de règne sur Wikidata, ou écarter la fonction de chef de maison.
 - **Statut :** à vérifier
+
+## Textes et images (2.4)
+
+### AV-2-033 — Marwân Ier compté parmi les Compagnons
+
+- **Entité :** Marwân Ier (Q298577)
+- **Constat :** Né vers 623, il était enfant du vivant du Prophète. Son statut de Compagnon est discuté. Ses images figuratives sont masquées par précaution (`overrides.yaml`).
+- **Ce qui trancherait :** Ibn Hajar, _al-Isaba fi tamyiz al-Sahaba_ ; _Encyclopaedia of Islam_, art. « Marwan I »
+- **Action :** Garder ou retirer l'entrée de `overrides.yaml`.
+- **Statut :** à vérifier
+
+### AV-2-034 — Illustrations de batailles représentant des Compagnons
+
+- **Entité :** Siffin (Q735876), al-Qadisiyya (Q836844), Dhat al-Sawari (Q1278576)
+- **Constat :** Leurs illustrations (miniature du _Tarikhnama_ de Bal'ami, manuscrit du _Shahnameh_, illustration moderne) représentent probablement des Compagnons. Elles sont masquées par précaution (groupe `scene`). Les 582 illustrations de batailles n'ont pas été regardées une à une ; le relevé a porté sur les événements jusqu'en 680.
+- **Ce qui trancherait :** Lecture des images sur Commons
+- **Action :** Confirmer les trois cas ; relire les illustrations des événements où figurent des Compagnons ou des Ahl al-Bayt (Karbala, par exemple) quand elles apparaissent.
+- **Statut :** à vérifier
+
+### AV-2-035 — Portée de « Ahl al-Bayt »
+
+- **Entité :** décision 0005
+- **Constat :** La liste retient le sens restreint (Ali, Fatima, al-Hassan, al-Hussein), pas l'ensemble des descendants du Prophète (chérifs : Idrissides, Saadiens, Alaouites, Fatimides selon leur revendication), dont les portraits restent affichés.
+- **Ce qui trancherait :** Décision éditoriale
+- **Action :** Confirmer le sens restreint, ou étendre la liste.
+- **Statut :** à vérifier
+
+### AV-2-036 — Entités sans résumé Wikipédia
+
+- **Entité :** plusieurs
+- **Constat :** 317 entités n'ont d'article dans aucune des trois langues : 231 batailles et sièges, 77 lieux, 9 souverains. Sans article français : 1 373 entités sur 3 317 ; sans article arabe : 1 240.
+- **Ce qui trancherait :** Wikipédia (création ou liaison d'articles sur Wikidata)
+- **Action :** Liste détaillée produite par `etl:check` (2.5) ; lier sur Wikidata les articles existants mais non reliés.
+- **Statut :** à vérifier
+
+### AV-2-037 — Fichiers Commons introuvables
+
+- **Entité :** plusieurs
+- **Constat :** 33 fichiers cités sur Wikidata (P18, P41, P94, P109) sont absents de Commons ou sans licence lisible : l'image n'est pas chargée.
+- **Ce qui trancherait :** Wikimedia Commons
+- **Action :** Liste détaillée produite par `etl:check` (2.5) ; corriger le nom du fichier sur Wikidata.
+- **Statut :** à vérifier
