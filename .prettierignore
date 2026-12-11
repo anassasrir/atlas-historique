@@ -9,3 +9,4 @@ docs/mockups/
 *.sarif
 # Rapport généré par pnpm etl:check (tableaux longs, non reformatés)
 docs/a-verifier/controle-automatique.md
+public/vendor/

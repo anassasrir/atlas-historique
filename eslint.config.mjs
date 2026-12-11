@@ -12,6 +12,8 @@ export default defineConfig([
     "drizzle/**",
     "playwright-report/**",
     "test-results/**",
+    // Worker MapLibre copié au build.
+    "public/vendor/**",
     ".pglite*/**",
     "scripts/spike/**",
   ]),
