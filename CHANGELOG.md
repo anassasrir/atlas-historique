@@ -18,6 +18,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Sahara occidental** : dans la couleur du Maroc depuis 1979 (contrôle de fait), avec au survol une note sur son statut contesté selon l'ONU.
 - **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani…, plus les Midrarides (174 au total).
 - **Emblème au survol** : l'infobulle montre les armoiries ou, à défaut, le drapeau de l'État (Wikimedia Commons), sur une pastille claire, avec auteur et licence, et prévient quand l'emblème d'une période ancienne est tardif ou reconstitué.
+- **Dynasties prolongées par la source** : quand la carte de Cliopatria prolonge une dynastie après sa fin (califat fatimide jusqu'en 1176 au lieu de 1171), la forme reste mais en couleur atténuée, sort de la légende, et l'infobulle le dit. Les phases tardives reconnues (Songhaï du Dendi, Almoravides des Banu Ghaniya…) restent normales.
 - **Sultanat de Delhi** : une forme par dynastie (Mamelouks, Khaljis, Tughluqides, Sayyides, Lodis) au lieu de deux formes superposées.
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
