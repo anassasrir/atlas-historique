@@ -33,15 +33,15 @@ export const THEMES = {
     accent: "#d4a84b",
     onAccent: "#1a1408",
   },
-  /** Monde musulman : noir profond, or, géométrie islamique. */
+  /** Monde musulman : bleu nuit des maquettes (mer et encadrés), or, géométrie islamique. */
   muslim: {
-    bg: "#0b0d0f",
-    surface: "#15181c",
-    line: "#2e2a22",
+    bg: "#0a1628",
+    surface: "#13233b",
+    line: "#2b4263",
     text: "#efe7d3",
-    muted: "#a9a08c",
-    accent: "#c9a24a",
-    onAccent: "#141006",
+    muted: "#a6b0c0",
+    accent: "#d4a84b",
+    onAccent: "#1a1408",
   },
   /** Mondial : bleu nuit céleste, laiton, parchemin. */
   global: {
