@@ -230,6 +230,41 @@ test.describe("atlas du monde musulman", () => {
     }).toPass({ timeout: 10_000 });
   });
 
+  test("Almoravides en 1099 : dates hégiriennes, souverain, résumé, fiche épinglée", async ({
+    page,
+  }) => {
+    // Fenêtre large : le Maroc sort de sous la légende.
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/fr/musulman?annee=1099");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    const box = (await map.boundingBox())!;
+    const world = 512 * 2 ** 3;
+    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((-7 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(31) - merc(30)) / (2 * Math.PI)) * world;
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await page.mouse.move(x, y + 1);
+      await page.mouse.move(x, y);
+      await expect(tooltip.getByTestId("map-ruler")).toContainText("Youssef", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip.getByTestId("map-dates")).toContainText(" H");
+    await expect(tooltip.getByTestId("map-summary")).toContainText("Almoravides");
+    await expect(tooltip).toContainText("CC BY-SA");
+    // Clic : la fiche reste ouverte et le lien Wikipédia devient cliquable ; Échap la ferme.
+    await page.mouse.click(x, y);
+    await expect(tooltip).toHaveAttribute("data-pinned", "true");
+    await expect(tooltip.getByTestId("map-wikipedia")).toHaveAttribute(
+      "href",
+      /^https:\/\/fr\.wikipedia\.org\/wiki\//,
+    );
+    await page.mouse.move(box.x + 5, box.y + box.height - 5);
+    await expect(tooltip).toHaveAttribute("data-pinned", "true");
+    await page.keyboard.press("Escape");
+    await expect(tooltip).toHaveCount(0);
+  });
+
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
