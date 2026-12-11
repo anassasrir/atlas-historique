@@ -33,3 +33,30 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** un relecteur qui signale un État musulman resté en gris, ou un voisin important manquant (trop petit pour le seuil).
 - **Action :** seuils dans `scripts/etl/build-neighbours.ts`.
 - **Statut :** à vérifier
+
+### AV-3-005 — Royaumes berbères et Midrarides : repères nommés
+
+- **Entité :** royaume de l'Aurès (Q56376888, `royaume-de-l-aures`), Midrarides (Q4292856, `midrarides`)
+- **Constat :** Cliopatria ne dessine aucun royaume berbère au Maghreb entre 610 et 710 (seulement Byzance, les Wisigoths, les Rachidun et les Omeyyades), ni l'émirat midraride de Sijilmassa. Plutôt qu'inventer des frontières, la carte place un repère rond au centre attesté (`data/curated/polity-points.csv`), avec « étendue inconnue » au survol.
+  - Aurès : dates Wikidata 484-703 (P571, P576), affiché de 610 à 703, en gris (hors de l'atlas). Position du massif de l'Aurès (35,25° N, 6,35° E).
+  - Midrarides : Wikidata ne donne aucune date ; retenu 757-977 (fondation de Sijilmassa en 140 H, prise par les Maghraouas en 366-367 H) dans `overrides.yaml`, d'après Bosworth, à vérifier. Repère à Sijilmassa (31,28° N, 4,27° O).
+- **Écartés pour l'instant :** royaumes maures et romains d'Altava, du Hodna et de la Dorsale (fins avant 610) ; royaume de l'Ouarsenis (existence discutée, sans dates sur Wikidata) ; Awraba de Koceïla, Banou Ifren et Maghraouas (tribus, pas des États sur Wikidata) : prochain lot de repères, avec une source.
+- **Ce qui trancherait :** Camps, _Les Berbères_ ; Abun-Nasr, _A History of the Maghrib in the Islamic Period_ ; Bosworth, _The New Islamic Dynasties_ (Midrarides).
+- **Action :** lignes à ajouter ou corriger dans `data/curated/polity-points.csv`.
+- **Statut :** à vérifier
+
+### AV-3-006 — Maroc alaouite après 1956
+
+- **Entité :** Alaouites (Q1129036, `alaouites`) ; forme Cliopatria « Morocco » (Q1028), 1956-2024
+- **Constat :** la forme du Maroc indépendant est rattachée aux Alaouites, comme le « Sharifian Empire » avant 1912. Elle s'arrête vers 27,7° N et ne comprend pas le Sahara occidental : aucun tracé contesté n'est dessiné. Les autres États contemporains attendent l'étape 6 et la décision 0005 sur les frontières contestées.
+- **Ce qui trancherait :** la décision 0005 (étape 6).
+- **Action :** ligne `Q1028` de `data/curated/geo-mapping.csv`.
+- **Statut :** à vérifier
+
+### AV-3-007 — Berghouata : identifiant Wikidata erroné dans Cliopatria
+
+- **Entité :** Berghouata (Q808139, `berghouata`)
+- **Constat :** la forme Cliopatria « Barghawata Conference » porte l'identifiant Q7903, qui est celui de Casablanca : la légende affichait « Casablanca ». La liste utilise désormais Q808139 (Berghouata, 744-1058 sur Wikidata) et rattache la forme Cliopatria par `geo-mapping.csv`. Relecture des noms des 125 dynasties ajoutées : pas d'autre identifiant faux. Reste ambigu le slug `qasimides`, qui pointe vers la « dynastie rasside » (imams zaydites depuis 897), alors que l'imamat qasimide (1597-1872) est `imamat-du-yemen` (voir AV-3-003).
+- **Ce qui trancherait :** signaler l'erreur à Cliopatria (Seshat) ; Bosworth, _The New Islamic Dynasties_, pour le découpage Rassides et Qasimides.
+- **Action :** `data/curated/polities.csv` et `data/curated/geo-mapping.csv`.
+- **Statut :** à vérifier

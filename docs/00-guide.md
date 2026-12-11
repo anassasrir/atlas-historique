@@ -147,7 +147,7 @@ pnpm etl:fetch-wikidata      # data/curated/polities.csv → data/build/polities
 pnpm etl:fetch-graph         # souverains, batailles, lieux → data/build/graph.json
 pnpm etl:fetch-wikipedia     # résumés Wikipédia et images Commons → data/build/wikipedia.json
 pnpm etl:build-geo           # Cliopatria → data/build/territories.geojson
-pnpm etl:build-neighbours    # États voisins (en gris) → data/build/neighbours.geojson
+pnpm etl:build-neighbours    # États voisins (en gris) et repères nommés → data/build/
 pnpm etl:check               # contrôle de qualité → data/build/disputes.json + docs/a-verifier/controle-automatique.md
 pnpm etl:export-map          # données de la carte → public/atlas/ (versionnées)
 pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou Neon si DATABASE_URL)
@@ -161,6 +161,7 @@ pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou N
 - `etl:build-geo` télécharge Cliopatria une fois (≈ 47 Mo, version et empreinte figées dans `data/sources.lock.json`), garde les formes des dynasties de la liste (par identifiant Wikidata, plus les rattachements de `data/curated/geo-mapping.csv`), applique les suzerainetés de Cliopatria (« nominally subject to » → `nominal`, « subject to » → `vassal`, avec le suzerain) et simplifie la couche avec mapshaper. Il signale les dynasties sans forme.
 - `etl:export-map` écrit les fichiers servis à la carte : `public/atlas/musulman/territories.json` (formes avec `from`, `to`, `control`, `overlord` et un indice de couleur), `public/atlas/musulman/polities.json` (nom FR/EN/AR et dates de chaque dynastie) et `public/atlas/land.json` (terres Natural Earth au 1:50 M). Les coordonnées sont arrondies au millième de degré (≈ 110 m). Les couleurs sont attribuées pour que deux dynasties voisines et contemporaines diffèrent. Ces fichiers sont versionnés : les relancer et les committer quand les territoires changent (environ 180 Ko et 340 Ko compressés ; un test borne leur taille).
 - `etl:build-neighbours` choisit dans Cliopatria les États qui ne sont pas dans la liste mais touchent un territoire de l'atlas la même période (marge de 3°, plus de 20 000 km²), les simplifie fortement (10 km) et leur donne un nom FR/EN/AR tiré de Wikidata. `etl:export-map` les découpe en un fichier par siècle dans `public/atlas/musulman/neighbours/`.
+- Le même script complète les repères nommés de `data/curated/polity-points.csv` (royaumes sans forme connue, placés à leur centre) avec leurs noms et dates Wikidata → `data/build/polity-points.json`, exporté dans `public/atlas/musulman/points.json`. Une ligne sans date de début ou de fin, ni saisie ni sur Wikidata, est écartée avec un avertissement.
 - `pnpm etl:all` enchaîne tout le pipeline, de `fetch-wikidata` à `seed`.
 - `etl:seed` est idempotent : le relancer donne la même base (dynasties mises à jour sur l'identifiant Wikidata ; formes Cliopatria remplacées en bloc, formes manuelles gardées ; relations venues de Wikidata remplacées en bloc, relations saisies à la main gardées ; une dynastie n'est jamais transformée en lieu même si Wikidata l'utilise comme lieu d'une bataille). Les géométries sont rendues valides à l'écriture.
 - Résultat visible : http://localhost:3000/api/health indique `"entities": 3368, "territories": 718` (48 dynasties, 579 souverains, 1 604 batailles et sièges, 1 137 lieux).
