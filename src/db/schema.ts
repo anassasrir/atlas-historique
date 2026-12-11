@@ -98,6 +98,8 @@ export const mediaKind = pgEnum("media_kind", [
   "calligraphie",
   "carte",
   "photo",
+  /** Peinture ou gravure d’événement (bataille, siège). */
+  "illustration",
 ]);
 
 /** Nœuds du graphe : dynasties, personnages, événements, lieux, œuvres. */
