@@ -6,6 +6,7 @@ import {
   assignColors,
   mapLand,
   mapNeighbours,
+  mapPoints,
   mapPolities,
   mapTerritories,
   roundGeometry,
@@ -164,6 +165,45 @@ describe("mapNeighbours", () => {
     void _name;
     expect(result.features[0]?.properties).toEqual(rest);
     expect(result.features[0]?.geometry.coordinates[0]?.[0]).toEqual([0, 0]);
+  });
+});
+
+describe("mapPoints", () => {
+  it("un point GeoJSON par repère, noms à plat", () => {
+    expect(
+      mapPoints([
+        {
+          slug: "midrarides",
+          lon: -4.27,
+          lat: 31.28,
+          inAtlas: true,
+          start: 757,
+          end: 977,
+          from: 757,
+          to: 977,
+          name: { fr: "Midrarides", en: "Midrarids", ar: "بنو مدرار" },
+        },
+      ]),
+    ).toEqual({
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          properties: {
+            slug: "midrarides",
+            atlas: true,
+            fr: "Midrarides",
+            en: "Midrarids",
+            ar: "بنو مدرار",
+            from: 757,
+            to: 977,
+            start: 757,
+            end: 977,
+          },
+          geometry: { type: "Point", coordinates: [-4.27, 31.28] },
+        },
+      ],
+    });
   });
 });
 
