@@ -33,7 +33,7 @@ tests/                  E2E Playwright
 tools/                  commit-lint, extraction des notes de release
 scripts/spike/          essai de couverture de Cliopatria (étape 0)
 scripts/maps/           cartes d'illustration depuis Natural Earth (pnpm maps:generate)
-scripts/etl/            pipeline de données : fetch-wikidata, fetch-graph, fetch-wikipedia, build-geo, seed (étape 2)
+scripts/etl/            pipeline de données : fetch-wikidata, fetch-graph, fetch-wikipedia, build-geo, check, seed (étape 2)
 data/curated/           fichiers éditoriaux versionnés (polities.csv, geo-mapping.csv…)
 data/sources.lock.json  jeux de données figés (URL versionnée, empreinte SHA-256)
 public/maps/            SVG générés, un par atlas
