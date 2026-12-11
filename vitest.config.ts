@@ -24,6 +24,7 @@ export default defineConfig({
         "scripts/etl/fetch-wikidata.ts",
         "scripts/etl/build-geo.ts",
         "scripts/etl/fetch-graph.ts",
+        "scripts/etl/fetch-wikipedia.ts",
         "scripts/etl/seed.ts",
         "src/i18n/request.ts",
         "src/i18n/navigation.ts",

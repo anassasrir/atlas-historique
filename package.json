@@ -29,6 +29,7 @@
     "maps:generate": "tsx scripts/maps/generate-atlas-maps.ts",
     "etl:fetch-wikidata": "tsx scripts/etl/fetch-wikidata.ts",
     "etl:fetch-graph": "tsx scripts/etl/fetch-graph.ts",
+    "etl:fetch-wikipedia": "tsx scripts/etl/fetch-wikipedia.ts",
     "etl:build-geo": "node --max-old-space-size=4096 --import tsx scripts/etl/build-geo.ts",
     "etl:seed": "tsx scripts/etl/seed.ts",
     "db:generate": "drizzle-kit generate",
