@@ -77,3 +77,11 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** relecture des écarts de plus de 10 ans (Ahmadnagar, Régence d'Alger, Sarbedariens, émirat du Nejd, Saadiens, sultanat d'Aceh) : erreur de la source, ou phase tardive à ajouter à `late-phases.csv`.
 - **Action :** relecture.
 - **Statut :** tranché (règle) ; à vérifier (cas de plus de 10 ans)
+
+### AV-3-010 — Noms des mers sur la carte
+
+- **Entité :** mers nommées sur la carte (`src/atlases/seas.ts`, messages `map.seas`)
+- **Constat :** le golfe Persique est nommé « Golfe Persique » en français et « Persian Gulf » en anglais (usage de l'ONU et de l'Organisation hydrographique internationale), et « الخليج العربي » en arabe (usage courant des pays arabes et de la Ligue arabe). Le nom est disputé entre l'Iran et les pays arabes. De même, la « mer d'Arabie » (« بحر العرب ») et l'« océan Indien ». Les noms sont placés à une position fixe, pas selon l'époque (le nom médiéval « mer de Perse » ou « بحر فارس » n'est pas utilisé).
+- **Ce qui trancherait :** décision éditoriale (0005) : nom de l'ONU dans toutes les langues, nom usuel par langue, ou les deux (« الخليج العربي (الفارسي) »).
+- **Action :** décision.
+- **Statut :** à vérifier
