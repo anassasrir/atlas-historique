@@ -5,7 +5,9 @@ import {
   boxesNear,
   byCentury,
   centuriesOf,
+  partitionByExtent,
   sampleSlices,
+  splitAt,
   selectNeighbours,
 } from "./neighbours";
 
@@ -106,6 +108,41 @@ describe("centuriesOf et byCentury", () => {
     const chunks = byCentury([a, b]);
     expect(chunks.get(600)).toEqual([a]);
     expect(chunks.get(700)).toEqual([a, b]);
+  });
+});
+
+describe("partitionByExtent", () => {
+  const state = (name: string, x: number, size: number) => ({
+    properties: { name, wikidata: null, from: 1950, to: 1960 },
+    geometry: square(x, 0, size),
+  });
+
+  it("classe un État par la plus grande de ses formes", () => {
+    const { compact, wide } = partitionByExtent(
+      [state("Israel", 34, 3), state("Empire", 0, 3), state("Empire", 0, 40)],
+      12,
+    );
+    expect(compact.map((f) => f.properties.name)).toEqual(["Israel"]);
+    expect(wide).toHaveLength(2);
+  });
+});
+
+describe("splitAt", () => {
+  const slice = (from: number, to: number) => ({ properties: { name: "A", from, to } });
+
+  it("coupe les tranches à cheval et range les autres de part et d'autre", () => {
+    const { before, after } = splitAt(
+      [slice(1850, 1899), slice(1890, 1925), slice(1967, 1982)],
+      1900,
+    );
+    expect(before.map((f) => [f.properties.from, f.properties.to])).toEqual([
+      [1850, 1899],
+      [1890, 1899],
+    ]);
+    expect(after.map((f) => [f.properties.from, f.properties.to])).toEqual([
+      [1900, 1925],
+      [1967, 1982],
+    ]);
   });
 });
 

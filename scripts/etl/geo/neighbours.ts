@@ -100,6 +100,52 @@ export function byCentury<T extends { properties: { from: number; to: number } }
 }
 
 /**
+ * Sépare les États « compacts » (toutes leurs formes tiennent dans `maxDegrees` de côté : Israël,
+ * Liban, Chypre) des grands ensembles (empires coloniaux), regroupés par nom.
+ */
+export function partitionByExtent<T extends Pick<Neighbour, "properties" | "geometry">>(
+  features: readonly T[],
+  maxDegrees: number,
+): { compact: T[]; wide: T[] } {
+  const wideNames = new Set<string>();
+  for (const f of features) {
+    const [west, south, east, north] = bbox(f.geometry);
+    if (east - west > maxDegrees || north - south > maxDegrees) wideNames.add(f.properties.name);
+  }
+  return {
+    compact: features.filter((f) => !wideNames.has(f.properties.name)),
+    wide: features.filter((f) => wideNames.has(f.properties.name)),
+  };
+}
+
+/**
+ * Coupe les tranches à cheval sur `year` : la partie d'avant finit en `year - 1`, celle d'après
+ * commence en `year`. Sert à échantillonner les voisins par décennie avant `year` et à garder les
+ * intervalles exacts de Cliopatria ensuite.
+ */
+export function splitAt<T extends { properties: { from: number; to: number } }>(
+  features: readonly T[],
+  year: number,
+): { before: T[]; after: T[] } {
+  const before: T[] = [];
+  const after: T[] = [];
+  const at = (f: T, from: number, to: number): T => ({
+    ...f,
+    properties: { ...f.properties, from, to },
+  });
+  for (const f of features) {
+    const { from, to } = f.properties;
+    if (to < year) before.push(f);
+    else if (from >= year) after.push(f);
+    else {
+      before.push(at(f, from, year - 1));
+      after.push(at(f, year, to));
+    }
+  }
+  return { before, after };
+}
+
+/**
  * Une forme par État et par pas de temps (10 ans) : les tranches de Cliopatria durent parfois
  * moins de 5 ans (XIXe siècle), une précision inutile pour un contexte en gris. Chaque État garde
  * la tranche en vigueur au début de chaque pas, prolongée jusqu'au pas suivant (sans combler un
