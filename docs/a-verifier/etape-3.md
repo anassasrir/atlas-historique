@@ -7,8 +7,8 @@ Format et statuts : voir [README.md](README.md).
 - **Entité :** dynastie des esclaves / Mamelouks de Delhi (`mamelouks-de-delhi`), sultanat de Delhi (Q229411, `sultanat-de-delhi`)
 - **Constat :** de 1206 à 1290, la carte dessine deux formes sur le même territoire : celle de la dynastie et celle du sultanat. Les couleurs se mélangent et l'infobulle ne montre que la forme du dessus. Le sultanat est un État gouverné successivement par cinq dynasties (Mamelouks, Khaljis, Tughluqs, Sayyids, Lodis) ; Cliopatria fournit des formes pour les deux niveaux.
 - **Ce qui trancherait :** un choix éditorial. Soit une forme par dynastie (on retire les formes du sultanat quand une dynastie a la sienne), soit une forme par État (on retire celles de la dynastie et l'on garde les dynasties dans la fiche du sultanat). Bosworth, _The New Islamic Dynasties_, traite les cinq dynasties séparément.
-- **Action :** aucune pour l'instant. Proposition : une forme par dynastie, comme pour le reste de l'atlas, via `geo-mapping.csv`. À vérifier aussi pour les autres couples État et dynastie que `etl:check` pourrait signaler (formes de deux dynasties non suzeraines qui se recouvrent la même année).
-- **Statut :** à vérifier
+- **Action :** tranché par l'utilisateur le 2026-12-11 : une forme par dynastie. La forme « (Delhi Sultanate) » de Cliopatria n'est plus dessinée (slug `-` dans `geo-mapping.csv`), le sultanat reste une entrée pour sa fiche ; Khaljis, Tughluqides, Sayyides et Lodis ajoutés, chacun avec sa forme Cliopatria (1294-1528). Perte connue : la suzeraineté nominale abbasside sur Delhi (1210-1259), décrite par Cliopatria au nom du sultanat, ne s'applique plus aux Mamelouks de Delhi. À vérifier aussi pour les autres couples État et dynastie que `etl:check` pourrait signaler.
+- **Statut :** tranché
 
 ### AV-3-002 — Découpage des grandes ères de la frise
 
@@ -64,7 +64,7 @@ Format et statuts : voir [README.md](README.md).
 ### AV-3-008 — Emblèmes dans l'infobulle
 
 - **Entité :** plusieurs (133 entrées sur 244 ont un emblème ; `public/atlas/musulman/polities.json`)
-- **Constat :** décision de l'utilisateur (2026-12-11) : l'emblème (armoiries Wikidata P94, à défaut drapeau P41, image Commons autorisée par la décision 0005) s'affiche dans l'infobulle avec son auteur et sa licence ; les couleurs de la carte restent la palette neutre (lisibilité, voisins distincts, daltonisme, neutralité politique). Avant 1800, l'infobulle précise que l'emblème est souvent tardif ou reconstitué : par exemple les armoiries ottomanes de 1882 montrées en 1520, des drapeaux nommés « reconstruction » ou « possible flag » sur Commons (sultanat du Bengale, royaume d'Alodia). Trois images n'ont pas d'auteur sur Commons (« auteur inconnu »).
+- **Constat :** décision de l'utilisateur (2026-12-11) : l'emblème (armoiries Wikidata P94, à défaut drapeau P41, image Commons autorisée par la décision 0005) s'affiche dans l'infobulle avec son auteur et sa licence ; les couleurs de la carte restent la palette neutre (lisibilité, voisins distincts, daltonisme, neutralité politique). Avant 1800, l'infobulle précise que l'emblème est souvent tardif ou reconstitué : par exemple les armoiries ottomanes de 1882 montrées en 1520, des drapeaux nommés « reconstruction » ou « possible flag » sur Commons (sultanat du Bengale, royaume d'Alodia). Les mentions « Unknown author » de Commons s'affichent « auteur inconnu » dans la langue de la page (Mali, Bouyides, Hyderabad…). Une pastille claire rend lisibles les emblèmes au trait noir ou à fond transparent.
 - **Ce qui trancherait :** pour chaque dynastie ancienne, une source sur ses bannières (chroniques, numismatique, Bosworth) ; à défaut, masquer l'emblème dans `overrides.yaml`.
 - **Action :** vérifier les emblèmes des dynasties témoins ; prévoir un masquage par dynastie si un emblème est jugé fantaisiste.
 - **Statut :** à vérifier
