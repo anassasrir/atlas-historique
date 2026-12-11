@@ -2,7 +2,8 @@
  * Données statiques de la carte, versionnées dans public/atlas/ et servies par le CDN de Vercel.
  *
  *   pnpm etl:export-map   # data/build/{territories,neighbours}.geojson, polities.json, polity-points.json,
- *                         #   graph.json, wikipedia.json + Natural Earth → public/atlas/
+ *                         #   graph.json, wikipedia.json + Natural Earth (terres, frontières
+ *                         #   actuelles) → public/atlas/
  *                         #   (territoires, dynasties, détails et panneau par langue, voisins)
  *
  * Même entrée que le seed : la carte et la base décrivent les mêmes territoires.
@@ -12,22 +13,32 @@ import { gzipSync } from "node:zlib";
 import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { mapPanel } from "./map/panel";
-import { mapLand, mapNeighbours, mapPoints, mapPolities, mapTerritories } from "./map/export";
+import {
+  mapBorders,
+  mapLand,
+  mapNeighbours,
+  mapPoints,
+  mapPolities,
+  mapTerritories,
+} from "./map/export";
 
 /** Début de l'atlas du monde musulman. */
 const MIN_YEAR = 610;
-const LAND = "data/raw/natural-earth/ne_50m_land.geojson";
-const LAND_URL =
-  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson";
+const NATURAL_EARTH =
+  "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson";
 
-async function landFeatures() {
-  if (!existsSync(LAND)) {
+/** Couche Natural Earth (domaine public), téléchargée une fois dans data/raw/natural-earth/. */
+async function naturalEarth(name: string) {
+  const path = `data/raw/natural-earth/${name}.geojson`;
+  if (!existsSync(path)) {
     mkdirSync("data/raw/natural-earth", { recursive: true });
-    const response = await fetch(LAND_URL);
+    const response = await fetch(`${NATURAL_EARTH}/${name}.geojson`, {
+      headers: { "User-Agent": "historical-atlas-etl/0.2 (open data pipeline)" },
+    });
     if (!response.ok) throw new Error(`Natural Earth : HTTP ${response.status}`);
-    writeFileSync(LAND, await response.text());
+    writeFileSync(path, await response.text());
   }
-  return JSON.parse(readFileSync(LAND, "utf8")).features;
+  return JSON.parse(readFileSync(path, "utf8")).features;
 }
 
 function write(path: string, data: unknown) {
@@ -62,7 +73,12 @@ async function main() {
     );
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points));
-  write("public/atlas/land.json", mapLand(await landFeatures()));
+  write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
+  // Frontières actuelles, en repère sous les dynasties (3.6c).
+  write(
+    "public/atlas/borders.json",
+    mapBorders(await naturalEarth("ne_50m_admin_0_boundary_lines_land")),
+  );
 
   // Voisins en gris : un fichier par siècle, chargé à la demande par la carte.
   const neighbours = JSON.parse(readFileSync("data/build/neighbours.geojson", "utf8"));
