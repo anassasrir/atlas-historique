@@ -4,6 +4,7 @@
  *
  * Relations produites (sujet → objet) :
  * - `rules`      : souverain → dynastie, années du règne (qualificatifs P580/P582 de P39 ou P35) ;
+ *                  un membre de la famille régnante (P53) compte aussi avec un titre générique ;
  * - `capital_of` : lieu → dynastie (P36 de la dynastie, avec ses années) ;
  * - `participant`: dynastie → événement (P710 de l'événement) ;
  * - `located_in` : événement → lieu (P276).
@@ -64,6 +65,28 @@ export interface PolityRef {
   spheres: Sphere[];
 }
 
+/**
+ * Titres génériques (sultan, émir, imam…) : ils ne désignent un souverain de la dynastie que portés
+ * par un membre de sa famille régnante (P53), et pendant sa période.
+ */
+export const GENERIC_TITLES: ReadonlySet<string> = new Set([
+  "Q43292", // sultan
+  "Q166382", // amir
+  "Q6417829", // emir
+  "Q125482", // imam
+  "Q184299", // shah
+  "Q181888", // khan
+  "Q187878", // khagan
+  "Q65997", // caliph
+  "Q12097", // king
+  "Q1097498", // ruler
+]);
+
+/** Fonction de souverain pour une dynastie : partagée avec d'autres, ou rattachée par la famille. */
+export interface PositionInfo {
+  shared: boolean;
+}
+
 const EARTH = "http://www.wikidata.org/entity/Q2";
 
 /** Coordonnées terrestres (P625) d'une entité, ou null. */
@@ -107,13 +130,15 @@ function overlaps(start: number | null, end: number | null, polity: PolityRef): 
 
 /**
  * Règnes d'une personne sur une dynastie : déclarations P39 visant l'une des fonctions de la
- * dynastie. Une fonction partagée entre dynasties (« Sultan of Egypt ») ne compte que si le règne
- * recoupe les années de la dynastie ; une fonction propre à la dynastie compte même sans dates.
+ * dynastie. Un règne daté doit recouper les années de la dynastie. Sans dates : une fonction
+ * partagée entre dynasties (« Sultan of Egypt ») est écartée ; sinon la vie de la personne (P569,
+ * P570) doit recouper la dynastie, quand elle est connue.
  */
 export function reigns(
   person: WbEntity,
-  positions: ReadonlyMap<string, { shared: boolean }>,
+  positions: ReadonlyMap<string, PositionInfo>,
   polity: PolityRef,
+  lifetime: { start: number | null; end: number | null } = { start: null, end: null },
 ): { start: number | null; end: number | null; position: string }[] {
   return (person.claims?.P39 ?? [])
     .filter((c) => c.rank !== "deprecated" && c.mainsnak.snaktype === "value")
@@ -122,8 +147,12 @@ export function reigns(
       const info = position ? positions.get(position) : undefined;
       if (!position || !info) return [];
       const years = qualifierYears(c);
-      if (info.shared || years.start !== null || years.end !== null)
+      const dated = years.start !== null || years.end !== null;
+      if (dated || info.shared) {
         if (!overlaps(years.start, years.end, polity)) return [];
+      } else if (lifetime.start !== null || lifetime.end !== null) {
+        if (!overlaps(lifetime.start, lifetime.end, polity)) return [];
+      }
       return [{ ...years, position }];
     });
 }
@@ -194,8 +223,10 @@ export interface GraphInput {
   polityEntities: ReadonlyMap<string, WbEntity>;
   /** Fonction de souverain → dynastie (slug ignoré ici : identifiant Wikidata de la dynastie). */
   positions: ReadonlyMap<string, string[]>;
-  /** Titulaires trouvés par SPARQL : personne → fonctions. */
-  holders: ReadonlyMap<string, string[]>;
+  /** Famille régnante (P53) → dynasties. */
+  families: ReadonlyMap<string, string[]>;
+  /** Souverains possibles trouvés par SPARQL : titulaires des fonctions, membres des familles. */
+  holders: ReadonlySet<string>;
   /** Événements trouvés par SPARQL : événement → { dynasties participantes, siège ? }. */
   events: ReadonlyMap<string, { polities: string[]; siege: boolean }>;
   /** Toutes les entités téléchargées (personnes, événements, lieux). */
@@ -233,10 +264,10 @@ export function buildGraph(input: GraphInput): {
   };
 
   // Souverains : fonctions de la dynastie (P39), puis P35 sur la dynastie.
-  const positionInfo = new Map<string, Map<string, { shared: boolean }>>();
+  const positionInfo = new Map<string, Map<string, PositionInfo>>();
   for (const [position, polities] of input.positions)
     for (const polity of polities) {
-      const map = positionInfo.get(polity) ?? new Map<string, { shared: boolean }>();
+      const map = positionInfo.get(polity) ?? new Map<string, PositionInfo>();
       map.set(position, { shared: polities.length > 1 });
       positionInfo.set(polity, map);
     }
@@ -263,13 +294,32 @@ export function buildGraph(input: GraphInput): {
     });
     link(person, polity);
   };
-  for (const [person, held] of input.holders) {
+  // Pour un membre de la famille, les fonctions de la dynastie et les titres génériques comptent
+  // comme propres : la famille lève l'ambiguïté d'une fonction partagée.
+  const familyPositions = (polityId: string) => {
+    const map = new Map<string, PositionInfo>();
+    for (const title of [...GENERIC_TITLES, ...(positionInfo.get(polityId)?.keys() ?? [])])
+      map.set(title, { shared: false });
+    return map;
+  };
+  for (const person of input.holders) {
     const entity = get(person);
     if (!entity) continue;
+    const inFamily = new Set(refs(entity, "P53").flatMap((f) => input.families.get(f) ?? []));
+    const lifetime = {
+      start: pickYear(entity, "P569", "earliest")?.year ?? null,
+      end: pickYear(entity, "P570", "latest")?.year ?? null,
+    };
     for (const polity of input.polities) {
-      const positions = positionInfo.get(polity.wikidataId);
-      if (!positions || !held.some((p) => positions.has(p))) continue;
-      for (const r of reigns(entity, positions, polity))
+      const own = positionInfo.get(polity.wikidataId);
+      // Membre d'une autre famille régnante : les fonctions partagées ne le rattachent pas ici.
+      const positions = inFamily.has(polity.wikidataId)
+        ? familyPositions(polity.wikidataId)
+        : inFamily.size > 0 && own
+          ? new Map([...own].filter(([, info]) => !info.shared))
+          : own;
+      if (!positions) continue;
+      for (const r of reigns(entity, positions, polity, lifetime))
         addRule(person, polity, r.start, r.end, r.position);
     }
     if (ruled.has(person) && !drafts.has(person)) drafts.set(person, draft("figure", entity));
@@ -372,15 +422,28 @@ export function buildGraph(input: GraphInput): {
       });
     }
   }
-  // Relations dont les deux bouts sont connus (un lieu manquant écarte sa relation).
+  // Relations dont les deux bouts sont connus (un lieu manquant écarte sa relation), sans le règne
+  // non daté d'un souverain dont un règne daté sur la même dynastie est connu.
   const known = new Set([
     ...entities.map((e) => e.wikidataId),
     ...input.polities.map((p) => p.wikidataId),
   ]);
+  const datedRule = new Set(
+    relations
+      .filter((r) => r.predicate === "rules" && (r.startYear !== null || r.endYear !== null))
+      .map((r) => `${r.subject}|${r.object}`),
+  );
+  const redundant = (r: GraphRelation) =>
+    r.predicate === "rules" &&
+    r.startYear === null &&
+    r.endYear === null &&
+    datedRule.has(`${r.subject}|${r.object}`);
   return {
     graph: {
       entities,
-      relations: relations.filter((r) => known.has(r.subject) && known.has(r.object)),
+      relations: relations.filter(
+        (r) => known.has(r.subject) && known.has(r.object) && !redundant(r),
+      ),
     },
     dropped: { events: droppedEvents.sort(), missing: [...missing].sort() },
   };

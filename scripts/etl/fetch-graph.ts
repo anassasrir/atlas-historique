@@ -1,7 +1,7 @@
 /**
  * Étape 2 du pipeline : souverains, batailles et sièges, capitales et lieux des dynasties.
  *
- *   pnpm etl:fetch-graph             # polities.json + ruler-positions.csv → data/build/graph.json
+ *   pnpm etl:fetch-graph             # polities.json + ruler-*.csv → data/build/graph.json
  *   pnpm etl:fetch-graph --refresh   # ignore le cache data/raw/wikidata/
  *
  * Découverte par SPARQL (titulaires des fonctions, événements avec la dynastie en participant),
@@ -12,7 +12,7 @@ import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import type { Polity } from "./polities";
-import { readRulerPositions } from "./ruler-positions";
+import { readRulerFamilies, readRulerPositions } from "./ruler-positions";
 import { fetchEntities } from "./wikidata/entities";
 import { qid, runSparql, values } from "./wikidata/sparql";
 
@@ -38,13 +38,17 @@ async function main() {
     readFileSync("data/curated/ruler-positions.csv", "utf8"),
     bySlug,
   );
+  const families = readRulerFamilies(
+    readFileSync("data/curated/ruler-families.csv", "utf8"),
+    bySlug,
+  );
   const polityEntities = await fetchEntities(
     polities.map((p) => p.wikidataId),
     options,
   );
 
   // Titulaires des fonctions de souverain (toutes déclarations sauf dépréciées).
-  const holders = new Map<string, string[]>();
+  const holders = new Set<string>();
   const positionIds = [...positions.keys()];
   for (let i = 0; i < positionIds.length; i += 40) {
     const rows = await runSparql(
@@ -52,10 +56,17 @@ async function main() {
         ?person p:P39 ?st . ?st ps:P39 ?pos ; wikibase:rank ?rank . FILTER(?rank != wikibase:DeprecatedRank) }`,
       options,
     );
-    for (const row of rows) {
-      const person = qid(row.person!.value);
-      holders.set(person, [...(holders.get(person) ?? []), qid(row.pos!.value)]);
-    }
+    for (const row of rows) holders.add(qid(row.person!.value));
+  }
+  // Membres des familles régnantes qui ont occupé une fonction.
+  const familyIds = [...families.keys()];
+  for (let i = 0; i < familyIds.length; i += 40) {
+    const rows = await runSparql(
+      `SELECT DISTINCT ?person WHERE { ${values("family", familyIds.slice(i, i + 40))}
+        ?person wdt:P53 ?family . FILTER EXISTS { ?person wdt:P39 ?pos } }`,
+      options,
+    );
+    for (const row of rows) holders.add(qid(row.person!.value));
   }
 
   // Batailles et sièges où la dynastie est participante (P710), par lots de dynasties.
@@ -96,6 +107,7 @@ async function main() {
     polities: refsList,
     polityEntities,
     positions,
+    families,
     holders,
     events,
     entities,

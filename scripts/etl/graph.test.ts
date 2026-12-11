@@ -11,7 +11,7 @@ import {
 } from "./graph";
 import type { Cache } from "./lib/cache";
 import { assignSlugs, slugify } from "./lib/slug";
-import { readRulerPositions } from "./ruler-positions";
+import { readRulerFamilies, readRulerPositions } from "./ruler-positions";
 import type { WbClaim, WbEntity, WbSnak } from "./wikidata/entities";
 import { qid, runSparql, sparqlUrl, values } from "./wikidata/sparql";
 
@@ -135,6 +135,12 @@ describe("readRulerPositions", () => {
   ]);
   const header = "position_id,slug,note\n";
 
+  it("lit les familles régnantes", () => {
+    expect(readRulerFamilies("family_id,slug,note\nQ5,mamelouks,\n", bySlug)).toEqual(
+      new Map([["Q5", ["Q282428"]]]),
+    );
+  });
+
   it("regroupe les dynasties d'une fonction partagée", () => {
     const map = readRulerPositions(
       `${header}Q1,ayyoubides,\nQ1,mamelouks,\nQ2,mamelouks,\n`,
@@ -149,6 +155,9 @@ describe("readRulerPositions", () => {
     expect(() => readRulerPositions(`${header}Q1,inconnu,\n`, bySlug)).toThrow("absent");
     expect(() => readRulerPositions(`${header}Q1,mamelouks,\nQ1,mamelouks,\n`, bySlug)).toThrow(
       "déjà",
+    );
+    expect(() => readRulerFamilies("family_id,slug\nQ5,inconnu\n", bySlug)).toThrow(
+      "ruler-families.csv ligne 2",
     );
     // Colonnes absentes.
     expect(() => readRulerPositions("slug\nmamelouks\n", bySlug)).toThrow("identifiant");
@@ -226,6 +235,10 @@ describe("lecture des déclarations", () => {
     ).toEqual([]);
     expect(reigns({ id: "Q9", claims: { P39: [noTarget] } }, positions, mamluks)).toEqual([]);
     expect(reigns({ id: "Q10" }, positions, mamluks)).toEqual([]);
+    // Fonction propre sans dates : la vie de la personne doit recouper la dynastie.
+    const undated = { id: "Q11", claims: { P39: [item("Qcaliph")] } };
+    expect(reigns(undated, positions, mamluks, { start: 1900, end: 1950 })).toEqual([]);
+    expect(reigns(undated, positions, mamluks, { start: 1260, end: null })).toHaveLength(1);
     // Dynastie sans bornes : tout règne daté la recoupe.
     expect(reigns(person, positions, { ...mamluks, startYear: null, endYear: null })).toHaveLength(
       3,
@@ -311,12 +324,8 @@ describe("buildGraph", () => {
       ["Qcaliph", ["Q12536"]],
       ["Qsultan", ["Q282428", "Q180114"]],
     ]),
-    holders: new Map([
-      ["Q100", ["Qcaliph"]],
-      ["Q101", ["Qsultan"]],
-      ["Q102", ["Qsultan"]],
-      ["Q998", ["Qcaliph"]],
-    ]),
+    families: new Map<string, string[]>(),
+    holders: new Set(["Q100", "Q101", "Q102", "Q998"]),
     events: new Map([
       ["Q200", { polities: ["Q12536", "Qinconnue"], siege: true }],
       ["Q201", { polities: ["Q282428"], siege: false }],
@@ -394,7 +403,7 @@ describe("buildGraph", () => {
   it("une dynastie citée comme lieu n'est pas recréée ni signalée introuvable", () => {
     const { graph: g, dropped: d } = buildGraph({
       ...input,
-      holders: new Map(),
+      holders: new Set<string>(),
       polityEntities: new Map(),
       events: new Map([["Q201", { polities: ["Q282428"], siege: false }]]),
       entities: new Map([
@@ -415,7 +424,7 @@ describe("buildGraph", () => {
   it("ne duplique pas un règne déclaré par la fonction (P39) et sur la dynastie (P35)", () => {
     const twice = buildGraph({
       ...input,
-      holders: new Map([["Q100", ["Qcaliph"]]]),
+      holders: new Set(["Q100"]),
       polityEntities: new Map([
         ["Q12536", { id: "Q12536", claims: { P35: [dated("Q100", 786)] } }],
       ]),
@@ -427,7 +436,7 @@ describe("buildGraph", () => {
   it("événement sans dynastie connue : gardé sans sphère, comme son lieu", () => {
     const { graph: g } = buildGraph({
       ...input,
-      holders: new Map(),
+      holders: new Set<string>(),
       polityEntities: new Map(),
       events: new Map([["Q204", { polities: ["Qinconnue"], siege: false }]]),
       entities: new Map<string, WbEntity>([
@@ -447,5 +456,49 @@ describe("buildGraph", () => {
       ["Q206", [], null],
     ]);
     expect(g.relations.map((r) => r.predicate)).toEqual(["located_in"]);
+  });
+  it("famille régnante : titre générique, fonction partagée, vie de la personne", () => {
+    const family = (id: string, fam: string, claims: WbEntity["claims"]): [string, WbEntity] => [
+      id,
+      { id, labels: { en: { value: id } }, claims: { P53: [item(fam)], ...claims } },
+    ];
+    const { graph: g } = buildGraph({
+      ...input,
+      polityEntities: new Map(),
+      events: new Map(),
+      // Qsultan est partagée entre les Mamelouks (Q282428) et les Ayyoubides (Q180114).
+      polities: [mamluks, { ...mamluks, wikidataId: "Q180114", startYear: 1171, endYear: 1250 }],
+      families: new Map([
+        ["Qfam", ["Q282428"]],
+        ["Qautre", ["Q180114"]],
+      ]),
+      holders: new Set(["Q1", "Q2", "Q3", "Q4", "Q5"]),
+      entities: new Map([
+        // Membre de la famille, titre générique non daté, vie dans la période : retenu.
+        family("Q1", "Qfam", { P39: [item("Q43292")], P570: [timeClaim(1290)] }),
+        // Titre générique, vie hors période : écarté.
+        family("Q2", "Qfam", { P39: [item("Q43292")], P569: [timeClaim(1700)] }),
+        // Fonction partagée non datée : retenue pour sa famille seulement.
+        family("Q3", "Qfam", { P39: [item("Qsultan")] }),
+        // Titre générique sans être de la famille : écarté.
+        ["Q4", { id: "Q4", claims: { P39: [item("Q43292")] } }],
+        // Autre famille régnante : la fonction partagée datée ne le rattache pas aux Mamelouks.
+        family("Q5", "Qautre", { P39: [dated("Qsultan", 1240, 1260)] }),
+      ]),
+    });
+    const rules = g.relations.map((r) => `${r.subject} ${r.object}`).sort();
+    expect(rules).toEqual(["Q1 Q282428", "Q3 Q282428", "Q5 Q180114"]);
+  });
+
+  it("écarte le règne non daté quand un règne daté est connu", () => {
+    const { graph: g } = buildGraph({
+      ...input,
+      events: new Map(),
+      holders: new Set(["Q100"]),
+      polityEntities: new Map([["Q12536", { id: "Q12536", claims: { P35: [item("Q100")] } }]]),
+    });
+    expect(g.relations.filter((r) => r.predicate === "rules")).toMatchObject([
+      { subject: "Q100", startYear: 786, endYear: 809 },
+    ]);
   });
 });
