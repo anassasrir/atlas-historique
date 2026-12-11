@@ -22,6 +22,23 @@ import { fetchEntities } from "./wikidata/entities";
 const MIN_YEAR = 610;
 /** Zone de la carte de l'atlas (ouest, sud, est, nord) : les empires coloniaux y sont découpés. */
 const CLIP = [-30, -40, 150, 65].join(",");
+/**
+ * Formes de Cliopatria jamais dessinées en voisin :
+ * - les États-Unis, dont la forme couvre ici le Liberia (XIXe siècle), Guam et l'Irak occupé
+ *   (2003-2011), que la prise par décennie prolongeait jusqu'en 2019 ;
+ * - les zones contestées et groupes armés que la décision 0005 traite à part (étape 6) : sans cela,
+ *   Gaza ou le nord de Chypre seraient marqués « hors de l'atlas du monde musulman ».
+ */
+const EXCLUDED = [
+  "United States of America",
+  "Gaza/Hamas",
+  "Palestinians",
+  "Turkish Republic of Northern Cyprus",
+  "Chechen Republic",
+  "Syrian Mujahideen",
+  "Afghanistan Mujahideen",
+  "Kashmir and Jammu",
+];
 /** Une forme par État et par décennie. */
 const STEP = 10;
 
@@ -42,7 +59,10 @@ async function main() {
     from: t.properties.from,
     to: t.properties.to,
   }));
-  const ownNames = new Set(territories.map((t) => t.properties.ref));
+  const ownNames = new Set([
+    ...territories.map((t) => t.properties.ref),
+    ...EXCLUDED.flatMap((name) => [name, `(${name})`]),
+  ]);
   const selected = selectNeighbours(features, atlas, ownNames, {
     minYear: MIN_YEAR,
     margin: 3,
