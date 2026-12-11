@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Atlas } from "@/atlases/config";
 import {
+  BORDER_LAYERS,
   HATCH,
   POLITY_PALETTE,
   TERRITORY_LAYERS,
@@ -104,6 +105,8 @@ export function AtlasMap({
   const [panels, setPanels] = useState<Record<string, PolityPanelData> | null>(null);
   const [focus, setFocus] = useState<{ name: string; at: [number, number] } | null>(null);
   const [panelBox, setPanelBox] = useState<Box | null>(null);
+  // Frontières actuelles en repère (3.6c), masquables depuis la légende.
+  const [showBorders, setShowBorders] = useState(true);
   const panelRef = useCallback((el: HTMLElement | null) => {
     if (!el) return;
     const observer = new ResizeObserver(() => {
@@ -141,6 +144,13 @@ export function AtlasMap({
     return () => observer.disconnect();
   }, []);
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!ready || !instance) return;
+    for (const id of BORDER_LAYERS)
+      instance.setLayoutProperty(id, "visibility", showBorders ? "visible" : "none");
+  }, [ready, showBorders]);
   const base = `/atlas/${atlas.slug}`;
   // Voisins chargés, par siècle : un fichier statique par siècle, gardé une fois lu.
   const neighbourChunks = useRef(new Map<number, Promise<Collection>>());
@@ -176,7 +186,7 @@ export function AtlasMap({
       setPoints(marks);
       const instance = new Map({
         container: container.current,
-        style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year),
+        style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year, "/atlas/borders.json"),
         center: [...atlas.view.center],
         zoom: atlas.view.zoom,
         minZoom: 1.5,
@@ -765,6 +775,20 @@ export function AtlasMap({
             <p className="text-muted mt-2 text-xs">{t("hint")}</p>
           </>
         )}
+        <label className="text-muted hover:text-text border-line mt-2 flex cursor-pointer items-center gap-2 border-t pt-2 text-xs">
+          <input
+            type="checkbox"
+            data-testid="borders-toggle"
+            checked={showBorders}
+            onChange={(event) => setShowBorders(event.target.checked)}
+            className="accent-accent"
+          />
+          <span
+            aria-hidden="true"
+            className="border-text/60 inline-block w-4 border-t border-dashed"
+          />
+          {t("borders")}
+        </label>
       </div>
 
       {selected && (

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { THEMES } from "@/theme/themes";
 import {
+  BORDER_LAYERS,
   POLITY_PALETTE,
   centuryOf,
   highlightFilter,
@@ -136,5 +137,15 @@ describe("mapStyle", () => {
     const fill = style.layers.find((l) => l.id === "territories-fill");
     expect(fill && "filter" in fill ? fill.filter : null).toEqual(yearFilter(1099));
     expect(style.layers[0]).toMatchObject({ paint: { "background-color": THEMES.muslim.sea } });
+    expect(style.sources.borders).toBeUndefined();
+  });
+
+  it("frontières actuelles par-dessus les dynasties, contestées en pointillés", () => {
+    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099, "/atlas/borders.json");
+    const ids = style.layers.map((l) => l.id);
+    expect(ids.slice(ids.indexOf("territories-occupied") + 1, -2)).toEqual([...BORDER_LAYERS]);
+    expect(style.sources.borders).toMatchObject({ data: "/atlas/borders.json" });
+    const disputed = style.layers.find((l) => l.id === "borders-disputed");
+    expect(disputed).toMatchObject({ filter: ["has", "d"], paint: { "line-dasharray": [3, 3] } });
   });
 });
