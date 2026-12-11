@@ -1,6 +1,6 @@
 # Étape 2 — données à vérifier
 
-Cas repérés pendant le pipeline de données (v0.2.0). Format et statuts : [README](README.md).
+Cas repérés pendant le pipeline de données (v0.2.0). Format et statuts : [README](README.md). Les listes produites automatiquement (dates disputées, langues, positions) sont dans [controle-automatique.md](controle-automatique.md).
 
 ## Dynasties
 
@@ -19,7 +19,8 @@ Cas repérés pendant le pipeline de données (v0.2.0). Format et statuts : [REA
 - **Ce qui trancherait :** Bosworth, _The New Islamic Dynasties_ ; Humphreys, _From Saladin to the Mongols_
 - **Décision (2026-12-11) :** fin affichée en 1250 (assassinat de Turanshah, avènement des Mamelouks). La branche de Hama, vassale des Mamelouks jusqu'en 1341, est versée dans `disputes` avec la borne de Wikidata.
 - **Action :** `overrides.yaml` et `disputes` (2.5).
-- **Statut :** validé
+- **Suite (2.5) :** `overrides.yaml` fixe la fin en 1250 (source : Bosworth) ; la valeur 1341 de Wikidata est chargée dans `disputes` avec la note sur Hama.
+- **Statut :** corrigé
 
 ### AV-2-003 — Q12183875 est l'Empire chérifien, pas la dynastie alaouite
 
@@ -29,7 +30,8 @@ Cas repérés pendant le pipeline de données (v0.2.0). Format et statuts : [REA
 - **Décision (2026-12-11) :** deux dynasties distinctes, avec les bornes de Bosworth : Saadiens 1510-1659 et Alaouites à partir de 1631 (pouvoir local au Tafilalet ; pouvoir sur tout le Maroc à partir de la prise de Fès en 1666, puis de Marrakech en 1668, à signaler dans la fiche). L'Empire chérifien reste l'entité des formes Cliopatria.
 - **Action :** ajouter Saadiens et Alaouites à `polities.csv` (identifiants Wikidata vérifiés), répartir les titulaires de « sultan of Morocco » par années.
 - **Suite :** Alaouites ajoutés (Q1129036, 20 sultans). Saadiens : 13 sultans. L'Empire chérifien n'a plus de souverain en propre : ils passent par les deux dynasties.
-- **Statut :** validé
+- **Suite (2.5) :** Saadiens à partir de 1510 et Alaouites à partir de 1631 (`overrides.yaml`, source : Bosworth), avec les valeurs de Wikidata dans `disputes`. Les formes Cliopatria « Sharifian Empire » (1670-1911) sont rattachées aux Alaouites (`geo-mapping.csv`), ainsi que les batailles citées avec l'Empire chérifien, quand elles tombent dans leurs dates. L'entité « Empire chérifien », devenue vide, est retirée de la liste et de la base.
+- **Statut :** corrigé
 
 ### AV-2-004 — État de Médine (622-632) sans forme
 
@@ -202,6 +204,7 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** Toujours aucun souverain : la famille Askia (Q731557) n'a que 2 membres avec une fonction, sans titre reconnu.
 - **Ce qui trancherait :** Wikidata ; Bosworth, _The New Islamic Dynasties_
 - **Action :** Créer une fonction « Askia of Songhai » sur Wikidata, ou compléter P39.
+- **Suite (2.5) :** La famille Askia porte sur Wikidata les titres génériques « emperor » et « monarch », désormais reconnus : Askia Mohammed est chargé. Les autres Askias et les Sonnis manquent toujours (titre P39 absent).
 - **Statut :** à vérifier
 
 ### AV-2-025 — Royaume du Kanem-Bornou : souverains incomplets
@@ -252,6 +255,7 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** Sans nom français : 791 batailles et sièges sur 1567, 134 lieux sur 1120, 54 souverains sur 372. Sans nom arabe : 836 batailles, 272 lieux, 25 souverains. L'affichage se replie sur l'anglais.
 - **Ce qui trancherait :** Wikidata (libellés fr et ar)
 - **Action :** Compléter les libellés sur Wikidata ; liste détaillée produite par `etl:check` (2.5).
+- **Suite (2.5) :** Listes détaillées tenues à jour dans [controle-automatique.md](controle-automatique.md), produit par `pnpm etl:check`.
 - **Statut :** à vérifier
 
 ### AV-2-031 — Événements et lieux sans position
@@ -260,6 +264,7 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** 65 batailles et sièges sans coordonnées (ni P625, ni lieu P276 situé), 38 lieux sans coordonnées : ils ne pourront pas être placés sur la carte.
 - **Ce qui trancherait :** Wikidata (P625, P276)
 - **Action :** Compléter sur Wikidata ; liste détaillée produite par `etl:check` (2.5).
+- **Suite (2.5) :** Listes détaillées tenues à jour dans [controle-automatique.md](controle-automatique.md), produit par `pnpm etl:check`.
 - **Statut :** à vérifier
 
 ### AV-2-032 — Ottomans : prétendants et chefs de la maison impériale
@@ -278,7 +283,8 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** Né vers 623, il était enfant du vivant du Prophète. Son statut de Compagnon est discuté. Ses images figuratives sont masquées par précaution (`overrides.yaml`).
 - **Ce qui trancherait :** Ibn Hajar, _al-Isaba fi tamyiz al-Sahaba_ ; _Encyclopaedia of Islam_, art. « Marwan I »
 - **Action :** Garder ou retirer l'entrée de `overrides.yaml`.
-- **Statut :** à vérifier
+- **Suite (2.5) :** Décision du 2026-12-11 : Marwân reste dans la liste par précaution.
+- **Statut :** validé
 
 ### AV-2-034 — Illustrations de batailles représentant des Compagnons
 
@@ -286,7 +292,8 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** Leurs illustrations (miniature du _Tarikhnama_ de Bal'ami, manuscrit du _Shahnameh_, illustration moderne) représentent probablement des Compagnons. Elles sont masquées par précaution (groupe `scene`). Les 582 illustrations de batailles n'ont pas été regardées une à une ; le relevé a porté sur les événements jusqu'en 680.
 - **Ce qui trancherait :** Lecture des images sur Commons
 - **Action :** Confirmer les trois cas ; relire les illustrations des événements où figurent des Compagnons ou des Ahl al-Bayt (Karbala, par exemple) quand elles apparaissent.
-- **Statut :** à vérifier
+- **Suite (2.5) :** Décision du 2026-12-11 : les trois illustrations restent masquées ; les nouvelles illustrations d'événements de la période des Compagnons sont à relire quand elles apparaissent.
+- **Statut :** validé
 
 ### AV-2-035 — Portée de « Ahl al-Bayt »
 
@@ -294,7 +301,8 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** La liste retient le sens restreint (Ali, Fatima, al-Hassan, al-Hussein), pas l'ensemble des descendants du Prophète (chérifs : Idrissides, Saadiens, Alaouites, Fatimides selon leur revendication), dont les portraits restent affichés.
 - **Ce qui trancherait :** Décision éditoriale
 - **Action :** Confirmer le sens restreint, ou étendre la liste.
-- **Statut :** à vérifier
+- **Suite (2.5) :** Décision du 2026-12-11 : sens restreint (Ali, Fatima, al-Hassan, al-Hussein).
+- **Statut :** validé
 
 ### AV-2-036 — Entités sans résumé Wikipédia
 
@@ -302,6 +310,7 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** 317 entités n'ont d'article dans aucune des trois langues : 231 batailles et sièges, 77 lieux, 9 souverains. Sans article français : 1 373 entités sur 3 317 ; sans article arabe : 1 240.
 - **Ce qui trancherait :** Wikipédia (création ou liaison d'articles sur Wikidata)
 - **Action :** Liste détaillée produite par `etl:check` (2.5) ; lier sur Wikidata les articles existants mais non reliés.
+- **Suite (2.5) :** Listes détaillées tenues à jour dans [controle-automatique.md](controle-automatique.md), produit par `pnpm etl:check`.
 - **Statut :** à vérifier
 
 ### AV-2-037 — Fichiers Commons introuvables
@@ -310,4 +319,23 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Constat :** 33 fichiers cités sur Wikidata (P18, P41, P94, P109) sont absents de Commons ou sans licence lisible : l'image n'est pas chargée.
 - **Ce qui trancherait :** Wikimedia Commons
 - **Action :** Liste détaillée produite par `etl:check` (2.5) ; corriger le nom du fichier sur Wikidata.
+- **Suite (2.5) :** Erreur de comptage en 2.4 : un même fichier, partagé par plusieurs entités, était compté plusieurs fois. Le contrôle automatique compte 0 image introuvable.
+- **Statut :** corrigé
+
+## Références et contrôle (2.5)
+
+### AV-2-038 — Notices de sources.yaml à relire
+
+- **Entité :** `data/curated/sources.yaml` (24 ouvrages et jeux de données)
+- **Constat :** Les notices (auteur, titre, année, éditeur) ont été saisies de mémoire, sans ISBN ni pagination. Aucune citation précise n'est encore rattachée à une fiche.
+- **Ce qui trancherait :** Catalogue d'une bibliothèque (BnF, WorldCat)
+- **Action :** Relire chaque notice et compléter éditions et ISBN ; les citations avec volume et page viendront à l'étape 4.
+- **Statut :** à vérifier
+
+### AV-2-039 — Écarts entre Wikidata et les formes Cliopatria
+
+- **Entité :** 16 dynasties
+- **Constat :** Pour 16 dynasties, les formes de Cliopatria commencent ou finissent plus de 25 ans avant ou après les dates de Wikidata (Ghourides : 1011 contre 1152 ; Almoravides : 1147 contre 1205…). Les deux valeurs sont chargées dans `disputes`.
+- **Ce qui trancherait :** Bosworth ; cartes historiques
+- **Action :** Liste dans [controle-automatique.md](controle-automatique.md) ; pour chaque cas, retenir une date dans `overrides.yaml` avec sa source, ou garder l'écart comme débat.
 - **Statut :** à vérifier
