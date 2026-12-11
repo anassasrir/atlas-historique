@@ -52,6 +52,11 @@ export function visiblePolities(
 
 export const TERRITORY_LAYERS = ["territories-fill", "territories-line"] as const;
 
+/** Formes d'une dynastie à l'année : contour mis en évidence au survol (carte ou légende). */
+export function highlightFilter(year: number, slug: string | null): ExpressionSpecification {
+  return ["all", yearFilter(year), ["==", ["get", "slug"], slug ?? ""]];
+}
+
 /** Style complet : mer (fond), terres, territoires de l'année. */
 export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpecification {
   const color: ExpressionSpecification = [
@@ -93,6 +98,13 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         source: "territories",
         filter,
         paint: { "line-color": color, "line-width": 1.2 },
+      },
+      {
+        id: "territories-highlight",
+        type: "line",
+        source: "territories",
+        filter: highlightFilter(year, null),
+        paint: { "line-color": theme.text, "line-width": 2.5 },
       },
     ],
   };
