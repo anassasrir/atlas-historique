@@ -26,6 +26,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
 - Le worker de MapLibre est copié dans `public/vendor/` au build.
 - Voisins du XXe siècle plus précis (simplifiés à 2 km au lieu de 10 km) : Israël ou le Liban ne sont plus en escalier à côté du Territoire palestinien occupé.
+- Barre de défilement de la légende aux couleurs du thème (fine, curseur doré) au lieu de celle du navigateur.
 - Petits États voisins aux dates exactes après 1900 (au lieu d'une forme par décennie) : la forme d'Israël avec le Sinaï ne déborde plus de 1983 à 1989.
 - Les États-Unis ne sont plus dessinés en voisin : Cliopatria y range l'Irak occupé (2003-2011), qui restait affiché jusqu'en 2019. Les zones contestées encore non tracées (Gaza, nord de Chypre…) attendent la décision 0005.
 - Les Berghouata portaient l'identifiant Wikidata de Casablanca (erreur reprise de Cliopatria) : corrigé (AV-3-007).
