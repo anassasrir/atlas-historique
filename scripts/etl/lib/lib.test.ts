@@ -108,6 +108,16 @@ describe("createHttp", () => {
     });
   });
 
+  it("double l'attente à chaque 429 sans Retry-After, plafonnée à une minute", async () => {
+    stubFetch(
+      ...Array.from({ length: 6 }, () => new Response("", { status: 429 })),
+      Response.json(1),
+    );
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    expect(await createHttp({ delayMs: 0, sleep })("https://exemple.test")).toBe(1);
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([2000, 4000, 8000, 16000, 32000, 60000]);
+  });
+
   it("échoue sur une erreur définitive ou après les nouvelles tentatives", async () => {
     stubFetch(new Response("", { status: 404 }));
     await expect(createHttp({ delayMs: 0 })("https://exemple.test/x")).rejects.toThrow("HTTP 404");
