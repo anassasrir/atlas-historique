@@ -36,7 +36,7 @@ export function AtlasExplorer({
 
   return (
     <>
-      <AtlasMap atlas={atlas} year={year} />
+      <AtlasMap atlas={atlas} year={year} onYear={onYear} />
       <Timeline atlas={atlas} year={year} max={max} onYear={onYear} />
     </>
   );

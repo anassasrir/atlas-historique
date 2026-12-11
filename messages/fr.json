@@ -68,7 +68,7 @@
     "dates": "{start} – {end}",
     "vassal": "Vassale de {overlord}",
     "nominal": "Sous la suzeraineté nominale de {overlord}",
-    "hint": "Survolez un territoire pour voir sa dynastie ; cliquez pour garder la fiche ouverte.",
+    "hint": "Survolez un territoire pour voir sa dynastie ; cliquez pour ouvrir sa fiche.",
     "neighbour": "Hors de l’atlas du monde musulman",
     "others": "Autres États",
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
@@ -98,7 +98,6 @@
       "ar": "arabe"
     },
     "readWikipedia": "Lire l’article sur Wikipédia →",
-    "pinHint": "Cliquez pour garder cette fiche ouverte.",
     "close": "Fermer",
     "pinnedLabel": "Fiche du territoire",
     "hatchKey": "Hachures : vassal ou suzeraineté nominale",
@@ -111,6 +110,25 @@
       "golfe-persique": "Golfe Persique",
       "arabie": "Mer d’Arabie",
       "indien": "Océan Indien"
+    },
+    "panelHint": "Cliquez pour ouvrir la fiche de la dynastie.",
+    "panel": {
+      "label": "Fiche de la dynastie : {name}",
+      "kind": "Dynastie",
+      "close": "Fermer la fiche",
+      "loading": "Chargement…",
+      "rulers": "Souverains",
+      "rulerNow": "En {year} : {name}",
+      "noRuler": "Aucun souverain connu en {year}.",
+      "noRulers": "Souverains non renseignés dans Wikidata.",
+      "goTo": "Aller en {year}",
+      "capitals": "Capitales",
+      "capitalDates": "{start} – {end}",
+      "battles": "Batailles et sièges",
+      "locate": "Situer sur la carte et aller en {year}",
+      "moreBattles": "{count, plural, one {# autre bataille connue} other {# autres batailles connues}}",
+      "noBattles": "Aucune bataille référencée.",
+      "dataSource": "Souverains, capitales et batailles : Wikidata (CC0)."
     }
   },
   "timeline": {

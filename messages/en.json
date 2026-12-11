@@ -68,7 +68,7 @@
     "dates": "{start} – {end}",
     "vassal": "Vassal of {overlord}",
     "nominal": "Nominally subject to {overlord}",
-    "hint": "Hover over a territory to see its dynasty; click to keep the card open.",
+    "hint": "Hover over a territory to see its dynasty; click to open its profile.",
     "neighbour": "Outside the atlas of the Muslim world",
     "others": "Other states",
     "extentUnknown": "Extent unknown: marker at the attested centre",
@@ -98,7 +98,6 @@
       "ar": "Arabic"
     },
     "readWikipedia": "Read the Wikipedia article →",
-    "pinHint": "Click to keep this card open.",
     "close": "Close",
     "pinnedLabel": "Territory card",
     "hatchKey": "Hatching: vassal or nominal suzerainty",
@@ -111,6 +110,25 @@
       "golfe-persique": "Persian Gulf",
       "arabie": "Arabian Sea",
       "indien": "Indian Ocean"
+    },
+    "panelHint": "Click to open the dynasty profile.",
+    "panel": {
+      "label": "Dynasty profile: {name}",
+      "kind": "Dynasty",
+      "close": "Close the profile",
+      "loading": "Loading…",
+      "rulers": "Rulers",
+      "rulerNow": "In {year}: {name}",
+      "noRuler": "No known ruler in {year}.",
+      "noRulers": "Rulers not recorded in Wikidata.",
+      "goTo": "Go to {year}",
+      "capitals": "Capitals",
+      "capitalDates": "{start} – {end}",
+      "battles": "Battles and sieges",
+      "locate": "Show on the map and go to {year}",
+      "moreBattles": "{count, plural, one {# other known battle} other {# other known battles}}",
+      "noBattles": "No battles recorded.",
+      "dataSource": "Rulers, capitals and battles: Wikidata (CC0)."
     }
   },
   "timeline": {
