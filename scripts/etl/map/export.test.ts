@@ -6,6 +6,7 @@ import {
   assignColors,
   emblemThumb,
   labelPoint,
+  mapBorders,
   mapLand,
   mapNeighbours,
   mapPoints,
@@ -148,6 +149,103 @@ describe("assignColors", () => {
     const colors = assignColors([...crowd, at("z", 1000, 1100, 0), at("zz", 1000, 1100, 0)]);
     expect(colors.get("z")).toBe(0);
     expect(colors.get("zz")).toBe(1);
+  });
+});
+
+describe("mapBorders", () => {
+  it("frontières arrondies, en pointillés sauf les frontières internationales", () => {
+    const borders = mapBorders([
+      {
+        properties: { FEATURECLA: "International boundary (verify)" },
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [0.00001, 0],
+            [1, 1],
+          ],
+        },
+      },
+      {
+        properties: { FEATURECLA: "Line of control (please verify)" },
+        geometry: {
+          type: "MultiLineString",
+          coordinates: [
+            [
+              [0, 0],
+              [1, 1],
+            ],
+            [
+              [2, 2],
+              [3, 3],
+            ],
+          ],
+        },
+      },
+      {
+        properties: null,
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [5, 5],
+            [6, 6],
+          ],
+        },
+      },
+      // Ligne réduite à un point après arrondi, géométrie absente ou d'un autre type : ignorées.
+      {
+        properties: {},
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [0, 0],
+            [0.0001, 0],
+          ],
+        },
+      },
+      { properties: {}, geometry: null },
+      { properties: {}, geometry: { type: "Point", coordinates: [0, 0] } },
+    ]);
+    expect(borders.features).toEqual([
+      {
+        type: "Feature",
+        properties: {},
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [0, 0],
+            [1, 1],
+          ],
+        },
+      },
+      {
+        type: "Feature",
+        properties: { d: 1 },
+        geometry: {
+          type: "MultiLineString",
+          coordinates: [
+            [
+              [0, 0],
+              [1, 1],
+            ],
+            [
+              [2, 2],
+              [3, 3],
+            ],
+          ],
+        },
+      },
+      {
+        type: "Feature",
+        properties: { d: 1 },
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [5, 5],
+            [6, 6],
+          ],
+        },
+      },
+    ]);
   });
 });
 

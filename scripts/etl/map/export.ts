@@ -163,6 +163,46 @@ export function mapLand(features: readonly Feature<unknown>[]) {
   return { type: "FeatureCollection" as const, features: out };
 }
 
+/** Frontière terrestre de Natural Earth (`admin_0_boundary_lines_land`, vue par défaut). */
+interface BorderFeature {
+  properties: { FEATURECLA?: string | null } | null;
+  geometry: { type: string; coordinates: unknown } | null;
+}
+
+/**
+ * Frontières actuelles, en repère sous les dynasties (3.6c). Vue par défaut de Natural Earth
+ * (contrôle de fait) ; tout ce qui n'est pas une frontière internationale reconnue (contestée,
+ * ligne de contrôle, indéfinie) porte `d: 1` et se dessine en pointillés (décision 0005).
+ */
+export function mapBorders(features: readonly BorderFeature[]) {
+  const out: { type: "Feature"; properties: { d?: 1 }; geometry: LineGeometry }[] = [];
+  for (const { properties, geometry } of features) {
+    if (!geometry) continue;
+    const lines =
+      geometry.type === "LineString"
+        ? [geometry.coordinates as Position[]]
+        : geometry.type === "MultiLineString"
+          ? (geometry.coordinates as Position[][])
+          : [];
+    const rounded = lines.map((l) => roundRing(l, MAP_PRECISION)).filter((l) => l.length >= 2);
+    if (rounded.length === 0) continue;
+    const disputed = !/^International boundary/.test(properties?.FEATURECLA ?? "");
+    out.push({
+      type: "Feature",
+      properties: disputed ? { d: 1 } : {},
+      geometry:
+        rounded.length === 1
+          ? { type: "LineString", coordinates: rounded[0]! }
+          : { type: "MultiLineString", coordinates: rounded },
+    });
+  }
+  return { type: "FeatureCollection" as const, features: out };
+}
+
+type LineGeometry =
+  | { type: "LineString"; coordinates: Position[] }
+  | { type: "MultiLineString"; coordinates: Position[][] };
+
 interface BuiltPolity {
   slug: string;
   wikidataId?: string;
