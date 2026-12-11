@@ -230,7 +230,7 @@ test.describe("atlas du monde musulman", () => {
     }).toPass({ timeout: 10_000 });
   });
 
-  test("Almoravides en 1099 : dates hégiriennes, souverain, résumé, fiche épinglée", async ({
+  test("Almoravides en 1099 : dates hégiriennes, souverain, résumé, panneau au clic", async ({
     page,
   }) => {
     // Fenêtre large : le Maroc sort de sous la légende.
@@ -252,17 +252,47 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip.getByTestId("map-dates")).toContainText(" H");
     await expect(tooltip.getByTestId("map-summary")).toContainText("Almoravides");
     await expect(tooltip).toContainText("CC BY-SA");
-    // Clic : la fiche reste ouverte et le lien Wikipédia devient cliquable ; Échap la ferme.
+    // Clic : le panneau de la dynastie s'ouvre (maquette 02).
     await page.mouse.click(x, y);
-    await expect(tooltip).toHaveAttribute("data-pinned", "true");
-    await expect(tooltip.getByTestId("map-wikipedia")).toHaveAttribute(
+    const panel = page.getByTestId("polity-panel");
+    await expect(panel).toHaveAttribute("data-slug", "almoravides");
+    await expect(panel.getByTestId("panel-ruler-now")).toContainText("Youssef");
+    await expect(panel.getByTestId("panel-intro")).toContainText("Almoravides");
+    await expect(panel.getByTestId("panel-wikipedia")).toHaveAttribute(
       "href",
       /^https:\/\/fr\.wikipedia\.org\/wiki\//,
     );
-    await page.mouse.move(box.x + 5, box.y + box.height - 5);
-    await expect(tooltip).toHaveAttribute("data-pinned", "true");
+    await expect(panel.getByTestId("panel-capitals")).toContainText("Marrakech");
+    // Un souverain mène à son avènement ; une bataille à son année, située sur la carte.
+    await panel.getByTestId("panel-ruler").filter({ hasText: "Ali ben Youssef" }).click();
+    await expect(page.getByTestId("year-line")).toContainText("1106");
+    await panel.getByTestId("panel-battle").filter({ hasText: "Sagrajas" }).click();
+    await expect(page.getByTestId("year-line")).toContainText("1086");
+    await expect(page).toHaveURL(/annee=1086/);
+    await expect(page.getByTestId("map-focus")).toContainText("Sagrajas");
+    await expect(panel).toHaveAttribute("data-slug", "almoravides");
     await page.keyboard.press("Escape");
-    await expect(tooltip).toHaveCount(0);
+    await expect(panel).toHaveCount(0);
+    await expect(page.getByTestId("map-focus")).toHaveCount(0);
+  });
+
+  test("panneau en arabe : de droite à gauche, titres arabes", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/ar/musulman?annee=1099");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    // Ouverture par le nom écrit sur la carte : centre du territoire, sans calcul de projection.
+    const label = (await page
+      .getByTestId("map-labels")
+      .locator('[data-label="p:almoravides"]')
+      .boundingBox())!;
+    await page.mouse.click(label.x + label.width / 2, label.y + label.height / 2);
+    const panel = page.getByTestId("polity-panel");
+    await expect(panel).toHaveAttribute("data-slug", "almoravides");
+    await expect(panel).toContainText("الحكام");
+    await expect(panel.getByTestId("panel-battles")).toContainText("الزلاقة");
+    await panel.getByTestId("panel-close").click();
+    await expect(panel).toHaveCount(0);
   });
 
   test("noms sur la carte : dynasties de 1099, voisins et mers, sans chevauchement", async ({
