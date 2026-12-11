@@ -9,7 +9,7 @@ Vue technique de l'application. Le parcours complet (des données à la page, la
 | Framework   | Next.js 16 (App Router), React 19, TypeScript strict       | Rendu serveur des fiches (référencement), un seul déploiement Vercel         |
 | Langues     | `next-intl` 4 : `fr`, `en`, `ar`, préfixe toujours présent | URL stables par langue, `dir="rtl"` en arabe                                 |
 | Style       | Tailwind CSS 4, propriétés logiques, jetons par thème      | Le même code s'inverse en arabe ; un thème par atlas sans dupliquer          |
-| Carte       | MapLibre GL + PMTiles _(v0.3.0)_                           | Frontières filtrées par année dans le navigateur, sans serveur               |
+| Carte       | MapLibre GL + GeoJSON statique _(v0.3.0)_                  | Frontières filtrées par année dans le navigateur, sans serveur               |
 | Données     | Neon Postgres + PostGIS, Drizzle _(étape 1.2)_             | Requêtes spatiales, graphe d'entités, recherche ; PGlite en local et en test |
 | Hébergement | Vercel (Hobby, non commercial)                             | Budget 0 €                                                                   |
 
