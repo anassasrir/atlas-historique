@@ -70,7 +70,8 @@
     "nominal": "Nominally subject to {overlord}",
     "hint": "Hover over a territory to see its dynasty.",
     "neighbour": "Outside the atlas of the Muslim world",
-    "others": "Other states"
+    "others": "Other states",
+    "extentUnknown": "Extent unknown: marker at the attested centre"
   },
   "timeline": {
     "label": "Timeline",

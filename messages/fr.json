@@ -70,7 +70,8 @@
     "nominal": "Sous la suzeraineté nominale de {overlord}",
     "hint": "Survolez un territoire pour voir sa dynastie.",
     "neighbour": "Hors de l’atlas du monde musulman",
-    "others": "Autres États"
+    "others": "Autres États",
+    "extentUnknown": "Étendue inconnue : repère au centre attesté"
   },
   "timeline": {
     "label": "Frise chronologique",
