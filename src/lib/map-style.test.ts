@@ -12,6 +12,7 @@ import {
   visiblePoints,
   visiblePolities,
   yearFilter,
+  RELIEF_MAX_ZOOM,
 } from "./map-style";
 
 const feature = (slug: string, from: number, to: number) => ({
@@ -138,10 +139,27 @@ describe("mapStyle", () => {
     expect(fill && "filter" in fill ? fill.filter : null).toEqual(yearFilter(1099));
     expect(style.layers[0]).toMatchObject({ paint: { "background-color": THEMES.muslim.sea } });
     expect(style.sources.borders).toBeUndefined();
+    expect(style.sources.relief).toBeUndefined();
+  });
+
+  it("relief ombré sur les couleurs des terres et des dynasties, sous leurs contours", () => {
+    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099, {
+      relief: "/atlas/relief/{z}/{x}/{y}.webp",
+    });
+    const ids = style.layers.map((l) => l.id);
+    expect(ids.indexOf("relief")).toBe(ids.indexOf("territories-hatch") + 1);
+    expect(ids.indexOf("relief")).toBe(ids.indexOf("territories-line") - 1);
+    expect(style.sources.relief).toMatchObject({
+      type: "raster",
+      tiles: ["/atlas/relief/{z}/{x}/{y}.webp"],
+      maxzoom: RELIEF_MAX_ZOOM,
+    });
   });
 
   it("frontières actuelles par-dessus les dynasties, contestées en pointillés", () => {
-    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099, "/atlas/borders.json");
+    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099, {
+      borders: "/atlas/borders.json",
+    });
     const ids = style.layers.map((l) => l.id);
     expect(ids.slice(ids.indexOf("territories-occupied") + 1, -2)).toEqual([...BORDER_LAYERS]);
     expect(style.sources.borders).toMatchObject({ data: "/atlas/borders.json" });
