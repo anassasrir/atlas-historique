@@ -10,8 +10,10 @@ export interface PolityDetail {
   /** Langue du résumé quand ce n'est pas celle de la page. */
   lang?: "fr" | "en" | "ar";
   url?: string;
-  /** Souverains : [nom, début, fin]. */
-  rulers: [string, number, number][];
+  /** Souverains : [nom, début, fin, nom arabe (pages fr et en, s'il diffère)]. */
+  rulers: [string, number, number, string?][];
+  /** Capitales (trois au plus, par ordre chronologique). */
+  capitals?: string[];
 }
 
 /**
@@ -29,10 +31,10 @@ export function hijriRange(
 
 /** Souverains en règne une année donnée (au plus `max`, le plus récent d'abord). */
 export function rulersAt(
-  rulers: readonly [string, number, number][],
+  rulers: PolityDetail["rulers"],
   year: number,
   max = 2,
-): [string, number, number][] {
+): PolityDetail["rulers"] {
   return rulers
     .filter(([, from, to]) => from <= year && year <= to)
     .sort((a, b) => b[1] - a[1])
