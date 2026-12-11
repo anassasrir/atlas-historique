@@ -4,7 +4,46 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
-### Ajouté
+## [0.2.0] — 2026-12-11 — Pipeline de données
+
+### En bref
+
+La base se remplit : 48 dynasties du monde musulman avec leurs territoires datés, 579 souverains, 1 604 batailles et sièges et 1 137 lieux, des résumés Wikipédia en français, anglais et arabe, et 1 879 images avec leur licence. Tout vient de sources ouvertes (Wikidata, Wikipédia, Commons, Cliopatria), par un pipeline sans LLM, relu par des fichiers éditoriaux versionnés. Rien de nouveau à l'écran : la carte arrive à la v0.3.0 et les fiches à la v0.4.0.
+
+### Nouveautés
+
+- **Dynasties et territoires** : 48 dynasties, de l'État rashidun aux Alaouites, avec 718 formes datées tirées de Cliopatria. Les suzerainetés sont notées (nominale, vassale) avec le suzerain.
+- **Souverains, batailles et lieux** : qui règne sur quelle dynastie et quand, qui a combattu où, les capitales et les lieux des batailles, en relations datées. 46 dynasties sur 48 ont leurs souverains.
+- **Textes et images** : l'introduction des articles Wikipédia en trois langues, avec la révision lue (attribution CC BY-SA). Une image par usage (portrait, tughra, photo, illustration de bataille, emblème) avec auteur et licence.
+- **Politique éditoriale** (décision 0005) : pas de représentation figurative des prophètes, des Compagnons et des Ahl al-Bayt ; leurs images sont masquées, les calligraphies restent.
+- **Dates discutées** : quand les sources divergent (Wikidata, Cliopatria, Bosworth), la date retenue a sa source et les autres sont gardées comme variantes. Ayyoubides jusqu'en 1250, Saadiens depuis 1510, Alaouites depuis 1631.
+- **Ouvrages de référence** : 24 chroniques, études et jeux de données (al-Tabari, Ibn Khaldoun, Bosworth, Hodgson, Kennedy…), saisis à la main.
+- **Contrôle de qualité** : `pnpm etl:check` vérifie les dynasties témoins et tient à jour la liste de ce qui manque ou diverge ; `docs/a-verifier/` recense les cas relus à la main, futures issues communautaires.
+- **Production** : le workflow manuel `seed-production` charge la base Neon.
+
+### Comment tester
+
+```sh
+pnpm install
+pnpm db:migrate
+pnpm etl:all        # environ une heure la première fois (cache data/raw/), quelques minutes ensuite
+pnpm build && pnpm exec next start -p 3300
+```
+
+- http://localhost:3300/api/health : `"entities": 3368, "territories": 718`.
+- `docs/a-verifier/controle-automatique.md` : « Manques bloquants (dynasties témoins) : aucun », tableau des 48 dynasties, 18 dates disputées.
+- Requêtes d'exemple (souverain d'une dynastie à une année, batailles d'une dynastie, dynasties présentes en 1099) : guide, §6.
+- Production, après le workflow `seed-production` : https://atlas-historique.vercel.app/api/health indique les mêmes nombres.
+
+### Limites connues
+
+- Rien de visible à l'écran : carte et frise à la v0.3.0, fiches à la v0.4.0.
+- Horde d'or et Kanem-Bornou sans souverain, et plusieurs dynasties incomplètes (Toulounides, Hamdanides, Ghourides, Timourides…) : les données manquent sur Wikidata (`docs/a-verifier/etape-2.md`).
+- 315 entités sans résumé Wikipédia, environ 800 batailles sans nom français ; l'affichage se repliera sur l'anglais.
+- État de Médine (622-632) sans forme, en attente d'une carte citée.
+- Les notices des ouvrages de référence sont à relire (éditions, ISBN), et aucune citation précise n'est encore rattachée aux fiches (étape 4).
+
+### Détails
 
 - Pipeline de données, première partie : liste de départ de 48 dynasties (`data/curated/polities.csv`), fiches depuis Wikidata (noms FR/EN/AR, alias, dates avec leur précision), chargement idempotent en base (`pnpm etl:fetch-wikidata`, `pnpm etl:seed`).
 - Territoires datés depuis Cliopatria v0.2.2 (`pnpm etl:build-geo`) : 718 formes pour les 48 dynasties, suzerainetés nominales et vassalités avec leur suzerain (Ayyoubides et sultanat de Delhi sous les Abbassides, Ilkhanat et Horde d’or sous les Yuan), simplification topologique, géométries rendues valides, version et empreinte figées (`data/sources.lock.json`).
@@ -18,6 +57,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - Journal des données à vérifier (`docs/a-verifier/`) : cas douteux ou incomplets repérés à chaque étape, à corriger à la source.
 - Normalisation de recherche latin et arabe (accents, voyelles brèves, alef, ya, ta marbuta).
 - `/api/health` indique le nombre d’entités et de territoires en base.
+- Workflow manuel `seed-production` (GitHub Actions) : migrations puis pipeline complet sur Neon, cache des téléchargements, rapport de contrôle en artefact.
 
 ## [0.1.0] — 2026-12-11 — Socle
 
@@ -76,6 +116,7 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.1.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.2.0
 [0.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.1.0
 [0.0.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.0.1
