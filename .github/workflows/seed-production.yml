@@ -1,0 +1,73 @@
+# Chargement de la base de production (Neon) par le pipeline de données.
+# Lancement manuel uniquement (Actions → seed-production → Run workflow), jamais au build Vercel.
+# Prérequis : secret DATABASE_URL (chaîne de connexion Neon) dans l'environnement « production ».
+name: seed-production
+
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Retélécharger Wikidata, Wikipédia et Commons (ignorer le cache)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-production
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: seed-production
+    runs-on: ubuntu-latest
+    # Premier passage sans cache : environ une heure (une requête par seconde vers Wikimedia).
+    timeout-minutes: 150
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Vérifier le secret
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Secret DATABASE_URL absent de l'environnement production."
+            exit 1
+          fi
+
+      # Cache des téléchargements (data/raw/) : les relances ne refont que les appels manquants.
+      - name: Cache des sources
+        if: ${{ !inputs.refresh }}
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: etl-raw-${{ hashFiles('data/curated/**', 'data/sources.lock.json') }}
+          restore-keys: etl-raw-
+
+      - name: Migrations
+        run: pnpm db:migrate
+
+      - name: Pipeline (fetch, build-geo, check, seed)
+        run: pnpm etl:all
+
+      - name: Rapport de contrôle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: controle-automatique
+          path: |
+            docs/a-verifier/controle-automatique.md
+            data/build/disputes.json
+          if-no-files-found: ignore
