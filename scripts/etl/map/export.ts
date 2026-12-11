@@ -50,6 +50,7 @@ interface BuiltTerritory {
   control: string;
   overlord: string | null;
   note?: string | null;
+  beyondEnd?: number;
 }
 
 type Box = [number, number, number, number];
@@ -126,6 +127,7 @@ export function mapTerritories(features: readonly Feature<BuiltTerritory>[]) {
         color: colors.get(p.slug) ?? 0,
         // Note au survol (formes manuelles) : absente des autres formes pour garder le fichier léger.
         ...(p.note ? { note: p.note } : {}),
+        ...(p.beyondEnd !== undefined ? { beyondEnd: p.beyondEnd } : {}),
       },
       geometry: rounded,
     });
