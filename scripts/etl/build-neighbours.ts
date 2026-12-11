@@ -39,6 +39,8 @@ const EXCLUDED = [
   "Afghanistan Mujahideen",
   "Kashmir and Jammu",
 ];
+/** À partir de cette année, voisins simplifiés à 2 km au lieu de 10 km. */
+const RECENT = 1900;
 /** Une forme par État et par décennie. */
 const STEP = 10;
 
@@ -68,17 +70,32 @@ async function main() {
     margin: 3,
     minAreaKm2: 20_000,
   });
-  // Contexte seulement : une forme par décennie, découpée à la zone de l'atlas, simplification
-  // forte (10 km), coordonnées au centième de degré.
-  const output = await mapshaper.applyCommands(
-    `-i in.json -clip bbox=${CLIP} -simplify interval=10000 -filter-slivers -o out.json precision=0.01`,
-    { "in.json": { type: "FeatureCollection", features: sampleSlices(selected, STEP) } },
-  );
-  const simplified = (
-    JSON.parse(String(output["out.json"])) as {
-      features: (Neighbour & { geometry: Neighbour["geometry"] | null })[];
-    }
-  ).features.filter((f): f is Neighbour => f.geometry !== null);
+  // Contexte seulement : une forme par décennie, découpée à la zone de l'atlas, coordonnées au
+  // centième de degré. Simplification forte (10 km) avant 1900 ; 2 km ensuite, où les États sont
+  // petits et voisins de formes précises (Israël et Territoire palestinien occupé, Liban).
+  const sampled = sampleSlices(selected, STEP);
+  const simplify = async (features: Neighbour[], interval: number) => {
+    if (features.length === 0) return [];
+    const output = await mapshaper.applyCommands(
+      `-i in.json -clip bbox=${CLIP} -simplify interval=${interval} -filter-slivers -o out.json precision=0.01`,
+      { "in.json": { type: "FeatureCollection", features } },
+    );
+    return (
+      JSON.parse(String(output["out.json"])) as {
+        features: (Neighbour & { geometry: Neighbour["geometry"] | null })[];
+      }
+    ).features.filter((f): f is Neighbour => f.geometry !== null);
+  };
+  const simplified = [
+    ...(await simplify(
+      sampled.filter((f) => f.properties.to < RECENT),
+      10_000,
+    )),
+    ...(await simplify(
+      sampled.filter((f) => f.properties.to >= RECENT),
+      2_000,
+    )),
+  ];
 
   const curatedPoints = readCuratedPoints(readFileSync("data/curated/polity-points.csv", "utf8"));
   const ids = [
