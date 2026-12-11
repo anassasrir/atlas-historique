@@ -71,7 +71,11 @@
     "hint": "Hover over a territory to see its dynasty.",
     "neighbour": "Outside the atlas of the Muslim world",
     "others": "Other states",
-    "extentUnknown": "Extent unknown: marker at the attested centre"
+    "extentUnknown": "Extent unknown: marker at the attested centre",
+    "since": "since {start}",
+    "notes": {
+      "sahara-occidental": "Administered by Morocco. Disputed status: non-self-governing territory according to the UN, claimed by the Polisario Front."
+    }
   },
   "timeline": {
     "label": "Timeline",
