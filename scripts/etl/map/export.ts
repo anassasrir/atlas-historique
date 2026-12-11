@@ -153,3 +153,27 @@ export function mapPolities(polities: readonly BuiltPolity[]) {
     polities.map((p) => [p.slug, { name: p.name, start: p.startYear, end: p.endYear }]),
   );
 }
+
+export interface NeighbourProps {
+  name: string;
+  fr: string;
+  en: string;
+  ar: string;
+  from: number;
+  to: number;
+  start: number;
+  end: number;
+}
+
+/** Voisins d'un siècle pour la carte : coordonnées au centième de degré (contexte seulement). */
+export function mapNeighbours(features: readonly Feature<NeighbourProps>[]) {
+  const out: Feature<Omit<NeighbourProps, "name">>[] = [];
+  for (const { properties: p, geometry } of features) {
+    const rounded = roundGeometry(geometry, 2);
+    if (!rounded) continue;
+    const { name: _name, ...props } = p;
+    void _name;
+    out.push({ type: "Feature", properties: props, geometry: rounded });
+  }
+  return { type: "FeatureCollection" as const, features: out };
+}
