@@ -4,6 +4,13 @@
  */
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "@/theme/themes";
+import {
+  battleFilter,
+  battleOpacity,
+  monumentFilter,
+  spanFilter,
+  type LayerKey,
+} from "@/lib/map-layers";
 
 /**
  * Palette des territoires : douze teintes bien séparées, lisibles sur un fond sombre.
@@ -138,6 +145,33 @@ export function highlightFilter(year: number, slug: string | null): ExpressionSp
 /** Couches des frontières actuelles, masquables depuis la légende (3.6c). */
 export const BORDER_LAYERS = ["borders", "borders-disputed"] as const;
 
+/** Couches MapLibre de chaque calque (3.4), affichées ou masquées par leur bouton. */
+export const LAYER_IDS: Record<LayerKey, readonly string[]> = {
+  cities: ["cities"],
+  monuments: ["monuments"],
+  routes: ["routes-casing", "routes"],
+  naval: ["naval"],
+  battles: ["battles"],
+};
+
+/** Couches des calques survolables, de la plus petite à la plus étendue. */
+export const LAYER_HOVER = ["battles", "naval", "monuments", "cities", "routes"] as const;
+
+/** Sources GeoJSON des calques, remplies une fois les données chargées. */
+export const LAYER_SOURCES = ["battles", "cities", "monuments", "routes"] as const;
+
+/** Filtres des calques pour une année (batailles : opacité selon leur âge). */
+export function layerFilters(year: number) {
+  return {
+    battles: battleFilter(year, false),
+    naval: battleFilter(year, true),
+    monuments: monumentFilter(year),
+    cities: spanFilter(year),
+    routes: spanFilter(year),
+    "routes-casing": spanFilter(year),
+  } as const;
+}
+
 /** Couches facultatives du fond de carte (3.6c). */
 export interface Basemap {
   /** Frontières actuelles (GeoJSON) : traits fins par-dessus les dynasties. */
@@ -198,6 +232,10 @@ export function mapStyle(
     ["at", ["get", "color"], ["literal", [...POLITY_PALETTE]]],
   ];
   const filter = yearFilter(year);
+  const filters = layerFilters(year);
+  // Icônes (map-icons.ts, ajoutées par la carte) toujours affichées : peu de points à la fois
+  // (une décennie de batailles).
+  const icon = { "icon-allow-overlap": true, "icon-ignore-placement": true } as const;
   return {
     version: 8,
     sources: {
@@ -212,6 +250,12 @@ export function mapStyle(
         attribution: "Cliopatria (Seshat, CC BY 4.0)",
       },
       points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      ...Object.fromEntries(
+        LAYER_SOURCES.map((id) => [
+          id,
+          { type: "geojson" as const, data: { type: "FeatureCollection" as const, features: [] } },
+        ]),
+      ),
       ...(basemap.relief
         ? {
             relief: {
@@ -322,6 +366,47 @@ export function mapStyle(
         filter: highlightFilter(year, null),
         paint: { "line-color": theme.text, "line-width": 2.5 },
       },
+      // Calques (3.4) : routes sous les points, batailles au-dessus de tout.
+      {
+        id: "routes-casing",
+        type: "line",
+        source: "routes",
+        filter: filters.routes,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#0f181f", "line-opacity": 0.45, "line-width": 4.5 },
+      },
+      {
+        // Route maritime en tirets, route terrestre en trait plein.
+        id: "routes",
+        type: "line",
+        source: "routes",
+        filter: filters.routes,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": theme.accent,
+          "line-opacity": 0.9,
+          "line-width": 2,
+          "line-dasharray": [
+            "match",
+            ["get", "kind"],
+            "maritime",
+            ["literal", [2, 1.5]],
+            ["literal", [1, 0]],
+          ],
+        },
+      },
+      {
+        id: "cities",
+        type: "circle",
+        source: "cities",
+        filter: filters.cities,
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 2.5, 6, 4.5],
+          "circle-color": theme.text,
+          "circle-stroke-color": "#0f181f",
+          "circle-stroke-width": 1.2,
+        },
+      },
       {
         // Étendue inconnue : un rond au centre attesté, aucune frontière inventée.
         id: "points",
@@ -335,6 +420,29 @@ export function mapStyle(
           "circle-stroke-color": theme.text,
           "circle-stroke-width": 1.5,
         },
+      },
+      {
+        id: "monuments",
+        type: "symbol",
+        source: "monuments",
+        filter: filters.monuments,
+        layout: { ...icon, "icon-image": "icon-monument", "icon-size": 0.85 },
+      },
+      {
+        id: "naval",
+        type: "symbol",
+        source: "battles",
+        filter: filters.naval,
+        layout: { ...icon, "icon-image": "icon-naval" },
+        paint: { "icon-opacity": battleOpacity(year) },
+      },
+      {
+        id: "battles",
+        type: "symbol",
+        source: "battles",
+        filter: filters.battles,
+        layout: { ...icon, "icon-image": "icon-battle" },
+        paint: { "icon-opacity": battleOpacity(year) },
       },
     ],
   };
