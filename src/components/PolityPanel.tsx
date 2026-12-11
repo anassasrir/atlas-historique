@@ -15,12 +15,10 @@ export interface PolityPanelProps {
   color: string;
   start: number;
   end: number;
-  emblem?: { image: Emblem; credit: string };
+  emblem?: Emblem;
   detail?: PolityDetail;
   /** `undefined` : fichier du panneau en cours de chargement. */
   panel?: PolityPanelData;
-  /** Attribution du résumé (langue de Wikipédia). */
-  summarySource?: string;
   onClose: () => void;
   onYear?: (year: number) => void;
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
@@ -174,7 +172,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
             ) : (
               <Ornament
                 color={p.color}
-                emblem={p.emblem?.image}
+                emblem={p.emblem}
                 label={tm("emblemAlt", { name: p.name })}
               />
             )}
@@ -350,36 +348,6 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
             </ol>
           </section>
         )}
-
-        <p className="text-muted text-[0.6rem] leading-tight">
-          {p.summarySource}
-          {p.detail?.url && (
-            <>
-              {" · "}
-              <a
-                data-testid="panel-wikipedia"
-                href={p.detail.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline"
-              >
-                {tm("readWikipedia")}
-              </a>
-            </>
-          )}
-          {image && (
-            <>
-              {" · "}
-              <a href={image.page} target="_blank" rel="noopener noreferrer" className="underline">
-                {t("imageCredit", {
-                  author: image.author || tm("unknownAuthor"),
-                  license: image.license,
-                })}
-              </a>
-            </>
-          )}
-          {p.emblem && <> · {p.emblem.credit}</>} · {t("dataSource")}
-        </p>
       </div>
     </aside>
   );

@@ -44,8 +44,6 @@ type PolityIndex = Record<
   string,
   { name: Partial<Record<Lang, string>>; start: number | null; end: number | null; emblem?: Emblem }
 >;
-/** Avant cette année, les drapeaux et armoiries de Commons sont souvent des reconstitutions. */
-const RECONSTRUCTED_BEFORE = 1800;
 /**
  * Survol : forme survolée (dynastie de l'atlas ou voisin en gris), position du pointeur et taille
  * du canvas (en pixels).
@@ -183,7 +181,11 @@ export function AtlasMap({
         zoom: atlas.view.zoom,
         minZoom: 1.5,
         maxZoom: 9,
-        attributionControl: { compact: true },
+        // Crédits détaillés (textes, images, emblèmes) sur la page des sources, pas dans les fiches.
+        attributionControl: {
+          compact: true,
+          customAttribution: `<a href="/${locale}/sources">${t("credits")}</a>`,
+        },
         dragRotate: false,
         pitchWithRotate: false,
       });
@@ -650,23 +652,6 @@ export function AtlasMap({
                       )}
                     </div>
                   )}
-                  <p className="text-muted mt-2 text-[0.6rem] leading-tight">
-                    {detail?.summary &&
-                      (detail.lang
-                        ? t("summarySourceIn", { lang: t(`langs.${detail.lang}`) })
-                        : t("summarySource"))}
-                    {emblem && (
-                      <>
-                        {detail?.summary && " · "}
-                        {t("emblemCredit", {
-                          author: emblem.author || t("unknownAuthor"),
-                          license: emblem.license,
-                        })}
-                        {(polities[slug]?.start ?? RECONSTRUCTED_BEFORE) < RECONSTRUCTED_BEFORE &&
-                          ` ${t("emblemReconstructed")}`}
-                      </>
-                    )}
-                  </p>
                   {selected !== slug && (
                     <p className="border-line text-accent mt-2 border-t pt-1.5 text-end text-xs">
                       {t("seeFull")}
@@ -790,26 +775,9 @@ export function AtlasMap({
           name={nameOf(selected)}
           color={POLITY_PALETTE[colorOf(selected)] ?? "var(--at-accent)"}
           {...spanOf(selected)}
-          emblem={
-            polities[selected]?.emblem && {
-              image: polities[selected]!.emblem!,
-              credit: `${t("emblemCredit", {
-                author: polities[selected]!.emblem!.author || t("unknownAuthor"),
-                license: polities[selected]!.emblem!.license,
-              })}${
-                (polities[selected]?.start ?? RECONSTRUCTED_BEFORE) < RECONSTRUCTED_BEFORE
-                  ? ` ${t("emblemReconstructed")}`
-                  : ""
-              }`,
-            }
-          }
+          emblem={polities[selected]?.emblem}
           detail={details[selected]}
           panel={panels?.[selected]}
-          summarySource={
-            details[selected]?.lang
-              ? t("summarySourceIn", { lang: t(`langs.${details[selected]!.lang}`) })
-              : t("summarySource")
-          }
           onClose={() => {
             setSelected(null);
             setFocus(null);

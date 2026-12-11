@@ -84,20 +84,9 @@
     },
     "occupe": "تحت الاحتلال العسكري (وفق مصطلحات الأمم المتحدة)",
     "emblemAlt": "شعار: {name}",
-    "emblemCredit": "الشعار: {author}، {license} (ويكيميديا كومنز).",
-    "emblemReconstructed": "بالنسبة للفترات القديمة، غالبًا ما يكون الشعار متأخرًا أو معاد التصوّر.",
-    "unknownAuthor": "مؤلف مجهول",
     "beyondEnd": "انتهت السلالة عام {end} وفق المصادر المعتمدة؛ وتمدّ خريطة كليوباتريا حدودها حتى عام {to}.",
     "datesHijri": "{start} – {end} هـ",
     "sinceHijri": "منذ {start} هـ",
-    "summarySource": "الملخص: ويكيبيديا (CC BY-SA 4.0)",
-    "summarySourceIn": "الملخص: ويكيبيديا باللغة {lang} (CC BY-SA 4.0)",
-    "langs": {
-      "fr": "الفرنسية",
-      "en": "الإنجليزية",
-      "ar": "العربية"
-    },
-    "readWikipedia": "اقرأ المقال في ويكيبيديا ←",
     "close": "إغلاق",
     "pinnedLabel": "بطاقة الإقليم",
     "hatchKey": "التظليل: تابع أو سيادة اسمية",
@@ -122,17 +111,16 @@
       "battles": "أبرز المعارك",
       "locate": "عرض على الخريطة والانتقال إلى سنة {year}",
       "noBattles": "لا معارك مسجّلة.",
-      "dataSource": "الحكام والعواصم والمعارك: ويكي بيانات (CC0).",
       "title": "بطاقة الدولة: {name}",
       "reigns": "الخط الزمني التفاعلي للحكام",
       "figures": "شخصيات تاريخية مرتبطة",
-      "imageAlt": "صورة: {name}",
-      "imageCredit": "الصورة: {author}، {license} (ويكيميديا كومنز)"
+      "imageAlt": "صورة: {name}"
     },
     "currentRuler": "الحاكم في هذه السنة",
     "summaryTitle": "نبذة",
     "notableFigures": "شخصيات بارزة:",
-    "seeFull": "عرض البطاقة كاملة ←"
+    "seeFull": "عرض البطاقة كاملة ←",
+    "credits": "المصادر والحقوق"
   },
   "timeline": {
     "label": "الخط الزمني",
