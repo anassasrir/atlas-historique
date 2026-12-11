@@ -39,6 +39,8 @@ export interface MediaItem {
 export interface Enrichment {
   texts: EntityText[];
   media: MediaItem[];
+  /** Fichiers cités sur Wikidata mais absents de Commons ou sans licence lisible. */
+  missingFiles: { wikidataId: string; file: string }[];
 }
 
 const FIGURATIVE: ReadonlySet<MediaKind> = new Set(["portrait", "photo", "illustration"]);
@@ -86,6 +88,7 @@ export interface EnrichInput {
 export function buildEnrichment(input: EnrichInput): Enrichment {
   const texts: EntityText[] = [];
   const media: MediaItem[] = [];
+  const missingFiles: Enrichment["missingFiles"] = [];
   for (const { wikidataId, kind } of input.targets) {
     const entity = input.entities.get(wikidataId);
     if (!entity || entity.missing !== undefined) continue;
@@ -102,7 +105,10 @@ export function buildEnrichment(input: EnrichInput): Enrichment {
     texts.push({ wikidataId, summary, wikipedia });
     for (const image of imageFiles(entity, kind)) {
       const file = input.files.get(image.file);
-      if (!file) continue;
+      if (!file) {
+        missingFiles.push({ wikidataId, file: image.file });
+        continue;
+      }
       media.push({
         wikidataId,
         kind: image.kind,
@@ -114,5 +120,5 @@ export function buildEnrichment(input: EnrichInput): Enrichment {
       });
     }
   }
-  return { texts, media };
+  return { texts, media, missingFiles };
 }
