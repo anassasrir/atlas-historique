@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 174, souverains : 693, batailles et sièges : 1952, lieux : 1420
-- Dates disputées : 67
-- Sans résumé Wikipédia : 425 entités (FR 1756, EN 638, AR 1639)
-- Sans nom français : 134 souverains, 974 batailles, 183 lieux
-- Sans nom arabe : 80 souverains, 1087 batailles, 349 lieux
-- Sans position : 136 batailles et lieux
+- Dynasties : 222, souverains : 746, batailles et sièges : 2029, lieux : 1511
+- Dates disputées : 75
+- Sans résumé Wikipédia : 434 entités (FR 1809, EN 652, AR 1692)
+- Sans nom français : 135 souverains, 1007 batailles, 194 lieux
+- Sans nom arabe : 81 souverains, 1123 batailles, 361 lieux
+- Sans position : 149 batailles et lieux
 - Images introuvables sur Commons : 1
 
 ## Dynasties
@@ -61,7 +61,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-d-adal |  | 6 | 9 | oui | oui | oui |  |
 | califat-de-sokoto |  | 8 | 12 | oui | oui | oui |  |
 | saadiens | oui | 7 | 15 | oui | oui | oui |  |
-| alaouites | oui | 17 | 24 | oui | oui | oui | 1912-1955 |
+| alaouites | oui | 18 | 24 | oui | oui | oui | 1912-1955 |
 | sultanat-de-malacca |  | 3 | 7 | oui | oui | oui |  |
 | sultanat-d-aceh |  | 12 | 35 | oui | oui | oui |  |
 | sultanat-de-brunei |  | 19 | 25 | oui | oui | oui |  |
@@ -170,7 +170,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | nawabs-du-bengale |  | 5 | **0** | **non** | oui | oui |  |
 | nawabs-d-awadh |  | 11 | **0** | **non** | oui | oui |  |
 | etat-d-hyderabad |  | 13 | **0** | oui | oui | oui | 1799-1946 |
-| sultanat-d-oman |  | 18 | 1 | oui | oui | oui | 1900-1972 |
+| sultanat-d-oman |  | 25 | 1 | oui | oui | oui |  |
 | emirat-de-diriyah |  | 22 | 4 | oui | oui | oui |  |
 | sultanat-de-yogyakarta |  | 1 | **0** | oui | oui | oui |  |
 | empire-durrani |  | 16 | **0** | oui | oui | oui |  |
@@ -178,7 +178,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | emirat-du-koweit |  | 9 | 3 | oui | oui | oui | 1873-1899 |
 | emirat-de-boukhara |  | 9 | **0** | **non** | oui | oui | 1868-1917 |
 | qadjars |  | 27 | 8 | oui | oui | oui |  |
-| dynastie-de-mehemet-ali |  | 7 | **0** | oui | oui | oui |  |
+| dynastie-de-mehemet-ali |  | 19 | **0** | oui | oui | oui | 1866-1921 |
 | imamat-du-yemen |  | 3 | **0** | oui | oui | oui |  |
 | empire-du-macina |  | 2 | **0** | oui | oui | oui |  |
 | emirat-du-nejd |  | 15 | **0** | oui | oui | oui |  |
@@ -192,6 +192,54 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-du-hedjaz |  | 7 | **0** | oui | oui | oui |  |
 | emirat-d-asir |  | 1 | **0** | oui | oui | oui |  |
 | midrarides |  | **0** | 5 | oui | oui | oui |  |
+| republique-du-rif |  | 2 | 1 | oui | oui | oui |  |
+| gambie |  | 1 | 1 | oui | oui | oui |  |
+| senegal |  | 1 | 1 | oui | oui | oui |  |
+| sierra-leone |  | 2 | 1 | oui | oui | oui |  |
+| mauritanie |  | 2 | 1 | oui | oui | oui |  |
+| guinee |  | 2 | 1 | oui | oui | oui |  |
+| mali |  | 2 | 1 | oui | oui | oui |  |
+| burkina-faso |  | 1 | 1 | oui | oui | oui |  |
+| algerie |  | 3 | 1 | oui | oui | oui |  |
+| niger |  | 1 | 1 | oui | oui | oui |  |
+| tunisie |  | 3 | 1 | oui | oui | oui |  |
+| libye |  | 8 | 1 | oui | oui | oui |  |
+| tchad |  | 1 | 1 | oui | oui | oui |  |
+| soudan |  | 9 | 1 | oui | oui | oui |  |
+| egypte |  | 9 | 1 | oui | oui | oui |  |
+| djibouti |  | 2 | 1 | oui | oui | oui |  |
+| somalie |  | 2 | 1 | oui | oui | oui |  |
+| turquie |  | 13 | 1 | oui | oui | oui |  |
+| liban |  | 9 | 1 | oui | oui | oui |  |
+| jordanie |  | 11 | 1 | oui | oui | oui |  |
+| syrie |  | 12 | 1 | oui | oui | oui |  |
+| irak |  | 12 | 1 | oui | oui | oui |  |
+| arabie-saoudite |  | 21 | 1 | oui | oui | oui |  |
+| yemen |  | 2 | 1 | oui | oui | oui |  |
+| yemen-du-sud |  | 2 | 5 | oui | oui | oui |  |
+| bahrein |  | 14 | 1 | oui | oui | oui |  |
+| qatar |  | 8 | 1 | oui | oui | oui |  |
+| etats-de-la-treve |  | 8 | **0** | oui | oui | oui |  |
+| emirats-arabes-unis |  | 1 | 1 | oui | oui | oui |  |
+| pahlavi |  | 7 | 3 | oui | oui | oui |  |
+| iran |  | 7 | 1 | oui | oui | oui |  |
+| afghanistan |  | 15 | 1 | oui | oui | oui |  |
+| azerbaidjan |  | 2 | 1 | oui | oui | oui |  |
+| turkmenistan |  | 3 | 1 | oui | oui | oui |  |
+| ouzbekistan |  | 4 | 1 | oui | oui | oui |  |
+| kazakhstan |  | 3 | 1 | oui | oui | oui |  |
+| tadjikistan |  | 3 | 1 | oui | oui | oui |  |
+| kirghizistan |  | 1 | 1 | oui | oui | oui |  |
+| republique-du-turkestan-oriental |  | 1 | **0** | oui | oui | oui |  |
+| pakistan |  | 10 | 1 | oui | oui | oui |  |
+| bangladesh |  | 1 | 1 | oui | oui | oui |  |
+| indonesie |  | 8 | 1 | oui | oui | oui |  |
+| malaisie |  | 4 | 1 | oui | oui | oui |  |
+| albanie |  | 14 | 1 | oui | oui | oui |  |
+| kosovo |  | 2 | 1 | oui | oui | oui |  |
+| royaume-mutawakkilite-du-yemen |  | 6 | 2 | oui | oui | oui |  |
+| koweit |  | 3 | 1 | oui | oui | oui |  |
+| brunei |  | 1 | 1 | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -259,13 +307,21 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | regence-d-alger ([Q3045696](https://www.wikidata.org/wiki/Q3045696)) | start_year | 1516 (wikidata), 1706 (cliopatria) | Les formes de Cliopatria commencent en 1706. |
 | afcharides ([Q63149558](https://www.wikidata.org/wiki/Q63149558)) | end_year | 1796 (wikidata), 1756 (cliopatria) | Les formes de Cliopatria finissent en 1756. |
 | nawabs-du-bengale ([Q4083684](https://www.wikidata.org/wiki/Q4083684)) | start_year | 1576 (wikidata), 1718 (cliopatria) | Les formes de Cliopatria commencent en 1718. |
-| sultanat-d-oman ([Q842](https://www.wikidata.org/wiki/Q842)) | start_year | 1970 (wikidata), 1744 (cliopatria) | Les formes de Cliopatria commencent en 1744. |
+| sultanat-d-oman ([Q842](https://www.wikidata.org/wiki/Q842)) | start_year | 1744 (bosworth-nid), 1970 (wikidata) | Dynastie Al Bou Saïd, au pouvoir sans interruption (sultanat de Mascate et Oman, puis d'Oman) ; Wikidata retient 1970, changement de nom (AV-6-002). |
 | sultanat-de-yogyakarta ([Q2114397](https://www.wikidata.org/wiki/Q2114397)) | end_year | 1950 (wikidata), 1829 (cliopatria) | Les formes de Cliopatria finissent en 1829. |
 | imamat-du-yemen ([Q85816686](https://www.wikidata.org/wiki/Q85816686)) | start_year | 1597 (wikidata), 1814 (cliopatria) | Les formes de Cliopatria commencent en 1814. |
 | emirat-d-afghanistan ([Q1335260](https://www.wikidata.org/wiki/Q1335260)) | start_year | 1823 (wikidata), 1900 (wikidata) |  |
 | sultanat-de-zanzibar ([Q157904](https://www.wikidata.org/wiki/Q157904)) | end_year | 1964 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
 | sultanat-majeerteen ([Q2257830](https://www.wikidata.org/wiki/Q2257830)) | end_year | 1927 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
 | sultanat-d-hobyo ([Q862404](https://www.wikidata.org/wiki/Q862404)) | end_year | 1925 (wikidata), 1894 (cliopatria) | Les formes de Cliopatria finissent en 1894. |
+| egypte ([Q79](https://www.wikidata.org/wiki/Q79)) | start_year | 1922 (wikidata), 1953 (cliopatria) | Les formes de Cliopatria commencent en 1953. |
+| syrie ([Q858](https://www.wikidata.org/wiki/Q858)) | start_year | 1920 (wikidata), 1946 (cliopatria) | Les formes de Cliopatria commencent en 1946. |
+| arabie-saoudite ([Q851](https://www.wikidata.org/wiki/Q851)) | start_year | 1902 (wikidata), 1727 (wikidata) | Prise de Riyad, début du troisième État saoudien (formes Cliopatria dès 1924) ; Wikidata retient 1727, premier État saoudien, déjà dans la liste (AV-6-002). |
+| bahrein ([Q398](https://www.wikidata.org/wiki/Q398)) | start_year | 1971 (wikidata), 1783 (cliopatria) | Les formes de Cliopatria commencent en 1783. |
+| qatar ([Q846](https://www.wikidata.org/wiki/Q846)) | start_year | 1870 (wikidata), 1820 (cliopatria) | Les formes de Cliopatria commencent en 1820. |
+| afghanistan ([Q889](https://www.wikidata.org/wiki/Q889)) | start_year | 1926 (wikidata), 1709 (wikidata), 1747 (wikidata), 1823 (wikidata), 1973 (wikidata), 1978 (wikidata), 1992 (wikidata), 1996 (wikidata), 2002 (wikidata), 2004 (wikidata), 2021 (wikidata) | Royaume d'Afghanistan ; l'émirat (1823-1926) est une entrée à part ; Wikidata retient 1709 (Hotaki) (AV-6-002). |
+| koweit ([Q817](https://www.wikidata.org/wiki/Q817)) | start_year | 1961 (wikidata), 1991 (wikidata) | Indépendance (fin du protectorat britannique) ; Wikidata retient 1991, libération après l'invasion irakienne (AV-6-002). |
+| brunei ([Q921](https://www.wikidata.org/wiki/Q921)) | start_year | 1984 (wikidata), 1368 (wikidata), 1888 (wikidata) | Indépendance ; Wikidata retient 1368, sultanat historique déjà dans la liste (AV-6-002). |
 
 ## Batailles et lieux sans position
 
@@ -282,6 +338,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q140357841](https://www.wikidata.org/wiki/Q140357841) Battle of Kibyrrhaiotai coast (bataille)
 - [Q136446347](https://www.wikidata.org/wiki/Q136446347) Siege of Bhatiya (bataille)
 - [Q130642054](https://www.wikidata.org/wiki/Q130642054) Battle of Diyarbakır (bataille)
+- [Q537923](https://www.wikidata.org/wiki/Q537923) bataille de Ridaniya (bataille)
 - [Q119185133](https://www.wikidata.org/wiki/Q119185133) Battle of Al Rahlayn (bataille)
 - [Q120354966](https://www.wikidata.org/wiki/Q120354966) Battle of Botori (bataille)
 - [Q141478276](https://www.wikidata.org/wiki/Q141478276) Battle of Malham and Sulaysil (bataille)
@@ -293,6 +350,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q52775547](https://www.wikidata.org/wiki/Q52775547) Battle of the Seesaw (bataille)
 - [Q54352953](https://www.wikidata.org/wiki/Q54352953) Q54352953 (bataille)
 - [Q117621513](https://www.wikidata.org/wiki/Q117621513) bataille d'Angad (bataille)
+- [Q137258750](https://www.wikidata.org/wiki/Q137258750) Battle of Al-Qahira (bataille)
 - [Q12866500](https://www.wikidata.org/wiki/Q12866500) Battle of Maltakva (bataille)
 - [Q12880453](https://www.wikidata.org/wiki/Q12880453) Battle of Agios Vlasios (bataille)
 - [Q13565998](https://www.wikidata.org/wiki/Q13565998) bataille de Sharon (bataille)
@@ -324,6 +382,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q4677280](https://www.wikidata.org/wiki/Q4677280) Action of 18 May 1657 (bataille)
 - [Q4677333](https://www.wikidata.org/wiki/Q4677333) Battle of Nauplia (bataille)
 - [Q16330219](https://www.wikidata.org/wiki/Q16330219) Battle of Patras (1822) (bataille)
+- [Q4870259](https://www.wikidata.org/wiki/Q4870259) Battle of Algami Canal (bataille)
 - [Q136483678](https://www.wikidata.org/wiki/Q136483678) Battle of Lekarawa (bataille)
 - [Q136483682](https://www.wikidata.org/wiki/Q136483682) Battle of Dimurwa (bataille)
 - [Q118900298](https://www.wikidata.org/wiki/Q118900298) Battle of Sangrana (bataille)
@@ -339,14 +398,21 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q111913721](https://www.wikidata.org/wiki/Q111913721) Battle of Beshtamak (bataille)
 - [Q137462156](https://www.wikidata.org/wiki/Q137462156) Battle of Jayhun River (bataille)
 - [Q113249598](https://www.wikidata.org/wiki/Q113249598) Battle of Sarahs (bataille)
+- [Q2984762](https://www.wikidata.org/wiki/Q2984762) combat de Doroté (bataille)
 - [Q131574082](https://www.wikidata.org/wiki/Q131574082) bataille de Cherchar (bataille)
 - [Q4677399](https://www.wikidata.org/wiki/Q4677399) Action of March 1665 (bataille)
 - [Q25533853](https://www.wikidata.org/wiki/Q25533853) bataille de Zirabulak (bataille)
 - [Q133696273](https://www.wikidata.org/wiki/Q133696273) Skirmish at Tegalreja (bataille)
 - [Q109567513](https://www.wikidata.org/wiki/Q109567513) Battle of Nimla (bataille)
+- [Q131626187](https://www.wikidata.org/wiki/Q131626187) Battle of Madana (bataille)
 - [Q2888969](https://www.wikidata.org/wiki/Q2888969) bataille de Kufit (bataille)
 - [Q2889929](https://www.wikidata.org/wiki/Q2889929) bataille de Sar Weha (bataille)
 - [Q2984893](https://www.wikidata.org/wiki/Q2984893) combat de Serobeti (bataille)
+- [Q86679300](https://www.wikidata.org/wiki/Q86679300) combat de Deglebat-Leglia (bataille)
+- [Q135069779](https://www.wikidata.org/wiki/Q135069779) Battle of marker 233 (bataille)
+- [Q52162431](https://www.wikidata.org/wiki/Q52162431) Naval battle near Majdal (bataille)
+- [Q4870215](https://www.wikidata.org/wiki/Q4870215) bataille d'Ad-Dawrah (bataille)
+- [Q12440974](https://www.wikidata.org/wiki/Q12440974) bataille de Basantar (bataille)
 - [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q86673683](https://www.wikidata.org/wiki/Q86673683) bataille de Ramth-al-Lbane (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
@@ -355,6 +421,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q16531707](https://www.wikidata.org/wiki/Q16531707) bataille de Lebouirate (bataille)
 - [Q56306231](https://www.wikidata.org/wiki/Q56306231) bataille de Ras-el-Khanfra (bataille)
 - [Q56306338](https://www.wikidata.org/wiki/Q56306338) bataille de Ras-el-Khanfra (bataille)
+- [Q17182139](https://www.wikidata.org/wiki/Q17182139) Attack on Bari Alai (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
 - [Q477152](https://www.wikidata.org/wiki/Q477152) Saraï (lieu)
@@ -405,6 +472,8 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q97293021](https://www.wikidata.org/wiki/Q97293021) Huraymila (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
 - [Q28221116](https://www.wikidata.org/wiki/Q28221116) Ras el-Khanfra (lieu)
+- [Q5330386](https://www.wikidata.org/wiki/Q5330386) Eastern Province, Afghanistan (lieu)
+- [Q7075429](https://www.wikidata.org/wiki/Q7075429) Observation Post Bari Alai (lieu)
 
 ## Images introuvables sur Commons
 
