@@ -13,7 +13,7 @@ import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import type { Polity } from "./polities";
-import { readRulerFamilies, readRulerPositions } from "./ruler-positions";
+import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
 import { fetchEntities } from "./wikidata/entities";
 import { qid, runSparql, values } from "./wikidata/sparql";
 
@@ -39,9 +39,9 @@ async function main() {
     readFileSync("data/curated/ruler-positions.csv", "utf8"),
     bySlug,
   );
-  const families = readRulerFamilies(
-    readFileSync("data/curated/ruler-families.csv", "utf8"),
-    bySlug,
+  const families = withSelfFamilies(
+    readRulerFamilies(readFileSync("data/curated/ruler-families.csv", "utf8"), bySlug),
+    polities.map((p) => p.wikidataId),
   );
   const polityEntities = await fetchEntities(
     polities.map((p) => p.wikidataId),

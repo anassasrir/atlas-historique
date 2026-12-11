@@ -11,7 +11,7 @@ import {
 } from "./graph";
 import type { Cache } from "./lib/cache";
 import { assignSlugs, slugify } from "./lib/slug";
-import { readRulerFamilies, readRulerPositions } from "./ruler-positions";
+import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
 import type { WbClaim, WbEntity, WbSnak } from "./wikidata/entities";
 import { qid, runSparql, sparqlUrl, values } from "./wikidata/sparql";
 
@@ -138,6 +138,16 @@ describe("readRulerPositions", () => {
   it("lit les familles régnantes", () => {
     expect(readRulerFamilies("family_id,slug,note\nQ5,mamelouks,\n", bySlug)).toEqual(
       new Map([["Q5", ["Q282428"]]]),
+    );
+  });
+
+  it("chaque dynastie est sa propre famille, sans écraser ruler-families.csv", () => {
+    const families = new Map([["Q5", ["Q282428"]]]);
+    expect(withSelfFamilies(families, ["Q189545", "Q5"])).toEqual(
+      new Map([
+        ["Q5", ["Q282428"]],
+        ["Q189545", ["Q189545"]],
+      ]),
     );
   });
 
