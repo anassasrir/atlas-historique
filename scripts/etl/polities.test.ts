@@ -157,6 +157,13 @@ describe("seedPolities", () => {
     expect(rows.find((r) => r.slug === "almoravides")?.endYear).toBe(1150);
   });
 
+  it("rétablit le type d'une dynastie écrasée par erreur", async () => {
+    await db.update(entities).set({ kind: "place" }).where(eq(entities.wikidataId, "Q75613"));
+    await seedPolities(db as never, [polity()]);
+    const [row] = await db.select().from(entities).where(eq(entities.wikidataId, "Q75613"));
+    expect(row?.kind).toBe("polity");
+  });
+
   it("ne fait rien sur une liste vide", async () => {
     expect(await seedPolities(db as never, [])).toBe(0);
   });

@@ -33,6 +33,7 @@ export async function seedPolities(db: AnyDb, polities: readonly Polity[]): Prom
     .onConflictDoUpdate({
       target: entities.wikidataId,
       set: {
+        kind: excluded("kind"),
         subtype: excluded("subtype"),
         slug: excluded("slug"),
         name: excluded("name"),
