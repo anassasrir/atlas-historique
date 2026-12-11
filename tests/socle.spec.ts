@@ -175,6 +175,9 @@ test.describe("atlas du monde musulman", () => {
       });
     }).toPass({ timeout: 10_000 });
     await expect(tooltip).toContainText("Royaume du Maroc");
+    // Emblème Commons avec son attribution.
+    await expect(tooltip.getByTestId("map-emblem")).toHaveAttribute("src", /wikimedia\.org/);
+    await expect(tooltip).toContainText("Wikimedia Commons");
   });
 
   test("Palestine : territoire occupé en 1990, avec la note de l'ONU", async ({ page }) => {

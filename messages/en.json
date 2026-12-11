@@ -78,7 +78,11 @@
       "palestine": "Palestinian territory occupied by Israel since 1967, including East Jerusalem (UN terminology). State of Palestine proclaimed in 1988, UN observer state since 2012.",
       "gaza-egypte": "Gaza Strip under Egyptian administration (1948-1967); All-Palestine Government until 1959."
     },
-    "occupe": "Under military occupation (UN terminology)"
+    "occupe": "Under military occupation (UN terminology)",
+    "emblemAlt": "Emblem: {name}",
+    "emblemCredit": "Emblem: {author}, {license} (Wikimedia Commons).",
+    "emblemReconstructed": "For early periods, the emblem is often later or a reconstruction.",
+    "unknownAuthor": "unknown author"
   },
   "timeline": {
     "label": "Timeline",
