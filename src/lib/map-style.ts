@@ -1,0 +1,99 @@
+/**
+ * Style de la carte d'un atlas (MapLibre). Aucun service tiers : fond Natural Earth et territoires
+ * servis en GeoJSON statique depuis `public/atlas/` (docs/specs/2026-12-11-carte.md).
+ */
+import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import type { Theme } from "@/theme/themes";
+
+/**
+ * Palette des territoires : douze teintes bien séparées, lisibles sur un fond sombre.
+ * L'indice de chaque dynastie est attribué à l'export (`assignColors`) pour que deux voisines
+ * contemporaines n'aient pas la même couleur.
+ */
+export const POLITY_PALETTE = [
+  "#c9a24a",
+  "#3f8fb5",
+  "#b5564b",
+  "#5e9e4f",
+  "#9a6fb0",
+  "#d07f3a",
+  "#3fa59a",
+  "#c45f8c",
+  "#8c9a3c",
+  "#6f7fd0",
+  "#a8794f",
+  "#d0c060",
+] as const;
+
+/** Filtre MapLibre : formes dont l'intervalle `[from, to]` contient l'année. */
+export function yearFilter(year: number): ExpressionSpecification {
+  return ["all", ["<=", ["get", "from"], year], [">=", ["get", "to"], year]];
+}
+
+/** Propriétés d'une forme de territoire dans `territories.json`. */
+export interface TerritoryProps {
+  slug: string;
+  from: number;
+  to: number;
+  control: string;
+  overlord: string | null;
+  color: number;
+}
+
+/** Dynasties présentes à une année, dans l'ordre de première apparition. */
+export function visiblePolities(
+  features: readonly { properties: TerritoryProps }[],
+  year: number,
+): string[] {
+  const seen = new Set<string>();
+  for (const { properties: p } of features) if (p.from <= year && p.to >= year) seen.add(p.slug);
+  return [...seen];
+}
+
+export const TERRITORY_LAYERS = ["territories-fill", "territories-line"] as const;
+
+/** Style complet : mer (fond), terres, territoires de l'année. */
+export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpecification {
+  const color: ExpressionSpecification = [
+    "to-color",
+    ["at", ["get", "color"], ["literal", [...POLITY_PALETTE]]],
+  ];
+  const filter = yearFilter(year);
+  return {
+    version: 8,
+    sources: {
+      land: { type: "geojson", data: landUrl, attribution: "Natural Earth" },
+      territories: {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+        attribution: "Cliopatria (Seshat, CC BY 4.0)",
+      },
+    },
+    layers: [
+      { id: "sea", type: "background", paint: { "background-color": theme.bg } },
+      {
+        id: "land",
+        type: "fill",
+        source: "land",
+        paint: { "fill-color": theme.surface, "fill-outline-color": theme.line },
+      },
+      {
+        id: "territories-fill",
+        type: "fill",
+        source: "territories",
+        filter,
+        paint: {
+          "fill-color": color,
+          "fill-opacity": ["match", ["get", "control"], "direct", 0.55, 0.3],
+        },
+      },
+      {
+        id: "territories-line",
+        type: "line",
+        source: "territories",
+        filter,
+        paint: { "line-color": color, "line-width": 1.2 },
+      },
+    ],
+  };
+}
