@@ -1,11 +1,11 @@
 /**
  * Formes dessinées à la main (data/curated/geo-overrides/*.geojson), ajoutées à celles de Cliopatria.
- * Exemple : le Sahara occidental, absent de Cliopatria, rattaché au Maroc alaouite depuis 1979
- * (décision 0005 mise à jour le 2026-12-11), avec une note affichée au survol.
+ * Exemples : le Sahara occidental, rattaché au Maroc depuis 1979, le Territoire palestinien occupé
+ * depuis 1967 (décision 0005), avec une note affichée au survol.
  */
 import type { Control, Territory } from "./cliopatria";
 
-const CONTROLS: readonly Control[] = ["direct", "vassal", "nominal"];
+const CONTROLS: readonly Control[] = ["direct", "vassal", "nominal", "occupe"];
 
 /** Lit un fichier de formes manuelles ; vérifie slug, années, contrôle et géométrie. */
 export function readGeoOverrides(
@@ -21,6 +21,8 @@ export function readGeoOverrides(
     if (!Number.isInteger(p.from) || !Number.isInteger(p.to) || p.from > p.to)
       throw new Error(`${where} : années ${p.from}-${p.to}`);
     if (!CONTROLS.includes(p.control)) throw new Error(`${where} : contrôle « ${p.control} »`);
+    if (p.overlord && !slugs.has(p.overlord))
+      throw new Error(`${where} : suzerain ${p.overlord} absent de polities.csv`);
     if (f.geometry?.type !== "Polygon" && f.geometry?.type !== "MultiPolygon")
       throw new Error(`${where} : géométrie Polygon ou MultiPolygon attendue`);
     return {

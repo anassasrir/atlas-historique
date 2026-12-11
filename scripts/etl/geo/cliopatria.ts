@@ -8,7 +8,8 @@
  */
 import type { MultiPolygonGeometry, PolygonGeometry } from "./types";
 
-export type Control = "direct" | "vassal" | "nominal";
+/** `occupe` : occupation militaire au sens de l'ONU (formes manuelles, décision 0005). */
+export type Control = "direct" | "vassal" | "nominal" | "occupe";
 
 export interface ClioProperties {
   Name: string;
