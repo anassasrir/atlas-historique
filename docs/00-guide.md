@@ -147,6 +147,7 @@ pnpm etl:fetch-wikidata      # data/curated/polities.csv → data/build/polities
 pnpm etl:fetch-graph         # souverains, batailles, lieux → data/build/graph.json
 pnpm etl:fetch-wikipedia     # résumés Wikipédia et images Commons → data/build/wikipedia.json
 pnpm etl:build-geo           # Cliopatria → data/build/territories.geojson
+pnpm etl:check               # contrôle de qualité → data/build/disputes.json + docs/a-verifier/controle-automatique.md
 pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou Neon si DATABASE_URL)
 ```
 
@@ -154,9 +155,11 @@ pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou N
 - `etl:fetch-wikidata` n'appelle Wikidata que pour les entités absentes du cache (`data/raw/wikidata/<Q>.json`) ; `--refresh` force le téléchargement. Il signale les dynasties sans date ou sans nom dans une langue.
 - `etl:fetch-graph` part des dynasties de `polities.json` et trouve sur Wikidata : les souverains (titulaires d'une fonction de chef d'État dont la juridiction est la dynastie, ou listée dans `data/curated/ruler-positions.csv`, plus les chefs d'État `P35`), les batailles et sièges auxquels la dynastie a participé (`P710`), les capitales (`P36`) et les lieux des batailles (`P276`). Il écrit des relations datées : `rules` (souverain → dynastie, années de règne), `participant` (dynastie → bataille), `capital_of` (lieu → dynastie), `located_in` (bataille → lieu). Il signale les dynasties sans souverain. Première exécution ≈ 6 min, puis tout vient du cache (`data/raw/sparql/`, `data/raw/wikidata/`).
 - `etl:fetch-wikipedia` lit, pour chaque entité, les articles Wikipédia FR/EN/AR liés sur Wikidata. Il garde l'introduction en texte brut, reprise telle quelle (décision 0005), avec le titre, l'adresse et l'identifiant de la révision lue, nécessaires à l'attribution CC BY-SA. Il choisit une image par usage sur Wikidata : armoiries ou drapeau d'une dynastie, portrait et signature (tughra) d'un souverain, photo d'un lieu, illustration d'une bataille. L'auteur et la licence viennent de Commons. Les images figuratives des personnes listées dans `data/curated/overrides.yaml` (prophètes, Compagnons, Ahl al-Bayt) sont chargées avec `allowed = false` ; les calligraphies et emblèmes restent affichés. Les caches sont `data/raw/wikipedia/` et `data/raw/commons/`.
+- `etl:check` contrôle les données construites. Il signale les dynasties témoins sans forme ou sans souverain (manque bloquant : la commande échoue), les périodes sans forme, les résumés et noms manquants, les positions et images manquantes. Il calcule les dates disputées : corrections d'`overrides.yaml`, variantes de Wikidata, écarts de plus de 25 ans avec les formes Cliopatria. Le rapport `docs/a-verifier/controle-automatique.md` est versionné : le relancer après le pipeline et le committer avec les données qui le changent.
 - `etl:build-geo` télécharge Cliopatria une fois (≈ 47 Mo, version et empreinte figées dans `data/sources.lock.json`), garde les formes des dynasties de la liste (par identifiant Wikidata, plus les rattachements de `data/curated/geo-mapping.csv`), applique les suzerainetés de Cliopatria (« nominally subject to » → `nominal`, « subject to » → `vassal`, avec le suzerain) et simplifie la couche avec mapshaper. Il signale les dynasties sans forme.
+- `pnpm etl:all` enchaîne tout le pipeline, de `fetch-wikidata` à `seed`.
 - `etl:seed` est idempotent : le relancer donne la même base (dynasties mises à jour sur l'identifiant Wikidata ; formes Cliopatria remplacées en bloc, formes manuelles gardées ; relations venues de Wikidata remplacées en bloc, relations saisies à la main gardées ; une dynastie n'est jamais transformée en lieu même si Wikidata l'utilise comme lieu d'une bataille). Les géométries sont rendues valides à l'écriture.
-- Résultat visible : http://localhost:3000/api/health indique `"entities": 3317, "territories": 718` (49 dynasties, 578 souverains, 1 569 batailles et sièges, 1 121 lieux).
+- Résultat visible : http://localhost:3000/api/health indique `"entities": 3368, "territories": 718` (48 dynasties, 579 souverains, 1 604 batailles et sièges, 1 137 lieux).
 
 ### Interroger les territoires
 
@@ -189,6 +192,14 @@ WHERE r.predicate = 'participant' AND p.slug = 'almoravides' ORDER BY 2;
 Quand une dynastie n'a pas de souverain (liste en fin de `etl:fetch-graph`), chercher sur Wikidata la fonction que portent ses souverains (ex. « Umayyad Caliph », `Q67497236`) et ajouter une ligne à `data/curated/ruler-positions.csv` : `position_id`, `slug` de la dynastie, `note` (sans virgule ; « ; » à la place). Une fonction partagée par plusieurs dynasties (« sultan of Morocco ») prend une ligne par dynastie : chaque titulaire est alors rattaché à celle dont les dates recouvrent son règne. Puis `pnpm etl:fetch-graph && pnpm etl:seed`.
 
 Quand les souverains ne portent qu'un titre générique (« sultan », « amir », « imam »), ajouter plutôt leur famille régnante à `data/curated/ruler-families.csv` : `family_id` (l'élément que les personnes citent en « famille », P53), `slug`, `note`. Un membre de la famille compte alors comme souverain s'il porte un titre générique ou une fonction de la dynastie, pendant la période de la dynastie (dates de règne, à défaut dates de vie). Il n'est plus rattaché à une autre dynastie par une fonction partagée.
+
+### Corriger une date
+
+Ajouter une entrée à `dates` dans `data/curated/overrides.yaml` : `wikidata_id`, `name`, `field` (`start_year` ou `end_year`), `value`, `source` (slug de `data/curated/sources.yaml`), `note`. La valeur de Wikidata reste visible comme variante dans `disputes`. Puis `pnpm etl:fetch-wikidata && pnpm etl:check && pnpm etl:seed`.
+
+### Ajouter un ouvrage de référence
+
+Ajouter une entrée à `data/curated/sources.yaml` : `slug`, `kind` (`chronique_primaire`, `etude_moderne`, `encyclopedie`, `jeu_de_donnees`), `author`, `title` (`fr`, `en`, `ar`), `original_date`, `edition`, `url`, `license`. Les références sont saisies à la main, jamais générées.
 
 ### Masquer les images d'une personne (décision 0005)
 
