@@ -76,7 +76,10 @@
     "notes": {
       "sahara-occidental": "Administered by Morocco. Disputed status: non-self-governing territory according to the UN, claimed by the Polisario Front.",
       "palestine": "Palestinian territory occupied by Israel since 1967, including East Jerusalem (UN terminology). State of Palestine proclaimed in 1988, UN observer state since 2012.",
-      "gaza-egypte": "Gaza Strip under Egyptian administration (1948-1967); All-Palestine Government until 1959."
+      "gaza-egypte": "Gaza Strip under Egyptian administration (1948-1967); All-Palestine Government until 1959.",
+      "sinai": "Egyptian territory occupied by Israel from 1967 to 1982, returned to Egypt under the 1979 peace treaty.",
+      "sinai-1956": "Occupied by Israel during the Suez Crisis, from November 1956 to March 1957.",
+      "golan": "Syrian territory occupied by Israel since 1967. The 1981 annexation was declared null and void by the UN Security Council (Resolution 497)."
     },
     "occupe": "Under military occupation (UN terminology)",
     "emblemAlt": "Emblem: {name}",

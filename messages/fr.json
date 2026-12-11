@@ -76,7 +76,10 @@
     "notes": {
       "sahara-occidental": "Administré par le Maroc. Statut contesté : territoire non autonome selon l’ONU, revendiqué par le Front Polisario.",
       "palestine": "Territoire palestinien occupé par Israël depuis 1967, y compris Jérusalem-Est (terminologie de l’ONU). État de Palestine proclamé en 1988, État observateur aux Nations unies depuis 2012.",
-      "gaza-egypte": "Bande de Gaza sous administration égyptienne (1948-1967) ; gouvernement de toute la Palestine jusqu’en 1959."
+      "gaza-egypte": "Bande de Gaza sous administration égyptienne (1948-1967) ; gouvernement de toute la Palestine jusqu’en 1959.",
+      "sinai": "Territoire égyptien occupé par Israël de 1967 à 1982, restitué à l’Égypte en application du traité de paix de 1979.",
+      "sinai-1956": "Occupé par Israël pendant la crise de Suez, de novembre 1956 à mars 1957.",
+      "golan": "Territoire syrien occupé par Israël depuis 1967. Annexion de 1981 déclarée nulle et non avenue par le Conseil de sécurité de l’ONU (résolution 497)."
     },
     "occupe": "Sous occupation militaire (terminologie de l’ONU)",
     "emblemAlt": "Emblème : {name}",
