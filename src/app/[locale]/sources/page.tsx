@@ -73,7 +73,9 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
               {credits.map((c) => (
                 <tr key={c.slug} data-slug={c.slug} className="align-top">
                   <td className="py-2 pe-4">
-                    <span className="text-text">{c.name}</span>
+                    <span className="text-text">
+                      {c.name.charAt(0).toLocaleUpperCase(locale) + c.name.slice(1)}
+                    </span>
                     {c.start !== null && (
                       <span className="text-muted block text-xs" dir="ltr">
                         {c.start} – {c.end ?? "…"}
@@ -86,7 +88,7 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
                         href={c.text.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-accent underline"
+                        className="text-accent whitespace-nowrap underline"
                       >
                         {t("wikipediaIn", { lang: t(`langs.${c.text.lang}`) })}
                       </a>
