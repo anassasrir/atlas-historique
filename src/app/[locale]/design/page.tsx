@@ -3,11 +3,11 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
 import { contrast } from "@/theme/color";
-import { THEME_IDS, THEMES, type Theme } from "@/theme/themes";
+import { THEME_IDS, THEMES, type CssToken, type Theme } from "@/theme/themes";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-const PAIRS: ReadonlyArray<readonly [keyof Theme, keyof Theme]> = [
+const PAIRS: ReadonlyArray<readonly [CssToken, CssToken]> = [
   ["text", "bg"],
   ["muted", "bg"],
   ["accent", "bg"],
@@ -37,21 +37,24 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
             >
               <h2 className="font-heading text-accent text-xl">{id}</h2>
               <div className="mt-4 grid grid-cols-7 gap-1">
-                {(Object.keys(THEMES[id]) as (keyof Theme)[]).map((key) => (
-                  <div key={key} className="text-muted text-center text-[10px]">
-                    {/* Pastille : la couleur est une donnée affichée, pas un style (UI-01). */}
-                    <div
-                      className="border-line h-10 rounded border"
-                      style={{ background: THEMES[id][key] }}
-                    />
-                    {key}
-                  </div>
-                ))}
+                {(Object.entries(THEMES[id] as Theme) as [keyof Theme, string][]).map(
+                  ([key, value]) => (
+                    <div key={key} className="text-muted text-center text-[10px]">
+                      {/* Pastille : la couleur est une donnée affichée, pas un style (UI-01). */}
+                      <div
+                        className="border-line h-10 rounded border"
+                        style={{ background: value }}
+                      />
+                      {key}
+                    </div>
+                  ),
+                )}
               </div>
               <h3 className="text-muted mt-4 text-sm">{t("contrast")}</h3>
               <ul className="mt-1 space-y-1 text-sm">
                 {PAIRS.map(([fg, bg]) => {
-                  const ratio = contrast(THEMES[id][fg], THEMES[id][bg]);
+                  const theme: Theme = THEMES[id];
+                  const ratio = contrast(theme[fg], theme[bg]);
                   return (
                     <li key={`${fg}-${bg}`} className="flex justify-between">
                       <span>

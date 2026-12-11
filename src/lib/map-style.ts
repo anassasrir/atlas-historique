@@ -158,12 +158,12 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
       points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
     },
     layers: [
-      { id: "sea", type: "background", paint: { "background-color": theme.bg } },
+      { id: "sea", type: "background", paint: { "background-color": theme.sea ?? theme.bg } },
       {
         id: "land",
         type: "fill",
         source: "land",
-        paint: { "fill-color": theme.surface, "fill-outline-color": theme.line },
+        paint: { "fill-color": theme.land ?? theme.surface, "fill-outline-color": theme.line },
       },
       {
         id: "neighbours-fill",
