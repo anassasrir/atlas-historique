@@ -10,7 +10,14 @@ import type { Cache } from "../lib/cache";
 import { readOverrides } from "../overrides";
 import { seedWikipedia } from "../seed-wikipedia";
 import type { WbClaim, WbEntity } from "../wikidata/entities";
-import { commonsUrl, fetchCommonsFiles, plainText } from "./commons";
+import {
+  categoriesUrl,
+  commonsUrl,
+  fetchCommonsCategories,
+  fetchCommonsFiles,
+  plainText,
+} from "./commons";
+import { fetchPageImages, pageImagesUrl } from "./pageimages";
 import { articleUrl, fetchSummaries, summariesUrl, type Summary } from "./summaries";
 
 const memoryCache = (): Cache & { store: Record<string, unknown> } => {
@@ -355,5 +362,56 @@ describe("seedWikipedia", () => {
         media: [{ ...data.media[0]!, wikidataId: "Q404" }],
       }),
     ).rejects.toThrow("Q404");
+  });
+});
+
+describe("images de tête Wikipédia et catégories Commons", () => {
+  it("image de tête : suit les redirections, met en cache les articles sans image", async () => {
+    expect(pageImagesUrl("fr", ["A", "B"])).toContain("pilicense=free");
+    const cache = memoryCache();
+    const getJson = vi.fn().mockResolvedValue({
+      query: {
+        redirects: [{ from: "almoravides", to: "Almoravides" }],
+        pages: [{ title: "Almoravides", pageimage: "Almoravid_Koubba.jpg" }, { title: "Sans" }],
+      },
+    });
+    const result = await fetchPageImages("fr", ["almoravides", "Sans"], {
+      getJson: getJson as never,
+      cache,
+    });
+    expect([...result]).toEqual([["almoravides", "Almoravid Koubba.jpg"]]);
+    await fetchPageImages("fr", ["almoravides", "Sans"], { getJson: getJson as never, cache });
+    expect(getJson).toHaveBeenCalledTimes(1);
+    await expect(
+      fetchPageImages("en", ["X"], {
+        getJson: vi.fn().mockResolvedValue({ error: { info: "maxlag" } }) as never,
+        cache: memoryCache(),
+      }),
+    ).rejects.toThrow(/maxlag/);
+  });
+
+  it("catégories visibles de chaque fichier, sans préfixe, en cache", async () => {
+    expect(categoriesUrl(["A.jpg"])).toContain("clshow=%21hidden");
+    const cache = memoryCache();
+    const getJson = vi.fn().mockResolvedValue({
+      query: {
+        normalized: [{ from: "File:a.jpg", to: "File:A.jpg" }],
+        pages: [{ title: "File:A.jpg", categories: [{ title: "Category:Maps of Yemen" }] }],
+      },
+    });
+    const result = await fetchCommonsCategories(["a.jpg", "b.jpg"], {
+      getJson: getJson as never,
+      cache,
+    });
+    expect(result.get("a.jpg")).toEqual(["Maps of Yemen"]);
+    expect(result.get("b.jpg")).toEqual([]);
+    await fetchCommonsCategories(["a.jpg"], { getJson: getJson as never, cache });
+    expect(getJson).toHaveBeenCalledTimes(1);
+    await expect(
+      fetchCommonsCategories(["c.jpg"], {
+        getJson: vi.fn().mockResolvedValue({}) as never,
+        cache: memoryCache(),
+      }),
+    ).rejects.toThrow(/Commons/);
   });
 });
