@@ -30,21 +30,43 @@ export function eraAt(eras: readonly Era[], year: number): Era | undefined {
   return eras.find((era) => era.from <= year && (era.to === null || year <= era.to));
 }
 
-/** Position d'une année sur la barre, de 0 à 1. */
-export function fraction(year: number, min: number, max: number): number {
-  if (max <= min) return 0;
-  return Math.min(1, Math.max(0, (year - min) / (max - min)));
+/**
+ * Échelle de la frise, comme la maquette : chaque ère a la même largeur, et l'année avance
+ * proportionnellement à l'intérieur de son ère. Les ères courtes (califes rachidun, 51 ans)
+ * restent lisibles à côté des longues.
+ */
+export interface EraScale {
+  /** Ères visibles, bornées à `[min, max]`. */
+  segments: { era: Era; from: number; to: number }[];
+  /** Position (0 à 1) d'une année. */
+  position: (year: number) => number;
+  /** Année à une position (0 à 1). */
+  yearAt: (position: number) => number;
 }
 
-/** Bandes des ères sur la barre : début et largeur en fraction, bornées à `[min, max]`. */
-export function eraBands(eras: readonly Era[], min: number, max: number) {
-  return eras
+export function eraScale(eras: readonly Era[], min: number, max: number): EraScale {
+  const segments = eras
     .filter((era) => (era.to ?? max) >= min && era.from <= max)
-    .map((era) => {
-      const start = fraction(Math.max(era.from, min), min, max);
-      const end = fraction(Math.min((era.to ?? max) + 1, max), min, max);
-      return { era, start, width: end - start };
-    });
+    .map((era) => ({ era, from: Math.max(era.from, min), to: Math.min(era.to ?? max, max) }));
+  // Sans ère, une seule bande de min à max.
+  if (segments.length === 0)
+    segments.push({ era: { id: "all", from: min, to: max }, from: min, to: max });
+  const n = segments.length;
+  const position = (year: number) => {
+    const y = Math.min(max, Math.max(min, year));
+    const i = segments.findIndex((s) => y <= s.to);
+    const s = segments[i === -1 ? n - 1 : i]!;
+    return (i === -1 ? n - 1 : i) / n + Math.min(1, (y - s.from) / (s.to - s.from + 1)) / n;
+  };
+  const yearAt = (pos: number) => {
+    const p = Math.min(1, Math.max(0, pos));
+    const i = Math.min(n - 1, Math.floor(p * n));
+    const s = segments[i]!;
+    const within = p * n - i;
+    // Tolérance : la position d'une année retombe sur cette année malgré les arrondis.
+    return Math.min(s.to, s.from + Math.floor(within * (s.to - s.from + 1) + 1e-6));
+  };
+  return { segments, position, yearAt };
 }
 
 /** Lecture automatique : année suivante, ou `null` arrivé au bout. */
@@ -52,5 +74,5 @@ export function nextYear(year: number, max: number): number | null {
   return year >= max ? null : year + 1;
 }
 
-/** Vitesses de lecture proposées, en années par seconde. */
-export const SPEEDS = [5, 10, 25] as const;
+/** Vitesse de lecture, en années par seconde. */
+export const SPEED = 10;

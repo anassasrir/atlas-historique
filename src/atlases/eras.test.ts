@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ERAS, eraAt, eraBands, fraction, nextYear } from "./eras";
+import { ERAS, eraAt, eraScale, nextYear } from "./eras";
 
 const muslim = ERAS.musulman!;
 
@@ -22,29 +22,32 @@ describe("eraAt", () => {
   });
 });
 
-describe("fraction", () => {
-  it("place une année sur la barre, bornée", () => {
-    expect(fraction(610, 610, 2010)).toBe(0);
-    expect(fraction(1310, 610, 2010)).toBe(0.5);
-    expect(fraction(3000, 610, 2010)).toBe(1);
-    expect(fraction(0, 610, 2010)).toBe(0);
-    expect(fraction(700, 700, 700)).toBe(0);
-  });
-});
+describe("eraScale", () => {
+  const scale = eraScale(muslim, 610, 2026);
 
-describe("eraBands", () => {
-  it("découpe la barre sans trou, de 0 à 1", () => {
-    const bands = eraBands(muslim, 610, 2026);
-    expect(bands).toHaveLength(8);
-    expect(bands[0]?.start).toBe(0);
-    const last = bands.at(-1)!;
-    expect(last.start + last.width).toBeCloseTo(1);
-    for (let i = 1; i < bands.length; i++)
-      expect(bands[i]?.start).toBeCloseTo(bands[i - 1]!.start + bands[i - 1]!.width);
+  it("une largeur égale par ère, l'année proportionnelle dans son ère", () => {
+    expect(scale.segments).toHaveLength(8);
+    expect(scale.position(610)).toBe(0);
+    expect(scale.position(661)).toBeCloseTo(1 / 8);
+    expect(scale.position(750)).toBeCloseTo(2 / 8);
+    expect(scale.position(1099)).toBeCloseTo(3 / 8 + 154 / 313 / 8);
+    expect(scale.position(2026)).toBeLessThan(1);
+    expect(scale.position(500)).toBe(0);
+    expect(scale.position(3000)).toBe(scale.position(2026));
   });
 
-  it("ignore les ères hors de la période", () => {
-    expect(eraBands(muslim, 1500, 1700).map((b) => b.era.id)).toEqual(["empires"]);
+  it("position → année, inverse de position à l'année près", () => {
+    for (const year of [610, 632, 661, 750, 1099, 1258, 1453, 1924, 2026])
+      expect(scale.yearAt(scale.position(year))).toBe(year);
+    expect(scale.yearAt(-1)).toBe(610);
+    expect(scale.yearAt(2)).toBe(2026);
+  });
+
+  it("ères hors de la période ignorées ; sans ère, une seule bande", () => {
+    expect(eraScale(muslim, 1500, 1700).segments.map((s) => s.era.id)).toEqual(["empires"]);
+    const flat = eraScale([], 1000, 1099);
+    expect(flat.position(1050)).toBeCloseTo(0.5);
+    expect(flat.yearAt(0.5)).toBe(1050);
   });
 });
 
