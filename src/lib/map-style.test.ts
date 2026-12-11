@@ -6,6 +6,7 @@ import {
   highlightFilter,
   mapStyle,
   neighbourHighlightFilter,
+  visiblePoints,
   visiblePolities,
   yearFilter,
 } from "./map-style";
@@ -74,6 +75,16 @@ describe("visiblePolities", () => {
   });
 });
 
+describe("visiblePoints", () => {
+  it("garde les repères de l'année, bornes comprises", () => {
+    const point = (slug: string, from: number, to: number) => ({ properties: { slug, from, to } });
+    const features = [point("aures", 610, 703), point("midrarides", 757, 977)];
+    expect(visiblePoints(features, 703).map((p) => p.slug)).toEqual(["aures"]);
+    expect(visiblePoints(features, 757).map((p) => p.slug)).toEqual(["midrarides"]);
+    expect(visiblePoints(features, 1000)).toEqual([]);
+  });
+});
+
 describe("mapStyle", () => {
   it("assemble mer, terres et territoires filtrés par année", () => {
     const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099);
@@ -86,6 +97,7 @@ describe("mapStyle", () => {
       "territories-fill",
       "territories-line",
       "territories-highlight",
+      "points",
     ]);
     expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
     const fill = style.layers.find((l) => l.id === "territories-fill");

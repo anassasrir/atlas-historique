@@ -119,6 +119,34 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip).toContainText("Hors de l’atlas");
   });
 
+  test("repère nommé : le royaume de l'Aurès en 690, étendue inconnue", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=690");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(
+      page.getByTestId("map-legend").locator('[data-slug="royaume-de-l-aures"]'),
+    ).toBeVisible();
+    const box = (await map.boundingBox())!;
+    const world = 512 * 2 ** 3;
+    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((6.35 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(35.25) - merc(30)) / (2 * Math.PI)) * world;
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await page.mouse.move(x, y + 1);
+      await page.mouse.move(x, y);
+      await expect(tooltip).toContainText("Aurès", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("484 – 703");
+    await expect(tooltip).toContainText("Étendue inconnue");
+    // Après 703, le repère disparaît.
+    await page.goto("/fr/musulman?annee=710");
+    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(
+      page.getByTestId("map-legend").locator('[data-slug="royaume-de-l-aures"]'),
+    ).toHaveCount(0);
+  });
+
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true");

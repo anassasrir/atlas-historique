@@ -50,13 +50,32 @@ export function visiblePolities(
   return [...seen];
 }
 
-/** Couches filtrées par année : voisins en gris, puis territoires de l'atlas. */
+/** Couches filtrées par année : voisins en gris, territoires de l'atlas, repères nommés. */
 export const TERRITORY_LAYERS = [
   "neighbours-fill",
   "neighbours-line",
   "territories-fill",
   "territories-line",
+  "points",
 ] as const;
+
+/**
+ * Repère nommé (`points.json`) : royaume sans forme connue, placé à son centre attesté.
+ * `atlas` : dynastie de l'atlas (accent) ou État voisin (gris). `start`/`end` : dates du royaume ;
+ * `from`/`to` : années d'affichage.
+ */
+export interface PointProps extends NeighbourProps {
+  slug: string;
+  atlas: boolean;
+}
+
+/** Repères visibles à une année. */
+export function visiblePoints<P extends { from: number; to: number }>(
+  features: readonly { properties: P }[],
+  year: number,
+): P[] {
+  return features.map((f) => f.properties).filter((p) => p.from <= year && p.to >= year);
+}
 
 /** Propriétés d'une forme voisine (`neighbours/<siècle>.json`). */
 export interface NeighbourProps {
@@ -107,6 +126,7 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         data: { type: "FeatureCollection", features: [] },
         attribution: "Cliopatria (Seshat, CC BY 4.0)",
       },
+      points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
     },
     layers: [
       { id: "sea", type: "background", paint: { "background-color": theme.bg } },
@@ -160,6 +180,20 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         source: "territories",
         filter: highlightFilter(year, null),
         paint: { "line-color": theme.text, "line-width": 2.5 },
+      },
+      {
+        // Étendue inconnue : un rond au centre attesté, aucune frontière inventée.
+        id: "points",
+        type: "circle",
+        source: "points",
+        filter,
+        paint: {
+          "circle-radius": 7,
+          "circle-color": ["case", ["get", "atlas"], theme.accent, theme.muted],
+          "circle-opacity": 0.85,
+          "circle-stroke-color": theme.text,
+          "circle-stroke-width": 1.5,
+        },
       },
     ],
   };

@@ -12,9 +12,11 @@ import {
   highlightFilter,
   mapStyle,
   neighbourHighlightFilter,
+  visiblePoints,
   visiblePolities,
   yearFilter,
   type NeighbourProps,
+  type PointProps,
   type TerritoryProps,
 } from "@/lib/map-style";
 import { THEMES } from "@/theme/themes";
@@ -30,10 +32,14 @@ type PolityIndex = Record<
  * du canvas (en pixels).
  */
 type Hover = (
-  { kind: "polity"; props: TerritoryProps } | { kind: "neighbour"; props: NeighbourProps }
+  | { kind: "polity"; props: TerritoryProps }
+  | { kind: "neighbour"; props: NeighbourProps }
+  | { kind: "point"; props: PointProps }
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
+type Points = { type: "FeatureCollection"; features: { properties: PointProps }[] };
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
+const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
 
 /**
  * Carte d'un atlas (v0.3.0) : fond Natural Earth et territoires de l'année, filtrés dans le
@@ -47,6 +53,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const map = useRef<MapLibreMap | null>(null);
   const [territories, setTerritories] = useState<Territories | null>(null);
   const [polities, setPolities] = useState<PolityIndex>({});
+  const [points, setPoints] = useState<Points | null>(null);
   const [ready, setReady] = useState(false);
   const [hover, setHover] = useState<Hover | null>(null);
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
@@ -69,15 +76,20 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [{ Map, getVersion, setWorkerUrl }, data, index] = await Promise.all([
+      const [{ Map, getVersion, setWorkerUrl }, data, index, marks] = await Promise.all([
         import("maplibre-gl"),
         fetch(`${base}/territories.json`).then((r) => r.json() as Promise<Territories>),
         fetch(`${base}/polities.json`).then((r) => r.json() as Promise<PolityIndex>),
+        // Repères nommés : facultatifs (un atlas peut ne pas en avoir).
+        fetch(`${base}/points.json`)
+          .then((r) => (r.ok ? (r.json() as Promise<Points>) : (EMPTY as Points)))
+          .catch(() => EMPTY as Points),
       ]);
       if (cancelled || !container.current) return;
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
       setTerritories(data);
       setPolities(index);
+      setPoints(marks);
       const instance = new Map({
         container: container.current,
         style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year),
@@ -90,19 +102,19 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
         pitchWithRotate: false,
       });
       instance.touchZoomRotate.disableRotation();
-      // Survol : la dynastie de l'atlas passe devant le voisin en gris.
+      // Survol : repère nommé, puis dynastie de l'atlas, puis voisin en gris.
       const show = (event: MapMouseEvent) => {
-        const feature = instance.queryRenderedFeatures(event.point, {
-          layers: ["territories-fill", "neighbours-fill"],
-        })[0];
+        const feature = instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
         instance.getCanvas().style.cursor = feature ? "pointer" : "";
         if (!feature) return setHover(null);
         const { clientWidth: width, clientHeight: height } = instance.getCanvas();
         const at = { x: event.point.x, y: event.point.y, width, height };
         setHover(
-          feature.layer.id === "territories-fill"
-            ? { kind: "polity", props: feature.properties as TerritoryProps, ...at }
-            : { kind: "neighbour", props: feature.properties as NeighbourProps, ...at },
+          feature.layer.id === "points"
+            ? { kind: "point", props: feature.properties as PointProps, ...at }
+            : feature.layer.id === "territories-fill"
+              ? { kind: "polity", props: feature.properties as TerritoryProps, ...at }
+              : { kind: "neighbour", props: feature.properties as NeighbourProps, ...at },
         );
       };
       instance.on("mousemove", show);
@@ -111,6 +123,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       instance.getCanvas().addEventListener("mouseleave", () => setHover(null));
       instance.on("load", () => {
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
+        (instance.getSource("points") as GeoJSONSource).setData(marks as never);
         instance.once("idle", () => setReady(true));
       });
       map.current = instance;
@@ -163,6 +176,10 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const shown = useMemo(
     () => (territories ? visiblePolities(territories.features, year) : []),
     [territories, year],
+  );
+  const shownPoints = useMemo(
+    () => (points ? visiblePoints(points.features, year) : []),
+    [points, year],
   );
   const colorOf = (slug: string) =>
     territories?.features.find((f) => f.properties.slug === slug)?.properties.color ?? 0;
@@ -221,6 +238,23 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                   </p>
                 )}
             </>
+          ) : hover.kind === "point" ? (
+            <>
+              <p className="text-text flex items-center gap-2 font-semibold">
+                <span
+                  aria-hidden="true"
+                  className={`inline-block size-3 shrink-0 rounded-full ${
+                    hover.props.atlas ? "bg-accent" : "bg-muted"
+                  }`}
+                />
+                {capitalize(hover.props[locale] || hover.props.en)}
+              </p>
+              <p className="text-muted" dir="ltr">
+                {t("dates", { start: hover.props.start, end: hover.props.end })}
+              </p>
+              <p className="text-muted text-xs">{t("extentUnknown")}</p>
+              {!hover.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
+            </>
           ) : (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">
@@ -241,7 +275,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
 
       <div className="border-line bg-bg/85 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-md border p-3 text-sm backdrop-blur">
         <h2 className="text-accent font-heading mb-2">{t("legend", { year })}</h2>
-        {shown.length === 0 ? (
+        {shown.length === 0 && shownPoints.length === 0 ? (
           <p className="text-muted">{territories ? t("empty") : t("loading")}</p>
         ) : (
           <>
@@ -262,6 +296,21 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                     style={{ backgroundColor: POLITY_PALETTE[colorOf(slug)] }}
                   />
                   <span>{nameOf(slug)}</span>
+                </li>
+              ))}
+              {shownPoints.map((p) => (
+                <li
+                  key={p.slug}
+                  data-slug={p.slug}
+                  className={`flex items-center gap-2 px-1 ${p.atlas ? "" : "text-muted"}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block size-3 shrink-0 rounded-full ${
+                      p.atlas ? "bg-accent" : "bg-muted"
+                    }`}
+                  />
+                  <span>{capitalize(p[locale] || p.en)}</span>
                 </li>
               ))}
               <li className="text-muted flex items-center gap-2 px-1">
