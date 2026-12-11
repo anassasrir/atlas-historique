@@ -1,0 +1,44 @@
+# Corrections éditoriales appliquées par le pipeline, relues à la main.
+# Les corrections de dates (étape 2.5) s'ajouteront dans ce fichier.
+
+# Décision 0005 : aucune représentation figurative des prophètes, des Compagnons (Sahaba)
+# ni des Ahl al-Bayt. Leurs portraits, photos et illustrations sont chargés avec
+# allowed = false ; les calligraphies et emblèmes restent affichés.
+# group : prophete | compagnon | ahl-al-bayt | scene
+# « scene » : événement dont l'illustration représente des personnes de cette liste.
+no_figurative_images:
+  - wikidata_id: Q9458
+    name: Mahomet
+    group: prophete
+  - wikidata_id: Q334923
+    name: Abou Bakr as-Siddiq
+    group: compagnon
+  - wikidata_id: Q8467
+    name: Omar ibn al-Khattab
+    group: compagnon
+  - wikidata_id: Q37731
+    name: Othman ibn Affan
+    group: compagnon
+  - wikidata_id: Q39619
+    name: Ali ibn Abi Talib
+    group: ahl-al-bayt
+  - wikidata_id: Q182914
+    name: Al-Hassan ibn Ali
+    group: ahl-al-bayt
+  - wikidata_id: Q181154
+    name: Muawiya Ier
+    group: compagnon
+  - wikidata_id: Q298577
+    name: Marwan Ier
+    # Né vers 623, enfant du vivant du Prophète : compté parmi les Compagnons par précaution (AV-2-033).
+    group: compagnon
+  # Illustrations d'événements représentant des Compagnons (AV-2-034, relevé du 2026-12-11).
+  - wikidata_id: Q735876
+    name: Bataille de Siffin (miniature du Tarikhnama de Bal'ami)
+    group: scene
+  - wikidata_id: Q836844
+    name: Bataille d'al-Qadisiyya (manuscrit du Shahnameh)
+    group: scene
+  - wikidata_id: Q1278576
+    name: Bataille de Dhat al-Sawari (illustration)
+    group: scene
