@@ -8,7 +8,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - Pipeline de données, première partie : liste de départ de 48 dynasties (`data/curated/polities.csv`), fiches depuis Wikidata (noms FR/EN/AR, alias, dates avec leur précision), chargement idempotent en base (`pnpm etl:fetch-wikidata`, `pnpm etl:seed`).
 - Territoires datés depuis Cliopatria v0.2.2 (`pnpm etl:build-geo`) : 718 formes pour les 48 dynasties, suzerainetés nominales et vassalités avec leur suzerain (Ayyoubides et sultanat de Delhi sous les Abbassides, Ilkhanat et Horde d’or sous les Yuan), simplification topologique, géométries rendues valides, version et empreinte figées (`data/sources.lock.json`).
-- Graphe historique depuis Wikidata (`pnpm etl:fetch-graph`) : 372 souverains avec leurs années de règne, 1 567 batailles et sièges, 1 120 capitales et lieux, reliés par 3 760 relations datées. Fonctions de souverain choisies à la main quand Wikidata ne les rattache pas (`data/curated/ruler-positions.csv`).
+- Graphe historique depuis Wikidata (`pnpm etl:fetch-graph`) : souverains avec leurs années de règne, 1 569 batailles et sièges, 1 121 capitales et lieux, reliés par 3 960 relations datées. Fonctions de souverain choisies à la main quand Wikidata ne les rattache pas (`data/curated/ruler-positions.csv`), et familles régnantes (`data/curated/ruler-families.csv`) : 578 souverains pour 46 des 49 dynasties.
+- Alaouites ajoutés comme dynastie distincte de l'Empire chérifien.
 - Journal des données à vérifier (`docs/a-verifier/`) : cas douteux ou incomplets repérés à chaque étape, à corriger à la source.
 - Normalisation de recherche latin et arabe (accents, voyelles brèves, alef, ya, ta marbuta).
 - `/api/health` indique le nombre d’entités et de territoires en base.
