@@ -2,6 +2,7 @@
  * Données statiques de la carte (étape 3) : territoires et fond de carte allégés pour le navigateur.
  * Voir docs/specs/2026-12-11-carte.md (GeoJSON statique plutôt que PMTiles).
  */
+import polylabel from "polylabel";
 import { POLITY_PALETTE, type TerritoryProps } from "../../../src/lib/map-style";
 
 type Position = number[];
@@ -14,6 +15,22 @@ interface Feature<P> {
   id?: number;
   properties: P;
   geometry: Geometry;
+}
+
+/**
+ * Point où écrire le nom d'un territoire (3.6) : pôle d'inaccessibilité de son plus grand polygone
+ * (le point intérieur le plus éloigné des bords), et rayon du plus grand cercle inscrit, en degrés.
+ * La carte n'écrit le nom que si ce cercle est assez grand au zoom courant.
+ */
+export function labelPoint(geometry: Geometry): { lx: number; ly: number; lr: number } {
+  const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  let best = { lx: 0, ly: 0, lr: -1 };
+  for (const rings of polygons) {
+    const p = polylabel(rings, 0.05);
+    if (p.distance > best.lr) best = { lx: p[0], ly: p[1], lr: p.distance };
+  }
+  const round = (n: number) => Math.round(n * 100) / 100;
+  return { lx: round(best.lx), ly: round(best.ly), lr: round(Math.max(best.lr, 0)) };
 }
 
 /** Décimales gardées : 0,001° ≈ 110 m, sous le pixel jusqu'au zoom 8. */
@@ -125,6 +142,7 @@ export function mapTerritories(features: readonly Feature<BuiltTerritory>[]) {
         control: p.control,
         overlord: p.overlord,
         color: colors.get(p.slug) ?? 0,
+        ...labelPoint(rounded),
         // Note au survol (formes manuelles) : absente des autres formes pour garder le fichier léger.
         ...(p.note ? { note: p.note } : {}),
         ...(p.beyondEnd !== undefined ? { beyondEnd: p.beyondEnd } : {}),
@@ -237,7 +255,11 @@ export function mapNeighbours(features: readonly Feature<NeighbourProps>[]) {
     if (!rounded) continue;
     const { name: _name, ...props } = p;
     void _name;
-    out.push({ type: "Feature", properties: props, geometry: rounded });
+    out.push({
+      type: "Feature",
+      properties: { ...props, ...labelPoint(rounded) },
+      geometry: rounded,
+    });
   }
   return { type: "FeatureCollection" as const, features: out };
 }

@@ -78,6 +78,9 @@ importers:
       mapshaper:
         specifier: ^0.8.21
         version: 0.8.21(@types/geojson@7946.0.16)(@types/node@24.19.4)
+      polylabel:
+        specifier: 2.1.0
+        version: 2.1.0
       prettier:
         specifier: ^3.10.2
         version: 3.10.2
@@ -3395,6 +3398,9 @@ packages:
 
   polygon-clipping@0.15.7:
     resolution: {integrity: sha512-nhfdr83ECBg6xtqOAJab1tbksbBAOMUltN60bU+llHVOL0e5Onm1WpAXXWXVB39L8AJFssoIhEVuy/S90MmotA==}
+
+  polylabel@2.1.0:
+    resolution: {integrity: sha512-ZCL9pc/BpnyBB1Es5Eh6baziBhZFS0fTlEXGarLMqbMYbAyawqGAjyo2+MfignMggSubmllMgRGcR0L0liOugg==}
 
   possible-typed-array-names@1.1.0:
     resolution: {integrity: sha512-/+5VFTchJDoVj3bhoqi6UeymcD00DAwb1nJwamzPvHEszJ4FpF6SNNbUbOS8yI56qHzdV8eK0qEfOSiodkTdxg==}
@@ -7338,6 +7344,10 @@ snapshots:
     dependencies:
       robust-predicates: 3.0.3
       splaytree: 3.2.4
+
+  polylabel@2.1.0:
+    dependencies:
+      tinyqueue: 3.0.0
 
   possible-typed-array-names@1.1.0: {}
 

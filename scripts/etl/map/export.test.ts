@@ -5,6 +5,7 @@ import { POLITY_PALETTE } from "../../../src/lib/map-style";
 import {
   assignColors,
   emblemThumb,
+  labelPoint,
   mapLand,
   mapNeighbours,
   mapPoints,
@@ -57,6 +58,30 @@ describe("roundGeometry", () => {
   });
 });
 
+describe("labelPoint", () => {
+  it("pôle du plus grand polygone, cercle inscrit en degrés", () => {
+    expect(
+      labelPoint({
+        type: "MultiPolygon",
+        coordinates: [[square(10, 10, 1)], [square(0, 0, 4)]],
+      }),
+    ).toEqual({ lx: 2, ly: 2, lr: 2 });
+    // Anneau dégénéré : pas de cercle, rayon nul.
+    expect(
+      labelPoint({
+        type: "Polygon",
+        coordinates: [
+          [
+            [0, 0],
+            [1, 0],
+            [0, 0],
+          ],
+        ],
+      }).lr,
+    ).toBe(0);
+  });
+});
+
 describe("mapTerritories", () => {
   it("garde les propriétés utiles, ajoute couleur et identifiant", () => {
     const geometry = { type: "Polygon" as const, coordinates: [square(0, 0)] };
@@ -77,9 +102,13 @@ describe("mapTerritories", () => {
     ]);
     expect(result.features).toHaveLength(3);
     expect(result.features.map((f) => f.id)).toEqual([0, 1, 2]);
+    // Nom écrit au centre du carré d'un degré, cercle inscrit d'un demi-degré.
     expect(result.features[0]?.properties).toEqual({
       ...built,
       color: 0,
+      lx: 0.5,
+      ly: 0.5,
+      lr: 0.5,
     });
     expect(result.features[1]?.properties.note).toBe("x");
     expect(result.features[1]?.properties).not.toHaveProperty("beyondEnd");
@@ -173,7 +202,8 @@ describe("mapNeighbours", () => {
     expect(result.features).toHaveLength(1);
     const { name: _name, ...rest } = props;
     void _name;
-    expect(result.features[0]?.properties).toEqual(rest);
+    // Avec le point où écrire son nom (carré arrondi à [0, 1] : centre 0,5).
+    expect(result.features[0]?.properties).toEqual({ ...rest, lx: 0.5, ly: 0.5, lr: 0.5 });
     expect(result.features[0]?.geometry.coordinates[0]?.[0]).toEqual([0, 0]);
   });
 });
