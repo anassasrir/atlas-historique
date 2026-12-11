@@ -34,24 +34,29 @@ interface DetailGraph {
   }[];
 }
 
-/**
- * Première phrase du résumé, sans les parenthèses (étymologies, transcriptions), coupée à `max`
- * caractères sur une fin de mot.
- */
-export function shortSummary(text: string, max = SUMMARY_MAX): string {
+/** Premier paragraphe, sans les parenthèses (même imbriquées) ni les espaces superflus. */
+export function firstParagraph(text: string): string {
   let flat = text.split("\n")[0]!;
   for (let previous = ""; previous !== flat;) {
     previous = flat;
     flat = flat.replace(/\s*[(（][^()（）]*[)）]/g, "");
   }
-  flat = flat.replace(/\s+/g, " ").trim();
+  return flat.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Première phrase du résumé, sans les parenthèses (étymologies, transcriptions), coupée à `max`
+ * caractères sur une fin de mot.
+ */
+export function shortSummary(text: string, max = SUMMARY_MAX): string {
+  const flat = firstParagraph(text);
   const sentence = flat.match(/^.+?[.!?؟](?=\s|$)/)?.[0] ?? flat;
   if (sentence.length <= max) return sentence;
   const cut = sentence.slice(0, max - 1);
   return `${cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : cut.length).replace(/[\s,;:،؛]+$/, "")}…`;
 }
 
-const fallbacks = (locale: Locale): Locale[] => [
+export const fallbacks = (locale: Locale): Locale[] => [
   locale,
   ...(["en", "fr", "ar"] as const).filter((l) => l !== locale),
 ];
