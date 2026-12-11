@@ -50,10 +50,11 @@ async function main() {
       for (let y = 0; y < 2 ** z; y++) {
         // Tuile vide (mer, plaines) écrite aussi : la carte ne reçoit jamais de 404.
         const tile = reliefTile(relief, width, height, z, x, y) ?? empty;
+        // Opacité sans perte : compressée, elle varie d’une tuile à l’autre (bords visibles).
         const webp = await sharp(Buffer.from(tile), {
           raw: { width: TILE_SIZE, height: TILE_SIZE, channels: 4 },
         })
-          .webp({ quality: 70, alphaQuality: 70 })
+          .webp({ quality: 80, alphaQuality: 100 })
           .toBuffer();
         mkdirSync(`${OUT}/${z}/${x}`, { recursive: true });
         writeFileSync(`${OUT}/${z}/${x}/${y}.webp`, webp);
