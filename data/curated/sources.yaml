@@ -168,6 +168,13 @@
     en: Wikimedia Commons
   url: https://commons.wikimedia.org
   license: licence propre à chaque fichier
+- slug: unterm
+  kind: jeu_de_donnees
+  author: Nations unies
+  title:
+    fr: UNTERM, base de données terminologique des Nations unies (noms de pays)
+    en: UNTERM, United Nations Terminology Database (country names)
+  url: https://unterm.un.org
 - slug: natural-earth
   kind: jeu_de_donnees
   title:

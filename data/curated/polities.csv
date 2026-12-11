@@ -202,7 +202,7 @@ Q398,bahrein,royaume,muslim;asian,ajout étape 6 (État à majorité musulmane ;
 Q846,qatar,emirat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q1852345,etats-de-la-treve,emirat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q878,emirats-arabes-unis,etat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
-Q207991,pahlavi,dynastie,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
+Q107258515,iran-pahlavi,etat,muslim;asian,ajout étape 6 (Iran pahlavi 1925-1979 ; forme Cliopatria « Pahlavi Dynasty » via geo-mapping.csv)
 Q794,iran,etat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q889,afghanistan,etat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q227,azerbaidjan,etat,muslim;asian;european,ajout étape 6 (État à majorité musulmane ; Pew 2010)
@@ -221,3 +221,25 @@ Q1246,kosovo,etat,muslim;european,ajout étape 6 (État à majorité musulmane ;
 Q580188,royaume-mutawakkilite-du-yemen,royaume,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q817,koweit,emirat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
 Q921,brunei,sultanat,muslim;asian,ajout étape 6 (État à majorité musulmane ; Pew 2010)
+Q1028,maroc,royaume,muslim;african,ajout étape 6 (royaume du Maroc depuis 1956 ; dynastie alaouite)
+Q216632,federation-du-mali,etat,muslim;african,ajout étape 6 (régime distinct dans Cliopatria)
+Q31454,royaume-de-libye,royaume,muslim;african,ajout étape 6 (régime distinct dans Cliopatria)
+Q2347668,republique-arabe-libyenne,etat,muslim;african,ajout étape 6 (régime distinct dans Cliopatria)
+Q4843701,jamahiriya-arabe-libyenne,etat,muslim;african,ajout étape 6 (régime distinct dans Cliopatria)
+Q124943,royaume-d-egypte,royaume,muslim;african,ajout étape 6 (régime distinct dans Cliopatria) ; dynastie de Méhémet Ali
+Q3087763,republique-d-egypte,etat,muslim;african,ajout étape 6 (régime distinct dans Cliopatria)
+Q170468,republique-arabe-unie,etat,muslim;african;asian,ajout étape 6 (régime distinct dans Cliopatria) ; Égypte et Syrie 1958-1961
+Q146885,republique-syrienne,etat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q149805,royaume-d-irak,royaume,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q146713,federation-arabe,royaume,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria) ; Irak et Jordanie 1958
+Q2011891,troisieme-etat-saoudien,royaume,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria) ; sultanat de Nejd puis royaume du Hedjaz et du Nejd
+Q267584,republique-arabe-du-yemen,etat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria) ; Yémen du Nord
+Q17061755,bahrein-et-dependances,emirat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q157734,sultanat-de-mascate-et-oman,sultanat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q1138904,royaume-d-afghanistan,royaume,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q1415128,republique-d-afghanistan,etat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q427941,emirat-islamique-d-afghanistan,emirat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria) ; forme « Taliban » via geo-mapping.csv
+Q1479726,federation-de-malaisie,etat,muslim;asian,ajout étape 6 (régime distinct dans Cliopatria)
+Q467864,republique-populaire-d-albanie,etat,muslim;european,ajout étape 6 (régime distinct dans Cliopatria)
+Q219060,palestine,etat,muslim;asian,ajout étape 6 (État à majorité musulmane ; formes manuelles ; décision 0005)
+Q29075570,gouvernement-de-toute-la-palestine,etat,muslim;asian,ajout étape 6 (Gaza 1948-1959 sous protection égyptienne ; forme manuelle)
