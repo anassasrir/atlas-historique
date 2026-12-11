@@ -55,15 +55,17 @@ test.describe("arabe", () => {
     // Les isolats bidirectionnels (U+2066…U+2069) gardent « 492-493 » dans le bon ordre.
     const line = await page.getByTestId("year-line").textContent();
     expect(line).toContain("\u2066492-493\u2069");
-    expect(line?.replace(/[\u2066-\u2069]/g, "")).toBe("سنة 1099 م / 492-493 هـ — القرن 11");
+    expect(line?.replace(/[\u2066-\u2069]/g, "")).toBe(
+      "سنة 1099 م / 492-493 هـ (القرن 11 / القرن 5 هـ)",
+    );
   });
 });
 
 test.describe("atlas du monde musulman", () => {
-  test("frise : 1099 = 492-493 H, XIe siècle", async ({ page }) => {
+  test("frise : 1099 = 492-493 H, XIe siècle, Ve siècle de l'Hégire", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("year-line")).toHaveText(
-      "Année 1099 ap. J.-C. / 492-493 H — XIe siècle",
+      "Année 1099 ap. J.-C. / 492-493 H (XIe siècle / Ve siècle H.)",
     );
   });
 
@@ -79,7 +81,7 @@ test.describe("atlas du monde musulman", () => {
       await expect(legend.locator(`[data-slug="${slug}"]`)).toBeVisible();
     await expect(legend).toContainText("Almoravides");
 
-    await page.getByRole("button", { name: "+10 ans" }).click();
+    await page.getByTestId("year-slider").press("PageUp");
     await expect(page.getByRole("heading", { name: "Territoires en 1109" })).toBeVisible();
     await expect(legend.locator('[data-slug="almoravides"]')).toBeVisible();
     expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(1);
@@ -252,6 +254,8 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip.getByTestId("map-dates")).toContainText(" H");
     await expect(tooltip.getByTestId("map-summary")).toContainText("Almoravides");
     await expect(tooltip).toContainText("CC BY-SA");
+    await expect(tooltip.getByTestId("map-capitals")).toContainText("Marrakech");
+    await expect(tooltip).toContainText("Voir la fiche complète");
     // Clic : le panneau de la dynastie s'ouvre (maquette 02).
     await page.mouse.click(x, y);
     const panel = page.getByTestId("polity-panel");
@@ -262,17 +266,16 @@ test.describe("atlas du monde musulman", () => {
       "href",
       /^https:\/\/fr\.wikipedia\.org\/wiki\//,
     );
-    await expect(panel.getByTestId("panel-capitals")).toContainText("Marrakech");
     // Illustration d'époque (Commons), créditée : qoubba almoravide de Marrakech.
     await expect(panel.getByTestId("panel-image")).toHaveAttribute("src", /Koubba/);
     await expect(panel.getByTestId("panel-battles")).toContainText("Castille");
     // Un souverain mène à son avènement ; une bataille à son année, située sur la carte.
     await panel.getByTestId("panel-ruler").filter({ hasText: "Ali ben Youssef" }).click();
     await expect(page.getByTestId("year-line")).toContainText("1106");
-    await panel.getByTestId("panel-battle").filter({ hasText: "Sagrajas" }).click();
-    await expect(page.getByTestId("year-line")).toContainText("1086");
-    await expect(page).toHaveURL(/annee=1086/);
-    await expect(page.getByTestId("map-focus")).toContainText("Sagrajas");
+    await panel.getByTestId("panel-battle").filter({ hasText: "Uclès" }).click();
+    await expect(page.getByTestId("year-line")).toContainText("1108");
+    await expect(page).toHaveURL(/annee=1108/);
+    await expect(page.getByTestId("map-focus")).toContainText("Uclès");
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
     await page.keyboard.press("Escape");
     await expect(panel).toHaveCount(0);
@@ -293,7 +296,7 @@ test.describe("atlas du monde musulman", () => {
     const panel = page.getByTestId("polity-panel");
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
     await expect(panel).toContainText("أبرز المعارك");
-    await expect(panel.getByTestId("panel-battles")).toContainText("الزلاقة");
+    await expect(panel.getByTestId("panel-battles")).toContainText("أقليش");
     await panel.getByTestId("panel-close").click();
     await expect(panel).toHaveCount(0);
   });
@@ -333,7 +336,7 @@ test.describe("atlas du monde musulman", () => {
     );
   });
 
-  test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
+  test("Page suivante sur le curseur : 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
       timeout: MAP_READY,
@@ -342,7 +345,7 @@ test.describe("atlas du monde musulman", () => {
     page.on("request", (r) => {
       if (r.resourceType() === "document" || r.url().includes("_rsc")) documents.push(r.url());
     });
-    await page.getByRole("button", { name: "+10 ans" }).click();
+    await page.getByTestId("year-slider").press("PageUp");
     await expect(page.getByTestId("year-line")).toContainText("1109");
     await expect(page).toHaveURL(/annee=1109/);
     expect(documents).toEqual([]);
@@ -350,10 +353,13 @@ test.describe("atlas du monde musulman", () => {
 
   test("curseur : 1453, ère et territoires suivent", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
-    await expect(page.getByTestId("era")).toHaveText("Émirats et sultanats");
-    await page.getByTestId("year-slider").fill("1453");
+    await expect(page.getByTestId("era")).toHaveText("Sultanats");
+    await page.getByTestId("year-line").click();
+    await page.locator("#annee").fill("1453");
+    await page.locator("#annee").press("Enter");
     await expect(page.getByTestId("year-line")).toContainText("Année 1453 ap. J.-C.");
     await expect(page.getByTestId("era")).toHaveText("Après les Mongols");
+    await expect(page.getByTestId("era")).toHaveAttribute("title", /Mongols/);
     await expect(page.getByRole("heading", { name: "Territoires en 1453" })).toBeVisible();
     await expect(page).toHaveURL(/annee=1453/);
     await page.getByTestId("year-slider").press("ArrowRight");
@@ -362,9 +368,9 @@ test.describe("atlas du monde musulman", () => {
 
   test("lecture automatique puis pause", async ({ page }) => {
     await page.goto("/fr/musulman?annee=700");
-    await page.getByRole("button", { name: "▶ Lecture" }).click();
+    await page.getByRole("button", { name: "Lecture", exact: true }).click();
     await expect(page.getByTestId("year-line")).not.toContainText("Année 700 ", { timeout: 3000 });
-    await page.getByRole("button", { name: "❚❚ Pause" }).click();
+    await page.getByRole("button", { name: "Pause", exact: true }).click();
     const paused = await page.getByTestId("year-line").textContent();
     await page.waitForTimeout(500);
     await expect(page.getByTestId("year-line")).toHaveText(paused!);
@@ -372,23 +378,31 @@ test.describe("atlas du monde musulman", () => {
 
   test("changer de langue après le curseur garde l'année", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
-    await page.getByTestId("year-slider").fill("1300");
-    await expect(page).toHaveURL(/annee=1300/);
+    await page.getByTestId("year-slider").press("PageDown");
+    await expect(page).toHaveURL(/annee=1089/);
     await page.getByRole("link", { name: "AR", exact: true }).click();
-    await expect(page).toHaveURL(/\/ar\/musulman\?annee=1300/);
+    await expect(page).toHaveURL(/\/ar\/musulman\?annee=1089/);
   });
 
   test("saisie directe d'une année", async ({ page }) => {
     await page.goto("/fr/musulman");
+    await page.getByTestId("year-line").click();
     await page.getByLabel("Aller à l’année").fill("1453");
-    await page.getByRole("button", { name: "Aller" }).click();
-    await expect(page.getByTestId("year-line")).toContainText("856-857 H — XVe siècle");
+    await page.getByLabel("Aller à l’année").press("Enter");
+    await expect(page.getByTestId("year-line")).toContainText(
+      "856-857 H (XVe siècle / IXe siècle H.)",
+    );
+    // Échap annule la saisie sans changer d'année.
+    await page.getByTestId("year-line").click();
+    await page.getByLabel("Aller à l’année").fill("700");
+    await page.getByLabel("Aller à l’année").press("Escape");
+    await expect(page.getByTestId("year-line")).toContainText("1453");
   });
 
   test("avant l'Hégire, et bornage à 610", async ({ page }) => {
     await page.goto("/fr/musulman?annee=100");
     await expect(page.getByTestId("year-line")).toHaveText(
-      "Année 610 ap. J.-C. — avant l’Hégire — VIIe siècle",
+      "Année 610 ap. J.-C. (VIIe siècle) — avant l’Hégire",
     );
   });
 
