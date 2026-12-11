@@ -33,8 +33,10 @@ export interface TerritoryProperties {
   /** Slug du suzerain s'il est dans la liste, sinon null (voir `overlordName`). */
   overlord: string | null;
   overlordName: string | null;
-  /** Nom de la forme dans Cliopatria. */
+  /** Nom de la forme dans Cliopatria (ou source d'une forme manuelle). */
   ref: string;
+  /** Clé d'une note affichée au survol (`map.notes.<clé>`), formes manuelles seulement. */
+  note?: string | null;
 }
 
 export interface Territory {
