@@ -235,7 +235,8 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                   data-testid="map-emblem"
                   src={polities[hover.props.slug]!.emblem!.src}
                   alt={t("emblemAlt", { name: nameOf(hover.props.slug) })}
-                  className="float-end ms-3 mb-1 size-10 object-contain"
+                  // Pastille claire : les emblèmes au trait noir ou sur fond transparent restent lisibles.
+                  className="float-end ms-3 mb-1 size-10 rounded bg-white/90 object-contain p-0.5"
                   loading="lazy"
                   referrerPolicy="no-referrer"
                 />
