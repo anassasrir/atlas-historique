@@ -25,7 +25,7 @@ export interface PlacedLabel extends LabelCandidate {
   size: number;
 }
 
-/** Largeur approximative d'un texte en capitales (Cinzel, Amiri), en pixels. */
+/** Largeur approximative d'un texte en capitales grasses (Inter, IBM Plex Sans Arabic), en pixels. */
 export const textWidth = (text: string, size: number) => text.length * size * 0.68;
 
 /** Taille de police selon le rayon du territoire : de 10 à 18 px. */
