@@ -84,20 +84,9 @@
     },
     "occupe": "Under military occupation (UN terminology)",
     "emblemAlt": "Emblem: {name}",
-    "emblemCredit": "Emblem: {author}, {license} (Wikimedia Commons).",
-    "emblemReconstructed": "For early periods, the emblem is often later or a reconstruction.",
-    "unknownAuthor": "unknown author",
     "beyondEnd": "Dynasty ended in {end} according to the retained sources; the Cliopatria map extends its shape until {to}.",
     "datesHijri": "{start} – {end} AH",
     "sinceHijri": "since {start} AH",
-    "summarySource": "Summary: Wikipedia (CC BY-SA 4.0)",
-    "summarySourceIn": "Summary: {lang} Wikipedia (CC BY-SA 4.0)",
-    "langs": {
-      "fr": "French",
-      "en": "English",
-      "ar": "Arabic"
-    },
-    "readWikipedia": "Read the Wikipedia article →",
     "close": "Close",
     "pinnedLabel": "Territory card",
     "hatchKey": "Hatching: vassal or nominal suzerainty",
@@ -122,17 +111,16 @@
       "battles": "Main battles",
       "locate": "Show on the map and go to {year}",
       "noBattles": "No battles recorded.",
-      "dataSource": "Rulers, capitals and battles: Wikidata (CC0).",
       "title": "Dynasty profile: {name}",
       "reigns": "Interactive timeline of rulers",
       "figures": "Related historical figures",
-      "imageAlt": "Illustration: {name}",
-      "imageCredit": "Illustration: {author}, {license} (Wikimedia Commons)"
+      "imageAlt": "Illustration: {name}"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",
     "notableFigures": "Notable figures:",
-    "seeFull": "See the full profile →"
+    "seeFull": "See the full profile →",
+    "credits": "Sources and credits"
   },
   "timeline": {
     "label": "Timeline",
