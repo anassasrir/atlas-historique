@@ -81,7 +81,24 @@
     "plus1": "+1 an",
     "plus10": "+10 ans",
     "inputLabel": "Aller à l’année",
-    "go": "Aller"
+    "go": "Aller",
+    "slider": "Année",
+    "play": "▶ Lecture",
+    "pause": "❚❚ Pause",
+    "speed": "Vitesse de lecture",
+    "speedValue": "{n} ans/s"
+  },
+  "eras": {
+    "musulman": {
+      "origins": "Débuts de l’islam et califes rachidun",
+      "umayyads": "Califat omeyyade",
+      "abbasids": "Apogée abbasside",
+      "sultanates": "Émirats et sultanats",
+      "postMongol": "Après les Mongols",
+      "empires": "Empires ottoman, safavide et moghol",
+      "colonial": "Réformes et colonisation",
+      "contemporary": "États contemporains"
+    }
   },
   "footer": {
     "version": "Version {version}",

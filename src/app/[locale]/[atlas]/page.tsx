@@ -5,8 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas, maxYear } from "@/atlases/config";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MapArt } from "@/components/MapArt";
-import { Timeline } from "@/components/Timeline";
-import { AtlasMap } from "@/components/AtlasMap";
+import { AtlasExplorer } from "@/components/AtlasExplorer";
 import { Link } from "@/i18n/navigation";
 import { clampYear } from "@/lib/calendar";
 
@@ -65,8 +64,7 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
       <SiteHeader title={name} />
       <main className="flex flex-1 flex-col">
         <h1 className="sr-only">{name}</h1>
-        <AtlasMap atlas={atlas} year={year} />
-        <Timeline atlas={atlas} year={year} max={max} />
+        <AtlasExplorer atlas={atlas} initialYear={year} max={max} />
       </main>
     </div>
   );

@@ -1,0 +1,43 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { Atlas } from "@/atlases/config";
+import { AtlasMap } from "@/components/AtlasMap";
+import { Timeline } from "@/components/Timeline";
+
+/**
+ * Carte et frise d'un atlas, reliées par l'année choisie. L'année vit dans le navigateur ;
+ * l'adresse (`?annee=`) est mise à jour sans navigation, donc sans appel serveur, et reste
+ * partageable. Le sélecteur de langue la reprend (useSearchParams suit `history.replaceState`).
+ */
+export function AtlasExplorer({
+  atlas,
+  initialYear,
+  max,
+}: {
+  atlas: Atlas;
+  initialYear: number;
+  max: number;
+}) {
+  const [year, setYear] = useState(initialYear);
+  const onYear = useCallback((value: number) => setYear(value), []);
+
+  // Adresse à jour, regroupée pendant un glissement ou une lecture.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get("annee") === String(year)) return;
+      url.searchParams.set("annee", String(year));
+      // État `null` : Next.js ne prend pas l'appel pour l'un des siens et met à jour useSearchParams.
+      window.history.replaceState(null, "", url);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [year]);
+
+  return (
+    <>
+      <AtlasMap atlas={atlas} year={year} />
+      <Timeline atlas={atlas} year={year} max={max} onYear={onYear} />
+    </>
+  );
+}
