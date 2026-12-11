@@ -65,7 +65,20 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 ### AV-6-007 — Précision des frontières contemporaines
 
 - **Entité :** plusieurs (formes Cliopatria après 1946 ; voisins en gris)
-- **Constat :** relevé par l'utilisateur en zoomant sur la Palestine : les formes manuelles (Territoire palestinien occupé, Sahara occidental) viennent de Natural Earth et sont précises, mais leurs voisins non. Les formes contemporaines de Cliopatria sont grossières (Jordanie : 36 points), et les voisins en gris étaient simplifiés à 10 km. D'où des contours en escalier et des bandes vides entre formes. Correctif rapide : voisins simplifiés à 2 km à partir de 1900 (Israël, Liban…).
+- **Constat :** relevé par l'utilisateur en zoomant sur la Palestine : les formes manuelles (Territoire palestinien occupé, Sahara occidental) viennent de Natural Earth et sont précises, mais leurs voisins non. Les formes contemporaines de Cliopatria sont grossières (Jordanie : 36 points), et les voisins en gris étaient simplifiés à 10 km. D'où des contours en escalier et des bandes vides entre formes. Correctif rapide : voisins simplifiés à 2 km à partir de 1900 (Israël, Liban…). Reste un écart d'environ 2 km entre la bande de Gaza et l'Égypte après 1982 (forme égyptienne grossière), alors qu'elles se touchent à Rafah.
 - **Ce qui trancherait :** à l'étape 6, prendre les frontières de Natural Earth (50 m, puis 10 m) pour les États actuels, depuis leur indépendance, à la place de Cliopatria, comme pour la Palestine et le Sahara occidental.
 - **Action :** étape 6.
+- **Statut :** à vérifier
+
+### AV-6-008 — Sinaï et Golan occupés
+
+- **Entité :** Égypte (`republique-d-egypte`, `republique-arabe-unie`, `egypte`), Syrie (`syrie`), formes manuelles `data/curated/geo-overrides/sinai.geojson` et `golan.geojson`
+- **Constat :** relevé par l'utilisateur : le Sinaï apparaissait en gris comme « Israël » sans mention d'occupation. Décision 0005 appliquée comme pour la Palestine : territoire de l'État occupé, contour en pointillés, note au survol.
+  - Sinaï : occupé de 1967 à 1982 (restitué en avril 1982 en application du traité de paix de 1979), et pendant la crise de Suez (novembre 1956 - mars 1957 ; Cliopatria compte les deux années entières).
+  - Golan : occupé depuis 1967 ; annexion de 1981 déclarée nulle et non avenue (résolution 497 du Conseil de sécurité).
+  - Les découpes sont approximatives : Sinaï = Égypte de Natural Earth à l'est du canal et de l'axe du golfe de Suez ; Golan = Israël de Natural Earth à l'est du Jourdain, du lac de Tibériade et de la Houla.
+  - De 1973 à 1975, Cliopatria donne aussi le Sinaï à l'Égypte : la forme « occupée » s'y superpose. En réalité l'Égypte ne reprend qu'une bande à l'est du canal après 1973-1975.
+  - Voisins : les petits États (côté de 12° au plus) gardent après 1900 les dates exactes de Cliopatria au lieu d'une forme par décennie. Avant, la forme d'Israël de 1980 (Sinaï compris) restait jusqu'en 1989, et celle de 1960 laissait le Sinaï vide de 1967 à 1969.
+- **Ce qui trancherait :** dates de 1956-1957 au mois près si la frise passe un jour au mois ; découpe du Sinaï de 1973-1982 (lignes de désengagement).
+- **Action :** relecture ; étape 6 pour les lignes de 1973-1982.
 - **Statut :** à vérifier
