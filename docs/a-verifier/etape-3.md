@@ -85,3 +85,11 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** décision éditoriale (0005) : nom de l'ONU dans toutes les langues, nom usuel par langue, ou les deux (« الخليج العربي (الفارسي) »).
 - **Action :** décision.
 - **Statut :** à vérifier
+
+### AV-3-011 — Batailles et capitales du panneau de dynastie
+
+- **Entité :** toutes les dynasties (`public/atlas/musulman/panel.<langue>.json`)
+- **Constat :** les batailles viennent des relations « participant » (P710) de Wikidata ; le panneau en liste 8, choisies par notoriété approximative (nombre de langues où la bataille a un nom, puis noms alternatifs), et indique le nombre des autres (40 pour les Almoravides). Ce critère n'est pas historique : une bataille décisive peu documentée sur Wikidata peut manquer. Les capitales viennent de P36 avec leurs dates quand Wikidata les donne (Azougui sans date pour les Almoravides). Une bataille sans coordonnées est placée à son lieu (P276).
+- **Ce qui trancherait :** une liste choisie à la main pour les dynasties témoins (batailles décisives selon Bosworth ou Kennedy), prioritaire sur le critère automatique.
+- **Action :** relecture des dynasties témoins ; prévoir `data/curated/key-battles.csv` si des manques sont relevés.
+- **Statut :** à vérifier
