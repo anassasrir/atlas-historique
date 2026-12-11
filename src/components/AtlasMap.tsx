@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Atlas } from "@/atlases/config";
 import {
   HATCH,
@@ -31,6 +31,8 @@ import {
   type LabelCandidate,
 } from "@/lib/map-labels";
 import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/polity-details";
+import type { PolityPanelData } from "@/lib/polity-panel";
+import { PolityPanel } from "@/components/PolityPanel";
 import { SEAS } from "@/atlases/seas";
 import { THEMES } from "@/theme/themes";
 
@@ -64,7 +66,16 @@ const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
  * navigateur. Les données sont chargées une fois ; changer d'année ne fait aucun appel réseau.
  * Le survol d'un territoire (ou d'une ligne de la légende) nomme la dynastie et la met en évidence.
  */
-export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
+export function AtlasMap({
+  atlas,
+  year,
+  onYear,
+}: {
+  atlas: Atlas;
+  year: number;
+  /** Changer d'année depuis la carte (souverain ou bataille cliqués dans le panneau). */
+  onYear?: (year: number) => void;
+}) {
   const t = useTranslations("map");
   const locale = useLocale() as Lang;
   const container = useRef<HTMLDivElement>(null);
@@ -90,6 +101,29 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   // Emplacement de la légende sur la carte : aucun nom n'est écrit dessous.
   const legend = useRef<HTMLDivElement>(null);
   const [legendBox, setLegendBox] = useState<Box | null>(null);
+  // Panneau latéral de la dynastie cliquée (3.6b), chargé au premier clic, et bataille située.
+  const [selected, setSelected] = useState<string | null>(null);
+  const [panels, setPanels] = useState<Record<string, PolityPanelData> | null>(null);
+  const [focus, setFocus] = useState<{ name: string; at: [number, number] } | null>(null);
+  const [panelBox, setPanelBox] = useState<Box | null>(null);
+  const panelRef = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      const outer = el.parentElement!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      setPanelBox([
+        r.left - outer.left,
+        r.top - outer.top,
+        r.right - outer.left,
+        r.bottom - outer.top,
+      ]);
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      setPanelBox(null);
+    };
+  }, []);
   useEffect(() => {
     const box = legend.current;
     const frame = container.current?.parentElement;
@@ -180,10 +214,15 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       };
       instance.on("move", moved);
       instance.on("resize", moved);
-      // Clic ou appui : épingle l'infobulle (lien cliquable) ; hors d'une forme, la ferme.
+      // Clic ou appui sur une dynastie : ouvre son panneau. Sur un voisin ou un repère : épingle
+      // l'infobulle ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
         const target = hit(event);
-        setPin(target ? { ...target, year: yearRef.current } : null);
+        if (target?.kind === "polity") {
+          setSelected(target.props.slug);
+          setFocus(null);
+          setPin(null);
+        } else setPin(target ? { ...target, year: yearRef.current } : null);
       });
       // Hachures des territoires sous suzeraineté, dessinées à la demande.
       instance.on("styleimagemissing", ({ id }) => {
@@ -216,7 +255,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const flipX = tip ? tip.x > tip.width - 330 : false;
   const flipY = tip ? tip.y > tip.height - 220 : false;
 
-  const highlighted = legendSlug ?? (tip?.kind === "polity" ? tip.props.slug : null);
+  const highlighted = legendSlug ?? (tip?.kind === "polity" ? tip.props.slug : selected);
   const highlightedNeighbour = tip?.kind === "neighbour" ? tip.props.en : null;
   const century = centuryOf(year);
 
@@ -252,9 +291,30 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, locale]);
 
-  // Échap ferme l'infobulle épinglée.
+  // Panneau latéral : un fichier par langue, chargé au premier clic sur une dynastie.
+  const wantsPanels = selected !== null;
   useEffect(() => {
-    const close = (event: KeyboardEvent) => event.key === "Escape" && setPin(null);
+    if (!wantsPanels) return;
+    let current = true;
+    fetch(`${base}/panel.${locale}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Record<string, PolityPanelData>>) : {}))
+      .then((data) => current && setPanels(data))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+    // base ne dépend que de l'atlas ; le fichier n'est demandé qu'une fois par langue.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsPanels, locale]);
+
+  // Échap ferme l'infobulle épinglée et le panneau.
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setPin(null);
+      setSelected(null);
+      setFocus(null);
+    };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
@@ -340,10 +400,19 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       );
     for (const sea of SEAS)
       add(`s:${sea.key}`, [...sea.at], 0, [t(`seas.${sea.key}`)], "sea", 500_000);
-    return placeLabels(candidates, camera.width, camera.height, legendBox ? [legendBox] : []);
+    // Bataille située depuis le panneau : son repère et son nom restent lisibles.
+    const focusAt = focus && projectPoint(focus.at, camera);
+    const focusBox: Box | null = focusAt && [
+      focusAt.x - 80,
+      focusAt.y - 16,
+      focusAt.x + 80,
+      focusAt.y + 34,
+    ];
+    const obstacles = [legendBox, panelBox, focusBox].filter((b): b is Box => b !== null);
+    return placeLabels(candidates, camera.width, camera.height, obstacles);
     // nameOf et capitalize ne dépendent que de polities et locale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [camera, territories, neighbours, year, polities, locale, legendBox]);
+  }, [camera, territories, neighbours, year, polities, locale, legendBox, panelBox, focus]);
 
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
   const datesOf = (slug: string) => {
@@ -354,6 +423,14 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       : t("since", { start: p.start });
   };
   // Mêmes dates en calendrier hégirien (« 447 – 542 H »), sauf avant l'Hégire.
+  // Bornes de la frise des souverains : dates de la dynastie, à défaut celles des règnes.
+  const spanOf = (slug: string) => {
+    const p = polities[slug];
+    const reigns = details[slug]?.rulers ?? [];
+    const start = p?.start ?? Math.min(...reigns.map(([, from]) => from), year);
+    const end = p?.end ?? Math.max(new Date().getFullYear(), ...reigns.map(([, , to]) => to));
+    return { start, end };
+  };
   const hijriOf = (slug: string) => {
     const p = polities[slug];
     const range = p?.start == null ? null : hijriRange(p.start, p.end);
@@ -407,6 +484,28 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
             ))}
           </div>
         ))}
+        {focus &&
+          camera &&
+          (() => {
+            const { x, y } = projectPoint(focus.at, camera);
+            return (
+              <div
+                data-testid="map-focus"
+                className="absolute flex flex-col items-center"
+                style={{ left: x, top: y, transform: "translate(-50%, -50%)" }}
+              >
+                <span className="bg-accent/30 border-accent text-accent flex size-7 animate-pulse items-center justify-center rounded-full border-2 text-sm">
+                  ⚔
+                </span>
+                <span
+                  className="font-body text-text mt-1 text-xs whitespace-nowrap"
+                  style={{ textShadow: "0 0 3px rgb(0 0 0 / 0.9), 0 0 8px rgb(0 0 0 / 0.6)" }}
+                >
+                  {focus.name}
+                </span>
+              </div>
+            );
+          })()}
       </div>
 
       {tip && (
@@ -517,20 +616,8 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                     : t("summarySource")}
                 </p>
               )}
-              {pinned ? (
-                details[tip.props.slug]?.url && (
-                  <a
-                    data-testid="map-wikipedia"
-                    href={details[tip.props.slug]!.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-accent mt-1 inline-block text-xs underline"
-                  >
-                    {t("readWikipedia")}
-                  </a>
-                )
-              ) : (
-                <p className="text-muted mt-1 text-[0.65rem]">{t("pinHint")}</p>
+              {selected !== tip.props.slug && (
+                <p className="text-muted mt-1 text-[0.65rem]">{t("panelHint")}</p>
               )}
             </>
           ) : tip.kind === "point" ? (
@@ -639,6 +726,52 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
           </>
         )}
       </div>
+
+      {selected && (
+        <PolityPanel
+          ref={panelRef}
+          slug={selected}
+          year={year}
+          name={nameOf(selected)}
+          arabicName={locale === "ar" ? undefined : polities[selected]?.name.ar}
+          dates={datesOf(selected)}
+          hijri={hijriOf(selected)}
+          color={POLITY_PALETTE[colorOf(selected)] ?? "var(--at-accent)"}
+          {...spanOf(selected)}
+          emblem={
+            polities[selected]?.emblem && {
+              image: polities[selected]!.emblem!,
+              credit: `${t("emblemCredit", {
+                author: polities[selected]!.emblem!.author || t("unknownAuthor"),
+                license: polities[selected]!.emblem!.license,
+              })}${
+                (polities[selected]?.start ?? RECONSTRUCTED_BEFORE) < RECONSTRUCTED_BEFORE
+                  ? ` ${t("emblemReconstructed")}`
+                  : ""
+              }`,
+            }
+          }
+          detail={details[selected]}
+          panel={panels?.[selected]}
+          summarySource={
+            details[selected]?.lang
+              ? t("summarySourceIn", { lang: t(`langs.${details[selected]!.lang}`) })
+              : t("summarySource")
+          }
+          onClose={() => {
+            setSelected(null);
+            setFocus(null);
+          }}
+          onYear={onYear}
+          onLocate={({ name, year: at, at: position }) => {
+            onYear?.(at);
+            if (!position) return setFocus(null);
+            setFocus({ name, at: position });
+            const instance = map.current;
+            instance?.flyTo({ center: position, zoom: Math.max(instance.getZoom(), 4.5) });
+          }}
+        />
+      )}
     </section>
   );
 }
