@@ -37,3 +37,14 @@ export const yearPosition = (year: number, start: number, end: number) =>
 /** Capitale(s) en place une année donnée ; sans dates, une capitale compte toujours. */
 export const capitalsAt = (capitals: readonly Capital[], year: number) =>
   capitals.filter(([, from, to]) => (from ?? -Infinity) <= year && year <= (to ?? Infinity));
+
+/**
+ * Les `count` batailles les plus proches de l'année choisie, remises dans l'ordre chronologique :
+ * la fiche suit le curseur (maquette 02 : deux ou trois batailles seulement).
+ */
+export function battlesNear(battles: Battle[], year: number, count: number): Battle[] {
+  return [...battles]
+    .sort((a, b) => Math.abs(a[1] - year) - Math.abs(b[1] - year) || a[1] - b[1])
+    .slice(0, count)
+    .sort((a, b) => a[1] - b[1]);
+}
