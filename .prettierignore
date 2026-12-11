@@ -9,4 +9,6 @@ docs/mockups/
 *.sarif
 # Rapport généré par pnpm etl:check (tableaux longs, non reformatés)
 docs/a-verifier/controle-automatique.md
+# Données de carte générées par pnpm etl:export-map (JSON compact, non reformaté)
+public/atlas/
 public/vendor/
