@@ -325,6 +325,34 @@ describe("contrôle", () => {
     expect(report.withoutLocation).toEqual([{ wikidataId: "Q2", name: "Battle", kind: "event" }]);
   });
 
+  it("une forme prolongée après la date de fin compte dans les disputes (AV-3-009)", () => {
+    const omeyyades = [
+      polity({ wikidataId: "Q8575", slug: "omeyyades", startYear: 661, endYear: 750 }),
+    ];
+    const cut = { slug: "omeyyades", end: 750, sourceEnd: 790, flagged: 2 };
+    expect(buildDisputes(omeyyades, [shape("omeyyades", 661, 750)])).toEqual([]);
+    expect(buildDisputes(omeyyades, [shape("omeyyades", 661, 750)], [cut])).toEqual([
+      expect.objectContaining({
+        field: "end_year",
+        variants: [
+          { value: "750", source: "wikidata" },
+          { value: "790", source: "cliopatria" },
+        ],
+      }),
+    ]);
+    const report = runCheck({
+      polities: omeyyades,
+      graph: { entities: [], relations: [] },
+      territories: [shape("omeyyades", 661, 750)],
+      enrichment: { texts: [], media: [], missingFiles: [] },
+      beyond: [cut],
+    });
+    expect(report.beyond).toEqual([cut]);
+    const text = renderReport(report);
+    expect(text).toContain("- Dynasties aux formes prolongées après leur date de fin : 1");
+    expect(text).toContain("| omeyyades | 750 | 790 | 2 |");
+  });
+
   it("une entrée dessinée par ses dynasties compte leurs formes (DRAWN_BY)", () => {
     const delhi = runCheck({
       polities: [
