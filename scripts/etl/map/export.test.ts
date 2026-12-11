@@ -367,6 +367,19 @@ describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atl
     }
   });
 
+  it("panneau : un fichier par langue, sous 150 Ko compressés, une entrée par dynastie", () => {
+    const polities = Object.keys(
+      JSON.parse(read("public/atlas/musulman/polities.json")) as Record<string, unknown>,
+    );
+    for (const locale of ["fr", "en", "ar"]) {
+      const text = read(`public/atlas/musulman/panel.${locale}.json`);
+      expect(gzipSync(text).length).toBeLessThan(150 * 1024);
+      const panel = JSON.parse(text) as Record<string, { battles: unknown[] }>;
+      expect(Object.keys(panel).sort()).toEqual([...polities].sort());
+      expect(panel.almoravides?.battles.length).toBeGreaterThan(0);
+    }
+  });
+
   it("fond de carte : moins de 600 Ko compressés", () => {
     expect(gzipSync(read("public/atlas/land.json")).length).toBeLessThan(600 * 1024);
   });
