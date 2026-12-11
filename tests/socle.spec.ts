@@ -157,6 +157,8 @@ test.describe("atlas du monde musulman", () => {
   test("États contemporains : Algérie en couleur, Sahara occidental marocain avec sa note", async ({
     page,
   }) => {
+    // Fenêtre large : le Sahara occidental sort de sous la légende.
+    await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/fr/musulman?annee=2000");
     const map = page.getByTestId("atlas-map");
     await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
@@ -256,10 +258,16 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip).not.toContainText("CC BY-SA");
     await expect(tooltip.getByTestId("map-capitals")).toContainText("Marrakech");
     await expect(tooltip).toContainText("Voir la fiche complète");
-    // Clic : le panneau de la dynastie s'ouvre (maquette 02).
+    // Clic : le panneau de la dynastie s'ouvre (maquette 02) et l'infobulle reste épinglée,
+    // son lien « Voir la fiche complète » cliquable.
     await page.mouse.click(x, y);
     const panel = page.getByTestId("polity-panel");
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
+    await expect(tooltip).toHaveAttribute("data-pinned", "true");
+    await page.mouse.move(x + 200, y + 200);
+    await tooltip.getByTestId("map-see-full").click();
+    await expect(tooltip).toHaveCount(0);
+    await expect(panel.getByRole("heading", { level: 2 })).toBeFocused();
     await expect(panel.getByTestId("panel-ruler-now")).toContainText("Youssef");
     await expect(panel.getByTestId("panel-intro")).toContainText("Almoravides");
     await expect(panel).not.toContainText("CC BY-SA");
@@ -315,10 +323,16 @@ test.describe("atlas du monde musulman", () => {
       .locator("[data-label]")
       .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON() as DOMRect));
     const legend = (await page.getByTestId("map-legend").boundingBox())!;
+    // La frise est posée sur la carte (maquette 02) ; aucun nom dessous.
+    const timeline = (await page
+      .getByTestId("atlas-map")
+      .getByRole("region", { name: "Frise chronologique" })
+      .boundingBox())!;
     const hit = (a: { x: number; y: number; width: number; height: number }, b: typeof a) =>
       a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
     boxes.forEach((a, i) => {
       expect(hit(a, legend)).toBe(false);
+      expect(hit(a, timeline)).toBe(false);
       boxes.slice(i + 1).forEach((b) => expect(hit(a, b)).toBe(false));
     });
   });
