@@ -177,9 +177,8 @@ test.describe("atlas du monde musulman", () => {
       });
     }).toPass({ timeout: 10_000 });
     await expect(tooltip).toContainText("Royaume du Maroc");
-    // Emblème Commons avec son attribution.
+    // Emblème Commons ; son attribution est sur la page des sources.
     await expect(tooltip.getByTestId("map-emblem")).toHaveAttribute("src", /wikimedia\.org/);
-    await expect(tooltip).toContainText("Wikimedia Commons");
   });
 
   test("Palestine : territoire occupé en 1990, avec la note de l'ONU", async ({ page }) => {
@@ -253,7 +252,8 @@ test.describe("atlas du monde musulman", () => {
     }).toPass({ timeout: 10_000 });
     await expect(tooltip.getByTestId("map-dates")).toContainText(" H");
     await expect(tooltip.getByTestId("map-summary")).toContainText("Almoravides");
-    await expect(tooltip).toContainText("CC BY-SA");
+    // Crédits sur la page des sources, pas dans l’infobulle ni la fiche.
+    await expect(tooltip).not.toContainText("CC BY-SA");
     await expect(tooltip.getByTestId("map-capitals")).toContainText("Marrakech");
     await expect(tooltip).toContainText("Voir la fiche complète");
     // Clic : le panneau de la dynastie s'ouvre (maquette 02).
@@ -262,11 +262,8 @@ test.describe("atlas du monde musulman", () => {
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
     await expect(panel.getByTestId("panel-ruler-now")).toContainText("Youssef");
     await expect(panel.getByTestId("panel-intro")).toContainText("Almoravides");
-    await expect(panel.getByTestId("panel-wikipedia")).toHaveAttribute(
-      "href",
-      /^https:\/\/fr\.wikipedia\.org\/wiki\//,
-    );
-    // Illustration d'époque (Commons), créditée : qoubba almoravide de Marrakech.
+    await expect(panel).not.toContainText("CC BY-SA");
+    // Illustration d'époque (Commons) : qoubba almoravide de Marrakech.
     await expect(panel.getByTestId("panel-image")).toHaveAttribute("src", /Koubba/);
     await expect(panel.getByTestId("panel-battles")).toContainText("Castille");
     // Un souverain mène à son avènement ; une bataille à son année, située sur la carte.
@@ -430,6 +427,21 @@ test.describe("atlas à venir et pages annexes", () => {
     await page.goto("/fr/sources");
     await expect(page.getByText(/Cliopatria/)).toBeVisible();
     await expect(page.getByText(/CC BY-NC-SA 4.0/)).toBeVisible();
+    // Crédits par dynastie : article du résumé, illustration et emblème, avec auteur et licence.
+    const row = page.getByTestId("credits").locator('[data-slug="almoravides"]');
+    await expect(row.getByRole("link", { name: "Wikipédia (français)" })).toHaveAttribute(
+      "href",
+      /^https:\/\/fr\.wikipedia\.org\/wiki\//,
+    );
+    await expect(row.locator('a[href*="Almoravid_Koubba"]')).toContainText("CC BY-SA");
+  });
+
+  test("la carte renvoie aux crédits", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    await expect(page.getByRole("link", { name: "Sources et crédits" })).toHaveAttribute(
+      "href",
+      "/fr/sources",
+    );
   });
 
   test("page de design non indexée", async ({ page }) => {
