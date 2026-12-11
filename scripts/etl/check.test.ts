@@ -17,7 +17,7 @@ import {
 import type { TerritoryProperties } from "./geo/cliopatria";
 import type { Graph, GraphEntity } from "./graph";
 import { readOverrides } from "./overrides";
-import { applyDateOverrides, type Polity } from "./polities";
+import { applyDateOverrides, applyNameOverrides, type Polity } from "./polities";
 import { removeOrphans, seedDisputes, seedSources } from "./seed-reference";
 import { readSources, type Source } from "./sources";
 
@@ -138,6 +138,45 @@ describe("applyDateOverrides", () => {
   it("refuse une dynastie absente ou une source inconnue", () => {
     expect(() => applyDateOverrides([], [override], new Set(["bosworth-nid"]))).toThrow("absent");
     expect(() => applyDateOverrides([polity()], [override], new Set())).toThrow("source");
+  });
+});
+
+describe("noms officiels", () => {
+  const names = `names:
+  - wikidata_id: Q794
+    fr: République islamique d'Iran
+    en: Islamic Republic of Iran
+    ar: جمهورية إيران الإسلامية
+    source: unterm
+`;
+
+  it("lit les noms et refuse une langue, une source ou un doublon manquants", () => {
+    expect(readOverrides(names).names).toEqual([
+      {
+        wikidataId: "Q794",
+        name: {
+          fr: "République islamique d'Iran",
+          en: "Islamic Republic of Iran",
+          ar: "جمهورية إيران الإسلامية",
+        },
+        source: "unterm",
+      },
+    ]);
+    expect(() => readOverrides(names.replace(/    ar: .*\n/, ""))).toThrow("nom ar");
+    expect(() => readOverrides(names.replace("    source: unterm\n", ""))).toThrow("source");
+    expect(() => readOverrides(names + names.replace("names:\n", ""))).toThrow("double");
+  });
+
+  it("remplace le nom, garde l'ancien libellé pour la recherche", () => {
+    const { names: list } = readOverrides(names);
+    const iran = polity({ wikidataId: "Q794", name: { fr: "Iran", en: "Iran" }, altNames: [] });
+    const [p, other] = applyNameOverrides([iran, polity()], list, new Set(["unterm"]));
+    expect(p?.name.fr).toBe("République islamique d'Iran");
+    expect(p?.altNames).toEqual(["Iran"]);
+    expect(p?.searchText).toContain("iran");
+    expect(other).toEqual(polity());
+    expect(() => applyNameOverrides([], list, new Set(["unterm"]))).toThrow("absent");
+    expect(() => applyNameOverrides([iran], list, new Set())).toThrow("source");
   });
 });
 
