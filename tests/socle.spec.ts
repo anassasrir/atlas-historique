@@ -265,6 +265,41 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip).toHaveCount(0);
   });
 
+  test("noms sur la carte : dynasties de 1099, voisins et mers, sans chevauchement", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/fr/musulman?annee=1099");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
+    const labels = page.getByTestId("map-labels");
+    await expect(labels.locator('[data-label="p:almoravides"]')).toHaveText("ALMORAVIDES");
+    await expect(labels.locator('[data-label="s:mediterranee"]')).toHaveText("Mer Méditerranée");
+    await expect(labels.locator('[data-label^="n:"]').first()).toBeVisible();
+    // Aucun nom ne chevauche un autre ni la légende.
+    const boxes = await labels
+      .locator("[data-label]")
+      .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON() as DOMRect));
+    const legend = (await page.getByTestId("map-legend").boundingBox())!;
+    const hit = (a: { x: number; y: number; width: number; height: number }, b: typeof a) =>
+      a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    boxes.forEach((a, i) => {
+      expect(hit(a, legend)).toBe(false);
+      boxes.slice(i + 1).forEach((b) => expect(hit(a, b)).toBe(false));
+    });
+  });
+
+  test("noms sur la carte en arabe", async ({ page }) => {
+    await page.goto("/ar/musulman?annee=1099");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
+    await expect(page.getByTestId("map-labels").locator('[data-label="s:rouge"]')).toHaveText(
+      "البحر الأحمر",
+    );
+  });
+
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
