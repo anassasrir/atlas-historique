@@ -6,7 +6,8 @@
  * - dynastie  : armoiries (P94), à défaut drapeau (P41) → `embleme` ;
  * - souverain : image (P18) → `portrait`, signature (P109, ex. tughra ottomane) → `calligraphie` ;
  * - lieu      : image (P18) → `photo` ;
- * - événement : image (P18) → `illustration` (peinture, gravure).
+ * - événement : image (P18) → `illustration` (peinture, gravure) ;
+ * - dynastie  : en plus, une illustration choisie par `illustrations.ts` → `illustration`.
  *
  * Décision 0005 : pour les personnes de `overrides.yaml`, les images figuratives (portrait, photo,
  * illustration) sont gardées avec `allowed = false` ; calligraphies et emblèmes restent permis.
@@ -41,6 +42,8 @@ export interface Enrichment {
   media: MediaItem[];
   /** Fichiers cités sur Wikidata mais absents de Commons ou sans licence lisible. */
   missingFiles: { wikidataId: string; file: string }[];
+  /** Bataille → identifiants des belligérants (P710), et noms de ces belligérants. */
+  participants?: { events: Record<string, string[]>; names: Record<string, Localized> };
 }
 
 const FIGURATIVE: ReadonlySet<MediaKind> = new Set(["portrait", "photo", "illustration"]);
@@ -83,6 +86,10 @@ export interface EnrichInput {
   summaries: Readonly<Record<Lang, ReadonlyMap<string, Summary>>>;
   files: ReadonlyMap<string, CommonsFile>;
   noFigurative: ReadonlySet<string>;
+  /** Illustration choisie pour chaque dynastie (identifiant Wikidata → fichier Commons). */
+  illustrations?: ReadonlyMap<string, string>;
+  /** Belligérants des batailles et sièges (P710), avec leurs noms. */
+  participants?: Enrichment["participants"];
 }
 
 export function buildEnrichment(input: EnrichInput): Enrichment {
@@ -103,7 +110,12 @@ export function buildEnrichment(input: EnrichInput): Enrichment {
       wikipedia[lang] = { title: found.title, url: found.url, revisionId: found.revisionId };
     }
     texts.push({ wikidataId, summary, wikipedia });
-    for (const image of imageFiles(entity, kind)) {
+    const illustration = input.illustrations?.get(wikidataId);
+    const images = [
+      ...imageFiles(entity, kind),
+      ...(illustration ? [{ file: illustration, kind: "illustration" as const }] : []),
+    ];
+    for (const image of images) {
       const file = input.files.get(image.file);
       if (!file) {
         missingFiles.push({ wikidataId, file: image.file });
@@ -120,5 +132,10 @@ export function buildEnrichment(input: EnrichInput): Enrichment {
       });
     }
   }
-  return { texts, media, missingFiles };
+  return {
+    texts,
+    media,
+    missingFiles,
+    ...(input.participants ? { participants: input.participants } : {}),
+  };
 }
