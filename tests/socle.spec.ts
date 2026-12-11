@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+/** Chargement de la carte (MapLibre et données, 400 Ko) : plus long quand les tests tournent en parallèle. */
+const MAP_READY = 15_000;
+
 test.describe("portail", () => {
   test("affiche 6 atlas dont 1 actif, le mondial en premier", async ({ page }) => {
     await page.goto("/fr");
@@ -68,7 +71,9 @@ test.describe("atlas du monde musulman", () => {
     const requests: string[] = [];
     page.on("request", (r) => requests.push(r.url()));
     await page.goto("/fr/musulman?annee=1099");
-    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
     const legend = page.getByTestId("map-legend");
     for (const slug of ["almoravides", "fatimides", "seldjoukides"])
       await expect(legend.locator(`[data-slug="${slug}"]`)).toBeVisible();
@@ -83,7 +88,7 @@ test.describe("atlas du monde musulman", () => {
   test("survol : l'infobulle nomme la dynastie (Égypte en 1099 : Fatimides)", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     // Projection Web Mercator du cadrage initial (centre 30° E, 30° N, zoom 3, tuiles de 512 px).
     const box = (await map.boundingBox())!;
     const world = 512 * 2 ** 3;
@@ -103,7 +108,7 @@ test.describe("atlas du monde musulman", () => {
   test("voisins en gris : l'Anatolie de 756 est byzantine, hors de l'atlas", async ({ page }) => {
     await page.goto("/fr/musulman?annee=756");
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(page.getByTestId("map-legend")).toContainText("Autres États");
     const box = (await map.boundingBox())!;
     const world = 512 * 2 ** 3;
@@ -122,7 +127,7 @@ test.describe("atlas du monde musulman", () => {
   test("repère nommé : le royaume de l'Aurès en 690, étendue inconnue", async ({ page }) => {
     await page.goto("/fr/musulman?annee=690");
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(
       page.getByTestId("map-legend").locator('[data-slug="royaume-de-l-aures"]'),
     ).toBeVisible();
@@ -141,7 +146,7 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip).toContainText("Étendue inconnue");
     // Après 703, le repère disparaît.
     await page.goto("/fr/musulman?annee=710");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(
       page.getByTestId("map-legend").locator('[data-slug="royaume-de-l-aures"]'),
     ).toHaveCount(0);
@@ -152,7 +157,7 @@ test.describe("atlas du monde musulman", () => {
   }) => {
     await page.goto("/fr/musulman?annee=2000");
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     const legend = page.getByTestId("map-legend");
     await expect(legend.locator('[data-slug="algerie"]')).toBeVisible();
     await expect(legend.locator('[data-slug="irak"]')).toBeVisible();
@@ -175,14 +180,16 @@ test.describe("atlas du monde musulman", () => {
   test("Palestine : territoire occupé en 1990, avec la note de l'ONU", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1990");
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(page.getByTestId("map-legend").locator('[data-slug="palestine"]')).toBeVisible();
     await expect(page.getByTestId("map-legend")).toContainText("République islamique d'Iran");
   });
 
   test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
-    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
     const documents: string[] = [];
     page.on("request", (r) => {
       if (r.resourceType() === "document" || r.url().includes("_rsc")) documents.push(r.url());
