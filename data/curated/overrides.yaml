@@ -64,3 +64,15 @@ dates:
     value: 1631
     source: bosworth-nid
     note: Pouvoir au Tafilalet ; sur tout le Maroc à partir de la prise de Fès (1666) et de Marrakech (1668), date retenue par Wikidata (AV-2-003).
+  - wikidata_id: Q4292856
+    name: Midrarides
+    field: start_year
+    value: 757
+    source: bosworth-nid
+    note: Fondation de Sijilmassa (140 H) ; Wikidata ne donne pas de dates (AV-3-005, à vérifier).
+  - wikidata_id: Q4292856
+    name: Midrarides
+    field: end_year
+    value: 977
+    source: bosworth-nid
+    note: Prise de Sijilmassa par les Maghraouas (366-367 H) ; à vérifier (AV-3-005).
