@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import type { Ref } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
-import { capitalsAt, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
+import { battlesNear, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
 
 type Emblem = { src: string; author: string; license: string };
 
@@ -12,10 +12,6 @@ export interface PolityPanelProps {
   slug: string;
   year: number;
   name: string;
-  /** Nom arabe, affiché sous le nom quand la page n'est pas en arabe. */
-  arabicName?: string;
-  dates: string | null;
-  hijri: string | null;
   color: string;
   start: number;
   end: number;
@@ -105,22 +101,23 @@ function Ornament({ color, emblem, label }: { color: string; emblem?: Emblem; la
   );
 }
 
+/** Batailles et figures affichées : la fiche tient sans défilement, comme la maquette 02. */
+const ITEMS_MAX = 3;
+
 /**
  * Fiche d'une dynastie ouverte au clic sur la carte (étape 3.6b), d'après la maquette 02 :
- * illustration encadrée (œuvre ou monument d'époque, sinon bandeau orné), introduction, frise
- * interactive des souverains, batailles principales et figures liées. Les années sont
- * cliquables : la carte et la frise y vont.
+ * illustration encadrée (œuvre ou monument d'époque, sinon bandeau orné), résumé court, frise
+ * interactive des souverains, batailles principales et figures liées (le souverain de l'année
+ * et ses voisins). Les années sont cliquables : la carte et la frise y vont.
  */
 export function PolityPanel({ ref, ...p }: PolityPanelProps) {
   const t = useTranslations("map.panel");
   const tm = useTranslations("map");
   const tl = useTranslations("timeline");
   const rulers = p.detail?.rulers ?? [];
+  const clamped = Math.min(Math.max(p.year, p.start), p.end);
   const current = rulers.filter(([, from, to]) => from <= p.year && p.year <= to);
-  const capitals = p.panel?.capitals ?? [];
-  const inRange = p.start <= p.year && p.year <= p.end;
-  const capitalsNow = inRange ? capitalsAt(capitals, p.year).map(([name]) => name) : [];
-  const position = yearPosition(Math.min(Math.max(p.year, p.start), p.end), p.start, p.end);
+  const position = yearPosition(clamped, p.start, p.end);
   const n = century(p.start);
   const startCentury = tl("century", {
     roman: toRoman(Math.abs(n)),
@@ -129,6 +126,13 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
   });
   const reign = current[0];
   const image = p.panel?.image;
+  // Figures : le souverain de l'année (ou le plus proche) entouré de son prédécesseur et successeur.
+  const pivot = Math.max(
+    0,
+    reign ? rulers.indexOf(reign) : rulers.findLastIndex(([, from]) => from <= clamped),
+  );
+  const first = Math.max(0, Math.min(pivot - 1, rulers.length - ITEMS_MAX));
+  const figures = rulers.slice(first, first + ITEMS_MAX);
 
   return (
     <aside
@@ -136,9 +140,9 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
       data-testid="polity-panel"
       data-slug={p.slug}
       aria-label={t("label", { name: p.name })}
-      className="border-line bg-surface/95 absolute end-3 top-3 bottom-3 z-20 flex w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl backdrop-blur"
+      className="border-line bg-surface absolute end-3 top-3 z-20 flex max-h-[calc(100%-1.5rem)] w-[18.5rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
     >
-      <header className="border-line flex items-center gap-2 border-b px-4 py-3">
+      <header className="border-line flex items-center gap-2 border-b px-3 py-2">
         <h2 className="text-text min-w-0 flex-1 truncate font-semibold">
           {t("title", { name: p.name })}
         </h2>
@@ -153,7 +157,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
         </button>
       </header>
 
-      <div className="flex-1 space-y-5 overflow-y-auto p-4">
+      <div className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-y-auto p-3">
         <figure>
           <div className="border-accent/40 bg-bg/60 rounded-md border p-1 shadow-inner">
             {image ? (
@@ -175,101 +179,16 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
               />
             )}
           </div>
-          {image && (
-            <figcaption className="text-muted mt-1 text-[0.65rem] leading-tight">
-              <a href={image.page} target="_blank" rel="noopener noreferrer" className="underline">
-                {t("imageCredit", {
-                  author: image.author || tm("unknownAuthor"),
-                  license: image.license,
-                })}
-              </a>
-            </figcaption>
-          )}
         </figure>
 
-        <div>
-          <div className="flex items-start gap-3">
-            {image && p.emblem && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={p.emblem.image.src}
-                alt={tm("emblemAlt", { name: p.name })}
-                className="size-11 shrink-0 rounded bg-white/90 object-contain p-0.5"
-                loading="lazy"
-                referrerPolicy="no-referrer"
-              />
-            )}
-            <div className="min-w-0">
-              <p className="font-heading text-accent text-lg leading-tight">{p.name}</p>
-              {p.arabicName && (
-                <p className="text-text/80 text-base" lang="ar">
-                  <bdi>{p.arabicName}</bdi>
-                </p>
-              )}
-              {p.dates && (
-                <p data-testid="panel-dates" className="text-muted text-xs">
-                  <span dir="ltr">{p.dates}</span>
-                  {p.hijri && (
-                    <>
-                      {" · "}
-                      <span dir="ltr">{p.hijri}</span>
-                    </>
-                  )}
-                </p>
-              )}
-            </div>
-          </div>
-          {capitals.length > 0 && (
-            <p data-testid="panel-capitals" className="text-muted mt-2 text-xs">
-              <span className="text-text/90">{t("capitals")} : </span>
-              {capitals.map(([name, from, to], i) => (
-                <span key={name}>
-                  {i > 0 && " / "}
-                  <span
-                    aria-current={capitalsNow.includes(name) ? "true" : undefined}
-                    className={capitalsNow.includes(name) ? "text-text font-semibold" : undefined}
-                  >
-                    {name}
-                  </span>
-                  {from !== null && (
-                    <>
-                      {" "}
-                      <bdi>({t("capitalDates", { start: from, end: to ?? "…" })})</bdi>
-                    </>
-                  )}
-                </span>
-              ))}
-            </p>
-          )}
-        </div>
-
-        {(p.panel?.intro || p.detail?.summary) && (
-          <section>
-            <p data-testid="panel-intro" className="text-text/90 leading-relaxed">
-              {p.panel?.intro ?? p.detail?.summary}
-            </p>
-            <p className="text-muted mt-1 text-[0.65rem]">
-              {p.summarySource}
-              {p.detail?.url && (
-                <>
-                  {" · "}
-                  <a
-                    data-testid="panel-wikipedia"
-                    href={p.detail.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-accent underline"
-                  >
-                    {tm("readWikipedia")}
-                  </a>
-                </>
-              )}
-            </p>
-          </section>
+        {p.detail?.summary && (
+          <p data-testid="panel-intro" className="text-text/90 text-[0.8rem] leading-snug">
+            {p.detail.summary}
+          </p>
         )}
 
         <section aria-labelledby="panel-reigns-title">
-          <h3 id="panel-reigns-title" className="text-accent mb-3 font-semibold">
+          <h3 id="panel-reigns-title" className="text-text mb-2 font-semibold">
             {t("reigns")}
           </h3>
           {rulers.length === 0 ? (
@@ -280,7 +199,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
               <div data-testid="panel-reigns" className="relative h-10">
                 <p
                   data-testid="panel-ruler-now"
-                  className="text-text absolute top-0 max-w-[70%] truncate text-xs font-semibold"
+                  className="text-text absolute top-0 max-w-[75%] truncate text-xs font-semibold"
                   style={{
                     insetInlineStart: `${position}%`,
                     transform: `translateX(${position > 70 ? "-100%" : position > 30 ? "-50%" : "0"})`,
@@ -320,7 +239,7 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
                   min={p.start}
                   max={p.end}
                   step={1}
-                  value={Math.min(Math.max(p.year, p.start), p.end)}
+                  value={clamped}
                   onChange={(event) => p.onYear?.(Number(event.target.value))}
                   className="absolute inset-x-0 bottom-0 h-5 w-full cursor-pointer opacity-0"
                 />
@@ -341,60 +260,59 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
           <p className="text-muted text-xs">{t("loading")}</p>
         ) : (
           <section aria-labelledby="panel-battles-title">
-            <h3 id="panel-battles-title" className="text-accent mb-2 font-semibold">
+            <h3 id="panel-battles-title" className="text-text mb-1 font-semibold">
               {t("battles")}
             </h3>
             {p.panel.battles.length === 0 ? (
               <p className="text-muted text-xs">{t("noBattles")}</p>
             ) : (
-              <ul data-testid="panel-battles" className="divide-line/60 divide-y">
-                {p.panel.battles.map(([name, year, lon, lat, detail]) => (
-                  <li key={`${name}-${year}`}>
-                    <button
-                      type="button"
-                      data-testid="panel-battle"
-                      aria-label={`${name} · ${t("locate", { year })}`}
-                      onClick={() =>
-                        p.onLocate({
-                          name,
-                          year,
-                          at: lon === null || lat === null ? null : [lon, lat],
-                        })
-                      }
-                      className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1.5 text-start"
-                    >
-                      <span className="text-accent mt-0.5">
-                        <SwordsIcon />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="text-text block font-semibold">{name}</span>
-                        {detail && (
-                          <span className="text-muted block truncate text-xs">{detail}</span>
-                        )}
-                      </span>
-                      <span className="text-accent shrink-0 font-semibold" dir="ltr">
-                        {year}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+              <ul data-testid="panel-battles">
+                {battlesNear(p.panel.battles, clamped, ITEMS_MAX).map(
+                  ([name, year, lon, lat, detail]) => (
+                    <li key={`${name}-${year}`}>
+                      <button
+                        type="button"
+                        data-testid="panel-battle"
+                        aria-label={`${name} · ${t("locate", { year })}`}
+                        onClick={() =>
+                          p.onLocate({
+                            name,
+                            year,
+                            at: lon === null || lat === null ? null : [lon, lat],
+                          })
+                        }
+                        className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1 text-start"
+                      >
+                        <span className="text-accent mt-0.5">
+                          <SwordsIcon />
+                        </span>
+                        <span className="min-w-0 flex-1 leading-tight">
+                          <span className="text-text block truncate text-[0.8rem] font-semibold">
+                            {name}
+                          </span>
+                          {detail && (
+                            <span className="text-muted block truncate text-xs">{detail}</span>
+                          )}
+                        </span>
+                        <span className="text-accent shrink-0 text-xs font-semibold" dir="ltr">
+                          {year}
+                        </span>
+                      </button>
+                    </li>
+                  ),
+                )}
               </ul>
-            )}
-            {p.panel.battleCount > p.panel.battles.length && (
-              <p className="text-muted mt-1 text-xs">
-                {t("moreBattles", { count: p.panel.battleCount - p.panel.battles.length })}
-              </p>
             )}
           </section>
         )}
 
-        {rulers.length > 0 && (
+        {figures.length > 0 && (
           <section aria-labelledby="panel-figures-title">
-            <h3 id="panel-figures-title" className="text-accent mb-2 font-semibold">
+            <h3 id="panel-figures-title" className="text-text mb-1 font-semibold">
               {t("figures")}
             </h3>
-            <ol className="divide-line/60 divide-y">
-              {rulers.map(([name, from, to]) => {
+            <ol>
+              {figures.map(([name, from, to, arabic]) => {
                 const active = from <= p.year && p.year <= to;
                 return (
                   <li key={`${name}-${from}`}>
@@ -404,19 +322,25 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
                       aria-current={active ? "true" : undefined}
                       aria-label={`${name} (${from} – ${to}) · ${t("goTo", { year: from })}`}
                       onClick={() => p.onYear?.(from)}
-                      className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1.5 text-start"
+                      className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1 text-start"
                     >
                       <span className={active ? "text-accent mt-0.5" : "text-muted mt-0.5"}>
                         <PersonIcon />
                       </span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 leading-tight">
                         <span
-                          className={`block truncate font-semibold ${active ? "text-accent" : "text-text"}`}
+                          className={`block truncate text-[0.8rem] font-semibold ${active ? "text-accent" : "text-text"}`}
                         >
                           {name}
                         </span>
-                        <span className="text-muted block text-xs">
-                          {t("ruler")} · <span dir="ltr">{`${from} – ${to}`}</span>
+                        <span className="text-muted block truncate text-xs">
+                          {arabic && (
+                            <>
+                              <bdi lang="ar">{arabic}</bdi>
+                              {" · "}
+                            </>
+                          )}
+                          <span dir="ltr">{`${from} – ${to}`}</span>
                         </span>
                       </span>
                     </button>
@@ -426,12 +350,37 @@ export function PolityPanel({ ref, ...p }: PolityPanelProps) {
             </ol>
           </section>
         )}
-      </div>
 
-      <footer className="border-line text-muted border-t px-4 py-2 text-[0.65rem] leading-tight">
-        {t("dataSource")}
-        {p.emblem && <> {p.emblem.credit}</>}
-      </footer>
+        <p className="text-muted text-[0.6rem] leading-tight">
+          {p.summarySource}
+          {p.detail?.url && (
+            <>
+              {" · "}
+              <a
+                data-testid="panel-wikipedia"
+                href={p.detail.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent underline"
+              >
+                {tm("readWikipedia")}
+              </a>
+            </>
+          )}
+          {image && (
+            <>
+              {" · "}
+              <a href={image.page} target="_blank" rel="noopener noreferrer" className="underline">
+                {t("imageCredit", {
+                  author: image.author || tm("unknownAuthor"),
+                  license: image.license,
+                })}
+              </a>
+            </>
+          )}
+          {p.emblem && <> · {p.emblem.credit}</>} · {t("dataSource")}
+        </p>
+      </div>
     </aside>
   );
 }

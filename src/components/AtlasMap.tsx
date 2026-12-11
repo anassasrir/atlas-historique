@@ -733,9 +733,6 @@ export function AtlasMap({
           slug={selected}
           year={year}
           name={nameOf(selected)}
-          arabicName={locale === "ar" ? undefined : polities[selected]?.name.ar}
-          dates={datesOf(selected)}
-          hijri={hijriOf(selected)}
           color={POLITY_PALETTE[colorOf(selected)] ?? "var(--at-accent)"}
           {...spanOf(selected)}
           emblem={
