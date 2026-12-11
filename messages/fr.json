@@ -74,8 +74,11 @@
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
     "since": "depuis {start}",
     "notes": {
-      "sahara-occidental": "Administré par le Maroc. Statut contesté : territoire non autonome selon l’ONU, revendiqué par le Front Polisario."
-    }
+      "sahara-occidental": "Administré par le Maroc. Statut contesté : territoire non autonome selon l’ONU, revendiqué par le Front Polisario.",
+      "palestine": "Territoire palestinien occupé par Israël depuis 1967, y compris Jérusalem-Est (terminologie de l’ONU). État de Palestine proclamé en 1988, État observateur aux Nations unies depuis 2012.",
+      "gaza-egypte": "Bande de Gaza sous administration égyptienne (1948-1967) ; gouvernement de toute la Palestine jusqu’en 1959."
+    },
+    "occupe": "Sous occupation militaire (terminologie de l’ONU)"
   },
   "timeline": {
     "label": "Frise chronologique",

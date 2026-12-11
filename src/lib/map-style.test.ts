@@ -6,6 +6,7 @@ import {
   highlightFilter,
   mapStyle,
   neighbourHighlightFilter,
+  occupiedFilter,
   visiblePoints,
   visiblePolities,
   yearFilter,
@@ -75,6 +76,16 @@ describe("visiblePolities", () => {
   });
 });
 
+describe("occupiedFilter", () => {
+  it("territoires occupés de l'année", () => {
+    expect(occupiedFilter(1990)).toEqual([
+      "all",
+      yearFilter(1990),
+      ["==", ["get", "control"], "occupe"],
+    ]);
+  });
+});
+
 describe("visiblePoints", () => {
   it("garde les repères de l'année, bornes comprises", () => {
     const point = (slug: string, from: number, to: number) => ({ properties: { slug, from, to } });
@@ -96,6 +107,7 @@ describe("mapStyle", () => {
       "neighbours-highlight",
       "territories-fill",
       "territories-line",
+      "territories-occupied",
       "territories-highlight",
       "points",
     ]);

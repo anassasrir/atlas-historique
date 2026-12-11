@@ -103,6 +103,11 @@ export function neighbourHighlightFilter(
   return ["all", yearFilter(year), ["==", ["get", "en"], name ?? ""]];
 }
 
+/** Territoires occupés de l'année (contour en pointillés, décision 0005). */
+export function occupiedFilter(year: number): ExpressionSpecification {
+  return ["all", yearFilter(year), ["==", ["get", "control"], "occupe"]];
+}
+
 /** Formes d'une dynastie à l'année : contour mis en évidence au survol (carte ou légende). */
 export function highlightFilter(year: number, slug: string | null): ExpressionSpecification {
   return ["all", yearFilter(year), ["==", ["get", "slug"], slug ?? ""]];
@@ -175,6 +180,13 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         source: "territories",
         filter,
         paint: { "line-color": color, "line-width": 1.2 },
+      },
+      {
+        id: "territories-occupied",
+        type: "line",
+        source: "territories",
+        filter: occupiedFilter(year),
+        paint: { "line-color": theme.text, "line-width": 1.5, "line-dasharray": [2, 2] },
       },
       {
         id: "territories-highlight",
