@@ -33,3 +33,13 @@ body {
 .maplibregl-map .maplibregl-ctrl-attrib-button {
   filter: invert(1);
 }
+
+/*
+ * Barres de défilement aux couleurs du thème (légende de la carte, listes) : fines, curseur dans
+ * la couleur d'accent du thème (atténuée), sans piste. Posé sur chaque élément pour suivre le
+ * [data-theme] local.
+ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--at-accent) 55%, transparent) transparent;
+}
