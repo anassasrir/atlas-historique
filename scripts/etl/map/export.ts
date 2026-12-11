@@ -1,0 +1,155 @@
+/**
+ * Données statiques de la carte (étape 3) : territoires et fond de carte allégés pour le navigateur.
+ * Voir docs/specs/2026-12-11-carte.md (GeoJSON statique plutôt que PMTiles).
+ */
+import { POLITY_PALETTE, type TerritoryProps } from "../../../src/lib/map-style";
+
+type Position = number[];
+type Geometry =
+  | { type: "Polygon"; coordinates: Position[][] }
+  | { type: "MultiPolygon"; coordinates: Position[][][] };
+
+interface Feature<P> {
+  type: "Feature";
+  id?: number;
+  properties: P;
+  geometry: Geometry;
+}
+
+/** Décimales gardées : 0,001° ≈ 110 m, sous le pixel jusqu'au zoom 8. */
+export const MAP_PRECISION = 3;
+
+function roundRing(ring: Position[], digits: number): Position[] {
+  const f = 10 ** digits;
+  const out: Position[] = [];
+  for (const [x = 0, y = 0] of ring) {
+    const point = [Math.round(x * f) / f, Math.round(y * f) / f];
+    const last = out.at(-1);
+    // Deux sommets confondus après arrondi : on n'en garde qu'un.
+    if (!last || last[0] !== point[0] || last[1] !== point[1]) out.push(point);
+  }
+  return out;
+}
+
+/** Arrondit les coordonnées et retire les anneaux devenus dégénérés (moins de 4 sommets). */
+export function roundGeometry(geometry: Geometry, digits = MAP_PRECISION): Geometry | null {
+  const polygon = (rings: Position[][]) =>
+    rings.map((r) => roundRing(r, digits)).filter((r) => r.length >= 4);
+  if (geometry.type === "Polygon") {
+    const rings = polygon(geometry.coordinates);
+    return rings.length > 0 ? { type: "Polygon", coordinates: rings } : null;
+  }
+  const polygons = geometry.coordinates.map(polygon).filter((rings) => rings.length > 0);
+  return polygons.length > 0 ? { type: "MultiPolygon", coordinates: polygons } : null;
+}
+
+interface BuiltTerritory {
+  slug: string;
+  from: number;
+  to: number;
+  control: string;
+  overlord: string | null;
+}
+
+type Box = [number, number, number, number];
+
+function extend(box: Box | undefined, geometry: Geometry): Box {
+  const out: Box = box ?? [Infinity, Infinity, -Infinity, -Infinity];
+  const rings = geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat();
+  for (const ring of rings)
+    for (const [x = 0, y = 0] of ring) {
+      out[0] = Math.min(out[0], x);
+      out[1] = Math.min(out[1], y);
+      out[2] = Math.max(out[2], x);
+      out[3] = Math.max(out[3], y);
+    }
+  return out;
+}
+
+/** Marge autour des emprises : deux dynasties à moins de 3° l'une de l'autre sont voisines. */
+const NEAR = 3;
+
+/**
+ * Couleur de chaque dynastie (indice dans `POLITY_PALETTE`), stable d'une année à l'autre.
+ * Deux dynasties sont en conflit si leurs périodes se recouvrent et leurs emprises se touchent ;
+ * on colore par ordre d'apparition en évitant les couleurs des voisines déjà colorées
+ * (à défaut, la moins employée parmi elles).
+ */
+export function assignColors(features: readonly Feature<BuiltTerritory>[]): Map<string, number> {
+  const info = new Map<string, { from: number; to: number; box: Box }>();
+  for (const { properties: p, geometry } of features) {
+    const current = info.get(p.slug);
+    info.set(p.slug, {
+      from: Math.min(current?.from ?? p.from, p.from),
+      to: Math.max(current?.to ?? p.to, p.to),
+      box: extend(current?.box, geometry),
+    });
+  }
+  const order = [...info.entries()].sort(([a, x], [b, y]) => x.from - y.from || a.localeCompare(b));
+  const colors = new Map<string, number>();
+  for (const [slug, me] of order) {
+    const used = new Map<number, number>();
+    for (const [other, color] of colors) {
+      const o = info.get(other);
+      if (!o || o.to < me.from || o.from > me.to) continue;
+      const apart =
+        o.box[0] > me.box[2] + NEAR ||
+        o.box[2] < me.box[0] - NEAR ||
+        o.box[1] > me.box[3] + NEAR ||
+        o.box[3] < me.box[1] - NEAR;
+      if (!apart) used.set(color, (used.get(color) ?? 0) + 1);
+    }
+    const free = POLITY_PALETTE.findIndex((_, i) => !used.has(i));
+    const leastUsed = [...used.entries()].sort((a, b) => a[1] - b[1] || a[0] - b[0])[0]?.[0] ?? 0;
+    colors.set(slug, free >= 0 ? free : leastUsed);
+  }
+  return colors;
+}
+
+/** Territoires de `data/build/territories.geojson` → propriétés utiles à la carte, identifiant numérique. */
+export function mapTerritories(features: readonly Feature<BuiltTerritory>[]) {
+  const colors = assignColors(features);
+  const out: Feature<TerritoryProps>[] = [];
+  for (const { properties: p, geometry } of features) {
+    const rounded = roundGeometry(geometry);
+    if (!rounded) continue;
+    out.push({
+      type: "Feature",
+      id: out.length,
+      properties: {
+        slug: p.slug,
+        from: p.from,
+        to: p.to,
+        control: p.control,
+        overlord: p.overlord,
+        color: colors.get(p.slug) ?? 0,
+      },
+      geometry: rounded,
+    });
+  }
+  return { type: "FeatureCollection" as const, features: out };
+}
+
+/** Terres Natural Earth sans propriétés. */
+export function mapLand(features: readonly Feature<unknown>[]) {
+  const out: Feature<Record<string, never>>[] = [];
+  for (const { geometry } of features) {
+    const rounded = roundGeometry(geometry);
+    if (rounded) out.push({ type: "Feature", properties: {}, geometry: rounded });
+  }
+  return { type: "FeatureCollection" as const, features: out };
+}
+
+interface BuiltPolity {
+  slug: string;
+  name: { fr?: string; en?: string; ar?: string };
+  startYear: number | null;
+  endYear: number | null;
+}
+
+/** Index des dynasties pour la légende et le survol : nom FR/EN/AR et dates, par slug. */
+export function mapPolities(polities: readonly BuiltPolity[]) {
+  return Object.fromEntries(
+    polities.map((p) => [p.slug, { name: p.name, start: p.startYear, end: p.endYear }]),
+  );
+}

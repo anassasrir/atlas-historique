@@ -36,7 +36,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:tools && pnpm build",
-    "etl:all": "pnpm etl:fetch-wikidata && pnpm etl:fetch-graph && pnpm etl:fetch-wikipedia && pnpm etl:build-geo && pnpm etl:check && pnpm etl:seed"
+    "etl:all": "pnpm etl:fetch-wikidata && pnpm etl:fetch-graph && pnpm etl:fetch-wikipedia && pnpm etl:build-geo && pnpm etl:check && pnpm etl:export-map && pnpm etl:seed",
+    "etl:export-map": "tsx scripts/etl/export-map.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
