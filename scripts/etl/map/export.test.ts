@@ -66,7 +66,7 @@ describe("mapTerritories", () => {
         properties: built,
         geometry: { type: "Polygon", coordinates: [square(5, 5, 0.0001)] },
       },
-      { type: "Feature", properties: { ...built, from: 1148, to: 1150 }, geometry },
+      { type: "Feature", properties: { ...built, from: 1148, to: 1150, note: "x" }, geometry },
     ]);
     expect(result.features).toHaveLength(2);
     expect(result.features.map((f) => f.id)).toEqual([0, 1]);
@@ -74,6 +74,7 @@ describe("mapTerritories", () => {
       ...built,
       color: 0,
     });
+    expect(result.features[1]?.properties.note).toBe("x");
   });
 });
 

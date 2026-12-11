@@ -1,0 +1,57 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { readGeoOverrides } from "./overrides";
+
+const square = [
+  [
+    [0, 0],
+    [1, 0],
+    [1, 1],
+    [0, 0],
+  ],
+];
+const file = (
+  properties: Record<string, unknown>,
+  geometry: unknown = { type: "Polygon", coordinates: square },
+) =>
+  JSON.stringify({
+    type: "FeatureCollection",
+    features: [{ type: "Feature", properties, geometry }],
+  });
+const base = { slug: "alaouites", from: 1979, to: 2024, control: "direct", ref: "test" };
+const slugs = new Set(["alaouites"]);
+
+describe("readGeoOverrides", () => {
+  it("lit une forme, note facultative", () => {
+    const [t] = readGeoOverrides("a.geojson", file({ ...base, note: "sahara-occidental" }), slugs);
+    expect(t?.properties).toEqual({
+      ...base,
+      overlord: null,
+      overlordName: null,
+      note: "sahara-occidental",
+    });
+    expect(readGeoOverrides("a.geojson", file(base), slugs)[0]?.properties.note).toBeNull();
+  });
+
+  it("refuse un slug inconnu, des années, un contrôle ou une géométrie invalides", () => {
+    expect(() => readGeoOverrides("a", file({ ...base, slug: "x" }), slugs)).toThrow("slug x");
+    expect(() => readGeoOverrides("a", file({ ...base, from: 2025 }), slugs)).toThrow("années");
+    expect(() => readGeoOverrides("a", file({ ...base, to: 1.5 }), slugs)).toThrow("années");
+    expect(() => readGeoOverrides("a", file({ ...base, control: "occupe" }), slugs)).toThrow(
+      "contrôle",
+    );
+    expect(() =>
+      readGeoOverrides("a", file(base, { type: "Point", coordinates: [0, 0] }), slugs),
+    ).toThrow("géométrie");
+  });
+
+  it("le Sahara occidental versionné est valide", () => {
+    const text = readFileSync("data/curated/geo-overrides/sahara-occidental.geojson", "utf8");
+    const [t] = readGeoOverrides("sahara-occidental.geojson", text, slugs);
+    expect(t?.properties).toMatchObject({
+      slug: "alaouites",
+      from: 1979,
+      note: "sahara-occidental",
+    });
+  });
+});

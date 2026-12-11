@@ -38,6 +38,8 @@ export interface TerritoryProps {
   control: string;
   overlord: string | null;
   color: number;
+  /** Clé d'une note au survol (`map.notes.<clé>`), par exemple un territoire au statut contesté. */
+  note?: string;
 }
 
 /** Dynasties présentes à une année, dans l'ordre de première apparition. */
