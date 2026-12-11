@@ -12,7 +12,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { unzipSync } from "fflate";
 import type { ClioFeature, Territory } from "./geo/cliopatria";
 import mapshaper from "mapshaper";
-import { bbox, sampleSlices, selectNeighbours, type Neighbour } from "./geo/neighbours";
+import {
+  bbox,
+  partitionByExtent,
+  sampleSlices,
+  selectNeighbours,
+  splitAt,
+  type Neighbour,
+} from "./geo/neighbours";
 import { createCache } from "./lib/cache";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { createHttp } from "./lib/http";
@@ -39,10 +46,18 @@ const EXCLUDED = [
   "Afghanistan Mujahideen",
   "Kashmir and Jammu",
 ];
-/** À partir de cette année, voisins simplifiés à 2 km au lieu de 10 km. */
+/**
+ * À partir de cette année, voisins simplifiés à 2 km au lieu de 10, et petits États aux dates exactes
+ * de Cliopatria : pris par décennie, le Sinaï occupé de 1967 à 1982 débordait jusqu'en 1989.
+ */
 const RECENT = 1900;
-/** Une forme par État et par décennie. */
+/** Une forme par État et par décennie, sauf petits États après RECENT. */
 const STEP = 10;
+/**
+ * Côté maximal (degrés) d'un « petit État » aux dates exactes. Les empires coloniaux changent de
+ * forme presque chaque année : à dates exactes, le bloc du XXe siècle passerait à 1,6 Mo gzip.
+ */
+const COMPACT = 12;
 
 async function main() {
   const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as {
@@ -70,10 +85,12 @@ async function main() {
     margin: 3,
     minAreaKm2: 20_000,
   });
-  // Contexte seulement : une forme par décennie, découpée à la zone de l'atlas, coordonnées au
-  // centième de degré. Simplification forte (10 km) avant 1900 ; 2 km ensuite, où les États sont
-  // petits et voisins de formes précises (Israël et Territoire palestinien occupé, Liban).
-  const sampled = sampleSlices(selected, STEP);
+  // Contexte seulement : découpé à la zone de l'atlas, coordonnées au centième de degré. Une forme
+  // par décennie, sauf les petits États après 1900 (tranches exactes) ; simplification à 10 km avant
+  // 1900, à 2 km ensuite, près de formes précises (Territoire palestinien occupé, Liban).
+  const { compact, wide } = partitionByExtent(selected, COMPACT);
+  const { before, after } = splitAt(compact, RECENT);
+  const sampled = [...sampleSlices([...wide, ...before], STEP), ...after];
   const simplify = async (features: Neighbour[], interval: number) => {
     if (features.length === 0) return [];
     const output = await mapshaper.applyCommands(
