@@ -9,6 +9,11 @@ import type { PolityDetail } from "../../../src/lib/polity-details";
 export const LOCALES = ["fr", "en", "ar"] as const;
 export type Locale = (typeof LOCALES)[number];
 
+/** Capitales nommées dans l'infobulle. */
+export const CAPITALS_MAX = 3;
+
+type Ruler = PolityDetail["rulers"][number];
+
 /** Longueur maximale du résumé de l'infobulle (caractères). */
 export const SUMMARY_MAX = 220;
 
@@ -70,20 +75,37 @@ export function mapDetails(
 ): Record<string, PolityDetail> {
   const textOf = new Map(texts.map((t) => [t.wikidataId, t]));
   const nameOf = new Map(graph.entities.map((e) => [e.wikidataId, e.name]));
-  const rulersOf = new Map<string, [string, number, number][]>();
-  for (const r of graph.relations) {
-    if (r.predicate !== "rules" || r.startYear === null || r.endYear === null) continue;
-    const name = nameOf.get(r.subject);
-    const label =
+  const rulersOf = new Map<string, Ruler[]>();
+  const capitalsOf = new Map<string, { name: string; from: number }[]>();
+  const labelOf = (id: string) => {
+    const name = nameOf.get(id);
+    return (
       name &&
       fallbacks(locale)
         .map((l) => name[l])
-        .find((n) => n);
+        .find((n) => n)
+    );
+  };
+  for (const r of graph.relations) {
+    if (r.predicate === "capital_of") {
+      const label = labelOf(r.subject);
+      const list = capitalsOf.get(r.object) ?? [];
+      if (label && !list.some((c) => c.name === label))
+        list.push({ name: label, from: r.startYear ?? -Infinity });
+      capitalsOf.set(r.object, list);
+      continue;
+    }
+    if (r.predicate !== "rules" || r.startYear === null || r.endYear === null) continue;
+    const label = labelOf(r.subject);
     if (!label) continue;
+    const arabicName = nameOf.get(r.subject)?.ar;
     const list = rulersOf.get(r.object) ?? [];
     // Un même règne peut venir de plusieurs fonctions Wikidata (sultan, calife…).
-    if (!list.some(([n, from, to]) => n === label && from === r.startYear && to === r.endYear))
-      list.push([label, r.startYear, r.endYear]);
+    if (!list.some(([n, from, to]) => n === label && from === r.startYear && to === r.endYear)) {
+      // Nom arabe en plus, sur les pages en français et en anglais (infobulle, maquette 02).
+      const arabic = locale !== "ar" && arabicName !== label ? arabicName : undefined;
+      list.push(arabic ? [label, r.startYear, r.endYear, arabic] : [label, r.startYear, r.endYear]);
+    }
     rulersOf.set(r.object, list);
   }
   const out: Record<string, PolityDetail> = {};
@@ -100,6 +122,15 @@ export function mapDetails(
           }
         : {}),
       rulers,
+      ...(capitalsOf.has(p.wikidataId)
+        ? {
+            capitals: capitalsOf
+              .get(p.wikidataId)!
+              .sort((a, b) => a.from - b.from)
+              .slice(0, CAPITALS_MAX)
+              .map((c) => c.name),
+          }
+        : {}),
     };
   }
   return out;

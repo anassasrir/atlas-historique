@@ -50,6 +50,10 @@ describe("mapDetails", () => {
       { wikidataId: "Q1", name: { fr: "Youssef ben Tachfine", ar: "يوسف بن تاشفين" } },
       { wikidataId: "Q3", name: { en: "Ali ibn Yusuf" } },
       { wikidataId: "Q4", name: {} },
+      { wikidataId: "Q5", name: { fr: "Marrakech", en: "Marrakesh" } },
+      { wikidataId: "Q6", name: { fr: "Aghmat" } },
+      { wikidataId: "Q7", name: { fr: "Tlemcen" } },
+      { wikidataId: "Q8", name: { fr: "سواء", ar: "سواء" } },
     ],
     relations: [
       rule("Q3", 1106, 1143),
@@ -57,7 +61,13 @@ describe("mapDetails", () => {
       rule("Q1", 1061, 1106),
       rule("Q1", null, 1106),
       rule("Q4", 1143, 1145),
-      { ...rule("Q1", 1061, 1106), predicate: "capital_of" },
+      { ...rule("Q5", 1070, null), predicate: "capital_of" },
+      { ...rule("Q6", 1058, 1070), predicate: "capital_of" },
+      // Doublon, capitale sans nom et capitale sans date : ignorés, ou classés en tête.
+      { ...rule("Q5", 1080, null), predicate: "capital_of" },
+      { ...rule("Q4", 1100, null), predicate: "capital_of" },
+      { ...rule("Q7", null, null), predicate: "capital_of" },
+      rule("Q8", 1145, 1146),
     ],
   };
 
@@ -68,9 +78,11 @@ describe("mapDetails", () => {
       lang: "en",
       url: "https://en.wikipedia.org/wiki/Almoravid_dynasty",
       rulers: [
-        ["Youssef ben Tachfine", 1061, 1106],
+        ["Youssef ben Tachfine", 1061, 1106, "يوسف بن تاشفين"],
         ["Ali ibn Yusuf", 1106, 1143],
+        ["سواء", 1145, 1146],
       ],
+      capitals: ["Tlemcen", "Aghmat", "Marrakech"],
     });
     expect(fr["sans-texte"]).toEqual({ rulers: [] });
     const ar = mapDetails(polities, texts, graph, "ar");
@@ -78,6 +90,8 @@ describe("mapDetails", () => {
       summary: "المرابطون دولة.",
       url: "https://ar.wikipedia.org/wiki/x",
     });
+    // En arabe, le nom arabe est déjà le nom affiché : pas de doublon.
+    expect(ar.almoravides?.rulers[0]).toEqual(["يوسف بن تاشفين", 1061, 1106]);
     expect(ar.almoravides).not.toHaveProperty("lang");
     expect(ar.almoravides?.rulers[0]).toEqual(["يوسف بن تاشفين", 1061, 1106]);
   });
