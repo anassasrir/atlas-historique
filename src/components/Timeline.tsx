@@ -1,17 +1,18 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { Atlas } from "@/atlases/config";
-import { ERAS, SPEEDS, eraAt, eraBands, fraction, nextYear } from "@/atlases/eras";
+import { ERAS, SPEED, eraAt, eraScale, nextYear } from "@/atlases/eras";
 import { direction, type Locale } from "@/i18n/routing";
 import { clampYear } from "@/lib/calendar";
 import { isolateLtr, yearLabel } from "@/lib/year-label";
 
 /**
- * Frise (v0.3.0) : curseur de 610 à aujourd'hui, lecture automatique, pas de ±1 et ±10 ans,
- * saisie directe et repères des grandes ères. L'année est un état du navigateur : la carte la
- * suit sans appel serveur. Sans JavaScript, le formulaire « Aller » recharge la page.
+ * Frise (v0.3.0), une seule barre comme la maquette 02 : lecture, année en double calendrier
+ * (un clic permet de la saisir), curseur sur les grandes ères (une largeur égale par ère).
+ * Clavier : flèches ±1 an, Page haut / Page bas ±10 ans, Début / Fin. L'année est un état du
+ * navigateur : la carte la suit sans appel serveur.
  */
 export function Timeline({
   atlas,
@@ -26,166 +27,197 @@ export function Timeline({
 }) {
   const t = useTranslations("timeline");
   const tEras = useTranslations("eras");
+  const tShort = useTranslations("erasShort");
   const rtl = direction(useLocale() as Locale) === "rtl";
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<number>(SPEEDS[1]);
-  // Saisie en cours dans le champ ; `null` : le champ affiche l'année courante.
+  // Saisie de l'année : `null` quand la ligne de l'année est affichée.
   const [draft, setDraft] = useState<string | null>(null);
+  const track = useRef<HTMLDivElement>(null);
   const min = atlas.minYear;
-  const eras = ERAS[atlas.slug] ?? [];
-  const clamp = (value: number) => clampYear(value, min, max, year);
-  // Action de l'utilisateur : la saisie en cours est abandonnée au profit de la nouvelle année.
-  const go = (value: number) => {
-    setDraft(null);
-    onYear(clamp(value));
-  };
+  const eras = useMemo(() => ERAS[atlas.slug] ?? [], [atlas.slug]);
+  const scale = useMemo(() => eraScale(eras, min, max), [eras, min, max]);
+  const go = (value: number) => onYear(clampYear(value, min, max, year));
 
-  // Lecture : une année toutes les 1000 / speed ms, arrêt au bout.
+  // Lecture : une année toutes les 1000 / SPEED ms, arrêt au bout.
   useEffect(() => {
     if (!playing) return;
     const timer = setTimeout(() => {
       const next = nextYear(year, max);
       if (next === null) setPlaying(false);
       else onYear(next);
-    }, 1000 / speed);
+    }, 1000 / SPEED);
     return () => clearTimeout(timer);
-  }, [playing, year, speed, max, onYear]);
+  }, [playing, year, max, onYear]);
 
   const label = yearLabel(year, atlas.calendars);
   // En arabe, les nombres et intervalles sont isolés pour garder leur ordre (« 492-493 »).
   const values = rtl
     ? Object.fromEntries(Object.entries(label.values).map(([k, v]) => [k, isolateLtr(v)]))
     : label.values;
-  const line = t(label.key, { ...values, century: t("century", label.centuryValues) });
+  const line = t(label.key, {
+    ...values,
+    century: t("century", label.centuryValues),
+    ...(label.hijriCenturyValues
+      ? { hijriCentury: t("hijriCentury", label.hijriCenturyValues) }
+      : {}),
+  });
   const era = eraAt(eras, year);
-  const steps = [
-    { delta: -10, key: "minus10" },
-    { delta: -1, key: "minus1" },
-    { delta: 1, key: "plus1" },
-    { delta: 10, key: "plus10" },
-  ] as const;
-  const button = "border-line rounded-md border px-3 py-1 text-sm";
+  const position = scale.position(year) * 100;
+  const count = scale.segments.length;
+
+  // Pointeur : position sur la barre (dans le sens de lecture) → année.
+  const fromPointer = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = track.current!.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    go(scale.yearAt(rtl ? 1 - x : x));
+  };
+  const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    const forward = rtl ? "ArrowLeft" : "ArrowRight";
+    const backward = rtl ? "ArrowRight" : "ArrowLeft";
+    const steps: Record<string, number> = {
+      [forward]: 1,
+      ArrowUp: 1,
+      [backward]: -1,
+      ArrowDown: -1,
+      PageUp: 10,
+      PageDown: -10,
+    };
+    if (event.key in steps) go(year + steps[event.key]!);
+    else if (event.key === "Home") go(min);
+    else if (event.key === "End") go(max);
+    else return;
+    event.preventDefault();
+  };
 
   return (
-    <section aria-label={t("label")} className="border-line bg-surface border-t px-6 py-4">
-      <p data-testid="year-line" className="font-heading text-text text-center text-lg sm:text-xl">
-        {line}
-      </p>
-      <p data-testid="era" className="text-accent mt-1 min-h-5 text-center text-sm">
-        {era ? tEras(`${atlas.slug}.${era.id}`) : ""}
-      </p>
-
-      <div className="mx-auto mt-3 max-w-5xl">
-        <input
-          type="range"
-          data-testid="year-slider"
-          aria-label={t("slider")}
-          aria-valuetext={line}
-          min={min}
-          max={max}
-          step={1}
-          value={year}
-          onChange={(event) => go(Number(event.target.value))}
-          className="accent-accent w-full cursor-pointer"
-        />
-        {/* Repères des ères : bandes alternées sous le curseur, nom au survol. */}
-        <div aria-hidden="true" className="relative mt-1 h-5">
-          {eraBands(eras, min, max).map(({ era: band, start, width }, i) => (
-            <button
-              key={band.id}
-              type="button"
-              tabIndex={-1}
-              title={tEras(`${atlas.slug}.${band.id}`)}
-              onClick={() => go(band.from)}
-              className={`absolute top-0 h-full overflow-hidden border-s px-1 text-start text-[10px] leading-5 whitespace-nowrap ${
-                band.id === era?.id
-                  ? "bg-accent/25 text-text border-accent"
-                  : "text-muted border-line"
-              } ${i % 2 ? "bg-bg/40" : ""}`}
-              style={{ insetInlineStart: `${start * 100}%`, width: `${width * 100}%` }}
-            >
-              {tEras(`${atlas.slug}.${band.id}`)}
-            </button>
-          ))}
-          <span
-            className="bg-text absolute top-0 h-full w-px"
-            style={{ insetInlineStart: `${fraction(year, min, max) * 100}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+    <section aria-label={t("label")} className="px-3 pt-2 pb-3">
+      <div className="border-line bg-surface/95 mx-auto flex max-w-7xl items-center gap-4 rounded-lg border px-4 py-2 shadow-xl">
         <button
           type="button"
           data-testid="play"
           aria-pressed={playing}
+          aria-label={playing ? t("pause") : t("play")}
+          title={playing ? t("pause") : t("play")}
           onClick={() => {
             if (!playing && year >= max) onYear(min);
             setPlaying(!playing);
           }}
-          className="bg-accent text-on-accent min-w-20 rounded-md px-3 py-1 text-sm font-semibold"
+          className="text-accent hover:text-text shrink-0"
         >
-          {playing ? t("pause") : t("play")}
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="size-7 rtl:-scale-x-100"
+            fill="currentColor"
+          >
+            {playing ? (
+              <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+            ) : (
+              <path d="M7 4.5v15l12-7.5z" />
+            )}
+          </svg>
         </button>
-        <label className="text-muted flex items-center gap-1 text-sm">
-          <span className="sr-only">{t("speed")}</span>
-          <select
-            value={speed}
-            onChange={(event) => setSpeed(Number(event.target.value))}
-            className="border-line bg-bg text-text rounded-md border px-1 py-1"
-            aria-label={t("speed")}
-          >
-            {SPEEDS.map((s) => (
-              <option key={s} value={s}>
-                {t("speedValue", { n: s })}
-              </option>
-            ))}
-          </select>
-        </label>
-        {steps.map(({ delta, key }) => {
-          const target = clamp(year + delta);
-          return (
+
+        <div className="min-w-0 flex-1">
+          {draft === null ? (
             <button
-              key={key}
               type="button"
-              disabled={target === year}
-              onClick={() => go(target)}
-              className={`${button} ${
-                target === year ? "text-muted opacity-50" : "text-text hover:border-accent"
-              }`}
+              data-testid="year-line"
+              title={t("editYear")}
+              onClick={() => setDraft(String(year))}
+              className="text-text hover:text-accent block w-full text-center text-sm font-semibold"
             >
-              {t(key)}
+              {line}
             </button>
-          );
-        })}
-        <form
-          method="get"
-          className="flex items-center gap-2 ps-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (draft !== null) go(Number.parseInt(draft, 10));
-          }}
-        >
-          <label htmlFor="annee" className="text-muted text-sm">
-            {t("inputLabel")}
-          </label>
-          <input
-            id="annee"
-            name="annee"
-            type="number"
-            min={min}
-            max={max}
-            value={draft ?? String(year)}
-            onChange={(event) => setDraft(event.target.value)}
-            className="border-line bg-bg text-text w-24 rounded-md border px-2 py-1"
-          />
-          <button
-            type="submit"
-            className="bg-accent text-on-accent rounded-md px-3 py-1 text-sm font-semibold"
+          ) : (
+            <form
+              className="flex justify-center"
+              onSubmit={(event) => {
+                event.preventDefault();
+                go(Number.parseInt(draft, 10));
+                setDraft(null);
+              }}
+            >
+              <label htmlFor="annee" className="sr-only">
+                {t("inputLabel")}
+              </label>
+              <input
+                id="annee"
+                name="annee"
+                type="number"
+                min={min}
+                max={max}
+                autoFocus
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                onBlur={() => setDraft(null)}
+                onKeyDown={(event) => event.key === "Escape" && setDraft(null)}
+                className="border-accent bg-bg text-text w-28 rounded border px-2 text-center text-sm"
+              />
+            </form>
+          )}
+
+          <div
+            ref={track}
+            role="slider"
+            tabIndex={0}
+            data-testid="year-slider"
+            aria-label={t("slider")}
+            aria-valuemin={min}
+            aria-valuemax={max}
+            aria-valuenow={year}
+            aria-valuetext={line}
+            onKeyDown={onKey}
+            onPointerDown={(event) => {
+              event.currentTarget.setPointerCapture(event.pointerId);
+              fromPointer(event);
+            }}
+            onPointerMove={(event) => event.buttons === 1 && fromPointer(event)}
+            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded focus-visible:outline-2"
           >
-            {t("go")}
-          </button>
-        </form>
+            <div className="bg-line absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded" />
+            <div
+              className="bg-accent absolute top-1/2 h-1 -translate-y-1/2 rounded"
+              style={{ insetInlineStart: 0, width: `${position}%` }}
+            />
+            {scale.segments.slice(1).map((s, i) => (
+              <span
+                key={s.era.id}
+                aria-hidden="true"
+                className="bg-muted/60 absolute top-1/2 h-3 w-px -translate-y-1/2"
+                style={{ insetInlineStart: `${((i + 1) / count) * 100}%` }}
+              />
+            ))}
+            <span
+              aria-hidden="true"
+              className="bg-accent ring-surface absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full shadow ring-2 rtl:translate-x-1/2"
+              style={{ insetInlineStart: `${position}%` }}
+            />
+          </div>
+
+          {/* Grandes ères sous la barre, nom court ; nom complet au survol ; un clic y mène. */}
+          <div className="relative h-4">
+            {scale.segments.map((s, i) => {
+              const active = s.era.id === era?.id;
+              return (
+                <button
+                  key={s.era.id}
+                  type="button"
+                  tabIndex={-1}
+                  data-testid={active ? "era" : undefined}
+                  title={tEras(`${atlas.slug}.${s.era.id}`)}
+                  onClick={() => go(s.from)}
+                  className={`absolute top-0 max-w-[12.5%] -translate-x-1/2 truncate text-[11px] leading-4 rtl:translate-x-1/2 ${
+                    active ? "text-accent font-semibold" : "text-muted hover:text-text"
+                  }`}
+                  style={{ insetInlineStart: `${((i + 0.5) / count) * 100}%` }}
+                >
+                  {tShort(`${atlas.slug}.${s.era.id}`)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

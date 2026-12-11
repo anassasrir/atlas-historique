@@ -89,7 +89,6 @@
     "beyondEnd": "انتهت السلالة عام {end} وفق المصادر المعتمدة؛ وتمدّ خريطة كليوباتريا حدودها حتى عام {to}.",
     "datesHijri": "{start} – {end} هـ",
     "sinceHijri": "منذ {start} هـ",
-    "ruler": "الحاكم: {name}",
     "summarySource": "الملخص: ويكيبيديا (CC BY-SA 4.0)",
     "summarySourceIn": "الملخص: ويكيبيديا باللغة {lang} (CC BY-SA 4.0)",
     "langs": {
@@ -111,7 +110,6 @@
       "arabie": "بحر العرب",
       "indien": "المحيط الهندي"
     },
-    "panelHint": "انقر لفتح بطاقة الدولة.",
     "panel": {
       "label": "بطاقة الدولة: {name}",
       "close": "إغلاق البطاقة",
@@ -133,25 +131,22 @@
       "ruler": "حاكم",
       "imageAlt": "صورة: {name}",
       "imageCredit": "الصورة: {author}، {license} (ويكيميديا كومنز)"
-    }
+    },
+    "ruler": "الحاكم: {name}",
+    "panelHint": "انقر لفتح بطاقة الدولة."
   },
   "timeline": {
     "label": "الخط الزمني",
-    "yearLine": "سنة {year} م / {hijri} هـ — {century}",
-    "yearLineBeforeHijra": "سنة {year} م — قبل الهجرة — {century}",
-    "yearLineGregorian": "سنة {year} م — {century}",
+    "yearLine": "سنة {year} م / {hijri} هـ ({century} / {hijriCentury})",
+    "yearLineBeforeHijra": "سنة {year} م ({century}) — قبل الهجرة",
+    "yearLineGregorian": "سنة {year} م ({century})",
     "century": "القرن {n}",
-    "minus10": "⁦−10⁩ سنوات",
-    "minus1": "⁦−1⁩ سنة",
-    "plus1": "⁦+1⁩ سنة",
-    "plus10": "⁦+10⁩ سنوات",
     "inputLabel": "انتقل إلى سنة",
-    "go": "انتقال",
     "slider": "السنة",
-    "play": "▶ تشغيل",
-    "pause": "❚❚ إيقاف",
-    "speed": "سرعة التشغيل",
-    "speedValue": "{n} سنة/ث"
+    "play": "تشغيل",
+    "pause": "إيقاف",
+    "hijriCentury": "القرن {n} هـ",
+    "editYear": "إدخال سنة"
   },
   "eras": {
     "musulman": {
@@ -190,5 +185,17 @@
     "title": "الصفحة غير موجودة",
     "text": "هذه الصفحة غير موجودة أو لم تعد موجودة.",
     "back": "العودة إلى البوابة"
+  },
+  "erasShort": {
+    "musulman": {
+      "origins": "الراشدون",
+      "umayyads": "الأمويون",
+      "abbasids": "العباسيون",
+      "sultanates": "السلطنات",
+      "postMongol": "ما بعد المغول",
+      "empires": "الإمبراطوريات الكبرى",
+      "colonial": "الإصلاح",
+      "contemporary": "العصر الحديث"
+    }
   }
 }
