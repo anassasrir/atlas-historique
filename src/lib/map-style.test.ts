@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { THEMES } from "@/theme/themes";
+import { POLITY_PALETTE, mapStyle, visiblePolities, yearFilter } from "./map-style";
+
+const feature = (slug: string, from: number, to: number) => ({
+  properties: { slug, from, to, control: "direct", overlord: null, color: 0 },
+});
+
+describe("POLITY_PALETTE", () => {
+  it("douze couleurs distinctes", () => {
+    expect(new Set(POLITY_PALETTE).size).toBe(12);
+  });
+});
+
+describe("yearFilter", () => {
+  it("garde les formes dont l'intervalle contient l'année", () => {
+    expect(yearFilter(1099)).toEqual([
+      "all",
+      ["<=", ["get", "from"], 1099],
+      [">=", ["get", "to"], 1099],
+    ]);
+  });
+});
+
+describe("visiblePolities", () => {
+  it("liste chaque dynastie une fois, bornes comprises", () => {
+    const features = [
+      feature("a", 1000, 1099),
+      feature("b", 1100, 1200),
+      feature("a", 1099, 1150),
+      feature("c", 1099, 1099),
+    ];
+    expect(visiblePolities(features, 1099)).toEqual(["a", "c"]);
+    expect(visiblePolities(features, 1100)).toEqual(["b", "a"]);
+    expect(visiblePolities(features, 900)).toEqual([]);
+  });
+});
+
+describe("mapStyle", () => {
+  it("assemble mer, terres et territoires filtrés par année", () => {
+    const style = mapStyle(THEMES.muslim, "/atlas/land.json", 1099);
+    expect(style.layers.map((l) => l.id)).toEqual([
+      "sea",
+      "land",
+      "territories-fill",
+      "territories-line",
+    ]);
+    expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
+    const fill = style.layers.find((l) => l.id === "territories-fill");
+    expect(fill && "filter" in fill ? fill.filter : null).toEqual(yearFilter(1099));
+    expect(style.layers[0]).toMatchObject({ paint: { "background-color": THEMES.muslim.bg } });
+  });
+});
