@@ -30,6 +30,8 @@ export type Predicate = "rules" | "capital_of" | "participant" | "located_in";
 export interface GraphEntity {
   kind: GraphKind;
   subtype: string;
+  /** Catégorie d'un monument (mosquée, madrasa, palais…), voir monuments.ts. */
+  category?: string;
   wikidataId: string;
   slug: string;
   name: Localized;
