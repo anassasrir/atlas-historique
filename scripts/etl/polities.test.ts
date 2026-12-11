@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createPglite } from "../../src/db/pglite";
 import * as schema from "../../src/db/schema";
@@ -162,6 +162,17 @@ describe("seedPolities", () => {
     await seedPolities(db as never, [polity()]);
     const [row] = await db.select().from(entities).where(eq(entities.wikidataId, "Q75613"));
     expect(row?.kind).toBe("polity");
+  });
+
+  it("un slug passe à la nouvelle entité quand l'identifiant Wikidata est corrigé", async () => {
+    await seedPolities(db as never, [polity({ wikidataId: "Q7903", slug: "berghouata" })]);
+    await seedPolities(db as never, [polity({ wikidataId: "Q808139", slug: "berghouata" })]);
+    const rows = await db
+      .select({ slug: entities.slug, wikidataId: entities.wikidataId })
+      .from(entities)
+      .where(inArray(entities.wikidataId, ["Q7903", "Q808139"]));
+    expect(rows.find((r) => r.wikidataId === "Q808139")?.slug).toBe("berghouata");
+    expect(rows.find((r) => r.wikidataId === "Q7903")?.slug).toMatch(/^berghouata~./);
   });
 
   it("ne fait rien sur une liste vide", async () => {

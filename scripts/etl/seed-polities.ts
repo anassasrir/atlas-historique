@@ -2,7 +2,7 @@
  * Chargement des dynasties dans `entities` : insertion ou mise à jour sur `wikidata_id`,
  * donc idempotent. Les champs alimentés plus tard (résumés, Wikipédia, position) ne sont pas touchés.
  */
-import { sql } from "drizzle-orm";
+import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { entities } from "../../src/db/schema";
 import type { Polity } from "./polities";
@@ -26,6 +26,24 @@ export async function seedPolities(db: AnyDb, polities: readonly Polity[]): Prom
     spheres: p.spheres,
     searchText: p.searchText,
   }));
+  // Une dynastie dont l'identifiant Wikidata change (correction de polities.csv) laisse en base
+  // l'ancienne entité : son slug est libéré (suffixe provisoire « ~id ») pour la nouvelle.
+  await db
+    .update(entities)
+    .set({ slug: sql`${entities.slug} || '~' || ${entities.id}` })
+    .where(
+      and(
+        eq(entities.kind, "polity"),
+        inArray(
+          entities.slug,
+          rows.map((r) => r.slug),
+        ),
+        notInArray(
+          entities.wikidataId,
+          rows.map((r) => r.wikidataId),
+        ),
+      ),
+    );
   const excluded = (column: string) => sql.raw(`excluded.${column}`);
   await db
     .insert(entities)
