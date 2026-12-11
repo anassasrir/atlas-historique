@@ -8,6 +8,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Carte des territoires** : l'atlas du monde musulman affiche une carte MapLibre (fond Natural Earth, sans frontières modernes) avec les territoires de l'année choisie et leur légende. Changer d'année ne recharge rien : les formes sont filtrées dans le navigateur. Deux dynasties voisines et contemporaines ont des couleurs différentes.
 - **Frise interactive** : un curseur de 610 à aujourd'hui fait défiler les années, la carte suit en direct. Bouton Lecture (5, 10 ou 25 ans par seconde), flèches du clavier, pas de ±1 et ±10 ans, saisie directe. Des bandes repèrent les grandes ères (califat omeyyade, apogée abbasside, émirats et sultanats…) ; un clic sur une bande y mène. L'adresse garde l'année, sans recharger la page.
+- **Voisins en gris** : les États hors de l'atlas (Empire byzantin, Francs, Tang, royaumes indiens…) apparaissent en gris, avec leur nom et leurs dates au survol ; la carte n'a plus de grands vides là où existaient des États.
+- **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani… (173 au total).
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
 
 ### Détails

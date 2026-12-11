@@ -17,3 +17,19 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** Hodgson, _The Venture of Islam_ (périodisation en trois volumes) ; Lapidus, _A History of Islamic Societies_ ; un avis sur les libellés arabes.
 - **Action :** libellés en `messages/*.json` (`eras.musulman.*`), dates en `src/atlases/eras.ts`.
 - **Statut :** à vérifier
+
+### AV-3-003 — 125 dynasties ajoutées : souverains, dates et noms à compléter
+
+- **Entité :** plusieurs (lignes « ajout étape 3 » de `data/curated/polities.csv`)
+- **Constat :** 125 dynasties musulmanes ajoutées d'après Cliopatria (taïfas, émirats, beyliks, khanats, sultanats du Deccan, d'Afrique et d'Asie du Sud-Est, dynasties iraniennes et arabes jusqu'en 1924). Toutes ont une forme. Mais 113 dynasties sur 173 n'ont pas encore de souverain : leurs souverains n'ont ni fonction ni famille reliée à la dynastie sur Wikidata. Plusieurs n'ont pas de nom français (« Rassid dynasty », sultanat Majeerteen) ou pas de dates de fondation ou de fin (Qasimides, dynastie de Méhémet Ali, Karamanli). Le détail est dans [controle-automatique.md](controle-automatique.md).
+- **Ce qui trancherait :** Bosworth, _The New Islamic Dynasties_ (une notice par dynastie, avec la liste des souverains) ; Wikidata pour relier souverains et dynasties.
+- **Action :** une règle générale ajoutée (chaque dynastie est sa propre famille : 688 souverains au lieu de 602). À compléter dynastie par dynastie dans `ruler-positions.csv` et `ruler-families.csv`, ou sur Wikidata. Laissés pour un prochain lot : les petites taïfas (Alpuente, Tortosa, Arcos, Albarracín, Morón, Niebla, Carmona, Ronda, Silves…), les sultanats de Bornéo et de Sumatra (Sukadana, Mempawah, Sambas, Kutai, Pontianak, Siak…), les dynasties de Delhi (Khaljis, Tughluqs, Sayyids, Lodis), en attente de AV-3-001.
+- **Statut :** à vérifier
+
+### AV-3-004 — Choix des États voisins en gris
+
+- **Entité :** plusieurs (`data/build/neighbours.geojson`, `pnpm etl:build-neighbours`)
+- **Constat :** 398 États de Cliopatria absents de la liste sont dessinés en gris : ceux qui touchent un territoire de l'atlas à 3° près la même période et dont la surface dépasse 20 000 km². Leurs formes sont découpées à la zone de l'atlas (30° O – 150° E, 40° S – 65° N), simplifiées à 10 km et prises une fois par décennie. Certains sont des États musulmans qui ne sont pas encore dans la liste : ils apparaissent en gris tant qu'ils n'y sont pas ajoutés.
+- **Ce qui trancherait :** un relecteur qui signale un État musulman resté en gris, ou un voisin important manquant (trop petit pour le seuil).
+- **Action :** seuils dans `scripts/etl/build-neighbours.ts`.
+- **Statut :** à vérifier
