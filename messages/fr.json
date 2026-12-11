@@ -101,7 +101,17 @@
     "pinHint": "Cliquez pour garder cette fiche ouverte.",
     "close": "Fermer",
     "pinnedLabel": "Fiche du territoire",
-    "hatchKey": "Hachures : vassal ou suzeraineté nominale"
+    "hatchKey": "Hachures : vassal ou suzeraineté nominale",
+    "seas": {
+      "atlantique": "Océan Atlantique",
+      "mediterranee": "Mer Méditerranée",
+      "noire": "Mer Noire",
+      "caspienne": "Mer Caspienne",
+      "rouge": "Mer Rouge",
+      "golfe-persique": "Golfe Persique",
+      "arabie": "Mer d’Arabie",
+      "indien": "Océan Indien"
+    }
   },
   "timeline": {
     "label": "Frise chronologique",

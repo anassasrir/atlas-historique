@@ -42,6 +42,10 @@ export interface TerritoryProps {
   note?: string;
   /** Date de fin retenue quand la source prolonge la forme au-delà (AV-3-009) : forme atténuée. */
   beyondEnd?: number;
+  /** Point où écrire le nom (pôle d'inaccessibilité) et rayon du cercle inscrit, en degrés (3.6). */
+  lx?: number;
+  ly?: number;
+  lr?: number;
 }
 
 /**
@@ -102,6 +106,10 @@ export interface NeighbourProps {
   to: number;
   start: number;
   end: number;
+  /** Point où écrire le nom et rayon du cercle inscrit, en degrés (3.6). */
+  lx?: number;
+  ly?: number;
+  lr?: number;
 }
 
 /** Siècle (année de début) d'une année : fichier de voisins à charger. */
