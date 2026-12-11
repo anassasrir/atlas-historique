@@ -20,6 +20,9 @@ export interface Theme {
   accent: string;
   /** Texte posé sur l'accent (boutons). */
   onAccent: string;
+  /** Carte : mer et terres (par défaut le fond et les encadrés). */
+  sea?: string;
+  land?: string;
 }
 
 export const THEMES = {
@@ -33,15 +36,17 @@ export const THEMES = {
     accent: "#d4a84b",
     onAccent: "#1a1408",
   },
-  /** Monde musulman : bleu nuit des maquettes (mer et encadrés), or, géométrie islamique. */
+  /** Monde musulman : bleu ardoise et or pâle des maquettes (choix de l'utilisateur). */
   muslim: {
-    bg: "#0a1628",
-    surface: "#13233b",
-    line: "#2b4263",
-    text: "#efe7d3",
-    muted: "#a6b0c0",
-    accent: "#d4a84b",
-    onAccent: "#1a1408",
+    bg: "#0f181f",
+    surface: "#17232d",
+    line: "#2e3e4b",
+    text: "#ede8dc",
+    muted: "#a3adb5",
+    accent: "#ccbc9a",
+    onAccent: "#17232d",
+    sea: "#16293a",
+    land: "#25333b",
   },
   /** Mondial : bleu nuit céleste, laiton, parchemin. */
   global: {
@@ -99,7 +104,9 @@ export type ThemeId = keyof typeof THEMES;
 
 export const THEME_IDS = Object.keys(THEMES) as ThemeId[];
 
-const VARS: Record<keyof Theme, string> = {
+/** Jetons exposés en variables CSS (les couleurs de carte restent dans le style MapLibre). */
+export type CssToken = Exclude<keyof Theme, "sea" | "land">;
+const VARS: Record<CssToken, string> = {
   bg: "--at-bg",
   surface: "--at-surface",
   line: "--at-line",
@@ -112,7 +119,7 @@ const VARS: Record<keyof Theme, string> = {
 /** Variables CSS d'un thème. */
 export function themeVars(theme: Theme): Record<string, string> {
   return Object.fromEntries(
-    (Object.keys(VARS) as (keyof Theme)[]).map((key) => [VARS[key], theme[key]]),
+    (Object.keys(VARS) as CssToken[]).map((key) => [VARS[key], theme[key]]),
   );
 }
 

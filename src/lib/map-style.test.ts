@@ -135,6 +135,6 @@ describe("mapStyle", () => {
     expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
     const fill = style.layers.find((l) => l.id === "territories-fill");
     expect(fill && "filter" in fill ? fill.filter : null).toEqual(yearFilter(1099));
-    expect(style.layers[0]).toMatchObject({ paint: { "background-color": THEMES.muslim.bg } });
+    expect(style.layers[0]).toMatchObject({ paint: { "background-color": THEMES.muslim.sea } });
   });
 });

@@ -36,9 +36,9 @@ describe.each(THEME_IDS)("thème %s : contrastes AA (UI-02)", (id) => {
 describe("variables CSS", () => {
   it("expose les jetons --at-*", () => {
     expect(themeVars(THEMES.muslim)).toMatchObject({
-      "--at-bg": "#0a1628",
-      "--at-accent": "#d4a84b",
-      "--at-on-accent": "#1a1408",
+      "--at-bg": "#0f181f",
+      "--at-accent": "#ccbc9a",
+      "--at-on-accent": "#17232d",
     });
   });
 
