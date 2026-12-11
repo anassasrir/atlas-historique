@@ -23,6 +23,15 @@ export async function seedGraph(
   graph: Graph,
 ): Promise<{ entities: number; relations: number }> {
   const excluded = (column: string) => sql.raw(`excluded.${column}`);
+  // Un slug peut passer d'une entité à l'autre d'un chargement au suivant (homonymes départagés
+  // autrement) : les slugs des entités venues de Wikidata sont d'abord libérés (suffixe provisoire),
+  // puis chaque entité reprend le sien. Les entités saisies à la main gardent le leur.
+  const kinds = [...new Set(graph.entities.map((e) => e.kind))];
+  if (kinds.length > 0)
+    await db
+      .update(entities)
+      .set({ slug: sql`${entities.slug} || '~' || ${entities.id}` })
+      .where(sql`${entities.wikidataId} is not null and ${inArray(entities.kind, kinds)}`);
   for (const batch of chunks(graph.entities))
     await db
       .insert(entities)
@@ -63,6 +72,13 @@ export async function seedGraph(
         // Une entité existante d'un autre type (une dynastie, par exemple) n'est pas écrasée.
         setWhere: sql`${entities.kind} = excluded.kind`,
       });
+
+  // Entités non mises à jour (absentes du graphe, ou d'un autre type) : slug d'origine rendu s'il est libre.
+  await db.execute(sql`
+    update ${entities} e set slug = split_part(e.slug, '~', 1)
+    where e.slug like '%~%' and not exists (
+      select 1 from ${entities} o where o.kind = e.kind and o.slug = split_part(e.slug, '~', 1)
+    )`);
 
   const ids = [...new Set(graph.relations.flatMap((r) => [r.subject, r.object]))];
   const idByWikidata = new Map<string, string>();
