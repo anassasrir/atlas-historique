@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import type { LayersData } from "../../../src/lib/map-layers";
 import { POLITY_PALETTE } from "../../../src/lib/map-style";
 import {
   assignColors,
@@ -475,6 +476,28 @@ describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atl
       const panel = JSON.parse(text) as Record<string, { battles: unknown[] }>;
       expect(Object.keys(panel).sort()).toEqual([...polities].sort());
       expect(panel.almoravides?.battles.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("calques : un fichier par langue, sous 150 Ko compressés, les quatre calques remplis", () => {
+    const polities = JSON.parse(read("public/atlas/musulman/polities.json")) as Record<
+      string,
+      unknown
+    >;
+    for (const locale of ["fr", "en", "ar"]) {
+      const text = read(`public/atlas/musulman/layers.${locale}.json`);
+      expect(gzipSync(text).length).toBeLessThan(150 * 1024);
+      const layers = JSON.parse(text) as LayersData;
+      expect(layers.battles.length).toBeGreaterThan(1500);
+      expect(layers.battles.some((b) => b.k === "n")).toBe(true);
+      expect(layers.cities.length).toBeGreaterThan(100);
+      expect(layers.monuments.length).toBeGreaterThan(60);
+      expect(layers.routes.length).toBeGreaterThanOrEqual(8);
+      // Chaque capitale renvoie à une dynastie de l'atlas.
+      for (const city of layers.cities)
+        for (const [slug] of city.c) expect(polities).toHaveProperty(slug);
+      // Repère de la maquette 02 et du plan de vérification.
+      expect(layers.battles.find((b) => b.y === 1099 && b.k === "s" && b.at[0] > 35)).toBeDefined();
     }
   });
 

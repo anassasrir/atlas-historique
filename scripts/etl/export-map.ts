@@ -4,7 +4,8 @@
  *   pnpm etl:export-map   # data/build/{territories,neighbours}.geojson, polities.json, polity-points.json,
  *                         #   graph.json, wikipedia.json + Natural Earth (terres, frontières
  *                         #   actuelles) → public/atlas/
- *                         #   (territoires, dynasties, détails et panneau par langue, voisins)
+ *                         #   (territoires, dynasties, détails, panneau et calques par langue,
+ *                         #   voisins) ; + data/curated/{trade-routes,sources}.yaml (3.4)
  *
  * Même entrée que le seed : la carte et la base décrivent les mêmes territoires.
  */
@@ -12,7 +13,10 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { gzipSync } from "node:zlib";
 import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
+import { mapLayers } from "./map/layers";
 import { mapPanel } from "./map/panel";
+import { readSources } from "./sources";
+import { readTradeRoutes } from "./trade-routes";
 import {
   mapBorders,
   mapLand,
@@ -71,6 +75,22 @@ async function main() {
       `public/atlas/musulman/panel.${locale}.json`,
       mapPanel(polities, texts, graph, locale, media, participants),
     );
+  // Calques : batailles, capitales, monuments et routes commerciales (3.4).
+  const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
+  const routes = readTradeRoutes(
+    readFileSync("data/curated/trade-routes.yaml", "utf8"),
+    new Set(sources.map((s) => s.slug)),
+  );
+  const layers = {
+    graph,
+    polities,
+    participants,
+    routes,
+    sources,
+    maxYear: new Date().getUTCFullYear(),
+  };
+  for (const locale of LOCALES)
+    write(`public/atlas/musulman/layers.${locale}.json`, mapLayers(layers, locale));
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points));
   write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
