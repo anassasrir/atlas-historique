@@ -18,6 +18,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Sahara occidental** : dans la couleur du Maroc depuis 1979 (contrôle de fait), avec au survol une note sur son statut contesté selon l'ONU.
 - **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani…, plus les Midrarides (174 au total).
 - **Emblème au survol** : l'infobulle montre les armoiries ou, à défaut, le drapeau de l'État (Wikimedia Commons), sur une pastille claire, avec auteur et licence, et prévient quand l'emblème d'une période ancienne est tardif ou reconstitué.
+- **Infobulle enrichie** : dates en double calendrier (« 1040 – 1147 · 431 – 542 H »), souverain de l'année choisie (Youssef ibn Tachfine pour les Almoravides en 1099) et résumé court de Wikipédia, avec son attribution. Un clic garde la fiche ouverte et donne le lien vers l'article ; Échap la ferme.
+- **Hachures** : les territoires vassaux (hachures serrées) et sous suzeraineté nominale (hachures espacées) se distinguent sur la carte, avec une clé dans la légende.
 - **Dynasties prolongées par la source** : quand la carte de Cliopatria prolonge une dynastie après sa fin (califat fatimide jusqu'en 1176 au lieu de 1171), la forme reste mais en couleur atténuée, sort de la légende, et l'infobulle le dit. Les phases tardives reconnues (Songhaï du Dendi, Almoravides des Banu Ghaniya…) restent normales.
 - **Sultanat de Delhi** : une forme par dynastie (Mamelouks, Khaljis, Tughluqides, Sayyides, Lodis) au lieu de deux formes superposées.
 - **Survol** : passer sur un territoire affiche le nom de la dynastie, ses dates et, le cas échéant, son suzerain ; ses contours sont mis en évidence. Survoler une ligne de la légende met aussi la dynastie en évidence sur la carte.
@@ -25,6 +27,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Détails
 
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
+- `pnpm etl:export-map` écrit aussi `public/atlas/musulman/details.<langue>.json` : résumé court, lien Wikipédia et souverains datés de chaque dynastie, chargés après la carte.
 - Le worker de MapLibre est versionné dans `public/vendor/` (copié au build, il manquait au déploiement Vercel : carte vide en production). Après une mise à jour de `maplibre-gl`, lancer `pnpm build` et versionner le nouveau fichier ; un test vérifie la correspondance.
 - Voisins du XXe siècle plus précis (simplifiés à 2 km au lieu de 10 km) : Israël ou le Liban ne sont plus en escalier à côté du Territoire palestinien occupé.
 - Barre de défilement de la légende aux couleurs du thème (fine, curseur doré) au lieu de celle du navigateur.
