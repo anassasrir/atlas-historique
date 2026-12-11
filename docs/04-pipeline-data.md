@@ -39,8 +39,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
    - Cliopatria (CC BY 4.0) pour 610-1924, CShapes 2.0 (CC BY-NC-SA) après 1886, puis `geo-overrides/`.
    - Le type `RELATION` donne `control` et `overlord_id`.
    - `mapshaper` simplifie toute la couche de façon topologique (frontières partagées).
-   - `tippecanoe` produit `territories-musulman.pmtiles` avec `from`, `to`, `polity_slug` et `control`.
-   - `basemap.pmtiles` est produit à partir de Natural Earth (domaine public) : terres, fleuves, lacs, sans frontières modernes.
+   - `export-map` écrit `public/atlas/musulman/territories.json` (avec `from`, `to`, `slug`, `control`) et `public/atlas/land.json` (Natural Earth, domaine public, sans frontières modernes). GeoJSON statique plutôt que PMTiles tant que la taille le permet : voir `docs/specs/2026-12-11-carte.md`.
 4. **`seed`** : insertion ou mise à jour Drizzle, idempotente sur `wikidata_id` (ou `slug` pour les entités manuelles).
 5. **`check`** : rapport de qualité.
    - dynasties sans forme ou sans souverain ;

@@ -4,7 +4,7 @@
 
 - **Neon Postgres + PostGIS, accédé avec Drizzle** (type `geometry` natif, migrations `drizzle-kit`).
 - **La base est remplie par le pipeline** à partir de fichiers versionnés, de façon idempotente. Aucune saisie directe en V1.
-- **Les territoires sont servis en PMTiles**, pas par l'API : la base garde les géométries pour les mini-cartes et les requêtes spatiales.
+- **Les territoires sont servis en fichiers statiques** (GeoJSON dans `public/atlas/`, PMTiles quand la taille le justifiera), pas par l'API : la base garde les géométries pour les mini-cartes et les requêtes spatiales.
 - **Champs localisés en JSONB** `{ "fr": …, "en": …, "ar": … }`.
 - **Années :** entiers, négatifs avant notre ère, avec une précision. L'année hégirienne n'est jamais stockée.
 
@@ -78,7 +78,7 @@ Les deux blocs « Encyclopédies et bases ouvertes » et « Ouvrages d'historien
 ## Accès aux données
 
 - **Carte :** fichiers statiques.
-  - `territories-<atlas>.pmtiles`, filtré par année côté client ;
+  - `public/atlas/<atlas>/territories.json`, filtré par année côté client ;
   - `events-<atlas>.json` et `places-<atlas>.json`, à charger une seule fois.
 - **Données du survol :** dans les attributs des tuiles (`polity_slug`, `control`) et un index léger `polities-<atlas>.json`. Ce dernier contient le nom, les dates, le résumé et les souverains avec leurs intervalles ; il est chargé une fois.
 - **API (Route Handlers, mise en cache) :**

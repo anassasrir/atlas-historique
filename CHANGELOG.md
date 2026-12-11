@@ -4,6 +4,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Nouveautés
+
+- **Carte des territoires** : l'atlas du monde musulman affiche une carte MapLibre (fond Natural Earth, sans frontières modernes) avec les territoires de l'année choisie et leur légende. Changer d'année ne recharge rien : les formes sont filtrées dans le navigateur. Deux dynasties voisines et contemporaines ont des couleurs différentes.
+
+### Détails
+
+- `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
+- Le worker de MapLibre est copié dans `public/vendor/` au build.
+
 ## [0.2.0] — 2026-12-11 — Pipeline de données
 
 ### En bref

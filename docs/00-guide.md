@@ -2,14 +2,14 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **v0.1.0, socle** (application, langues, frise, base de données). Les sections marquées _(à venir)_ seront remplies au fil des étapes.
+> État actuel : **v0.2.0, pipeline de données** ; étape 3 (carte et frise, v0.3.0) en cours. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 
 ```
 Wikidata ─┐
 Wikipédia ├─► pipeline (scripts/etl, TypeScript) ─► Neon Postgres + PostGIS ─► fiches, recherche
-Cliopatria┤                                    └─► PMTiles + JSON statiques ─► carte et frise (MapLibre)
+Cliopatria┤                                    └─► GeoJSON statiques (public/atlas/) ─► carte et frise (MapLibre)
 CShapes   │
 data/curated (saisie manuelle : sources, citations, corrections, zones contestées)
 ```
@@ -17,7 +17,7 @@ data/curated (saisie manuelle : sources, citations, corrections, zones contesté
 1. **Les données viennent de sources ouvertes** (Wikidata, Wikipédia, Cliopatria, CShapes, Natural Earth) et de **fichiers éditoriaux versionnés** (`data/curated/`), saisis à la main.
 2. **Le pipeline** les télécharge, les relie par identifiant Wikidata, simplifie les frontières et produit :
    - la base Neon (fiches, relations, sources, recherche) ;
-   - les fichiers statiques de la carte (territoires en PMTiles, batailles et lieux en JSON).
+   - les fichiers statiques de la carte (territoires, fond de carte, index des dynasties, en JSON dans `public/atlas/`).
 3. **L'application Next.js** affiche :
    - la carte, dont la frise filtre les territoires par année dans le navigateur, sans appel serveur ;
    - les fiches encyclopédiques, rendues côté serveur.
@@ -148,6 +148,7 @@ pnpm etl:fetch-graph         # souverains, batailles, lieux → data/build/graph
 pnpm etl:fetch-wikipedia     # résumés Wikipédia et images Commons → data/build/wikipedia.json
 pnpm etl:build-geo           # Cliopatria → data/build/territories.geojson
 pnpm etl:check               # contrôle de qualité → data/build/disputes.json + docs/a-verifier/controle-automatique.md
+pnpm etl:export-map          # données de la carte → public/atlas/ (versionnées)
 pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou Neon si DATABASE_URL)
 ```
 
@@ -157,6 +158,7 @@ pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou N
 - `etl:fetch-wikipedia` lit, pour chaque entité, les articles Wikipédia FR/EN/AR liés sur Wikidata. Il garde l'introduction en texte brut, reprise telle quelle (décision 0005), avec le titre, l'adresse et l'identifiant de la révision lue, nécessaires à l'attribution CC BY-SA. Il choisit une image par usage sur Wikidata : armoiries ou drapeau d'une dynastie, portrait et signature (tughra) d'un souverain, photo d'un lieu, illustration d'une bataille. L'auteur et la licence viennent de Commons. Les images figuratives des personnes listées dans `data/curated/overrides.yaml` (prophètes, Compagnons, Ahl al-Bayt) sont chargées avec `allowed = false` ; les calligraphies et emblèmes restent affichés. Les caches sont `data/raw/wikipedia/` et `data/raw/commons/`.
 - `etl:check` contrôle les données construites. Il signale les dynasties témoins sans forme ou sans souverain (manque bloquant : la commande échoue), les périodes sans forme, les résumés et noms manquants, les positions et images manquantes. Il calcule les dates disputées : corrections d'`overrides.yaml`, variantes de Wikidata, écarts de plus de 25 ans avec les formes Cliopatria. Le rapport `docs/a-verifier/controle-automatique.md` est versionné : le relancer après le pipeline et le committer avec les données qui le changent.
 - `etl:build-geo` télécharge Cliopatria une fois (≈ 47 Mo, version et empreinte figées dans `data/sources.lock.json`), garde les formes des dynasties de la liste (par identifiant Wikidata, plus les rattachements de `data/curated/geo-mapping.csv`), applique les suzerainetés de Cliopatria (« nominally subject to » → `nominal`, « subject to » → `vassal`, avec le suzerain) et simplifie la couche avec mapshaper. Il signale les dynasties sans forme.
+- `etl:export-map` écrit les fichiers servis à la carte : `public/atlas/musulman/territories.json` (formes avec `from`, `to`, `control`, `overlord` et un indice de couleur), `public/atlas/musulman/polities.json` (nom FR/EN/AR et dates de chaque dynastie) et `public/atlas/land.json` (terres Natural Earth au 1:50 M). Les coordonnées sont arrondies au millième de degré (≈ 110 m). Les couleurs sont attribuées pour que deux dynasties voisines et contemporaines diffèrent. Ces fichiers sont versionnés : les relancer et les committer quand les territoires changent (environ 180 Ko et 340 Ko compressés ; un test borne leur taille).
 - `pnpm etl:all` enchaîne tout le pipeline, de `fetch-wikidata` à `seed`.
 - `etl:seed` est idempotent : le relancer donne la même base (dynasties mises à jour sur l'identifiant Wikidata ; formes Cliopatria remplacées en bloc, formes manuelles gardées ; relations venues de Wikidata remplacées en bloc, relations saisies à la main gardées ; une dynastie n'est jamais transformée en lieu même si Wikidata l'utilise comme lieu d'une bataille). Les géométries sont rendues valides à l'écriture.
 - Résultat visible : http://localhost:3000/api/health indique `"entities": 3368, "territories": 718` (48 dynasties, 579 souverains, 1 604 batailles et sièges, 1 137 lieux).

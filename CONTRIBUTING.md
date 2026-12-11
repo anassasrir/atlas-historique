@@ -21,7 +21,7 @@
 
 - TypeScript strict. Propriétés logiques Tailwind uniquement (`ps-*`, `me-*`, `start-*`…), jamais `pl-*` / `mr-*` / `left-*`.
 - Aucun texte d'interface en dur : tout passe par `next-intl` (`fr`, `en`, `ar`).
-- La carte ne fait **aucun appel serveur** pendant le déplacement de la frise : territoires en PMTiles filtrés par année côté client.
+- La carte ne fait **aucun appel serveur** pendant le déplacement de la frise : territoires chargés une fois (`public/atlas/`) et filtrés par année côté client.
 - Avant de clore une tâche : `npm run build`, tests verts, et vérification du rendu en arabe (`dir="rtl"`).
 
 ## Règles de contenu
