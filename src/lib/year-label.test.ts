@@ -2,11 +2,17 @@ import { describe, expect, it } from "vitest";
 import { isolateLtr, yearLabel } from "./year-label";
 
 describe("yearLabel", () => {
-  it("1099, double calendrier : 492-493 H, XIe siècle", () => {
+  it("1099, double calendrier : 492-493 H, XIe siècle, Ve siècle H.", () => {
     expect(yearLabel(1099, ["gregorian", "hijri"])).toEqual({
       key: "yearLine",
       values: { year: "1099", hijri: "492-493" },
       centuryValues: { roman: "XI", first: "no", n: 11 },
+      hijriCenturyValues: { roman: "V", first: "no", n: 5 },
+    });
+    expect(yearLabel(622, ["gregorian", "hijri"]).hijriCenturyValues).toEqual({
+      roman: "I",
+      first: "yes",
+      n: 1,
     });
   });
 
