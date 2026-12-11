@@ -1,5 +1,6 @@
 /**
- * Étape 2 du pipeline : souverains, batailles et sièges, capitales et lieux des dynasties.
+ * Étape 2 du pipeline : souverains, batailles et sièges, capitales et lieux des dynasties, puis
+ * monuments de data/curated/monuments.csv (3.4).
  *
  *   pnpm etl:fetch-graph             # polities.json + ruler-*.csv → data/build/graph.json
  *   pnpm etl:fetch-graph --refresh   # ignore le cache data/raw/wikidata/
@@ -12,6 +13,7 @@ import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
+import { addMonuments, readMonuments } from "./monuments";
 import type { Polity } from "./polities";
 import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
 import { fetchEntities } from "./wikidata/entities";
@@ -112,7 +114,7 @@ async function main() {
     }
   for (const [id, entity] of await fetchEntities([...placeIds], options)) entities.set(id, entity);
 
-  const { graph, dropped } = buildGraph({
+  const built = buildGraph({
     polities: refsList,
     polityEntities,
     positions,
@@ -123,6 +125,17 @@ async function main() {
     minYear: MIN_YEAR,
     aliases,
   });
+  const monuments = readMonuments(readFileSync("data/curated/monuments.csv", "utf8"));
+  const monumentEntities = await fetchEntities(
+    monuments.map((m) => m.wikidataId),
+    options,
+  );
+  const { graph, dropped: droppedMonuments } = addMonuments(
+    built.graph,
+    monuments,
+    monumentEntities,
+  );
+  const { dropped } = built;
 
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/graph.json", JSON.stringify(graph, null, 1));
@@ -140,6 +153,10 @@ async function main() {
     );
   if (dropped.events.length > 0)
     console.warn(`${dropped.events.length} événements écartés (sans date ou avant ${MIN_YEAR}).`);
+  const monumentCount = graph.entities.filter((e) => e.subtype === "monument").length;
+  console.info(`${monumentCount} monuments sur ${monuments.length}.`);
+  if (droppedMonuments.length > 0)
+    console.warn(`Monuments écartés (sans date ou sans position) : ${droppedMonuments.join(", ")}`);
   if (dropped.missing.length > 0)
     console.warn(`Entités introuvables : ${dropped.missing.join(", ")}`);
 }
