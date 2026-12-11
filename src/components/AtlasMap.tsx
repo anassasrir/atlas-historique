@@ -115,7 +115,11 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   );
   const colorOf = (slug: string) =>
     territories?.features.find((f) => f.properties.slug === slug)?.properties.color ?? 0;
-  const nameOf = (slug: string) => polities[slug]?.name[locale] ?? polities[slug]?.name.en ?? slug;
+  // Libellés Wikidata souvent en minuscule (« califat abbasside ») : majuscule initiale à l'affichage.
+  const nameOf = (slug: string) => {
+    const name = polities[slug]?.name[locale] ?? polities[slug]?.name.en ?? slug;
+    return name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+  };
   const datesOf = (slug: string) => {
     const p = polities[slug];
     return p?.start != null && p.end != null ? t("dates", { start: p.start, end: p.end }) : null;
