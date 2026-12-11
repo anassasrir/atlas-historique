@@ -170,7 +170,22 @@
     "cshapes": "Frontières contemporaines (1886-2019) : CShapes 2.0, ETH Zurich — CC BY-NC-SA 4.0.",
     "naturalEarth": "Fond de carte : Natural Earth — domaine public.",
     "wikipedia": "Textes : Wikipédia (CC BY-SA 4.0), avec un lien vers l’article et sa révision ; données Wikidata (CC0).",
-    "code": "Code source sous licence MIT."
+    "commons": "Images : Wikimedia Commons, chacune avec son auteur et sa licence (liste ci-dessous) ; emblèmes en armoiries ou, à défaut, en drapeau.",
+    "code": "Code source sous licence MIT.",
+    "creditsTitle": "Atlas du monde musulman : crédits par dynastie",
+    "creditsIntro": "Les fiches et l’infobulle de la carte n’affichent pas ces mentions : voici, pour chaque dynastie, l’article Wikipédia dont vient le résumé (CC BY-SA 4.0), l’illustration de la fiche et l’emblème, avec leur auteur et leur licence.",
+    "reconstructed": "* Emblème d’une période antérieure à 1800 : souvent tardif ou reconstitué.",
+    "polity": "Dynastie",
+    "text": "Résumé",
+    "image": "Illustration",
+    "emblem": "Emblème",
+    "wikipediaIn": "Wikipédia ({lang})",
+    "unknownAuthor": "auteur inconnu",
+    "langs": {
+      "fr": "français",
+      "en": "anglais",
+      "ar": "arabe"
+    }
   },
   "design": {
     "title": "Système de design",
