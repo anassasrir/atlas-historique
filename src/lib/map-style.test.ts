@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { THEMES } from "@/theme/themes";
-import { POLITY_PALETTE, mapStyle, visiblePolities, yearFilter } from "./map-style";
+import {
+  POLITY_PALETTE,
+  highlightFilter,
+  mapStyle,
+  visiblePolities,
+  yearFilter,
+} from "./map-style";
 
 const feature = (slug: string, from: number, to: number) => ({
   properties: { slug, from, to, control: "direct", overlord: null, color: 0 },
@@ -19,6 +25,17 @@ describe("yearFilter", () => {
       ["<=", ["get", "from"], 1099],
       [">=", ["get", "to"], 1099],
     ]);
+  });
+});
+
+describe("highlightFilter", () => {
+  it("limite à la dynastie survolée, aucune sinon", () => {
+    expect(highlightFilter(1099, "almoravides")).toEqual([
+      "all",
+      yearFilter(1099),
+      ["==", ["get", "slug"], "almoravides"],
+    ]);
+    expect(highlightFilter(1099, null)[2]).toEqual(["==", ["get", "slug"], ""]);
   });
 });
 
@@ -44,6 +61,7 @@ describe("mapStyle", () => {
       "land",
       "territories-fill",
       "territories-line",
+      "territories-highlight",
     ]);
     expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
     const fill = style.layers.find((l) => l.id === "territories-fill");
