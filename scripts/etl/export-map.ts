@@ -1,14 +1,14 @@
 /**
  * Données statiques de la carte, versionnées dans public/atlas/ et servies par le CDN de Vercel.
  *
- *   pnpm etl:export-map   # data/build/{territories,neighbours}.geojson, polities.json + Natural Earth → public/atlas/
+ *   pnpm etl:export-map   # data/build/{territories,neighbours}.geojson, polities.json, polity-points.json + Natural Earth → public/atlas/
  *
  * Même entrée que le seed : la carte et la base décrivent les mêmes territoires.
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { byCentury, centuriesOf } from "./geo/neighbours";
-import { mapLand, mapNeighbours, mapPolities, mapTerritories } from "./map/export";
+import { mapLand, mapNeighbours, mapPoints, mapPolities, mapTerritories } from "./map/export";
 
 /** Début de l'atlas du monde musulman. */
 const MIN_YEAR = 610;
@@ -39,6 +39,8 @@ async function main() {
   write("public/atlas/musulman/territories.json", mapTerritories(territories.features));
   const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8"));
   write("public/atlas/musulman/polities.json", mapPolities(polities));
+  const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
+  write("public/atlas/musulman/points.json", mapPoints(points));
   write("public/atlas/land.json", mapLand(await landFeatures()));
 
   // Voisins en gris : un fichier par siècle, chargé à la demande par la carte.

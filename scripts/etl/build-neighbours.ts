@@ -4,6 +4,8 @@
  *   pnpm etl:build-neighbours   # Cliopatria + data/build/territories.geojson → data/build/neighbours.geojson
  *
  * Noms FR/EN/AR depuis Wikidata (libellés, cache data/raw/wikidata/), à défaut le nom Cliopatria.
+ * Repères nommés (data/curated/polity-points.csv, royaumes sans forme connue) complétés avec
+ * Wikidata → data/build/polity-points.json.
  * À lancer après etl:build-geo ; Cliopatria vient du cache de build-geo.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -14,6 +16,7 @@ import { bbox, sampleSlices, selectNeighbours, type Neighbour } from "./geo/neig
 import { createCache } from "./lib/cache";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { createHttp } from "./lib/http";
+import { buildPoint, readCuratedPoints } from "./points";
 import { fetchEntities } from "./wikidata/entities";
 
 const MIN_YEAR = 610;
@@ -57,7 +60,13 @@ async function main() {
     }
   ).features.filter((f): f is Neighbour => f.geometry !== null);
 
-  const ids = [...new Set(simplified.map((f) => f.properties.wikidata).filter((q) => q !== null))];
+  const curatedPoints = readCuratedPoints(readFileSync("data/curated/polity-points.csv", "utf8"));
+  const ids = [
+    ...new Set([
+      ...simplified.map((f) => f.properties.wikidata).filter((q) => q !== null),
+      ...curatedPoints.map((p) => p.wikidataId),
+    ]),
+  ];
   const entities = await fetchEntities(ids, {
     getJson: createHttp(),
     cache: createCache("data/raw/wikidata"),
@@ -91,6 +100,14 @@ async function main() {
     "data/build/neighbours.geojson",
     JSON.stringify({ type: "FeatureCollection", features: out }),
   );
+  const points = curatedPoints.flatMap((p) => {
+    const point = buildPoint(p, entities.get(p.wikidataId), MIN_YEAR);
+    if (!point)
+      console.warn(`Repère ${p.slug} écarté : dates inconnues ou antérieures à ${MIN_YEAR}.`);
+    return point ? [point] : [];
+  });
+  writeFileSync("data/build/polity-points.json", JSON.stringify(points, null, 2));
+  console.info(`${points.length} repères nommés → data/build/polity-points.json.`);
   console.info(
     `${out.length} formes pour ${span.size} États voisins → data/build/neighbours.geojson.`,
   );

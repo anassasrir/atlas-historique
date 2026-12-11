@@ -177,3 +177,38 @@ export function mapNeighbours(features: readonly Feature<NeighbourProps>[]) {
   }
   return { type: "FeatureCollection" as const, features: out };
 }
+
+/** Repère nommé tel que produit par etl:build-neighbours (scripts/etl/points.ts). */
+export interface BuiltPoint {
+  slug: string;
+  lon: number;
+  lat: number;
+  inAtlas: boolean;
+  start: number;
+  end: number;
+  from: number;
+  to: number;
+  name: { fr: string; en: string; ar: string };
+}
+
+/** Repères nommés : un point par royaume sans forme connue, mêmes propriétés que les voisins. */
+export function mapPoints(points: readonly BuiltPoint[]) {
+  return {
+    type: "FeatureCollection" as const,
+    features: points.map((p) => ({
+      type: "Feature" as const,
+      properties: {
+        slug: p.slug,
+        atlas: p.inAtlas,
+        fr: p.name.fr,
+        en: p.name.en,
+        ar: p.name.ar,
+        from: p.from,
+        to: p.to,
+        start: p.start,
+        end: p.end,
+      },
+      geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+    })),
+  };
+}
