@@ -1,0 +1,176 @@
+# Ouvrages et jeux de données de référence, saisis à la main (aucune référence générée).
+# Les citations précises (volume, chapitre, page) iront dans data/curated/citations/ (étape 4).
+# kind : chronique_primaire | etude_moderne | encyclopedie | jeu_de_donnees
+
+# Chroniques primaires
+- slug: tabari-tarikh
+  kind: chronique_primaire
+  author: Al-Tabari
+  title:
+    fr: Histoire des prophètes et des rois
+    en: The History of the Prophets and Kings
+    ar: تاريخ الرسل والملوك
+  original_date: Xe siècle
+- slug: ibn-al-athir-kamil
+  kind: chronique_primaire
+  author: Ibn al-Athir
+  title:
+    fr: L'Histoire complète
+    en: The Complete History
+    ar: الكامل في التاريخ
+  original_date: XIIIe siècle
+- slug: ibn-kathir-bidaya
+  kind: chronique_primaire
+  author: Ibn Kathir
+  title:
+    fr: Le Commencement et la Fin
+    en: The Beginning and the End
+    ar: البداية والنهاية
+  original_date: XIVe siècle
+- slug: ibn-khaldoun-ibar
+  kind: chronique_primaire
+  author: Ibn Khaldoun
+  title:
+    fr: Le Livre des exemples (Kitab al-Ibar), dont la Muqaddima
+    en: Book of Lessons (Kitab al-Ibar), including the Muqaddimah
+    ar: كتاب العبر
+  original_date: XIVe siècle
+- slug: ibn-hajar-isaba
+  kind: chronique_primaire
+  author: Ibn Hajar al-Asqalani
+  title:
+    fr: Al-Isaba fi tamyiz al-Sahaba (dictionnaire des Compagnons)
+    en: Al-Isaba fi tamyiz al-Sahaba (dictionary of the Companions)
+    ar: الإصابة في تمييز الصحابة
+  original_date: XVe siècle
+
+# Études modernes
+- slug: bosworth-nid
+  kind: etude_moderne
+  author: Clifford Edmund Bosworth
+  title:
+    en: "The New Islamic Dynasties: A Chronological and Genealogical Manual"
+  original_date: "1996"
+  edition: Edinburgh University Press, 1996
+- slug: hodgson-venture
+  kind: etude_moderne
+  author: Marshall G. S. Hodgson
+  title:
+    en: "The Venture of Islam: Conscience and History in a World Civilization"
+  original_date: "1974"
+  edition: University of Chicago Press, 1974, 3 vol.
+- slug: hourani-arab-peoples
+  kind: etude_moderne
+  author: Albert Hourani
+  title:
+    fr: Histoire des peuples arabes
+    en: A History of the Arab Peoples
+  original_date: "1991"
+- slug: kennedy-caliphates
+  kind: etude_moderne
+  author: Hugh Kennedy
+  title:
+    en: The Prophet and the Age of the Caliphates
+  original_date: "1986"
+- slug: kennedy-atlas
+  kind: etude_moderne
+  author: Hugh Kennedy (dir.)
+  title:
+    en: An Historical Atlas of Islam
+  original_date: "2002"
+  edition: Brill, 2002
+- slug: braudel-mediterranee
+  kind: etude_moderne
+  author: Fernand Braudel
+  title:
+    fr: La Méditerranée et le monde méditerranéen à l'époque de Philippe II
+  original_date: "1949"
+- slug: camps-berberes
+  kind: etude_moderne
+  author: Gabriel Camps
+  title:
+    fr: "Les Berbères : mémoire et identité"
+  original_date: "1987"
+- slug: humphreys-ayyubids
+  kind: etude_moderne
+  author: R. Stephen Humphreys
+  title:
+    en: "From Saladin to the Mongols: The Ayyubids of Damascus, 1193-1260"
+  original_date: "1977"
+- slug: abun-nasr-maghrib
+  kind: etude_moderne
+  author: Jamil M. Abun-Nasr
+  title:
+    en: A History of the Maghrib in the Islamic Period
+  original_date: "1987"
+- slug: hunwick-songhay
+  kind: etude_moderne
+  author: John O. Hunwick
+  title:
+    en: Timbuktu and the Songhay Empire
+  original_date: "1999"
+- slug: lange-diwan
+  kind: etude_moderne
+  author: Dierk Lange
+  title:
+    fr: "Le Dīwān des sultans du (Kānem-)Bornū : chronologie et histoire d'un royaume africain"
+  original_date: "1977"
+- slug: trimingham-ethiopia
+  kind: etude_moderne
+  author: J. Spencer Trimingham
+  title:
+    en: Islam in Ethiopia
+  original_date: "1952"
+- slug: last-sokoto
+  kind: etude_moderne
+  author: Murray Last
+  title:
+    en: The Sokoto Caliphate
+  original_date: "1967"
+
+# Encyclopédies
+- slug: encyclopaedia-of-islam-2
+  kind: encyclopedie
+  title:
+    fr: Encyclopédie de l'Islam, deuxième édition
+    en: Encyclopaedia of Islam, Second Edition
+  original_date: 1960-2005
+  edition: Brill
+- slug: wikipedia
+  kind: encyclopedie
+  title:
+    fr: Wikipédia
+    en: Wikipedia
+    ar: ويكيبيديا
+  url: https://www.wikipedia.org
+  license: CC BY-SA 4.0
+
+# Jeux de données
+- slug: wikidata
+  kind: jeu_de_donnees
+  title:
+    fr: Wikidata
+    en: Wikidata
+  url: https://www.wikidata.org
+  license: CC0 1.0
+- slug: cliopatria
+  kind: jeu_de_donnees
+  author: Seshat Global History Databank
+  title:
+    en: Cliopatria
+  edition: v0.2.2
+  url: https://github.com/Seshat-Global-History-Databank/cliopatria
+  license: CC BY 4.0
+- slug: wikimedia-commons
+  kind: jeu_de_donnees
+  title:
+    fr: Wikimedia Commons
+    en: Wikimedia Commons
+  url: https://commons.wikimedia.org
+  license: licence propre à chaque fichier
+- slug: natural-earth
+  kind: jeu_de_donnees
+  title:
+    en: Natural Earth
+  url: https://www.naturalearthdata.com
+  license: domaine public

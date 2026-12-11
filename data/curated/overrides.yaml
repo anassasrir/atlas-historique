@@ -1,5 +1,4 @@
 # Corrections éditoriales appliquées par le pipeline, relues à la main.
-# Les corrections de dates (étape 2.5) s'ajouteront dans ce fichier.
 
 # Décision 0005 : aucune représentation figurative des prophètes, des Compagnons (Sahaba)
 # ni des Ahl al-Bayt. Leurs portraits, photos et illustrations sont chargés avec
@@ -42,3 +41,26 @@ no_figurative_images:
   - wikidata_id: Q1278576
     name: Bataille de Dhat al-Sawari (illustration)
     group: scene
+
+# Dates corrigées des dynasties. La valeur de Wikidata est gardée comme variante dans « disputes »,
+# à côté de la valeur retenue et de sa source (slug de data/curated/sources.yaml).
+# field : start_year | end_year
+dates:
+  - wikidata_id: Q180114
+    name: Ayyoubides
+    field: end_year
+    value: 1250
+    source: bosworth-nid
+    note: Fin du sultanat d'Égypte (assassinat de Turanshah). La branche de Hama, vassale des Mamelouks, dure jusqu'en 1341 (AV-2-002).
+  - wikidata_id: Q1136188
+    name: Saadiens
+    field: start_year
+    value: 1510
+    source: bosworth-nid
+    note: Proclamation au Souss ; Wikidata retient 1549, prise de Fès (AV-2-003).
+  - wikidata_id: Q1129036
+    name: Alaouites
+    field: start_year
+    value: 1631
+    source: bosworth-nid
+    note: Pouvoir au Tafilalet ; sur tout le Maroc à partir de la prise de Fès (1666) et de Marrakech (1668), date retenue par Wikidata (AV-2-003).
