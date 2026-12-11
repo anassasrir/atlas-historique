@@ -78,7 +78,11 @@
       "palestine": "Territoire palestinien occupé par Israël depuis 1967, y compris Jérusalem-Est (terminologie de l’ONU). État de Palestine proclamé en 1988, État observateur aux Nations unies depuis 2012.",
       "gaza-egypte": "Bande de Gaza sous administration égyptienne (1948-1967) ; gouvernement de toute la Palestine jusqu’en 1959."
     },
-    "occupe": "Sous occupation militaire (terminologie de l’ONU)"
+    "occupe": "Sous occupation militaire (terminologie de l’ONU)",
+    "emblemAlt": "Emblème : {name}",
+    "emblemCredit": "Emblème : {author}, {license} (Wikimedia Commons).",
+    "emblemReconstructed": "Pour les périodes anciennes, emblème souvent tardif ou reconstitué.",
+    "unknownAuthor": "auteur inconnu"
   },
   "timeline": {
     "label": "Frise chronologique",

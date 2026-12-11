@@ -24,10 +24,14 @@ import { THEMES } from "@/theme/themes";
 
 type Lang = "fr" | "en" | "ar";
 type Territories = { type: "FeatureCollection"; features: { properties: TerritoryProps }[] };
+/** Emblème Commons (armoiries, à défaut drapeau) : vignette, auteur et licence. */
+type Emblem = { src: string; author: string; license: string };
 type PolityIndex = Record<
   string,
-  { name: Partial<Record<Lang, string>>; start: number | null; end: number | null }
+  { name: Partial<Record<Lang, string>>; start: number | null; end: number | null; emblem?: Emblem }
 >;
+/** Avant cette année, les drapeaux et armoiries de Commons sont souvent des reconstitutions. */
+const RECONSTRUCTED_BEFORE = 1800;
 /**
  * Survol : forme survolée (dynastie de l'atlas ou voisin en gris), position du pointeur et taille
  * du canvas (en pixels).
@@ -224,6 +228,18 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
         >
           {hover.kind === "polity" ? (
             <>
+              {polities[hover.props.slug]?.emblem && (
+                // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  data-testid="map-emblem"
+                  src={polities[hover.props.slug]!.emblem!.src}
+                  alt={t("emblemAlt", { name: nameOf(hover.props.slug) })}
+                  className="float-end ms-3 mb-1 size-10 object-contain"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+              )}
               <p className="text-text flex items-center gap-2 font-semibold">
                 <span
                   aria-hidden="true"
@@ -247,6 +263,16 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
               {hover.props.note && (
                 <p data-testid="map-note" className="text-muted mt-1 text-xs">
                   {t(`notes.${hover.props.note}`)}
+                </p>
+              )}
+              {polities[hover.props.slug]?.emblem && (
+                <p className="text-muted clear-both mt-1 text-[0.65rem] leading-tight">
+                  {t("emblemCredit", {
+                    author: polities[hover.props.slug]!.emblem!.author || t("unknownAuthor"),
+                    license: polities[hover.props.slug]!.emblem!.license,
+                  })}
+                  {(polities[hover.props.slug]?.start ?? RECONSTRUCTED_BEFORE) <
+                    RECONSTRUCTED_BEFORE && ` ${t("emblemReconstructed")}`}
                 </p>
               )}
             </>
