@@ -81,7 +81,24 @@
     "plus1": "+1 year",
     "plus10": "+10 years",
     "inputLabel": "Go to year",
-    "go": "Go"
+    "go": "Go",
+    "slider": "Year",
+    "play": "▶ Play",
+    "pause": "❚❚ Pause",
+    "speed": "Playback speed",
+    "speedValue": "{n} yrs/s"
+  },
+  "eras": {
+    "musulman": {
+      "origins": "Early Islam and the Rashidun caliphs",
+      "umayyads": "Umayyad Caliphate",
+      "abbasids": "Abbasid zenith",
+      "sultanates": "Emirates and sultanates",
+      "postMongol": "After the Mongols",
+      "empires": "Ottoman, Safavid and Mughal empires",
+      "colonial": "Reform and colonisation",
+      "contemporary": "Modern states"
+    }
   },
   "footer": {
     "version": "Version {version}",

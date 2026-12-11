@@ -74,7 +74,7 @@ test.describe("atlas du monde musulman", () => {
       await expect(legend.locator(`[data-slug="${slug}"]`)).toBeVisible();
     await expect(legend).toContainText("Almoravides");
 
-    await page.getByRole("link", { name: "+10 ans" }).click();
+    await page.getByRole("button", { name: "+10 ans" }).click();
     await expect(page.getByRole("heading", { name: "Territoires en 1109" })).toBeVisible();
     await expect(legend.locator('[data-slug="almoravides"]')).toBeVisible();
     expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(1);
@@ -100,11 +100,47 @@ test.describe("atlas du monde musulman", () => {
     );
   });
 
-  test("+10 ans mène à 1109", async ({ page }) => {
+  test("+10 ans mène à 1109, sans requête serveur", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1099");
-    await page.getByRole("link", { name: "+10 ans" }).click();
-    await expect(page).toHaveURL(/annee=1109/);
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true");
+    const documents: string[] = [];
+    page.on("request", (r) => {
+      if (r.resourceType() === "document" || r.url().includes("_rsc")) documents.push(r.url());
+    });
+    await page.getByRole("button", { name: "+10 ans" }).click();
     await expect(page.getByTestId("year-line")).toContainText("1109");
+    await expect(page).toHaveURL(/annee=1109/);
+    expect(documents).toEqual([]);
+  });
+
+  test("curseur : 1453, ère et territoires suivent", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    await expect(page.getByTestId("era")).toHaveText("Émirats et sultanats");
+    await page.getByTestId("year-slider").fill("1453");
+    await expect(page.getByTestId("year-line")).toContainText("Année 1453 ap. J.-C.");
+    await expect(page.getByTestId("era")).toHaveText("Après les Mongols");
+    await expect(page.getByRole("heading", { name: "Territoires en 1453" })).toBeVisible();
+    await expect(page).toHaveURL(/annee=1453/);
+    await page.getByTestId("year-slider").press("ArrowRight");
+    await expect(page.getByTestId("year-line")).toContainText("1454");
+  });
+
+  test("lecture automatique puis pause", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=700");
+    await page.getByRole("button", { name: "▶ Lecture" }).click();
+    await expect(page.getByTestId("year-line")).not.toContainText("Année 700 ", { timeout: 3000 });
+    await page.getByRole("button", { name: "❚❚ Pause" }).click();
+    const paused = await page.getByTestId("year-line").textContent();
+    await page.waitForTimeout(500);
+    await expect(page.getByTestId("year-line")).toHaveText(paused!);
+  });
+
+  test("changer de langue après le curseur garde l'année", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1099");
+    await page.getByTestId("year-slider").fill("1300");
+    await expect(page).toHaveURL(/annee=1300/);
+    await page.getByRole("link", { name: "AR", exact: true }).click();
+    await expect(page).toHaveURL(/\/ar\/musulman\?annee=1300/);
   });
 
   test("saisie directe d'une année", async ({ page }) => {
