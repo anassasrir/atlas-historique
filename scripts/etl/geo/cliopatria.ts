@@ -38,6 +38,8 @@ export interface TerritoryProperties {
   ref: string;
   /** Clé d'une note affichée au survol (`map.notes.<clé>`), formes manuelles seulement. */
   note?: string | null;
+  /** Date de fin retenue de la dynastie quand la forme la dépasse (AV-3-009) : atténuée sur la carte. */
+  beyondEnd?: number;
 }
 
 export interface Territory {
