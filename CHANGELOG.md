@@ -14,6 +14,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **États contemporains** (étape 6 avancée) : les 46 États à majorité musulmane, du Sénégal à l'Indonésie, sont en couleur après leur indépendance (Algérie depuis 1962, Mali depuis 1960…), au lieu d'apparaître en gris « hors de l'atlas ». Plus la république du Rif (1921-1926) et le Turkestan oriental (1944-1946).
 - **Noms officiels** : après l'époque des dynasties, chaque État a son entrée et son nom officiel (ONU) : royaume du Maroc depuis 1956, République islamique d'Iran, République algérienne démocratique et populaire… Les régimes successifs sont distincts : royaume de Libye, République arabe libyenne, Jamahiriya, État de Libye.
 - **Palestine** : la Cisjordanie avec Jérusalem-Est et la bande de Gaza forment le Territoire palestinien occupé depuis 1967, en couleur avec un contour en pointillés et une note (terminologie de l'ONU) ; Gaza sous administration égyptienne de 1948 à 1967.
+- **Sinaï et Golan occupés** : le Sinaï (1956-1957, 1967-1982) reste égyptien et le Golan (depuis 1967) syrien, en pointillés avec une note, comme la Palestine.
 - **Sahara occidental** : dans la couleur du Maroc depuis 1979 (contrôle de fait), avec au survol une note sur son statut contesté selon l'ONU.
 - **125 dynasties de plus** : taïfas d'al-Andalus, émirats de Nekor, de Crète et de Sicile, Saffarides, Zengides, Rassoulides, sultanat de Roum et beyliks anatoliens, Qara Qoyunlu et Aq Qoyunlu, khanats de Crimée, de Kazan et de Boukhara, sultanats du Deccan, d'Asie du Sud-Est et d'Afrique, Qadjars, Durrani…, plus les Midrarides (174 au total).
 - **Emblème au survol** : l'infobulle montre les armoiries ou, à défaut, le drapeau de l'État (Wikimedia Commons), sur une pastille claire, avec auteur et licence, et prévient quand l'emblème d'une période ancienne est tardif ou reconstitué.
@@ -25,6 +26,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
 - Le worker de MapLibre est copié dans `public/vendor/` au build.
 - Voisins du XXe siècle plus précis (simplifiés à 2 km au lieu de 10 km) : Israël ou le Liban ne sont plus en escalier à côté du Territoire palestinien occupé.
+- Petits États voisins aux dates exactes après 1900 (au lieu d'une forme par décennie) : la forme d'Israël avec le Sinaï ne déborde plus de 1983 à 1989.
 - Les États-Unis ne sont plus dessinés en voisin : Cliopatria y range l'Irak occupé (2003-2011), qui restait affiché jusqu'en 2019. Les zones contestées encore non tracées (Gaza, nord de Chypre…) attendent la décision 0005.
 - Les Berghouata portaient l'identifiant Wikidata de Casablanca (erreur reprise de Cliopatria) : corrigé (AV-3-007).
 
