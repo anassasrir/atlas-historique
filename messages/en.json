@@ -114,21 +114,25 @@
     "panelHint": "Click to open the dynasty profile.",
     "panel": {
       "label": "Dynasty profile: {name}",
-      "kind": "Dynasty",
       "close": "Close the profile",
       "loading": "Loading…",
-      "rulers": "Rulers",
       "rulerNow": "In {year}: {name}",
       "noRuler": "No known ruler in {year}.",
       "noRulers": "Rulers not recorded in Wikidata.",
       "goTo": "Go to {year}",
       "capitals": "Capitals",
       "capitalDates": "{start} – {end}",
-      "battles": "Battles and sieges",
+      "battles": "Main battles",
       "locate": "Show on the map and go to {year}",
       "moreBattles": "{count, plural, one {# other known battle} other {# other known battles}}",
       "noBattles": "No battles recorded.",
-      "dataSource": "Rulers, capitals and battles: Wikidata (CC0)."
+      "dataSource": "Rulers, capitals and battles: Wikidata (CC0).",
+      "title": "Dynasty profile: {name}",
+      "reigns": "Interactive timeline of rulers",
+      "figures": "Related historical figures",
+      "ruler": "Ruler",
+      "imageAlt": "Illustration: {name}",
+      "imageCredit": "Illustration: {author}, {license} (Wikimedia Commons)"
     }
   },
   "timeline": {
