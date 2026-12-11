@@ -308,6 +308,7 @@ describe("buildGraph", () => {
       {
         id: "Q204",
         labels: { fr: { value: "Bataille des Mâts" } },
+        sitelinks: { frwiki: { title: "Bataille des Mâts" } },
         claims: { P31: [item("Q1261499")], P585: [timeClaim(655)], P625: [coord(30.5, 36.2)] },
       },
     ],
@@ -386,7 +387,11 @@ describe("buildGraph", () => {
       location: [35.3, 32.5],
       spheres: ["african", "muslim"],
     });
-    expect(byId.get("Q204")).toMatchObject({ subtype: "bataille_navale", startYear: 655 });
+    expect(byId.get("Q204")).toMatchObject({
+      subtype: "bataille_navale",
+      startYear: 655,
+      wikipedia: { fr: "Bataille des Mâts" },
+    });
     expect(byId.get("Q1530")).toMatchObject({
       kind: "place",
       slug: "bagdad",
