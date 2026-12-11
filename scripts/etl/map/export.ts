@@ -170,9 +170,17 @@ export function emblemThumb(url: string, width = EMBLEM_WIDTH): string {
   return url.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`);
 }
 
-/** Auteur Commons raccourci pour l'infobulle (l'attribution complète reste dans la base). */
+/**
+ * Auteur Commons raccourci pour l'infobulle (l'attribution complète reste dans la base). Les
+ * mentions « Unknown author » de Commons sont retirées : la carte affiche « auteur inconnu » dans la
+ * langue de la page ; ce qui suit (« vectorized by … ») est gardé.
+ */
 export function shortCredit(author: string | null): string {
-  const clean = (author ?? "").replace(/\s+/g, " ").trim();
+  let clean = (author ?? "").replace(/\s+/g, " ").trim();
+  if (/^unknown\b/i.test(clean)) {
+    const rest = /[,;]\s*(.+)$/.exec(clean);
+    clean = rest ? rest[1]!.trim() : "";
+  }
   return clean.length > MAX_CREDIT ? `${clean.slice(0, MAX_CREDIT - 1).trimEnd()}…` : clean;
 }
 

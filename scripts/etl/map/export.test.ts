@@ -223,6 +223,11 @@ describe("emblèmes", () => {
   it("crédit raccourci et espaces normalisés", () => {
     expect(shortCredit("  PavelD ")).toBe("PavelD");
     expect(shortCredit(null)).toBe("");
+    expect(shortCredit("Unknown author Unknown author")).toBe("");
+    expect(shortCredit("Unknown Unknown , vectorized by Perhelion")).toBe(
+      "vectorized by Perhelion",
+    );
+    expect(shortCredit("Unknown original designer; commissioned by X")).toBe("commissioned by X");
     const long = shortCredit("x".repeat(100));
     expect(long).toHaveLength(60);
     expect(long.endsWith("…")).toBe(true);
