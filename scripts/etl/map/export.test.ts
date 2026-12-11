@@ -4,12 +4,14 @@ import { describe, expect, it } from "vitest";
 import { POLITY_PALETTE } from "../../../src/lib/map-style";
 import {
   assignColors,
+  emblemThumb,
   mapLand,
   mapNeighbours,
   mapPoints,
   mapPolities,
   mapTerritories,
   roundGeometry,
+  shortCredit,
 } from "./export";
 
 const square = (x: number, y: number, size = 1) => [
@@ -205,6 +207,70 @@ describe("mapPoints", () => {
         },
       ],
     });
+  });
+});
+
+describe("emblèmes", () => {
+  it("vignette à 120 px ; une image originale reste telle quelle", () => {
+    expect(emblemThumb("https://u/thumb/c/cd/Black_flag.svg/960px-Black_flag.svg.png")).toBe(
+      "https://u/thumb/c/cd/Black_flag.svg/120px-Black_flag.svg.png",
+    );
+    expect(emblemThumb("https://u/commons/6/6b/Buyid.png")).toBe(
+      "https://u/commons/6/6b/Buyid.png",
+    );
+  });
+
+  it("crédit raccourci et espaces normalisés", () => {
+    expect(shortCredit("  PavelD ")).toBe("PavelD");
+    expect(shortCredit(null)).toBe("");
+    const long = shortCredit("x".repeat(100));
+    expect(long).toHaveLength(60);
+    expect(long.endsWith("…")).toBe(true);
+  });
+
+  it("emblème autorisé rattaché par identifiant Wikidata", () => {
+    const media = [
+      {
+        wikidataId: "Q1",
+        kind: "embleme",
+        url: "https://u/a/960px-A.png",
+        author: "A",
+        license: "CC0",
+        allowed: true,
+      },
+      {
+        wikidataId: "Q2",
+        kind: "embleme",
+        url: "https://u/b.png",
+        author: "B",
+        license: "CC0",
+        allowed: false,
+      },
+      {
+        wikidataId: "Q3",
+        kind: "photo",
+        url: "https://u/c.png",
+        author: "C",
+        license: "CC0",
+        allowed: true,
+      },
+    ];
+    const base = { name: { fr: "x" }, startYear: 1, endYear: 2 };
+    const index = mapPolities(
+      [
+        { ...base, slug: "a", wikidataId: "Q1" },
+        { ...base, slug: "b", wikidataId: "Q2" },
+        { ...base, slug: "c", wikidataId: "Q3" },
+      ],
+      media,
+    );
+    expect(index.a?.emblem).toEqual({
+      src: "https://u/a/120px-A.png",
+      author: "A",
+      license: "CC0",
+    });
+    expect(index.b).not.toHaveProperty("emblem");
+    expect(index.c).not.toHaveProperty("emblem");
   });
 });
 

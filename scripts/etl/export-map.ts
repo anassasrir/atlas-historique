@@ -38,7 +38,9 @@ async function main() {
   mkdirSync("public/atlas/musulman", { recursive: true });
   write("public/atlas/musulman/territories.json", mapTerritories(territories.features));
   const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8"));
-  write("public/atlas/musulman/polities.json", mapPolities(polities));
+  // Emblèmes (armoiries ou drapeau Commons) affichés dans l'infobulle.
+  const { media } = JSON.parse(readFileSync("data/build/wikipedia.json", "utf8"));
+  write("public/atlas/musulman/polities.json", mapPolities(polities, media));
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points));
   write("public/atlas/land.json", mapLand(await landFeatures()));

@@ -145,15 +145,66 @@ export function mapLand(features: readonly Feature<unknown>[]) {
 
 interface BuiltPolity {
   slug: string;
+  wikidataId?: string;
   name: { fr?: string; en?: string; ar?: string };
   startYear: number | null;
   endYear: number | null;
 }
 
-/** Index des dynasties pour la légende et le survol : nom FR/EN/AR et dates, par slug. */
-export function mapPolities(polities: readonly BuiltPolity[]) {
+/** Image Commons telle que produite par etl:fetch-wikipedia (data/build/wikipedia.json). */
+export interface BuiltMedia {
+  wikidataId: string;
+  kind: string;
+  url: string;
+  author: string | null;
+  license: string;
+  allowed: boolean;
+}
+
+/** Largeur des vignettes d'emblème (pixels) : l'infobulle les affiche à 40 px, écran haute densité compris. */
+const EMBLEM_WIDTH = 120;
+const MAX_CREDIT = 60;
+
+/** Vignette Commons à la largeur voulue (les vignettes `…/960px-fichier` sont redimensionnables). */
+export function emblemThumb(url: string, width = EMBLEM_WIDTH): string {
+  return url.replace(/\/\d+px-([^/]+)$/, `/${width}px-$1`);
+}
+
+/** Auteur Commons raccourci pour l'infobulle (l'attribution complète reste dans la base). */
+export function shortCredit(author: string | null): string {
+  const clean = (author ?? "").replace(/\s+/g, " ").trim();
+  return clean.length > MAX_CREDIT ? `${clean.slice(0, MAX_CREDIT - 1).trimEnd()}…` : clean;
+}
+
+/**
+ * Index des dynasties pour la légende et le survol : nom FR/EN/AR, dates et, si Commons en a un
+ * (armoiries, à défaut drapeau ; images autorisées seulement), emblème avec auteur et licence.
+ */
+export function mapPolities(polities: readonly BuiltPolity[], media: readonly BuiltMedia[] = []) {
+  const emblems = new Map(
+    media.filter((m) => m.kind === "embleme" && m.allowed).map((m) => [m.wikidataId, m]),
+  );
   return Object.fromEntries(
-    polities.map((p) => [p.slug, { name: p.name, start: p.startYear, end: p.endYear }]),
+    polities.map((p) => {
+      const e = p.wikidataId ? emblems.get(p.wikidataId) : undefined;
+      return [
+        p.slug,
+        {
+          name: p.name,
+          start: p.startYear,
+          end: p.endYear,
+          ...(e
+            ? {
+                emblem: {
+                  src: emblemThumb(e.url),
+                  author: shortCredit(e.author),
+                  license: e.license,
+                },
+              }
+            : {}),
+        },
+      ];
+    }),
   );
 }
 
