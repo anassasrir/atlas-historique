@@ -80,6 +80,34 @@ describe("createHttp", () => {
     expect(sleep.mock.calls.map((c) => c[0])).toEqual([3000, 4000]);
   });
 
+  it("attend et réessaie sur une erreur maxlag (réponse 200)", async () => {
+    const lag = () =>
+      Response.json(
+        { error: { code: "maxlag", info: "Waiting for wdqs1012: 5.4 seconds lagged." } },
+        { headers: { "retry-after": "2" } },
+      );
+    stubFetch(lag(), Response.json({ error: { code: "maxlag" } }), Response.json({ ok: true }));
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    const getJson = createHttp({ delayMs: 0, retries: 0, sleep });
+    expect(await getJson("https://exemple.test")).toEqual({ ok: true });
+    expect(sleep.mock.calls.map((c) => c[0])).toEqual([2000, 5000]);
+  });
+
+  it("abandonne après trop d'erreurs maxlag ; une autre erreur d'API est rendue telle quelle", async () => {
+    stubFetch(
+      Response.json({ error: { code: "maxlag" } }),
+      Response.json({ error: { code: "maxlag" } }),
+    );
+    const sleep = vi.fn().mockResolvedValue(undefined);
+    await expect(
+      createHttp({ delayMs: 0, maxlagRetries: 1, sleep })("https://exemple.test"),
+    ).rejects.toThrow("maxlag");
+    stubFetch(Response.json({ error: { code: "badvalue" } }));
+    expect(await createHttp({ delayMs: 0 })("https://exemple.test")).toEqual({
+      error: { code: "badvalue" },
+    });
+  });
+
   it("échoue sur une erreur définitive ou après les nouvelles tentatives", async () => {
     stubFetch(new Response("", { status: 404 }));
     await expect(createHttp({ delayMs: 0 })("https://exemple.test/x")).rejects.toThrow("HTTP 404");
