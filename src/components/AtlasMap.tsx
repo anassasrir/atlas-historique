@@ -467,7 +467,8 @@ export function AtlasMap({
         <div ref={container} className="h-full w-full" />
       </div>
 
-      {/* Noms sur la carte : HTML aux polices du site (l'arabe est mis en forme par le navigateur). */}
+      {/* Noms sur la carte : HTML aux polices du site (l'arabe est mis en forme par le navigateur),
+          linéale grasse comme la maquette 02 : Inter, IBM Plex Sans Arabic. */}
       <div
         data-testid="map-labels"
         aria-hidden="true"
@@ -481,8 +482,8 @@ export function AtlasMap({
               label.kind === "sea"
                 ? "font-body text-muted/80 italic"
                 : label.kind === "neighbour"
-                  ? "font-heading text-muted/70 tracking-wide"
-                  : "font-heading text-text tracking-wider"
+                  ? "font-body text-muted/75 font-semibold tracking-wide"
+                  : "font-body text-text font-bold tracking-wide"
             }`}
             style={{
               left: label.x,
