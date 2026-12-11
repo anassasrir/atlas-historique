@@ -37,6 +37,20 @@ export const WITNESSES = [
   "alaouites",
 ] as const;
 
+/**
+ * Entrées dessinées par d'autres : leur forme Cliopatria est retirée (slug « - » dans
+ * geo-mapping.csv) au profit des dynasties qui la composent (AV-3-001).
+ */
+export const DRAWN_BY: Readonly<Record<string, readonly string[]>> = {
+  "sultanat-de-delhi": [
+    "mamelouks-de-delhi",
+    "khaljis",
+    "tughluqides",
+    "sayyides-de-delhi",
+    "lodis",
+  ],
+};
+
 /** Écart (en années) entre les dates de Wikidata et celles des formes qui fait une dispute. */
 export const SHAPE_GAP = 25;
 /** Trou minimal (en années) entre deux formes d'une même dynastie pour être signalé. */
@@ -152,7 +166,8 @@ export function runCheck(input: {
   const witnesses = new Set<string>(WITNESSES);
 
   const checks = polities.map((p): PolityCheck => {
-    const shapes = territories.filter((t) => t.slug === p.slug);
+    const drawers = new Set([p.slug, ...(DRAWN_BY[p.slug] ?? [])]);
+    const shapes = territories.filter((t) => drawers.has(t.slug));
     const summary = texts.get(p.wikidataId) ?? {};
     return {
       slug: p.slug,
