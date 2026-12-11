@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Atlas } from "@/atlases/config";
 import {
+  HATCH,
   POLITY_PALETTE,
   TERRITORY_LAYERS,
   centuryOf,
@@ -13,6 +14,7 @@ import {
   mapStyle,
   neighbourHighlightFilter,
   occupiedFilter,
+  subordinateFilter,
   visiblePoints,
   visiblePolities,
   yearFilter,
@@ -20,6 +22,7 @@ import {
   type PointProps,
   type TerritoryProps,
 } from "@/lib/map-style";
+import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/polity-details";
 import { THEMES } from "@/theme/themes";
 
 type Lang = "fr" | "en" | "ar";
@@ -61,6 +64,16 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
   const [points, setPoints] = useState<Points | null>(null);
   const [ready, setReady] = useState(false);
   const [hover, setHover] = useState<Hover | null>(null);
+  // Infobulle épinglée par un clic (ou un appui) : reste ouverte, avec le lien Wikipédia.
+  // Gardée avec son année : changer d'année la ferme (la forme peut disparaître).
+  const [pin, setPin] = useState<(Hover & { year: number }) | null>(null);
+  const pinned = pin?.year === year ? pin : null;
+  const yearRef = useRef(year);
+  useEffect(() => {
+    yearRef.current = year;
+  }, [year]);
+  // Résumés, liens et souverains de la langue affichée, chargés après la carte (3.3).
+  const [details, setDetails] = useState<Record<string, PolityDetail>>({});
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
   const base = `/atlas/${atlas.slug}`;
   // Voisins chargés, par siècle : un fichier statique par siècle, gardé une fois lu.
@@ -108,23 +121,29 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       });
       instance.touchZoomRotate.disableRotation();
       // Survol : repère nommé, puis dynastie de l'atlas, puis voisin en gris.
-      const show = (event: MapMouseEvent) => {
+      const hit = (event: MapMouseEvent): Hover | null => {
         const feature = instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
         instance.getCanvas().style.cursor = feature ? "pointer" : "";
-        if (!feature) return setHover(null);
+        if (!feature) return null;
         const { clientWidth: width, clientHeight: height } = instance.getCanvas();
         const at = { x: event.point.x, y: event.point.y, width, height };
-        setHover(
-          feature.layer.id === "points"
-            ? { kind: "point", props: feature.properties as PointProps, ...at }
-            : feature.layer.id === "territories-fill"
-              ? { kind: "polity", props: feature.properties as TerritoryProps, ...at }
-              : { kind: "neighbour", props: feature.properties as NeighbourProps, ...at },
-        );
+        return feature.layer.id === "points"
+          ? { kind: "point", props: feature.properties as PointProps, ...at }
+          : feature.layer.id === "territories-fill"
+            ? { kind: "polity", props: feature.properties as TerritoryProps, ...at }
+            : { kind: "neighbour", props: feature.properties as NeighbourProps, ...at };
       };
-      instance.on("mousemove", show);
-      // Écran tactile : un appui montre la dynastie.
-      instance.on("click", show);
+      instance.on("mousemove", (event) => setHover(hit(event)));
+      // Clic ou appui : épingle l'infobulle (lien cliquable) ; hors d'une forme, la ferme.
+      instance.on("click", (event) => {
+        const target = hit(event);
+        setPin(target ? { ...target, year: yearRef.current } : null);
+      });
+      // Hachures des territoires sous suzeraineté, dessinées à la demande.
+      instance.on("styleimagemissing", ({ id }) => {
+        if (id === HATCH.vassal) instance.addImage(id, hatchPattern(4));
+        if (id === HATCH.nominal) instance.addImage(id, hatchPattern(12));
+      });
       instance.getCanvas().addEventListener("mouseleave", () => setHover(null));
       instance.on("load", () => {
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
@@ -142,12 +161,14 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [atlas.slug]);
 
+  // Infobulle affichée : l'épinglée, sinon celle du survol.
+  const tip = pinned ?? hover;
   // Infobulle de l'autre côté du pointeur près des bords droit et bas.
-  const flipX = hover ? hover.x > hover.width - 300 : false;
-  const flipY = hover ? hover.y > hover.height - 120 : false;
+  const flipX = tip ? tip.x > tip.width - 330 : false;
+  const flipY = tip ? tip.y > tip.height - 220 : false;
 
-  const highlighted = legendSlug ?? (hover?.kind === "polity" ? hover.props.slug : null);
-  const highlightedNeighbour = hover?.kind === "neighbour" ? hover.props.en : null;
+  const highlighted = legendSlug ?? (tip?.kind === "polity" ? tip.props.slug : null);
+  const highlightedNeighbour = tip?.kind === "neighbour" ? tip.props.en : null;
   const century = centuryOf(year);
 
   // Voisins du siècle courant (et préchargement du suivant pour la lecture automatique).
@@ -166,6 +187,28 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [century, ready]);
 
+  // Détails de l'infobulle (résumé, lien, souverains) : un fichier par langue, après la carte.
+  useEffect(() => {
+    if (!ready) return;
+    let current = true;
+    fetch(`${base}/details.${locale}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Record<string, PolityDetail>>) : {}))
+      .then((data) => current && setDetails(data))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+    // base ne dépend que de l'atlas.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, locale]);
+
+  // Échap ferme l'infobulle épinglée.
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setPin(null);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
+
   // Changement d'année ou de survol : simples filtres, sans réseau.
   useEffect(() => {
     const instance = map.current;
@@ -173,6 +216,7 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
     for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(year));
     instance.setFilter("territories-highlight", highlightFilter(year, highlighted));
     instance.setFilter("territories-occupied", occupiedFilter(year));
+    instance.setFilter("territories-hatch", subordinateFilter(year));
     instance.setFilter(
       "neighbours-highlight",
       neighbourHighlightFilter(year, highlightedNeighbour),
@@ -181,6 +225,15 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
 
   const shown = useMemo(
     () => (territories ? visiblePolities(territories.features, year) : []),
+    [territories, year],
+  );
+  // Clé des hachures dans la légende, si un territoire de l'année est sous suzeraineté.
+  const hasSubordinate = useMemo(
+    () =>
+      territories?.features.some(
+        ({ properties: p }) =>
+          p.from <= year && year <= p.to && (p.control === "vassal" || p.control === "nominal"),
+      ) ?? false,
     [territories, year],
   );
   const shownPoints = useMemo(
@@ -201,6 +254,15 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
       ? t("dates", { start: p.start, end: p.end })
       : t("since", { start: p.start });
   };
+  // Mêmes dates en calendrier hégirien (« 447 – 542 H »), sauf avant l'Hégire.
+  const hijriOf = (slug: string) => {
+    const p = polities[slug];
+    const range = p?.start == null ? null : hijriRange(p.start, p.end);
+    if (!range) return null;
+    return range.end !== null
+      ? t("datesHijri", { start: range.start, end: range.end })
+      : t("sinceHijri", { start: range.start });
+  };
 
   return (
     <section
@@ -214,27 +276,42 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
         <div ref={container} className="h-full w-full" />
       </div>
 
-      {hover && (
+      {tip && (
         <div
-          role="tooltip"
+          role={pinned ? "dialog" : "tooltip"}
+          aria-label={pinned ? t("pinnedLabel") : undefined}
           data-testid="map-tooltip"
-          className="border-line bg-bg/95 pointer-events-none absolute z-10 max-w-72 rounded-md border px-3 py-2 text-sm shadow-lg"
+          data-pinned={pinned ? "true" : undefined}
+          className={`border-line bg-bg/95 absolute z-10 max-w-80 rounded-md border px-3 py-2 text-sm shadow-lg ${
+            pinned ? "pointer-events-auto" : "pointer-events-none"
+          }`}
           // Position en pixels du canvas (repère gauche-haut, identique en LTR et en RTL).
           style={{
-            left: flipX ? hover.x - 14 : hover.x + 14,
-            top: flipY ? hover.y - 14 : hover.y + 14,
+            left: flipX ? tip.x - 14 : tip.x + 14,
+            top: flipY ? tip.y - 14 : tip.y + 14,
             transform: `translate(${flipX ? "-100%" : "0"}, ${flipY ? "-100%" : "0"})`,
           }}
         >
-          {hover.kind === "polity" ? (
+          {pinned && (
+            <button
+              type="button"
+              data-testid="map-tooltip-close"
+              onClick={() => setPin(null)}
+              aria-label={t("close")}
+              className="text-muted hover:text-text float-end ms-2 -me-1 leading-none"
+            >
+              ×
+            </button>
+          )}
+          {tip.kind === "polity" ? (
             <>
-              {polities[hover.props.slug]?.emblem && (
+              {polities[tip.props.slug]?.emblem && (
                 // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   data-testid="map-emblem"
-                  src={polities[hover.props.slug]!.emblem!.src}
-                  alt={t("emblemAlt", { name: nameOf(hover.props.slug) })}
+                  src={polities[tip.props.slug]!.emblem!.src}
+                  alt={t("emblemAlt", { name: nameOf(tip.props.slug) })}
                   // Pastille claire : les emblèmes au trait noir ou sur fond transparent restent lisibles.
                   className="float-end ms-3 mb-1 size-10 rounded bg-white/90 object-contain p-0.5"
                   loading="lazy"
@@ -245,59 +322,100 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                 <span
                   aria-hidden="true"
                   className="inline-block size-3 shrink-0 rounded-sm"
-                  style={{ backgroundColor: POLITY_PALETTE[hover.props.color] }}
+                  style={{ backgroundColor: POLITY_PALETTE[tip.props.color] }}
                 />
-                {nameOf(hover.props.slug)}
+                {nameOf(tip.props.slug)}
               </p>
-              {datesOf(hover.props.slug) && (
-                <p className="text-muted" dir="ltr">
-                  {datesOf(hover.props.slug)}
+              {datesOf(tip.props.slug) && (
+                <p data-testid="map-dates" className="text-muted">
+                  <span dir="ltr">{datesOf(tip.props.slug)}</span>
+                  {hijriOf(tip.props.slug) && (
+                    <>
+                      {" · "}
+                      <span dir="ltr">{hijriOf(tip.props.slug)}</span>
+                    </>
+                  )}
                 </p>
               )}
-              {hover.props.overlord &&
-                (hover.props.control === "vassal" || hover.props.control === "nominal") && (
+              {rulersAt(details[tip.props.slug]?.rulers ?? [], year).map(([name, from, to]) => (
+                <p key={`${name}-${from}`} data-testid="map-ruler" className="text-text mt-1">
+                  {t("ruler", { name })}{" "}
+                  <span className="text-muted" dir="ltr">
+                    ({t("dates", { start: from, end: to })})
+                  </span>
+                </p>
+              ))}
+              {tip.props.overlord &&
+                (tip.props.control === "vassal" || tip.props.control === "nominal") && (
                   <p className="text-muted">
-                    {t(hover.props.control, { overlord: nameOf(hover.props.overlord) })}
+                    {t(tip.props.control, { overlord: nameOf(tip.props.overlord) })}
                   </p>
                 )}
-              {hover.props.control === "occupe" && <p className="text-muted">{t("occupe")}</p>}
-              {hover.props.beyondEnd !== undefined && (
+              {tip.props.control === "occupe" && <p className="text-muted">{t("occupe")}</p>}
+              {tip.props.beyondEnd !== undefined && (
                 <p data-testid="map-beyond-end" className="text-muted mt-1 text-xs">
-                  {t("beyondEnd", { end: hover.props.beyondEnd, to: hover.props.to })}
+                  {t("beyondEnd", { end: tip.props.beyondEnd, to: tip.props.to })}
                 </p>
               )}
-              {hover.props.note && (
+              {details[tip.props.slug]?.summary && (
+                <p data-testid="map-summary" className="text-text/90 mt-1 text-xs leading-snug">
+                  {details[tip.props.slug]!.summary}
+                </p>
+              )}
+              {tip.props.note && (
                 <p data-testid="map-note" className="text-muted mt-1 text-xs">
-                  {t(`notes.${hover.props.note}`)}
+                  {t(`notes.${tip.props.note}`)}
                 </p>
               )}
-              {polities[hover.props.slug]?.emblem && (
+              {polities[tip.props.slug]?.emblem && (
                 <p className="text-muted clear-both mt-1 text-[0.65rem] leading-tight">
                   {t("emblemCredit", {
-                    author: polities[hover.props.slug]!.emblem!.author || t("unknownAuthor"),
-                    license: polities[hover.props.slug]!.emblem!.license,
+                    author: polities[tip.props.slug]!.emblem!.author || t("unknownAuthor"),
+                    license: polities[tip.props.slug]!.emblem!.license,
                   })}
-                  {(polities[hover.props.slug]?.start ?? RECONSTRUCTED_BEFORE) <
+                  {(polities[tip.props.slug]?.start ?? RECONSTRUCTED_BEFORE) <
                     RECONSTRUCTED_BEFORE && ` ${t("emblemReconstructed")}`}
                 </p>
               )}
+              {details[tip.props.slug]?.summary && (
+                <p className="text-muted clear-both mt-1 text-[0.65rem] leading-tight">
+                  {details[tip.props.slug]!.lang
+                    ? t("summarySourceIn", { lang: t(`langs.${details[tip.props.slug]!.lang}`) })
+                    : t("summarySource")}
+                </p>
+              )}
+              {pinned ? (
+                details[tip.props.slug]?.url && (
+                  <a
+                    data-testid="map-wikipedia"
+                    href={details[tip.props.slug]!.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent mt-1 inline-block text-xs underline"
+                  >
+                    {t("readWikipedia")}
+                  </a>
+                )
+              ) : (
+                <p className="text-muted mt-1 text-[0.65rem]">{t("pinHint")}</p>
+              )}
             </>
-          ) : hover.kind === "point" ? (
+          ) : tip.kind === "point" ? (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">
                 <span
                   aria-hidden="true"
                   className={`inline-block size-3 shrink-0 rounded-full ${
-                    hover.props.atlas ? "bg-accent" : "bg-muted"
+                    tip.props.atlas ? "bg-accent" : "bg-muted"
                   }`}
                 />
-                {capitalize(hover.props[locale] || hover.props.en)}
+                {capitalize(tip.props[locale] || tip.props.en)}
               </p>
               <p className="text-muted" dir="ltr">
-                {t("dates", { start: hover.props.start, end: hover.props.end })}
+                {t("dates", { start: tip.props.start, end: tip.props.end })}
               </p>
               <p className="text-muted text-xs">{t("extentUnknown")}</p>
-              {!hover.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
+              {!tip.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
             </>
           ) : (
             <>
@@ -306,10 +424,10 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                   aria-hidden="true"
                   className="bg-muted/40 inline-block size-3 shrink-0 rounded-sm"
                 />
-                {capitalize(hover.props[locale] || hover.props.en)}
+                {capitalize(tip.props[locale] || tip.props.en)}
               </p>
               <p className="text-muted" dir="ltr">
-                {t("dates", { start: hover.props.start, end: hover.props.end })}
+                {t("dates", { start: tip.props.start, end: tip.props.end })}
               </p>
               <p className="text-muted text-xs">{t("neighbour")}</p>
             </>
@@ -364,6 +482,22 @@ export function AtlasMap({ atlas, year }: { atlas: Atlas; year: number }) {
                 />
                 <span>{t("others")}</span>
               </li>
+              {hasSubordinate && (
+                <li
+                  data-testid="map-legend-hatch"
+                  className="text-muted flex items-center gap-2 px-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="border-muted inline-block size-3 shrink-0 rounded-sm border"
+                    style={{
+                      backgroundImage:
+                        "repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 4px)",
+                    }}
+                  />
+                  <span>{t("hatchKey")}</span>
+                </li>
+              )}
             </ul>
             <p className="text-muted mt-2 text-xs">{t("hint")}</p>
           </>
