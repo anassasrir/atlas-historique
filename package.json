@@ -31,10 +31,12 @@
     "etl:fetch-graph": "tsx scripts/etl/fetch-graph.ts",
     "etl:fetch-wikipedia": "tsx scripts/etl/fetch-wikipedia.ts",
     "etl:build-geo": "node --max-old-space-size=4096 --import tsx scripts/etl/build-geo.ts",
+    "etl:check": "tsx scripts/etl/run-check.ts",
     "etl:seed": "tsx scripts/etl/seed.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:tools && pnpm build"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:coverage && pnpm test:tools && pnpm build",
+    "etl:all": "pnpm etl:fetch-wikidata && pnpm etl:fetch-graph && pnpm etl:fetch-wikipedia && pnpm etl:build-geo && pnpm etl:check && pnpm etl:seed"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.3",
