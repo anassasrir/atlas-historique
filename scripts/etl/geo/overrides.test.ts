@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import { readCuratedPolities } from "../polities";
 import { describe, expect, it } from "vitest";
 import { readGeoOverrides } from "./overrides";
 
@@ -37,7 +38,7 @@ describe("readGeoOverrides", () => {
     expect(() => readGeoOverrides("a", file({ ...base, slug: "x" }), slugs)).toThrow("slug x");
     expect(() => readGeoOverrides("a", file({ ...base, from: 2025 }), slugs)).toThrow("années");
     expect(() => readGeoOverrides("a", file({ ...base, to: 1.5 }), slugs)).toThrow("années");
-    expect(() => readGeoOverrides("a", file({ ...base, control: "occupe" }), slugs)).toThrow(
+    expect(() => readGeoOverrides("a", file({ ...base, control: "conteste" }), slugs)).toThrow(
       "contrôle",
     );
     expect(() =>
@@ -45,13 +46,29 @@ describe("readGeoOverrides", () => {
     ).toThrow("géométrie");
   });
 
-  it("le Sahara occidental versionné est valide", () => {
-    const text = readFileSync("data/curated/geo-overrides/sahara-occidental.geojson", "utf8");
-    const [t] = readGeoOverrides("sahara-occidental.geojson", text, slugs);
-    expect(t?.properties).toMatchObject({
-      slug: "alaouites",
-      from: 1979,
-      note: "sahara-occidental",
+  it("refuse un suzerain absent de la liste", () => {
+    expect(() =>
+      readGeoOverrides("a", file({ ...base, control: "vassal", overlord: "x" }), slugs),
+    ).toThrow("suzerain x");
+  });
+
+  it("les formes versionnées sont valides (slugs et suzerains de polities.csv)", () => {
+    const all = new Set(
+      readCuratedPolities(readFileSync("data/curated/polities.csv", "utf8")).map((p) => p.slug),
+    );
+    const dir = "data/curated/geo-overrides";
+    const shapes = readdirSync(dir).flatMap((name) =>
+      readGeoOverrides(name, readFileSync(`${dir}/${name}`, "utf8"), all),
+    );
+    expect(shapes.find((t) => t.properties.note === "sahara-occidental")?.properties).toMatchObject(
+      {
+        slug: "maroc",
+        from: 1979,
+      },
+    );
+    expect(shapes.find((t) => t.properties.control === "occupe")?.properties).toMatchObject({
+      slug: "palestine",
+      from: 1967,
     });
   });
 });
