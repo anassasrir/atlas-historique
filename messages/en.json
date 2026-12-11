@@ -68,7 +68,7 @@
     "dates": "{start} – {end}",
     "vassal": "Vassal of {overlord}",
     "nominal": "Nominally subject to {overlord}",
-    "hint": "Hover over a territory to see its dynasty.",
+    "hint": "Hover over a territory to see its dynasty; click to keep the card open.",
     "neighbour": "Outside the atlas of the Muslim world",
     "others": "Other states",
     "extentUnknown": "Extent unknown: marker at the attested centre",
@@ -86,7 +86,22 @@
     "emblemCredit": "Emblem: {author}, {license} (Wikimedia Commons).",
     "emblemReconstructed": "For early periods, the emblem is often later or a reconstruction.",
     "unknownAuthor": "unknown author",
-    "beyondEnd": "Dynasty ended in {end} according to the retained sources; the Cliopatria map extends its shape until {to}."
+    "beyondEnd": "Dynasty ended in {end} according to the retained sources; the Cliopatria map extends its shape until {to}.",
+    "datesHijri": "{start} – {end} AH",
+    "sinceHijri": "since {start} AH",
+    "ruler": "Ruler: {name}",
+    "summarySource": "Summary: Wikipedia (CC BY-SA 4.0)",
+    "summarySourceIn": "Summary: {lang} Wikipedia (CC BY-SA 4.0)",
+    "langs": {
+      "fr": "French",
+      "en": "English",
+      "ar": "Arabic"
+    },
+    "readWikipedia": "Read the Wikipedia article →",
+    "pinHint": "Click to keep this card open.",
+    "close": "Close",
+    "pinnedLabel": "Territory card",
+    "hatchKey": "Hatching: vassal or nominal suzerainty"
   },
   "timeline": {
     "label": "Timeline",

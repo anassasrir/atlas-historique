@@ -68,7 +68,7 @@
     "dates": "{start} – {end}",
     "vassal": "Vassale de {overlord}",
     "nominal": "Sous la suzeraineté nominale de {overlord}",
-    "hint": "Survolez un territoire pour voir sa dynastie.",
+    "hint": "Survolez un territoire pour voir sa dynastie ; cliquez pour garder la fiche ouverte.",
     "neighbour": "Hors de l’atlas du monde musulman",
     "others": "Autres États",
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
@@ -86,7 +86,22 @@
     "emblemCredit": "Emblème : {author}, {license} (Wikimedia Commons).",
     "emblemReconstructed": "Pour les périodes anciennes, emblème souvent tardif ou reconstitué.",
     "unknownAuthor": "auteur inconnu",
-    "beyondEnd": "Dynastie finie en {end} selon les sources retenues ; la carte de Cliopatria prolonge sa forme jusqu’en {to}."
+    "beyondEnd": "Dynastie finie en {end} selon les sources retenues ; la carte de Cliopatria prolonge sa forme jusqu’en {to}.",
+    "datesHijri": "{start} – {end} H",
+    "sinceHijri": "depuis {start} H",
+    "ruler": "Souverain : {name}",
+    "summarySource": "Résumé : Wikipédia (CC BY-SA 4.0)",
+    "summarySourceIn": "Résumé : Wikipédia en {lang} (CC BY-SA 4.0)",
+    "langs": {
+      "fr": "français",
+      "en": "anglais",
+      "ar": "arabe"
+    },
+    "readWikipedia": "Lire l’article sur Wikipédia →",
+    "pinHint": "Cliquez pour garder cette fiche ouverte.",
+    "close": "Fermer",
+    "pinnedLabel": "Fiche du territoire",
+    "hatchKey": "Hachures : vassal ou suzeraineté nominale"
   },
   "timeline": {
     "label": "Frise chronologique",
