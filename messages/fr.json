@@ -68,7 +68,9 @@
     "dates": "{start} – {end}",
     "vassal": "Vassale de {overlord}",
     "nominal": "Sous la suzeraineté nominale de {overlord}",
-    "hint": "Survolez un territoire pour voir sa dynastie."
+    "hint": "Survolez un territoire pour voir sa dynastie.",
+    "neighbour": "Hors de l’atlas du monde musulman",
+    "others": "Autres États"
   },
   "timeline": {
     "label": "Frise chronologique",

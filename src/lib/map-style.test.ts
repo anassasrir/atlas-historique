@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { THEMES } from "@/theme/themes";
 import {
   POLITY_PALETTE,
+  centuryOf,
   highlightFilter,
   mapStyle,
+  neighbourHighlightFilter,
   visiblePolities,
   yearFilter,
 } from "./map-style";
@@ -39,6 +41,25 @@ describe("highlightFilter", () => {
   });
 });
 
+describe("centuryOf", () => {
+  it("donne l'année de début du siècle", () => {
+    expect(centuryOf(610)).toBe(600);
+    expect(centuryOf(1099)).toBe(1000);
+    expect(centuryOf(1100)).toBe(1100);
+  });
+});
+
+describe("neighbourHighlightFilter", () => {
+  it("repère le voisin par son nom anglais", () => {
+    expect(neighbourHighlightFilter(756, "Byzantine Empire")[2]).toEqual([
+      "==",
+      ["get", "en"],
+      "Byzantine Empire",
+    ]);
+    expect(neighbourHighlightFilter(756, null)[2]).toEqual(["==", ["get", "en"], ""]);
+  });
+});
+
 describe("visiblePolities", () => {
   it("liste chaque dynastie une fois, bornes comprises", () => {
     const features = [
@@ -59,6 +80,9 @@ describe("mapStyle", () => {
     expect(style.layers.map((l) => l.id)).toEqual([
       "sea",
       "land",
+      "neighbours-fill",
+      "neighbours-line",
+      "neighbours-highlight",
       "territories-fill",
       "territories-line",
       "territories-highlight",

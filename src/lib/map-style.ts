@@ -50,7 +50,37 @@ export function visiblePolities(
   return [...seen];
 }
 
-export const TERRITORY_LAYERS = ["territories-fill", "territories-line"] as const;
+/** Couches filtrées par année : voisins en gris, puis territoires de l'atlas. */
+export const TERRITORY_LAYERS = [
+  "neighbours-fill",
+  "neighbours-line",
+  "territories-fill",
+  "territories-line",
+] as const;
+
+/** Propriétés d'une forme voisine (`neighbours/<siècle>.json`). */
+export interface NeighbourProps {
+  fr: string;
+  en: string;
+  ar: string;
+  from: number;
+  to: number;
+  start: number;
+  end: number;
+}
+
+/** Siècle (année de début) d'une année : fichier de voisins à charger. */
+export function centuryOf(year: number): number {
+  return Math.floor(year / 100) * 100;
+}
+
+/** Contour mis en évidence d'un voisin survolé (repéré par son nom anglais). */
+export function neighbourHighlightFilter(
+  year: number,
+  name: string | null,
+): ExpressionSpecification {
+  return ["all", yearFilter(year), ["==", ["get", "en"], name ?? ""]];
+}
 
 /** Formes d'une dynastie à l'année : contour mis en évidence au survol (carte ou légende). */
 export function highlightFilter(year: number, slug: string | null): ExpressionSpecification {
@@ -68,6 +98,10 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
     version: 8,
     sources: {
       land: { type: "geojson", data: landUrl, attribution: "Natural Earth" },
+      neighbours: {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+      },
       territories: {
         type: "geojson",
         data: { type: "FeatureCollection", features: [] },
@@ -81,6 +115,27 @@ export function mapStyle(theme: Theme, landUrl: string, year: number): StyleSpec
         type: "fill",
         source: "land",
         paint: { "fill-color": theme.surface, "fill-outline-color": theme.line },
+      },
+      {
+        id: "neighbours-fill",
+        type: "fill",
+        source: "neighbours",
+        filter,
+        paint: { "fill-color": theme.muted, "fill-opacity": 0.12 },
+      },
+      {
+        id: "neighbours-line",
+        type: "line",
+        source: "neighbours",
+        filter,
+        paint: { "line-color": theme.muted, "line-opacity": 0.45, "line-width": 0.7 },
+      },
+      {
+        id: "neighbours-highlight",
+        type: "line",
+        source: "neighbours",
+        filter: neighbourHighlightFilter(year, null),
+        paint: { "line-color": theme.text, "line-width": 2 },
       },
       {
         id: "territories-fill",
