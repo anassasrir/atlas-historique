@@ -43,6 +43,22 @@
     en: Al-Isaba fi tamyiz al-Sahaba (dictionary of the Companions)
     ar: الإصابة في تمييز الصحابة
   original_date: XVe siècle
+- slug: ibn-fadlan-risala
+  kind: chronique_primaire
+  author: Ibn Fadlan
+  title:
+    fr: Voyage chez les Bulgares de la Volga (Risala)
+    en: Mission to the Volga (Risala)
+    ar: رسالة ابن فضلان
+  original_date: Xe siècle
+- slug: ibn-battuta-rihla
+  kind: chronique_primaire
+  author: Ibn Battuta
+  title:
+    fr: Voyages (Rihla)
+    en: The Travels (Rihla)
+    ar: تحفة النظار في غرائب الأمصار وعجائب الأسفار
+  original_date: XIVe siècle
 
 # Études modernes
 - slug: bosworth-nid
@@ -127,6 +143,50 @@
   title:
     en: The Sokoto Caliphate
   original_date: "1967"
+# Routes commerciales (3.4) : ouvrages de synthèse, emplacements précis à vérifier (AV-3).
+- slug: abu-lughod-hegemony
+  kind: etude_moderne
+  author: Janet L. Abu-Lughod
+  title:
+    en: "Before European Hegemony: The World System A.D. 1250-1350"
+  original_date: "1989"
+  edition: Oxford University Press, 1989
+- slug: chaudhuri-indian-ocean
+  kind: etude_moderne
+  author: K. N. Chaudhuri
+  title:
+    en: "Trade and Civilisation in the Indian Ocean: An Economic History from the Rise of Islam to 1750"
+  original_date: "1985"
+  edition: Cambridge University Press, 1985
+- slug: levtzion-hopkins-corpus
+  kind: etude_moderne
+  author: Nehemia Levtzion, J. F. P. Hopkins (éd.)
+  title:
+    en: Corpus of Early Arabic Sources for West African History
+  original_date: "1981"
+  edition: Cambridge University Press, 1981
+- slug: bovill-golden-trade
+  kind: etude_moderne
+  author: E. W. Bovill
+  title:
+    en: The Golden Trade of the Moors
+  original_date: "1958"
+  edition: Oxford University Press, 1958
+- slug: frankopan-silk-roads
+  kind: etude_moderne
+  author: Peter Frankopan
+  title:
+    fr: "Les Routes de la soie : l'histoire du cœur du monde"
+    en: "The Silk Roads: A New History of the World"
+  original_date: "2015"
+  edition: Bloomsbury, 2015
+- slug: horton-middleton-swahili
+  kind: etude_moderne
+  author: Mark Horton, John Middleton
+  title:
+    en: "The Swahili: The Social Landscape of a Mercantile Society"
+  original_date: "2000"
+  edition: Blackwell, 2000
 
 # Encyclopédies
 - slug: encyclopaedia-of-islam-2
