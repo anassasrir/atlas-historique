@@ -12,6 +12,7 @@ import {
   runCheck,
   timelineGaps,
   WITNESSES,
+  DRAWN_BY,
   type DisputeRecord,
 } from "./check";
 import type { TerritoryProperties } from "./geo/cliopatria";
@@ -322,6 +323,25 @@ describe("contrôle", () => {
     });
     expect(report.missingSummaries).toEqual({ fr: 1, en: 1, ar: 2, all: 1 });
     expect(report.withoutLocation).toEqual([{ wikidataId: "Q2", name: "Battle", kind: "event" }]);
+  });
+
+  it("une entrée dessinée par ses dynasties compte leurs formes (DRAWN_BY)", () => {
+    const delhi = runCheck({
+      polities: [
+        polity({
+          wikidataId: "Q229411",
+          slug: "sultanat-de-delhi",
+          startYear: 1206,
+          endYear: 1526,
+        }),
+      ],
+      graph: { entities: [], relations: [] },
+      territories: [shape("khaljis", 1294, 1325), shape("lodis", 1453, 1528)],
+      enrichment: { texts: [], media: [], missingFiles: [] },
+    });
+    expect(delhi.polities[0]).toMatchObject({ slug: "sultanat-de-delhi", shapes: 2 });
+    expect(delhi.blocking).not.toContain("sultanat-de-delhi : aucune forme");
+    expect(DRAWN_BY["sultanat-de-delhi"]).toContain("khaljis");
   });
 
   it("rapport lisible", () => {
