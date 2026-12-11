@@ -68,3 +68,11 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** pour chaque dynastie ancienne, une source sur ses bannières (chroniques, numismatique, Bosworth) ; à défaut, masquer l'emblème dans `overrides.yaml`.
 - **Action :** vérifier les emblèmes des dynasties témoins ; prévoir un masquage par dynastie si un emblème est jugé fantaisiste.
 - **Statut :** à vérifier
+
+### AV-3-009 — Califat fatimide affiché jusqu'en 1176
+
+- **Entité :** Fatimides (`fatimides`)
+- **Constat :** relevé par l'utilisateur dans la légende de 1176. La dernière forme Cliopatria va de 1169 à 1176, alors que le califat fatimide prend fin en 1171 (mort d'al-Adid, Saladin rétablit la prière au nom du calife abbasside). Wikidata donne bien 1171.
+- **Ce qui trancherait :** règle générale à décider : couper les formes Cliopatria à la date de fin retenue pour la dynastie quand elles la dépassent (les écarts de plus de 25 ans sont déjà signalés comme dates disputées), ou corriger au cas par cas.
+- **Action :** à décider (proposition : couper à la date retenue, avec une trace dans `disputes`).
+- **Statut :** à vérifier
