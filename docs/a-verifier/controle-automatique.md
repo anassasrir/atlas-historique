@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 173, souverains : 688, batailles et sièges : 1916, lieux : 1401
-- Dates disputées : 66
-- Sans résumé Wikipédia : 425 entités (FR 1747, EN 612, AR 1621)
-- Sans nom français : 129 souverains, 973 batailles, 182 lieux
-- Sans nom arabe : 80 souverains, 1075 batailles, 348 lieux
-- Sans position : 131 batailles et lieux
+- Dynasties : 174, souverains : 693, batailles et sièges : 1952, lieux : 1420
+- Dates disputées : 67
+- Sans résumé Wikipédia : 425 entités (FR 1756, EN 638, AR 1639)
+- Sans nom français : 134 souverains, 974 batailles, 183 lieux
+- Sans nom arabe : 80 souverains, 1087 batailles, 349 lieux
+- Sans position : 136 batailles et lieux
 - Images introuvables sur Commons : 1
 
 ## Dynasties
@@ -61,7 +61,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-d-adal |  | 6 | 9 | oui | oui | oui |  |
 | califat-de-sokoto |  | 8 | 12 | oui | oui | oui |  |
 | saadiens | oui | 7 | 15 | oui | oui | oui |  |
-| alaouites | oui | 11 | 24 | oui | oui | oui |  |
+| alaouites | oui | 17 | 24 | oui | oui | oui | 1912-1955 |
 | sultanat-de-malacca |  | 3 | 7 | oui | oui | oui |  |
 | sultanat-d-aceh |  | 12 | 35 | oui | oui | oui |  |
 | sultanat-de-brunei |  | 19 | 25 | oui | oui | oui |  |
@@ -191,6 +191,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | etat-mahdiste |  | 3 | **0** | oui | oui | oui |  |
 | royaume-du-hedjaz |  | 7 | **0** | oui | oui | oui |  |
 | emirat-d-asir |  | 1 | **0** | oui | oui | oui |  |
+| midrarides |  | **0** | 5 | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -217,6 +218,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | saadiens ([Q1136188](https://www.wikidata.org/wiki/Q1136188)) | start_year | 1510 (bosworth-nid), 1549 (wikidata), 1556 (cliopatria) | Proclamation au Souss ; Wikidata retient 1549, prise de Fès (AV-2-003). Les formes de Cliopatria commencent en 1556. |
 | alaouites ([Q1129036](https://www.wikidata.org/wiki/Q1129036)) | start_year | 1631 (bosworth-nid), 1666 (wikidata), 1670 (cliopatria) | Pouvoir au Tafilalet ; sur tout le Maroc à partir de la prise de Fès (1666) et de Marrakech (1668), date retenue par Wikidata (AV-2-003). Les formes de Cliopatria commencent en 1670. |
 | emirat-de-nekor ([Q1709337](https://www.wikidata.org/wiki/Q1709337)) | start_year | 710 (wikidata), 750 (cliopatria) | Les formes de Cliopatria commencent en 750. |
+| berghouata ([Q808139](https://www.wikidata.org/wiki/Q808139)) | start_year | 744 (wikidata), 793 (cliopatria) | Les formes de Cliopatria commencent en 793. |
 | chirvanchahs ([Q638064](https://www.wikidata.org/wiki/Q638064)) | start_year | 400 (wikidata), 825 (cliopatria) | Les formes de Cliopatria commencent en 825. |
 | saffarides ([Q45310](https://www.wikidata.org/wiki/Q45310)) | end_year | 1003 (wikidata), 899 (cliopatria) | Les formes de Cliopatria finissent en 899. |
 | qarmates ([Q138803](https://www.wikidata.org/wiki/Q138803)) | start_year | 800 (wikidata), 899 (cliopatria) | Les formes de Cliopatria commencent en 899. |
@@ -342,13 +344,17 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q25533853](https://www.wikidata.org/wiki/Q25533853) bataille de Zirabulak (bataille)
 - [Q133696273](https://www.wikidata.org/wiki/Q133696273) Skirmish at Tegalreja (bataille)
 - [Q109567513](https://www.wikidata.org/wiki/Q109567513) Battle of Nimla (bataille)
-- [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
-- [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
-- [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
 - [Q2888969](https://www.wikidata.org/wiki/Q2888969) bataille de Kufit (bataille)
 - [Q2889929](https://www.wikidata.org/wiki/Q2889929) bataille de Sar Weha (bataille)
 - [Q2984893](https://www.wikidata.org/wiki/Q2984893) combat de Serobeti (bataille)
 - [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
+- [Q86673683](https://www.wikidata.org/wiki/Q86673683) bataille de Ramth-al-Lbane (bataille)
+- [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
+- [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
+- [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
+- [Q16531707](https://www.wikidata.org/wiki/Q16531707) bataille de Lebouirate (bataille)
+- [Q56306231](https://www.wikidata.org/wiki/Q56306231) bataille de Ras-el-Khanfra (bataille)
+- [Q56306338](https://www.wikidata.org/wiki/Q56306338) bataille de Ras-el-Khanfra (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
 - [Q477152](https://www.wikidata.org/wiki/Q477152) Saraï (lieu)
@@ -398,6 +404,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 - [Q6125942](https://www.wikidata.org/wiki/Q6125942) Jalalabad–Kabul Road (lieu)
 - [Q97293021](https://www.wikidata.org/wiki/Q97293021) Huraymila (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
+- [Q28221116](https://www.wikidata.org/wiki/Q28221116) Ras el-Khanfra (lieu)
 
 ## Images introuvables sur Commons
 
