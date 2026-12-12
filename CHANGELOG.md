@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Nouveautés
 
+- **Maghraouas et Banou Ifren** : en 1042, le nord du Maroc et l'ouest de l'Algérie n'apparaissent plus vides. Repères à Fès et Sijilmassa (Maghraouas), Salé et Tadla (Banou Ifren), avec leurs dates et leur source (Encyclopédie berbère) au survol et leur nom sur la carte. La légende explique le fond sombre : pas de frontière connue, pas forcément une terre vide.
 - **Calques de la carte** : cinq boutons en haut de la carte (villes, monuments, routes commerciales, batailles navales, batailles), comme la maquette. Chaque point a un médaillon : épées croisées pour une bataille, tour pour un siège, ancre pour une bataille navale, arc pour un monument. Une bataille reste affichée dix ans. Au survol : type, année en double calendrier, belligérants et lieu ; au clic, lien vers l'article Wikipédia. Les villes sont les capitales des dynasties aux années où elles le sont, jamais avant leur fondation ; les 74 monuments apparaissent à leur construction.
 - **Routes commerciales** : 8 routes tracées à la main et datées (route de la soie, routes transsahariennes, océan Indien, mer Rouge, côte swahilie, Volga). Leurs ouvrages de référence sont sur la page des sources.
 - **Adresse partageable** : l'adresse garde les calques masqués, le zoom et le centre de la carte (`?annee=1099&z=7&c=35.22,31.78`).
