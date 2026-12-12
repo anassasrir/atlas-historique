@@ -26,6 +26,7 @@ export default defineConfig({
         "scripts/etl/export-map.ts",
         "scripts/etl/build-relief.ts",
         "scripts/etl/build-neighbours.ts",
+        "scripts/etl/build-zones.ts",
         "scripts/etl/fetch-graph.ts",
         "scripts/etl/fetch-wikipedia.ts",
         "scripts/etl/run-check.ts",
