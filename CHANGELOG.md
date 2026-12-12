@@ -41,6 +41,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Détails
 
 - Frise au clavier : après un clic sur la carte ou dans la fiche d'une dynastie, et une fois la fiche fermée, les flèches et Page précédente / suivante font toujours avancer l'année. Avant, elles déplaçaient la carte, ne faisaient rien, ou s'arrêtaient aux dates de la dynastie.
+- Curseur de la frise bloqué au glissement quand un texte de la page était sélectionné (dans la fiche d'une dynastie, par exemple) : le navigateur faisait glisser le texte au lieu du curseur. Corrigé.
 
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
 - `pnpm etl:export-map` écrit aussi `public/atlas/musulman/details.<langue>.json` : résumé court, lien Wikipédia, souverains datés (avec leur nom arabe) et 3 capitales de chaque dynastie, chargés après la carte.
