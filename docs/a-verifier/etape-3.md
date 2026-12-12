@@ -83,8 +83,8 @@ Format et statuts : voir [README.md](README.md).
 - **Entité :** mers nommées sur la carte (`src/atlases/seas.ts`, messages `map.seas`)
 - **Constat :** le golfe Persique est nommé « Golfe Persique » en français et « Persian Gulf » en anglais (usage de l'ONU et de l'Organisation hydrographique internationale), et « الخليج العربي » en arabe (usage courant des pays arabes et de la Ligue arabe). Le nom est disputé entre l'Iran et les pays arabes. De même, la « mer d'Arabie » (« بحر العرب ») et l'« océan Indien ». Les noms sont placés à une position fixe, pas selon l'époque (le nom médiéval « mer de Perse » ou « بحر فارس » n'est pas utilisé).
 - **Ce qui trancherait :** décision éditoriale (0005) : nom de l'ONU dans toutes les langues, nom usuel par langue, ou les deux (« الخليج العربي (الفارسي) »).
-- **Action :** décision.
-- **Statut :** à vérifier
+- **Décision (utilisateur, 2026-12-13) :** nom usuel par langue, soit « الخليج العربي » en arabe, « Golfe Persique » en français et « Persian Gulf » en anglais. Déjà en place, aucun changement.
+- **Statut :** tranché
 
 ### AV-3-011 — Batailles et capitales du panneau de dynastie
 
@@ -170,4 +170,17 @@ Format et statuts : voir [README.md](README.md).
 - **Sources :** Abun-Nasr, _A History of the Maghrib in the Islamic Period_ (Maghreb) ; Hourani, _Histoire des peuples arabes_ (Égypte) ; Bosworth, _The New Islamic Dynasties_ (Karamanli, Husseinites).
 - **Ce qui trancherait :** pour la zone espagnole, la carte des traités franco-espagnols (1904, 1912) ; pour la suzeraineté ottomane sur Alger et Tunis au XVIIIe siècle, la frontière entre vassalité et suzeraineté nominale.
 - **Action :** relire les dates (Fès, 30 mars 1912 ; Bardo, 12 mai 1881 ; protectorat égyptien, 18 décembre 1914 - 28 février 1922 ; indépendances du Maroc, 2 mars et 7 avril 1956, et de la Tunisie, 20 mars 1956) ; dire si Alger et Tunis au XVIIIe siècle relèvent de « vassal » ou de « suzeraineté nominale ».
+- **Statut :** à vérifier
+
+### AV-3-027 — Saadiens sur le Niger et pachalik de Tombouctou
+
+- **Entité :** `data/curated/derived-shapes.csv`, pachalik de Tombouctou (Q3360048, `pachalik-de-tombouctou`), `dependencies.csv` et `polity-points.csv`
+- **Constat :** Cliopatria ne donne la boucle du Niger aux Saadiens que de 1595 à 1599, et laisse l'Empire songhaï entier jusqu'en 1594. Or, après la bataille de Tondibi (mars 1591), Jawdar Pacha prend Gao et Tombouctou, et des pachas nommés par Marrakech gouvernent jusque vers 1618. Corrections :
+  - **Songhaï, 1591-1594 :** réduit à sa forme Cliopatria de 1595, le Dendi. Cette forme est très petite et devrait être vérifiée.
+  - **Saadiens, 1591-1594 et 1600-1617 :** le Niger saadien est repris de la forme de 1595, moins celle de 1600. Il couvre aussi le Sahara jusqu'à Teghazza, tel que Cliopatria le trace.
+  - **Pachalik de Tombouctou, 1618-1736 :** même étendue. Il est sous « suzeraineté nominale du Maroc » jusqu'en 1659, à la fin des Saadiens : prière et monnaie au nom du sultan. Il est indépendant ensuite. L'étendue est sans doute trop large après le milieu du XVIIe siècle.
+  - **1737-1833 :** les pachas sont réduits à Tombouctou sous la domination touarègue, après la bataille de Toya. Un repère est placé à Tombouctou, avec une zone reconstituée de 100 km (décision 0006), jusqu'à la prise de la ville par la Dina du Macina.
+- **Sources :** Hunwick, _Timbuktu and the Songhay Empire_ ; Abun-Nasr, _A History of the Maghrib in the Islamic Period_.
+- **Ce qui trancherait :** al-Saʿdi, _Tarikh al-Sudan_, et le _Tarikh al-Fattash_ (chroniques de Tombouctou), sur la date à partir de laquelle Marrakech ne nomme plus les pachas, et sur la reconnaissance des sultans alaouites par les Arma (Moulay Ismaïl).
+- **Action :** vérifier 1618 et 1659 ; dire si la reconnaissance nominale des Alaouites doit apparaître après 1659 ; borner l'étendue du pachalik au fleuve.
 - **Statut :** à vérifier
