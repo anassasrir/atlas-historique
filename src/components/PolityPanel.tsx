@@ -27,6 +27,8 @@ export interface PolityPanelProps {
   titleRef?: RefObject<HTMLHeadingElement | null>;
   /** Hauteur du bandeau posé en bas de la carte (frise) : la fiche s'arrête au-dessus. */
   bottomInset?: number;
+  /** Haut de la fiche (px), sous les boutons des calques ; à défaut 0,75 rem. */
+  topInset?: number;
 }
 
 /** Épées croisées (batailles), au trait, couleur du texte courant. */
@@ -145,7 +147,10 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
       data-testid="polity-panel"
       data-slug={p.slug}
       aria-label={t("label", { name: p.name })}
-      style={{ maxHeight: `calc(100% - 1.5rem - ${p.bottomInset ?? 0}px)` }}
+      style={{
+        top: p.topInset,
+        maxHeight: `calc(100% - ${(p.topInset ?? 12) + 12}px - ${p.bottomInset ?? 0}px)`,
+      }}
       className="border-line bg-surface absolute end-3 top-3 z-20 flex w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
     >
       <header className="border-line flex items-center gap-2 border-b px-3 py-2">
