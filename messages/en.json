@@ -212,7 +212,12 @@
       "fr": "French",
       "en": "English",
       "ar": "Arabic"
-    }
+    },
+    "routesTitle": "Trade routes: tracks and sources",
+    "routesIntro": "The routes on the map are drawn by hand from these works: indicative tracks (main stops), approximate dates, to be checked.",
+    "route": "Route",
+    "years": "Years",
+    "works": "Works"
   },
   "design": {
     "title": "Design system",

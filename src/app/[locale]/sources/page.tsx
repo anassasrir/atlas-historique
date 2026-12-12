@@ -5,6 +5,7 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteHeader } from "@/components/SiteHeader";
 import { atlasCredits, type Lang } from "@/lib/credits";
+import type { LayersData } from "@/lib/map-layers";
 
 export async function generateMetadata({
   params,
@@ -34,6 +35,7 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
     atlasFile(`panel.${locale}.json`),
     locale as Lang,
   );
+  const { routes } = atlasFile(`layers.${locale}.json`) as LayersData;
   const media = (m: { author: string; license: string; page: string | null }) => {
     const label = `${m.author || t("unknownAuthor")}, ${m.license}`;
     return m.page ? (
@@ -102,6 +104,37 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
                         {c.emblem.reconstructed && " *"}
                       </>
                     )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className="font-heading text-accent mt-14 text-2xl">{t("routesTitle")}</h2>
+        <p className="text-muted mt-3 text-sm">{t("routesIntro")}</p>
+        <div className="mt-6 overflow-x-auto">
+          <table data-testid="routes" className="w-full text-start text-sm">
+            <thead className="text-muted border-line border-b text-xs">
+              <tr>
+                <th className="py-2 pe-4 text-start font-normal">{t("route")}</th>
+                <th className="py-2 pe-4 text-start font-normal">{t("years")}</th>
+                <th className="py-2 text-start font-normal">{t("works")}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-line/60 divide-y">
+              {routes.map((r) => (
+                <tr key={r.id} data-route={r.id} className="align-top">
+                  <td className="text-text py-2 pe-4">{r.n}</td>
+                  <td className="text-muted py-2 pe-4 text-xs whitespace-nowrap" dir="ltr">
+                    {r.from} – {r.to}
+                  </td>
+                  <td className="text-muted py-2 text-xs">
+                    <ul className="space-y-1">
+                      {r.src.map((s) => (
+                        <li key={s}>{s}</li>
+                      ))}
+                    </ul>
                   </td>
                 </tr>
               ))}
