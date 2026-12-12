@@ -354,6 +354,35 @@ test.describe("atlas du monde musulman", () => {
     await expect(page).toHaveURL(/annee=1150/);
   });
 
+  test("protectorat : le Maroc garde sa couleur avec la mention, jusqu'à l'indépendance", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    const tooltip = page.getByTestId("map-tooltip");
+    const hover = async (year: number, name: string) => {
+      await page.goto(`/fr/musulman?annee=${year}&calques=&z=5&c=-6.5,32`);
+      const map = page.getByTestId("atlas-map");
+      await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+      const box = (await map.boundingBox())!;
+      // Centre de la carte : Maroc central, entre Casablanca et Béni Mellal.
+      const x = box.x + box.width / 2;
+      const y = box.y + box.height / 2;
+      await expect(async () => {
+        await page.mouse.move(x, y + 1);
+        await page.mouse.move(x, y);
+        await expect(tooltip).toContainText(name, { timeout: 500 });
+      }).toPass({ timeout: 10_000 });
+    };
+    await hover(1930, "Dynastie alaouite");
+    await expect(tooltip.getByTestId("map-dependency")).toHaveText("(protectorat français)");
+    await expect(page.getByTestId("map-legend").locator('[data-slug="alaouites"]')).toContainText(
+      "protectorat espagnol",
+    );
+    // Indépendant : royaume du Maroc, sans mention.
+    await hover(1960, "Royaume du Maroc");
+    await expect(tooltip.getByTestId("map-dependency")).toHaveCount(0);
+  });
+
   test("panneau en arabe : de droite à gauche, titres arabes", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/ar/musulman?annee=1099");
