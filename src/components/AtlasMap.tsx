@@ -16,10 +16,14 @@ import type { Atlas } from "@/atlases/config";
 import {
   BORDER_LAYERS,
   HATCH,
+  LAYER_HOVER,
+  LAYER_IDS,
+  LAYER_SOURCES,
   POLITY_PALETTE,
   TERRITORY_LAYERS,
   centuryOf,
   highlightFilter,
+  layerFilters,
   mapStyle,
   neighbourHighlightFilter,
   occupiedFilter,
@@ -42,6 +46,18 @@ import {
 import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/polity-details";
 import type { PolityPanelData } from "@/lib/polity-panel";
 import { PolityPanel } from "@/components/PolityPanel";
+import { LayerTooltip, type LayerTarget } from "@/components/LayerTooltip";
+import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
+import {
+  LAYERS,
+  VIEW_ZOOM,
+  layersGeoJson,
+  layersParam,
+  viewParams,
+  type LayerKey,
+  type LayersData,
+  type View,
+} from "@/lib/map-layers";
 import { SEAS } from "@/atlases/seas";
 import { THEMES } from "@/theme/themes";
 
@@ -61,12 +77,35 @@ type Hover = (
   | { kind: "polity"; props: TerritoryProps }
   | { kind: "neighbour"; props: NeighbourProps }
   | { kind: "point"; props: PointProps }
+  | { kind: "layer"; layer: (typeof LAYER_HOVER)[number]; id: string }
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
 type Neighbours = { type: "FeatureCollection"; features: { properties: NeighbourProps }[] };
 type Points = { type: "FeatureCollection"; features: { properties: PointProps }[] };
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
 const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
+/** Marge autour du pointeur pour attraper une icône ou une route (px). */
+const HIT_MARGIN = 6;
+
+/** Image d'une icône SVG, décodée avant d'être donnée à MapLibre. */
+const loadIcon = (icon: MapIcon) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = reject;
+    image.src = iconUrl(icon);
+  });
+
+/** Met à jour des paramètres de l'adresse sans navigation (état `null`, voir AtlasExplorer). */
+const replaceParams = (params: Record<string, string | null>) => {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(params))
+    if (value === null) url.searchParams.delete(key);
+    else url.searchParams.set(key, value);
+  // Virgules gardées lisibles (`c=35.5,33`, `calques=villes,batailles`).
+  url.search = url.search.replaceAll("%2C", ",");
+  if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+};
 
 /**
  * Carte d'un atlas (v0.3.0) : fond Natural Earth et territoires de l'année, filtrés dans le
@@ -78,6 +117,8 @@ export function AtlasMap({
   year,
   onYear,
   overlay,
+  initialLayers = LAYERS,
+  initialView = null,
 }: {
   atlas: Atlas;
   year: number;
@@ -85,6 +126,10 @@ export function AtlasMap({
   onYear?: (year: number) => void;
   /** Bandeau posé en bas de la carte (la frise, comme la maquette 02). */
   overlay?: ReactNode;
+  /** Calques actifs au chargement (`?calques=`), tous par défaut. */
+  initialLayers?: readonly LayerKey[];
+  /** Cadrage au chargement (`?z=&c=`), à défaut celui de l'atlas. */
+  initialView?: View | null;
 }) {
   const t = useTranslations("map");
   const locale = useLocale() as Lang;
@@ -118,6 +163,38 @@ export function AtlasMap({
   const [panelBox, setPanelBox] = useState<Box | null>(null);
   // Frontières actuelles en repère (3.6c), masquables depuis la légende.
   const [showBorders, setShowBorders] = useState(true);
+  // Calques de la maquette 02 (3.4) : actifs, données de la langue affichée, boutons.
+  const [active, setActive] = useState<readonly LayerKey[]>(initialLayers);
+  const [layerData, setLayerData] = useState<LayersData | null>(null);
+  const records = useMemo(() => {
+    const index = <T extends { id: string }>(list: readonly T[] = []) =>
+      new Map(list.map((r) => [r.id, r]));
+    return {
+      battles: index(layerData?.battles),
+      cities: index(layerData?.cities),
+      monuments: index(layerData?.monuments),
+      routes: index(layerData?.routes),
+    };
+  }, [layerData]);
+  const [toolbarBox, setToolbarBox] = useState<Box | null>(null);
+  const toolbarRef = useCallback((el: HTMLElement | null) => {
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      const outer = el.parentElement!.getBoundingClientRect();
+      const r = el.getBoundingClientRect();
+      setToolbarBox([
+        r.left - outer.left,
+        r.top - outer.top,
+        r.right - outer.left,
+        r.bottom - outer.top,
+      ]);
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      setToolbarBox(null);
+    };
+  }, []);
   // Hauteur du bandeau du bas (frise) : les noms, la fiche et l'attribution restent au-dessus.
   const [bottomInset, setBottomInset] = useState(0);
   const overlayRef = useCallback((el: HTMLElement | null) => {
@@ -174,6 +251,22 @@ export function AtlasMap({
     for (const id of BORDER_LAYERS)
       instance.setLayoutProperty(id, "visibility", showBorders ? "visible" : "none");
   }, [ready, showBorders]);
+
+  // Calques affichés ou masqués par leurs boutons ; la liste reste dans l'adresse.
+  useEffect(() => {
+    const instance = map.current;
+    if (ready && instance)
+      for (const key of LAYERS)
+        for (const id of LAYER_IDS[key])
+          instance.setLayoutProperty(id, "visibility", active.includes(key) ? "visible" : "none");
+  }, [ready, active]);
+  const toggleLayer = (key: LayerKey) => {
+    const next = active.includes(key) ? active.filter((k) => k !== key) : [...active, key];
+    setActive(next);
+    replaceParams({ calques: layersParam(next) });
+    // Un repère épinglé d'un calque masqué disparaît avec lui.
+    setPin(null);
+  };
   const base = `/atlas/${atlas.slug}`;
   // Voisins chargés, par siècle : un fichier statique par siècle, gardé une fois lu.
   const neighbourChunks = useRef(new Map<number, Promise<Collection>>());
@@ -193,7 +286,7 @@ export function AtlasMap({
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [{ Map, getVersion, setWorkerUrl }, data, index, marks] = await Promise.all([
+      const [{ Map, getVersion, setWorkerUrl }, data, index, marks, icons] = await Promise.all([
         import("maplibre-gl"),
         fetch(`${base}/territories.json`).then((r) => r.json() as Promise<Territories>),
         fetch(`${base}/polities.json`).then((r) => r.json() as Promise<PolityIndex>),
@@ -201,6 +294,12 @@ export function AtlasMap({
         fetch(`${base}/points.json`)
           .then((r) => (r.ok ? (r.json() as Promise<Points>) : (EMPTY as Points)))
           .catch(() => EMPTY as Points),
+        // Icônes des calques, décodées avant la carte (MapLibre les demande pendant le rendu).
+        Promise.all(
+          (Object.keys(MAP_ICONS) as MapIcon[]).map(
+            async (icon) => [icon, await loadIcon(icon).catch(() => null)] as const,
+          ),
+        ),
       ]);
       if (cancelled || !container.current) return;
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
@@ -213,10 +312,10 @@ export function AtlasMap({
           borders: "/atlas/borders.json",
           relief: "/atlas/relief/{z}/{x}/{y}.webp",
         }),
-        center: [...atlas.view.center],
-        zoom: atlas.view.zoom,
-        minZoom: 1.5,
-        maxZoom: 9,
+        center: initialView?.center ?? [...atlas.view.center],
+        zoom: initialView?.zoom ?? atlas.view.zoom,
+        minZoom: VIEW_ZOOM.min,
+        maxZoom: VIEW_ZOOM.max,
         // Crédits détaillés (textes, images, emblèmes) sur la page des sources, pas dans les fiches.
         attributionControl: {
           compact: true,
@@ -226,13 +325,31 @@ export function AtlasMap({
         pitchWithRotate: false,
       });
       instance.touchZoomRotate.disableRotation();
-      // Survol : repère nommé, puis dynastie de l'atlas, puis voisin en gris.
+      // Survol : icône ou route d'un calque (avec une marge autour du pointeur), puis repère
+      // nommé, dynastie de l'atlas et voisin en gris. Un calque masqué n'est pas rendu, donc
+      // pas trouvé.
       const hit = (event: MapMouseEvent): Hover | null => {
-        const feature = instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
+        const { x, y } = event.point;
+        const marker = instance.queryRenderedFeatures(
+          [
+            [x - HIT_MARGIN, y - HIT_MARGIN],
+            [x + HIT_MARGIN, y + HIT_MARGIN],
+          ],
+          { layers: [...LAYER_HOVER] },
+        )[0];
+        const feature =
+          marker ?? instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
         instance.getCanvas().style.cursor = feature ? "pointer" : "";
         if (!feature) return null;
         const { clientWidth: width, clientHeight: height } = instance.getCanvas();
-        const at = { x: event.point.x, y: event.point.y, width, height };
+        const at = { x, y, width, height };
+        if (marker)
+          return {
+            kind: "layer",
+            layer: marker.layer.id as (typeof LAYER_HOVER)[number],
+            id: String(marker.properties.id),
+            ...at,
+          };
         return feature.layer.id === "points"
           ? { kind: "point", props: feature.properties as PointProps, ...at }
           : feature.layer.id === "territories-fill"
@@ -252,6 +369,11 @@ export function AtlasMap({
       };
       instance.on("move", moved);
       instance.on("resize", moved);
+      // Cadrage gardé dans l'adresse à la fin de chaque déplacement : une vue partageable.
+      instance.on("moveend", () => {
+        const { lng, lat } = instance.getCenter();
+        replaceParams(viewParams({ zoom: instance.getZoom(), center: [lng, lat] }));
+      });
       // Clic ou appui : épingle l'infobulle (son lien « Voir la fiche complète » devient
       // cliquable) et, sur une dynastie, ouvre aussi son panneau ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
@@ -269,6 +391,11 @@ export function AtlasMap({
       });
       instance.getCanvas().addEventListener("mouseleave", () => setHover(null));
       instance.on("load", () => {
+        // Icônes des calques ajoutées avant toute donnée : ajoutées à la demande
+        // (styleimagemissing), les tuiles mises en page avant elles perdaient leurs icônes.
+        for (const [id, image] of icons)
+          if (image && !instance.hasImage(id))
+            instance.addImage(id, image, { pixelRatio: ICON_PIXEL_RATIO });
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
         instance.once("idle", () => {
@@ -287,8 +414,28 @@ export function AtlasMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [atlas.slug]);
 
-  // Infobulle affichée : l'épinglée, sinon celle du survol.
-  const tip = pinned ?? hover;
+  // Infobulle affichée : l'épinglée, sinon celle du survol. Un repère de calque n'en a que si
+  // son enregistrement est chargé.
+  const shownTip = pinned ?? hover;
+  const layerTarget = ((): LayerTarget | null => {
+    if (shownTip?.kind !== "layer") return null;
+    const { layer, id } = shownTip;
+    if (layer === "battles" || layer === "naval") {
+      const record = records.battles.get(id);
+      return record ? { kind: "battle", record } : null;
+    }
+    if (layer === "cities") {
+      const record = records.cities.get(id);
+      return record ? { kind: "city", record } : null;
+    }
+    if (layer === "monuments") {
+      const record = records.monuments.get(id);
+      return record ? { kind: "monument", record } : null;
+    }
+    const record = records.routes.get(id);
+    return record ? { kind: "route", record } : null;
+  })();
+  const tip = shownTip?.kind === "layer" && !layerTarget ? null : shownTip;
   // Infobulle de l'autre côté du pointeur près des bords droit et bas.
   const flipX = tip ? tip.x > tip.width - 330 : false;
   const flipY = tip ? tip.y > tip.height - bottomInset - 320 : false;
@@ -329,6 +476,28 @@ export function AtlasMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, locale]);
 
+  // Calques (3.4) : un fichier par langue, après la carte ; les sources GeoJSON sont remplies une
+  // fois, l'année ne change que les filtres.
+  useEffect(() => {
+    if (!ready) return;
+    let current = true;
+    fetch(`${base}/layers.${locale}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<LayersData>) : null))
+      .then((data) => {
+        if (!current || !data) return;
+        setLayerData(data);
+        const geo = layersGeoJson(data);
+        for (const id of LAYER_SOURCES)
+          (map.current?.getSource(id) as GeoJSONSource | undefined)?.setData(geo[id] as never);
+      })
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+    // base ne dépend que de l'atlas.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, locale]);
+
   // Panneau latéral : un fichier par langue, chargé au premier clic sur une dynastie.
   const wantsPanels = selected !== null;
   useEffect(() => {
@@ -357,10 +526,12 @@ export function AtlasMap({
     return () => window.removeEventListener("keydown", close);
   }, []);
 
-  // Changement d'année ou de survol : simples filtres, sans réseau.
+  // Changement d'année ou de survol : simples filtres, sans réseau. Appliqués dès que la carte est
+  // prête, même si une source charge encore (isStyleLoaded serait faux pendant le chargement des
+  // voisins d'un siècle : l'année affichée resterait l'ancienne).
   useEffect(() => {
     const instance = map.current;
-    if (!instance?.isStyleLoaded()) return;
+    if (!ready || !instance) return;
     for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(year));
     instance.setFilter("territories-highlight", highlightFilter(year, highlighted));
     instance.setFilter("territories-occupied", occupiedFilter(year));
@@ -370,6 +541,14 @@ export function AtlasMap({
       neighbourHighlightFilter(year, highlightedNeighbour),
     );
   }, [year, ready, highlighted, highlightedNeighbour]);
+
+  // Calques de l'année : batailles de la décennie, monuments construits,
+  // capitales et routes en place.
+  useEffect(() => {
+    const instance = map.current;
+    if (!ready || !instance) return;
+    for (const [id, filter] of Object.entries(layerFilters(year))) instance.setFilter(id, filter);
+  }, [year, ready]);
 
   const shown = useMemo(
     () => (territories ? visiblePolities(territories.features, year) : []),
@@ -448,7 +627,7 @@ export function AtlasMap({
     ];
     const bottomBox: Box | null =
       bottomInset > 0 ? [0, camera.height - bottomInset, camera.width, camera.height] : null;
-    const obstacles = [legendBox, panelBox, focusBox, bottomBox].filter(
+    const obstacles = [legendBox, panelBox, focusBox, bottomBox, toolbarBox].filter(
       (b): b is Box => b !== null,
     );
     return placeLabels(candidates, camera.width, camera.height, obstacles);
@@ -465,6 +644,7 @@ export function AtlasMap({
     panelBox,
     focus,
     bottomInset,
+    toolbarBox,
   ]);
 
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
@@ -732,6 +912,15 @@ export function AtlasMap({
                 </>
               );
             })()
+          ) : tip.kind === "layer" ? (
+            layerTarget && (
+              <LayerTooltip
+                target={layerTarget}
+                year={year}
+                pinned={pinned !== null}
+                nameOf={nameOf}
+              />
+            )
           ) : tip.kind === "point" ? (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">
@@ -853,10 +1042,58 @@ export function AtlasMap({
         </label>
       </div>
 
+      {/* Boutons des calques, en haut côté fin comme la maquette 02 ; la fiche s'ouvre dessous. */}
+      <div
+        ref={toolbarRef}
+        role="toolbar"
+        aria-label={t("layers.label")}
+        data-testid="map-layers"
+        className="absolute end-3 top-3 z-20 flex max-w-[calc(100%-18rem)] flex-wrap justify-end gap-1.5"
+      >
+        {LAYERS.map((key) => {
+          const on = active.includes(key);
+          const icon: MapIcon | null =
+            key === "battles"
+              ? "icon-battle"
+              : key === "naval"
+                ? "icon-naval"
+                : key === "monuments"
+                  ? "icon-monument"
+                  : key === "cities"
+                    ? "icon-city"
+                    : null;
+          return (
+            <button
+              key={key}
+              type="button"
+              data-layer={key}
+              aria-pressed={on}
+              onClick={() => toggleLayer(key)}
+              title={key === "battles" || key === "naval" ? t("layers.battleHint") : undefined}
+              className={`border-line flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs shadow-lg backdrop-blur transition-colors ${
+                on
+                  ? "bg-surface/95 text-text"
+                  : "bg-surface/60 text-muted hover:text-text opacity-75"
+              }`}
+            >
+              {icon ? (
+                // Icône SVG du site, en data: : pas d'optimisation Next.js nécessaire.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={iconUrl(icon)} alt="" aria-hidden="true" className="size-4" />
+              ) : (
+                <span aria-hidden="true" className="bg-accent inline-block h-0.5 w-3.5 rounded" />
+              )}
+              {t(`layers.${key}`)}
+            </button>
+          );
+        })}
+      </div>
+
       {selected && (
         <PolityPanel
           ref={panelRef}
           titleRef={panelTitle}
+          topInset={toolbarBox ? toolbarBox[3] + 8 : undefined}
           bottomInset={bottomInset}
           slug={selected}
           year={year}

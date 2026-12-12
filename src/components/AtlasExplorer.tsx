@@ -4,20 +4,26 @@ import { useCallback, useEffect, useState } from "react";
 import type { Atlas } from "@/atlases/config";
 import { AtlasMap } from "@/components/AtlasMap";
 import { Timeline } from "@/components/Timeline";
+import type { LayerKey, View } from "@/lib/map-layers";
 
 /**
  * Carte et frise d'un atlas, reliées par l'année choisie. L'année vit dans le navigateur ;
- * l'adresse (`?annee=`) est mise à jour sans navigation, donc sans appel serveur, et reste
- * partageable. Le sélecteur de langue la reprend (useSearchParams suit `history.replaceState`).
+ * l'adresse (`?annee=`, et par la carte `?calques=`, `?z=&c=`) est mise à jour sans navigation,
+ * donc sans appel serveur, et reste partageable. Le sélecteur de langue la reprend (useSearchParams suit `history.replaceState`).
  */
 export function AtlasExplorer({
   atlas,
   initialYear,
   max,
+  initialLayers,
+  initialView,
 }: {
   atlas: Atlas;
   initialYear: number;
   max: number;
+  /** Calques et cadrage lus dans l'adresse (`?calques=`, `?z=&c=`). */
+  initialLayers?: readonly LayerKey[];
+  initialView?: View | null;
 }) {
   const [year, setYear] = useState(initialYear);
   const onYear = useCallback((value: number) => setYear(value), []);
@@ -41,6 +47,8 @@ export function AtlasExplorer({
         atlas={atlas}
         year={year}
         onYear={onYear}
+        initialLayers={initialLayers}
+        initialView={initialView}
         overlay={<Timeline atlas={atlas} year={year} max={max} onYear={onYear} />}
       />
     </>

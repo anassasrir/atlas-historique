@@ -121,7 +121,45 @@
     "notableFigures": "شخصيات بارزة:",
     "seeFull": "عرض البطاقة كاملة ←",
     "credits": "المصادر والحقوق",
-    "borders": "الحدود الحالية (المتقطعة: متنازع عليها)"
+    "borders": "الحدود الحالية (المتقطعة: متنازع عليها)",
+    "layers": {
+      "label": "طبقات الخريطة",
+      "cities": "المدن",
+      "monuments": "المعالم",
+      "routes": "الطرق التجارية",
+      "naval": "المعارك البحرية",
+      "battles": "المعارك",
+      "kinds": {
+        "b": "معركة",
+        "s": "حصار",
+        "n": "معركة بحرية"
+      },
+      "yearHijri": "{year} م / {hijri} هـ",
+      "sides": "الأطراف:",
+      "capitalOf": "عاصمة: {names}",
+      "built": "البناء: {year}",
+      "builtCirca": "البناء: نحو {year}",
+      "categories": {
+        "mosquee": "مسجد",
+        "madrasa": "مدرسة",
+        "sanctuaire": "مقام",
+        "mausolee": "ضريح",
+        "minaret": "مئذنة",
+        "palais": "قصر",
+        "citadelle": "قلعة",
+        "observatoire": "مرصد",
+        "monument": "معلم"
+      },
+      "kind": {
+        "terrestre": "طريق بري",
+        "maritime": "طريق بحري"
+      },
+      "stops": "المحطات:",
+      "indicative": "مسار تقريبي؛ مصادره في صفحة المصادر.",
+      "article": "قراءة مقالة ويكيبيديا ←",
+      "pinHint": "انقر للتثبيت وفتح المقالة.",
+      "battleHint": "معارك السنوات العشر الأخيرة."
+    }
   },
   "timeline": {
     "label": "الخط الزمني",

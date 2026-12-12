@@ -121,7 +121,45 @@
     "notableFigures": "Figures notables :",
     "seeFull": "Voir la fiche complète →",
     "credits": "Sources et crédits",
-    "borders": "Frontières actuelles (pointillés : contestées)"
+    "borders": "Frontières actuelles (pointillés : contestées)",
+    "layers": {
+      "label": "Calques de la carte",
+      "cities": "Villes",
+      "monuments": "Monuments",
+      "routes": "Routes commerciales",
+      "naval": "Batailles navales",
+      "battles": "Batailles",
+      "kinds": {
+        "b": "Bataille",
+        "s": "Siège",
+        "n": "Bataille navale"
+      },
+      "yearHijri": "{year} / {hijri} H",
+      "sides": "Belligérants :",
+      "capitalOf": "Capitale : {names}",
+      "built": "Construction : {year}",
+      "builtCirca": "Construction : vers {year}",
+      "categories": {
+        "mosquee": "Mosquée",
+        "madrasa": "Madrasa",
+        "sanctuaire": "Sanctuaire",
+        "mausolee": "Mausolée",
+        "minaret": "Minaret",
+        "palais": "Palais",
+        "citadelle": "Citadelle",
+        "observatoire": "Observatoire",
+        "monument": "Monument"
+      },
+      "kind": {
+        "terrestre": "Route terrestre",
+        "maritime": "Route maritime"
+      },
+      "stops": "Étapes :",
+      "indicative": "Tracé indicatif ; ses sources sont sur la page des sources.",
+      "article": "Lire l’article Wikipédia →",
+      "pinHint": "Cliquez pour épingler et ouvrir l’article.",
+      "battleHint": "Batailles des dix dernières années."
+    }
   },
   "timeline": {
     "label": "Frise chronologique",
