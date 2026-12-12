@@ -40,7 +40,7 @@ Format et statuts : voir [README.md](README.md).
 - **Constat :** Cliopatria ne dessine aucun royaume berbère au Maghreb entre 610 et 710 (seulement Byzance, les Wisigoths, les Rachidun et les Omeyyades), ni l'émirat midraride de Sijilmassa. Plutôt qu'inventer des frontières, la carte place un repère rond au centre attesté (`data/curated/polity-points.csv`), avec « étendue inconnue » au survol.
   - Aurès : dates Wikidata 484-703 (P571, P576), affiché de 610 à 703, en gris (hors de l'atlas). Position du massif de l'Aurès (35,25° N, 6,35° E).
   - Midrarides : Wikidata ne donne aucune date ; retenu 757-977 (fondation de Sijilmassa en 140 H, prise par les Maghraouas en 366-367 H) dans `overrides.yaml`, d'après Bosworth, à vérifier. Repère à Sijilmassa (31,28° N, 4,27° O).
-- **Écartés pour l'instant :** royaumes maures et romains d'Altava, du Hodna et de la Dorsale (fins avant 610) ; royaume de l'Ouarsenis (existence discutée, sans dates sur Wikidata) ; Awraba de Koceïla, Banou Ifren et Maghraouas (tribus, pas des États sur Wikidata) : prochain lot de repères, avec une source.
+- **Écartés pour l'instant :** royaumes maures et romains d'Altava, du Hodna et de la Dorsale (fins avant 610) ; royaume de l'Ouarsenis (existence discutée, sans dates sur Wikidata) ; Awraba de Koceïla. Les Banou Ifren et les Maghraouas sont ajoutés par siège (AV-3-024).
 - **Ce qui trancherait :** Camps, _Les Berbères_ ; Abun-Nasr, _A History of the Maghrib in the Islamic Period_ ; Bosworth, _The New Islamic Dynasties_ (Midrarides).
 - **Action :** lignes à ajouter ou corriger dans `data/curated/polity-points.csv`.
 - **Statut :** à vérifier
@@ -132,4 +132,19 @@ Format et statuts : voir [README.md](README.md).
 - **Constat :** ces batailles n'ont pas de belligérant sur Wikidata. Seules les dynasties de l'atlas sont donc nommées dans l'infobulle : « Califat fatimide » pour le siège de Jérusalem en 1099, sans les croisés ; Rashidun seuls au Yarmouk, sans l'Empire byzantin. Badr, Uhud et la bataille du Fossé ne sont pas sur la carte : avant 632, aucune dynastie de l'atlas n'y prend part sur Wikidata.
 - **Ce qui trancherait :** une colonne des autres belligérants (identifiants Wikidata) dans `events.csv`, avec les noms lus sur Wikidata ; une décision sur les batailles de l'époque du Prophète (décision 0005 : aucune représentation figurative, mais un marqueur de bataille n'en est pas une).
 - **Action :** ajouter les autres belligérants ; décider pour Badr, Uhud et le Fossé.
+- **Statut :** à vérifier
+
+### AV-3-024 — Maghraouas et Banou Ifren : repères par siège
+
+- **Entité :** Maghraouas (Q1642579, `maghraouas`) et Banou Ifren (Q672740, `banou-ifren`), `data/curated/polity-points.csv`
+- **Constat :** en 1042, le nord du Maroc et l'ouest de l'Algérie apparaissaient vides : Cliopatria et historical-basemaps n'y tracent aucune forme, et aucune carte libre et sourcée n'a été trouvée. Ce sont des émirats zénètes musulmans. Pas de frontière inventée : quatre repères, un par siège attesté, avec leurs dates et leur source.
+  - Maghraouas à Fès, 987-1069. La fin, à l'arrivée des Almoravides, vient de l'Encyclopédie berbère (A. Khelifa, « Maghraoua - Maghrâwa », vol. 30, 2010). Le début (installation de Ziri ibn Atiyya, 987-988) vient de Wikipédia. Fès est perdue de 998 à 1001 et vers 1033-1038 (Banou Ifren) : la carte ne le montre pas.
+  - Maghraouas à Sijilmassa, 976-1056 (Encyclopédie berbère). Le repère des Midrarides finit en 977 : les deux se recouvrent un an.
+  - Banou Ifren à Salé, 1029-1066. L'Encyclopédie berbère (C. Agabi, « Ifren (Beni) », vol. 24, 2001) place la capitale d'Abou l-Kamal à Salé, sans date. 1029 (prise de la Tamesna) vient de Wikipédia, 1066 de Wikidata (P576).
+  - Banou Ifren au Tadla, 955-1066. Le Tadla est pris par les Banou Ifren de Hammama après 954-955 (Encyclopédie berbère). La fin vient de Wikidata.
+- **Écartés :**
+  - Tlemcen : les deux articles se contredisent. Pour l'un, les derniers Banou Ifren y sont massacrés par Youssef ben Tachfine ; pour l'autre, ce sont les Banou Yala, Maghraoua, exterminés en 1080.
+  - Aghmat (Maghraouas) : aucune date de début.
+- **Ce qui trancherait :** T. Lewicki, « Maghrāwa », et C. Yver, « Ifren », dans l'_Encyclopaedia of Islam_ ; Ibn Khaldoun, _Histoire des Berbères_ (trad. de Slane, t. III) ; al-Bakri, _Description de l'Afrique septentrionale_.
+- **Action :** vérifier les débuts de Fès et Salé et la fin des Banou Ifren ; trancher Tlemcen ; ajouter Aghmat si une date est trouvée.
 - **Statut :** à vérifier
