@@ -602,6 +602,16 @@ export function AtlasMap({
   const capitalize = (name: string) => name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   const nameOf = (slug: string) =>
     capitalize(polities[slug]?.name[locale] ?? polities[slug]?.name.en ?? slug);
+  // État dépendant : mention entre parenthèses, « protectorat français », jusqu'à l'indépendance.
+  const mentionOf = (key: string | undefined) => (key ? t(`dependency.${key}`) : null);
+  // Mentions d'une dynastie à l'année (Maroc de 1912 à 1955 : zones française et espagnole).
+  const mentionsAt = (slug: string) => [
+    ...new Set(
+      (territories?.features ?? [])
+        .filter(({ properties: p }) => p.slug === slug && p.from <= year && year <= p.to)
+        .flatMap(({ properties: p }) => (p.dependency ? [mentionOf(p.dependency)!] : [])),
+    ),
+  ];
   // Noms des dynasties, des voisins et des mers, placés sans chevauchement (3.6).
   const labels = useMemo(() => {
     if (!camera || !territories) return [];
@@ -627,8 +637,11 @@ export function AtlasMap({
       const radius = p.lr! * scale;
       const arabic = polities[slug]?.name.ar;
       const lines = [nameOf(slug).toLocaleUpperCase(locale)];
-      // Grand territoire : nom arabe en second, comme sur les cartes historiques bilingues.
-      if (locale !== "ar" && arabic && radius > 70) lines.push(arabic);
+      const mention = mentionOf(p.dependency);
+      // Dépendance en second ; sinon, sur un grand territoire, le nom arabe, comme sur les cartes
+      // historiques bilingues.
+      if (mention) lines.push(`(${mention})`);
+      else if (locale !== "ar" && arabic && radius > 70) lines.push(arabic);
       add(`p:${slug}`, [p.lx!, p.ly!], radius, lines, "polity", 1_000_000 + radius);
     }
     const neighbourLargest = new Map<string, NeighbourProps>();
@@ -858,7 +871,15 @@ export function AtlasMap({
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="text-text text-base leading-tight font-bold">{nameOf(slug)}</p>
+                      <p className="text-text text-base leading-tight font-bold">
+                        {nameOf(slug)}
+                        {tip.props.dependency && (
+                          <span data-testid="map-dependency" className="font-normal">
+                            {" "}
+                            ({mentionOf(tip.props.dependency)})
+                          </span>
+                        )}
+                      </p>
                       {datesOf(slug) && (
                         <p data-testid="map-dates" className="text-muted text-xs">
                           (
@@ -879,6 +900,7 @@ export function AtlasMap({
                     </div>
                   </div>
                   {tip.props.overlord &&
+                    !tip.props.dependency &&
                     (tip.props.control === "vassal" || tip.props.control === "nominal") && (
                       <p className="text-muted mt-1 text-xs">
                         {t(tip.props.control, { overlord: nameOf(tip.props.overlord) })}
@@ -1056,7 +1078,12 @@ export function AtlasMap({
                     className="inline-block size-3 shrink-0 rounded-sm"
                     style={{ backgroundColor: POLITY_PALETTE[colorOf(slug)] }}
                   />
-                  <span>{nameOf(slug)}</span>
+                  <span>
+                    {nameOf(slug)}
+                    {mentionsAt(slug).length > 0 && (
+                      <span className="text-muted"> ({mentionsAt(slug).join(" · ")})</span>
+                    )}
+                  </span>
                 </li>
               ))}
               {shownPoints
