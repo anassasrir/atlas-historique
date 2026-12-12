@@ -111,6 +111,7 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
 - `scripts/maps/` : génération des cartes d'illustration ; `src/components/MapArt.tsx` les affiche.
 - `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
 - `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
+- `src/lib/year-keys.ts` : les flèches et Page précédente / suivante déplacent l'année depuis toute la page (après un clic sur la carte, dans la fiche, fiche fermée), sauf sur les commandes qui se servent elles-mêmes des flèches (champs, curseurs, carte atteinte avec Tab). Un clic sur la carte ne lui laisse pas le focus.
 - `messages/{fr,en,ar}.json` : tous les libellés. Un test vérifie que les trois fichiers ont les mêmes clés.
 - `src/db/` : schéma Drizzle (`schema.ts`), connexion Neon ou PGlite (`index.ts`, `pglite.ts`), migrations (`migrate.ts`) ; les fichiers SQL sont dans `drizzle/`.
 
