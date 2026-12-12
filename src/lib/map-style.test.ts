@@ -170,6 +170,8 @@ describe("mapStyle", () => {
       "territories-fill",
       "territories-hatch",
       "territories-line",
+      "zones-fill",
+      "zones-line",
       "territories-occupied",
       "territories-highlight",
       "routes-casing",

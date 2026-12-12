@@ -82,6 +82,8 @@ export const TERRITORY_LAYERS = [
   "neighbours-line",
   "territories-fill",
   "territories-line",
+  "zones-fill",
+  "zones-line",
   "points",
 ] as const;
 
@@ -99,6 +101,9 @@ export interface PointProps extends NeighbourProps {
   par?: string;
   /** Ouvrage qui fonde le repère : « auteur, titre, date ». */
   src?: string;
+  /** Zone reconstituée autour des sièges (`zones.json`, décision 0006) : couleur de la dynastie. */
+  approx?: boolean;
+  color?: number;
 }
 
 /** Repères visibles à une année. */
@@ -255,6 +260,7 @@ export function mapStyle(
         attribution: "Cliopatria (Seshat, CC BY 4.0)",
       },
       points: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      zones: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
       ...Object.fromEntries(
         LAYER_SOURCES.map((id) => [
           id,
@@ -355,6 +361,29 @@ export function mapStyle(
         source: "territories",
         filter,
         paint: { "line-color": color, "line-width": 1.2 },
+      },
+      {
+        // Zones reconstituées (décision 0006) : étendue approximative, plus pâle que les formes
+        // connues, contour en pointillés ; gris pour un État hors de l'atlas.
+        id: "zones-fill",
+        type: "fill",
+        source: "zones",
+        filter,
+        paint: {
+          "fill-color": ["case", ["get", "atlas"], color, theme.muted],
+          "fill-opacity": 0.28,
+        },
+      },
+      {
+        id: "zones-line",
+        type: "line",
+        source: "zones",
+        filter,
+        paint: {
+          "line-color": ["case", ["get", "atlas"], color, theme.muted],
+          "line-width": 1.2,
+          "line-dasharray": [3, 2],
+        },
       },
       {
         id: "territories-occupied",
