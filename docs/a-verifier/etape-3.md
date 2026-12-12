@@ -101,3 +101,35 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** relecture de la liste des 74 ; pour chaque image discutable, une œuvre ou un monument d'époque dans `polity-images.csv`, ou rien (bandeau orné).
 - **Action :** relecture ; compléter `polity-images.csv` pour les dynasties sans illustration les plus consultées.
 - **Statut :** à vérifier
+
+### AV-3-020 — Années de construction des monuments
+
+- **Entité :** `data/curated/monuments.csv` (74 monuments)
+- **Constat :** Wikidata date plusieurs monuments au siècle près, ou à une reconstruction plutôt qu'à la fondation. L'année affichée a été saisie à la main pour 14 d'entre eux : al-Haram 610, Grande mosquée d'Alep 715, Madinat al-Zahra 936, Ukhaidir 775, mosquée du Vendredi d'Ispahan 771, Aljafería 1065, Qutb Minar 1199, sanctuaire de l'imam Reza 818, Mustansiriya 1227, Soltaniyeh 1302, Bou Inania 1350, Grande mosquée de Xi'an 1384, mausolée de Yasavi 1389, Sainte-Sophie (mosquée) 1453. al-Haram à 610 marque le début de la période, pas une construction.
+- **Ce qui trancherait :** une date de fondation sourcée (Encyclopaedia of Islam, Creswell, Blair et Bloom) pour chacun.
+- **Action :** relecture des 14 dates ; ajouter la source dans la colonne `note`.
+- **Statut :** à vérifier
+
+### AV-3-021 — Routes commerciales : tracés, dates et sources
+
+- **Entité :** `data/curated/trade-routes.yaml` (8 routes)
+- **Constat :** tracés indicatifs (étapes principales), dates arrondies : route de la soie 650-1500, Sijilmassa-Ghana 750-1100, Sijilmassa-Tombouctou 1100-1600, Tripoli-Kanem 800-1900, océan Indien 750-1500, mer Rouge 1060-1500, côte swahilie 900-1500, Volga 900-1240. Sources citées : Abu-Lughod, Chaudhuri, Levtzion et Hopkins, Bovill, Frankopan, Horton et Middleton, Ibn Fadlan, Ibn Battuta ; aucune page n'est donnée.
+- **Ce qui trancherait :** pour chaque route, le passage précis (chapitre, pages) qui fonde les dates et les étapes.
+- **Action :** relecture ; compléter les emplacements dans `trade-routes.yaml`.
+- **Statut :** à vérifier
+
+### AV-3-022 — Bataille de Tondibi : position approchée
+
+- **Entité :** Q589285 (bataille de Tondibi, 1591), `data/curated/events.csv`
+- **Constat :** Wikidata ne donne ni position ni belligérant. Position saisie au nord de Gao (-0,17 ; 16,55), d'après la localisation habituelle du site sur le Niger.
+- **Ce qui trancherait :** une localisation sourcée (Hunwick, _Timbuktu and the Songhay Empire_).
+- **Action :** vérifier la position.
+- **Statut :** à vérifier
+
+### AV-3-023 — Belligérants incomplets des batailles ajoutées à la main
+
+- **Entité :** les 13 batailles de `data/curated/events.csv`
+- **Constat :** ces batailles n'ont pas de belligérant sur Wikidata. Seules les dynasties de l'atlas sont donc nommées dans l'infobulle : « Califat fatimide » pour le siège de Jérusalem en 1099, sans les croisés ; Rashidun seuls au Yarmouk, sans l'Empire byzantin. Badr, Uhud et la bataille du Fossé ne sont pas sur la carte : avant 632, aucune dynastie de l'atlas n'y prend part sur Wikidata.
+- **Ce qui trancherait :** une colonne des autres belligérants (identifiants Wikidata) dans `events.csv`, avec les noms lus sur Wikidata ; une décision sur les batailles de l'époque du Prophète (décision 0005 : aucune représentation figurative, mais un marqueur de bataille n'en est pas une).
+- **Action :** ajouter les autres belligérants ; décider pour Badr, Uhud et le Fossé.
+- **Statut :** à vérifier
