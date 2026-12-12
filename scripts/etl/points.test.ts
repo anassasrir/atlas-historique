@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildPoint, readCuratedPoints } from "./points";
 import type { WbEntity } from "./wikidata/entities";
 
-const header = "wikidata_id,slug,lon,lat,in_atlas,from,to,note\n";
+const header = "wikidata_id,slug,lon,lat,in_atlas,from,to,place,source,note\n";
 
 const year = (y: number) => ({
   rank: "normal" as const,
@@ -26,7 +26,7 @@ describe("readCuratedPoints", () => {
   it("lit les repères, dates facultatives", () => {
     expect(
       readCuratedPoints(
-        `${header}Q56376888,royaume-de-l-aures,6.35,35.25,non,,,Koceïla\nQ4292856,midrarides,-4.27,31.28,oui,757,977,\n`,
+        `${header}Q56376888,royaume-de-l-aures,6.35,35.25,non,,,,,Koceïla\nQ1642579,maghraouas,-5,34.04,oui,987,1069,Q80985,encyclopedie-berbere-maghrawa,\n`,
       ),
     ).toEqual([
       {
@@ -37,30 +37,40 @@ describe("readCuratedPoints", () => {
         inAtlas: false,
         from: null,
         to: null,
+        place: null,
+        source: null,
       },
       {
-        wikidataId: "Q4292856",
-        slug: "midrarides",
-        lon: -4.27,
-        lat: 31.28,
+        wikidataId: "Q1642579",
+        slug: "maghraouas",
+        lon: -5,
+        lat: 34.04,
         inAtlas: true,
-        from: 757,
-        to: 977,
+        from: 987,
+        to: 1069,
+        place: "Q80985",
+        source: "encyclopedie-berbere-maghrawa",
       },
     ]);
   });
 
   it("refuse un identifiant, des coordonnées, un in_atlas ou une année invalides", () => {
-    expect(() => readCuratedPoints(`${header}X1,a,0,0,oui,,,\n`)).toThrow("identifiant");
-    expect(() => readCuratedPoints(`${header}Q1,a,200,0,oui,,,\n`)).toThrow("coordonnées");
-    expect(() => readCuratedPoints(`${header}Q1,a,,0,oui,,,\n`)).toThrow("coordonnées");
-    expect(() => readCuratedPoints(`${header}Q1,a,0,0,peut-être,,,\n`)).toThrow("in_atlas");
-    expect(() => readCuratedPoints(`${header}Q1,a,0,0,oui,vers 700,,\n`)).toThrow("année");
+    expect(() => readCuratedPoints(`${header}X1,a,0,0,oui,,,,,\n`)).toThrow("identifiant");
+    expect(() => readCuratedPoints(`${header}Q1,a,200,0,oui,,,,,\n`)).toThrow("coordonnées");
+    expect(() => readCuratedPoints(`${header}Q1,a,,0,oui,,,,,\n`)).toThrow("coordonnées");
+    expect(() => readCuratedPoints(`${header}Q1,a,0,0,peut-être,,,,,\n`)).toThrow("in_atlas");
+    expect(() => readCuratedPoints(`${header}Q1,a,0,0,oui,vers 700,,,,\n`)).toThrow("année");
+    expect(() => readCuratedPoints(`${header}Q1,a,0,0,oui,,,Fès,,\n`)).toThrow("lieu");
+    expect(() => readCuratedPoints(`${header}Q1,a,0,0,oui,,,,Encyclo berbère,\n`)).toThrow(
+      "source",
+    );
   });
 });
 
 describe("buildPoint", () => {
-  const point = readCuratedPoints(`${header}Q56376888,royaume-de-l-aures,6.35,35.25,non,,,\n`)[0]!;
+  const point = readCuratedPoints(
+    `${header}Q56376888,royaume-de-l-aures,6.35,35.25,non,,,,,\n`,
+  )[0]!;
 
   it("prend noms et dates sur Wikidata, début ramené à celui de l'atlas", () => {
     expect(buildPoint(point, aures, 610)).toEqual({
@@ -74,6 +84,27 @@ describe("buildPoint", () => {
       from: 610,
       to: 703,
       name: { fr: "Royaume de l'Aurès", en: "Kingdom of the Aurès", ar: "Kingdom of the Aurès" },
+      place: null,
+      source: null,
+    });
+  });
+
+  it("siège nommé d'après Wikidata, source gardée", () => {
+    const fes: WbEntity = {
+      id: "Q80985",
+      labels: { fr: { value: "Fès" }, en: { value: "Fez" }, ar: { value: "فاس" } },
+      claims: {},
+    };
+    const seat = { ...point, from: 987, to: 1069, place: "Q80985", source: "eb" };
+    expect(buildPoint(seat, aures, 610, fes)).toMatchObject({
+      place: { fr: "Fès", en: "Fez", ar: "فاس" },
+      source: "eb",
+    });
+    // Siège absent du cache : son identifiant, plutôt que rien.
+    expect(buildPoint(seat, aures, 610)?.place).toEqual({
+      fr: "Q80985",
+      en: "Q80985",
+      ar: "Q80985",
     });
   });
 

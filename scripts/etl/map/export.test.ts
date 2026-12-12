@@ -344,6 +344,40 @@ describe("mapPoints", () => {
       ],
     });
   });
+
+  it("siège et source à plat ; source inconnue refusée", () => {
+    const seat = {
+      slug: "maghraouas",
+      lon: -5,
+      lat: 34.04,
+      inAtlas: true,
+      start: 987,
+      end: 1069,
+      from: 987,
+      to: 1069,
+      name: { fr: "Maghraouas", en: "Maghrawa", ar: "مغراوة" },
+      place: { fr: "Fès", en: "Fez", ar: "فاس" },
+      source: "eb",
+    };
+    const eb = {
+      slug: "eb",
+      kind: "encyclopedie" as const,
+      author: "A. Khelifa",
+      title: { fr: "« Maghraoua », Encyclopédie berbère, 30" },
+      originalDate: "2010",
+      edition: null,
+      isbn: null,
+      url: null,
+      license: null,
+    };
+    expect(mapPoints([seat], [eb]).features[0]!.properties).toMatchObject({
+      pfr: "Fès",
+      pen: "Fez",
+      par: "فاس",
+      src: "A. Khelifa, « Maghraoua », Encyclopédie berbère, 30, 2010",
+    });
+    expect(() => mapPoints([seat])).toThrow("source inconnue");
+  });
 });
 
 describe("emblèmes", () => {

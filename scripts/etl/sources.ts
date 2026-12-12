@@ -24,6 +24,12 @@ export interface Source {
   license: string | null;
 }
 
+/** Référence courte d'un ouvrage : « auteur, titre, date ». */
+export function sourceLabel(source: Source, locale: "fr" | "en" | "ar"): string {
+  const title = source.title[locale] ?? source.title.en ?? source.title.fr ?? source.title.ar;
+  return [source.author, title, source.originalDate].filter(Boolean).join(", ");
+}
+
 const text = (value: unknown) => (value === undefined || value === null ? null : String(value));
 
 export function readSources(yaml: string): Source[] {

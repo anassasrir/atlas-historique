@@ -4,6 +4,7 @@
  */
 import polylabel from "polylabel";
 import { POLITY_PALETTE, type TerritoryProps } from "../../../src/lib/map-style";
+import { sourceLabel, type Source } from "../sources";
 
 type Position = number[];
 type Geometry =
@@ -315,26 +316,39 @@ export interface BuiltPoint {
   from: number;
   to: number;
   name: { fr: string; en: string; ar: string };
+  place?: { fr: string; en: string; ar: string } | null;
+  source?: string | null;
 }
 
-/** Repères nommés : un point par royaume sans forme connue, mêmes propriétés que les voisins. */
-export function mapPoints(points: readonly BuiltPoint[]) {
+/**
+ * Repères nommés : un point par royaume sans forme connue (ou par siège attesté), mêmes propriétés
+ * que les voisins, plus le siège (`pfr`, `pen`, `par`) et la source (`src`), à plat pour MapLibre.
+ */
+export function mapPoints(points: readonly BuiltPoint[], sources: readonly Source[] = []) {
+  const sourceOf = new Map(sources.map((s) => [s.slug, s]));
   return {
     type: "FeatureCollection" as const,
-    features: points.map((p) => ({
-      type: "Feature" as const,
-      properties: {
-        slug: p.slug,
-        atlas: p.inAtlas,
-        fr: p.name.fr,
-        en: p.name.en,
-        ar: p.name.ar,
-        from: p.from,
-        to: p.to,
-        start: p.start,
-        end: p.end,
-      },
-      geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
-    })),
+    features: points.map((p) => {
+      const source = p.source ? sourceOf.get(p.source) : undefined;
+      if (p.source && !source)
+        throw new Error(`Repère ${p.slug} : source inconnue « ${p.source} »`);
+      return {
+        type: "Feature" as const,
+        properties: {
+          slug: p.slug,
+          atlas: p.inAtlas,
+          fr: p.name.fr,
+          en: p.name.en,
+          ar: p.name.ar,
+          from: p.from,
+          to: p.to,
+          start: p.start,
+          end: p.end,
+          ...(p.place ? { pfr: p.place.fr, pen: p.place.en, par: p.place.ar } : {}),
+          ...(source ? { src: sourceLabel(source, "fr") } : {}),
+        },
+        geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+      };
+    }),
   };
 }

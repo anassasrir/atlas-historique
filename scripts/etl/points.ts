@@ -2,6 +2,8 @@
  * Repères nommés (étape 3) : royaumes et dynasties sans forme connue, placés à leur centre attesté.
  * Exemple : le royaume de l'Aurès (Koceïla, la Kahina), absent de Cliopatria, dont l'étendue
  * n'est pas connue. Saisis dans data/curated/polity-points.csv ; aucune frontière n'est inventée.
+ * Une dynastie peut avoir plusieurs repères, un par siège attesté (ville ou région, colonne
+ * `place`), chacun avec ses dates et sa source (`source`, clé de sources.yaml).
  */
 import { parseCsv } from "./lib/csv";
 import type { WbEntity } from "./wikidata/entities";
@@ -17,6 +19,10 @@ export interface CuratedPoint {
   /** Dates saisies ; à défaut, celles de Wikidata (P571, P576). */
   from: number | null;
   to: number | null;
+  /** Siège attesté (identifiant Wikidata de la ville ou de la région). */
+  place: string | null;
+  /** Ouvrage qui fonde le repère (clé de sources.yaml). */
+  source: string | null;
 }
 
 const optionalYear = (value: string | undefined, file: string, line: number) => {
@@ -39,6 +45,12 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
       throw new Error(`${file} ligne ${line} : coordonnées « ${row.lon}, ${row.lat} »`);
     if (row.in_atlas !== "oui" && row.in_atlas !== "non")
       throw new Error(`${file} ligne ${line} : in_atlas doit valoir oui ou non`);
+    const place = row.place || null;
+    if (place !== null && !/^Q\d+$/.test(place))
+      throw new Error(`${file} ligne ${line} : lieu « ${place} »`);
+    const source = row.source || null;
+    if (source !== null && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(source))
+      throw new Error(`${file} ligne ${line} : source « ${source} »`);
     return {
       wikidataId,
       slug: row.slug ?? "",
@@ -47,6 +59,8 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
       inAtlas: row.in_atlas === "oui",
       from: optionalYear(row.from, file, line),
       to: optionalYear(row.to, file, line),
+      place,
+      source,
     };
   });
 }
@@ -64,6 +78,9 @@ export interface PolityPoint {
   from: number;
   to: number;
   name: { fr: string; en: string; ar: string };
+  /** Nom du siège, quand le repère en a un. */
+  place: { fr: string; en: string; ar: string } | null;
+  source: string | null;
 }
 
 /**
@@ -75,12 +92,15 @@ export function buildPoint(
   point: CuratedPoint,
   entity: WbEntity | undefined,
   minYear: number,
+  placeEntity?: WbEntity,
 ): PolityPoint | null {
   const start = point.from ?? (entity ? pickYear(entity, "P571", "earliest")?.year : undefined);
   const end = point.to ?? (entity ? pickYear(entity, "P576", "latest")?.year : undefined);
   if (start == null || end == null || end < minYear) return null;
   const l = entity ? labels(entity) : {};
   const en = l.en ?? point.slug;
+  const p = placeEntity ? labels(placeEntity) : {};
+  const placeEn = p.en ?? p.fr ?? point.place;
   return {
     slug: point.slug,
     wikidataId: point.wikidataId,
@@ -92,5 +112,7 @@ export function buildPoint(
     from: Math.max(start, minYear),
     to: end,
     name: { fr: l.fr ?? en, en, ar: l.ar ?? en },
+    place: placeEn ? { fr: p.fr ?? placeEn, en: placeEn, ar: p.ar ?? placeEn } : null,
+    source: point.source,
   };
 }

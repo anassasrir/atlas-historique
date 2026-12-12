@@ -12,7 +12,7 @@ import type {
   MonumentRecord,
   RouteRecord,
 } from "../../../src/lib/map-layers";
-import type { Source } from "../sources";
+import { sourceLabel, type Source } from "../sources";
 import type { TradeRoute } from "../trade-routes";
 import { fallbacks, type Locale } from "./details";
 
@@ -191,11 +191,7 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
     n: r.name[locale],
     path: r.path,
     stops: r.stops.map((s) => s.name[locale]),
-    src: r.sources.map((slug) => {
-      const s = sourceOf.get(slug)!;
-      const title = name(s.title)!;
-      return [s.author, title, s.originalDate].filter(Boolean).join(", ");
-    }),
+    src: r.sources.map((slug) => sourceLabel(sourceOf.get(slug)!, locale)),
   }));
 
   return { battles, cities, monuments, routes };
