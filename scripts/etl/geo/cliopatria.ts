@@ -40,6 +40,8 @@ export interface TerritoryProperties {
   note?: string | null;
   /** Date de fin retenue de la dynastie quand la forme la dépasse (AV-3-009) : atténuée sur la carte. */
   beyondEnd?: number;
+  /** État dépendant (`dependencies.csv`) : clé de la mention, `protectorat.france`. */
+  dependency?: string;
 }
 
 export interface Territory {
