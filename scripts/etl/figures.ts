@@ -1,0 +1,181 @@
+/**
+ * Personnages importants (plan 2026-12-13) : savants, voyageurs, chefs, fondatrices… en plus
+ * des souverains. Deux sources, sans LLM :
+ *
+ * - Wikidata : personnes (Q5) de religion musulmane (P140), nées entre 560 et 1960, avec un article
+ *   dans au moins `MIN_SITELINKS` éditions de Wikipédia (critère de notoriété) ;
+ * - `data/curated/figures.csv` : personnes que ce seuil manque, ou non musulmanes qui comptent dans
+ *   l'histoire de l'atlas (Maïmonide), chacune avec sa source.
+ *
+ * Chaque personnage entre dans le graphe comme une figure de sous-type `personnage`, placée à son
+ * lieu principal : lieu d'activité (P937), sinon de mort (P20), sinon de naissance (P19).
+ */
+import { searchText } from "../../src/lib/normalize";
+import type { Localized } from "../../src/db/schema";
+import { coordinates, refs, type GraphEntity } from "./graph";
+import { parseCsv } from "./lib/csv";
+import { slugify } from "./lib/slug";
+import type { WbEntity } from "./wikidata/entities";
+import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
+
+/** Seuil de notoriété : nombre d'éditions de Wikipédia. */
+export const MIN_SITELINKS = 30;
+/** Rôles gardés par personnage (P106, dans l'ordre de Wikidata). */
+export const ROLES_MAX = 2;
+/** Islam et ses branches (P140). */
+export const ISLAM = [
+  "Q432",
+  "Q483654",
+  "Q9585",
+  "Q48226",
+  "Q1170026",
+  "Q160851",
+  "Q1131013",
+  "Q234364",
+];
+
+/** Requête de découverte : identifiant et nombre d'éditions de Wikipédia. */
+export function discoveryQuery(minSitelinks = MIN_SITELINKS): string {
+  return `SELECT DISTINCT ?person ?n WHERE {
+    VALUES ?islam { ${ISLAM.map((q) => `wd:${q}`).join(" ")} }
+    ?person wdt:P140 ?islam ; wdt:P31 wd:Q5 ; wikibase:sitelinks ?n ; wdt:P569 ?born .
+    FILTER(?n >= ${minSitelinks} && YEAR(?born) >= 560 && YEAR(?born) <= 1960)
+  }`;
+}
+
+export interface CuratedFigure {
+  wikidataId: string;
+  source: string;
+}
+
+/** Lit `figures.csv` ; vérifie identifiant, doublons, source et note. */
+export function readCuratedFigures(csv: string, sources: ReadonlySet<string>): CuratedFigure[] {
+  const seen = new Set<string>();
+  return parseCsv(csv).map((row, i) => {
+    const where = `figures.csv, ligne ${i + 2}`;
+    const wikidataId = row.wikidata_id?.trim() ?? "";
+    if (!/^Q\d+$/.test(wikidataId)) throw new Error(`${where} : identifiant « ${wikidataId} »`);
+    if (seen.has(wikidataId)) throw new Error(`${where} : ${wikidataId} en double`);
+    seen.add(wikidataId);
+    const source = row.source?.trim() ?? "";
+    if (!sources.has(source)) throw new Error(`${where} : source « ${source} » inconnue`);
+    if (!row.note?.trim()) throw new Error(`${where} : note manquante`);
+    return { wikidataId, source };
+  });
+}
+
+/** Nombre d'éditions de Wikipédia d'une entité (sitelinks `xxwiki`, hors projets frères). */
+export function sitelinkCount(entity: WbEntity): number {
+  const OTHER = new Set(["commonswiki", "specieswiki", "metawiki", "wikidatawiki", "sourceswiki"]);
+  return Object.keys(entity.sitelinks ?? {}).filter((k) => k.endsWith("wiki") && !OTHER.has(k))
+    .length;
+}
+
+/** Lieu principal : activité (P937), sinon mort (P20), sinon naissance (P19). */
+export function mainPlace(entity: WbEntity): string | null {
+  for (const property of ["P937", "P20", "P19"]) {
+    const [place] = refs(entity, property);
+    if (place) return place;
+  }
+  return null;
+}
+
+/** Formes masculine (P3321) et féminine (P2521) d'un libellé d'occupation. */
+const GENDER_FORM: Record<string, string> = { Q6581097: "P3321", Q6581072: "P2521" };
+
+/**
+ * Libellé d'une occupation accordé au sexe de la personne (P21) : « historien » plutôt que
+ * « historien ou historienne », quand Wikidata donne la forme ; sinon le libellé.
+ */
+export function roleLabel(occupation: WbEntity, sex: string | undefined): Localized {
+  const base = labels(occupation);
+  const property = sex ? GENDER_FORM[sex] : undefined;
+  if (!property) return base;
+  const out: Localized = { ...base };
+  for (const claim of occupation.claims?.[property] ?? []) {
+    const v = claim.mainsnak.datavalue?.value as { text?: string; language?: string } | undefined;
+    if (v?.text && (v.language === "fr" || v.language === "en" || v.language === "ar"))
+      out[v.language] = v.text;
+  }
+  return out;
+}
+
+/** Personnage du graphe : figure de sous-type `personnage`, avec rôles, lieu et notoriété. */
+export type FigureEntity = GraphEntity & { roles: Localized[]; place: string; notability: number };
+
+export interface FiguresInput {
+  /** Identifiants retenus (découverte et liste manuelle). */
+  ids: readonly string[];
+  /** Notoriété donnée par la découverte (sinon comptée sur l'entité). */
+  notability: ReadonlyMap<string, number>;
+  /** Personnes, lieux et occupations. */
+  entities: ReadonlyMap<string, WbEntity>;
+  /** Déjà dans le graphe (souverains) : non dupliqués. */
+  known: ReadonlySet<string>;
+  /** Slugs déjà pris dans le graphe. */
+  taken?: ReadonlySet<string>;
+}
+
+/** Personnages, et identifiants écartés avec la raison (sans dates, sans lieu situé). */
+export function buildFigures(input: FiguresInput): {
+  figures: FigureEntity[];
+  dropped: { id: string; reason: string }[];
+} {
+  const figures: FigureEntity[] = [];
+  const dropped: { id: string; reason: string }[] = [];
+  const slugs = new Set<string>(input.taken);
+  for (const id of input.ids) {
+    if (input.known.has(id)) continue;
+    const entity = input.entities.get(id);
+    if (!entity) {
+      dropped.push({ id, reason: "introuvable" });
+      continue;
+    }
+    const born = pickYear(entity, "P569", "earliest");
+    const died = pickYear(entity, "P570", "latest");
+    if (!born && !died) {
+      dropped.push({ id, reason: "sans dates" });
+      continue;
+    }
+    const place = mainPlace(entity);
+    const placeEntity = place ? input.entities.get(place) : undefined;
+    const location = placeEntity ? coordinates(placeEntity) : null;
+    if (!place || !location) {
+      dropped.push({ id, reason: "sans lieu situé" });
+      continue;
+    }
+    const name = labels(entity);
+    const alt = aliases(entity);
+    const sex = refs(entity, "P21")[0];
+    const roles = refs(entity, "P106")
+      .map((r) => input.entities.get(r))
+      .filter((r): r is WbEntity => !!r)
+      .map((r) => roleLabel(r, sex))
+      .filter((l) => l.fr || l.en || l.ar)
+      .slice(0, ROLES_MAX);
+    const base = slugify(name.fr || name.en || "") || id.toLowerCase();
+    const slug = slugs.has(base) ? `${base}-${id.toLowerCase()}` : base;
+    slugs.add(slug);
+    figures.push({
+      kind: "figure",
+      subtype: "personnage",
+      wikidataId: id,
+      slug,
+      name,
+      altNames: alt,
+      startYear: born?.year ?? null,
+      startPrecision: born?.precision ?? "year",
+      endYear: died?.year ?? null,
+      endPrecision: died?.precision ?? "year",
+      location,
+      spheres: ["muslim"],
+      searchText: searchText([name.fr, name.en, name.ar, ...alt]),
+      wikipedia: wikipediaTitles(entity),
+      roles,
+      place,
+      // Ajout manuel : au moins le seuil, pour ne pas finir en bas des listes.
+      notability: input.notability.get(id) ?? Math.max(sitelinkCount(entity), MIN_SITELINKS),
+    });
+  }
+  return { figures, dropped };
+}

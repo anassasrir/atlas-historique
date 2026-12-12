@@ -10,6 +10,7 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readCuratedEvents } from "./curated-events";
+import { buildFigures, discoveryQuery, mainPlace, readCuratedFigures, ROLES_MAX } from "./figures";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
@@ -17,7 +18,9 @@ import { createHttp } from "./lib/http";
 import { addMonuments, readMonuments } from "./monuments";
 import type { Polity } from "./polities";
 import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
+import { readSources } from "./sources";
 import { fetchEntities } from "./wikidata/entities";
+import { refs } from "./graph";
 import { qid, runSparql, values } from "./wikidata/sparql";
 
 const MIN_YEAR = 610;
@@ -157,6 +160,39 @@ async function main() {
     if (entity && c.location) entity.location = c.location;
   }
 
+  // Personnages importants (plan 2026-12-13) : découverte Wikidata et liste manuelle.
+  const notability = new Map<string, number>();
+  for (const row of await runSparql(discoveryQuery(), options))
+    notability.set(qid(row.person!.value), Number(row.n!.value));
+  const sources = new Set(
+    readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
+  );
+  const curatedFigures = readCuratedFigures(
+    readFileSync("data/curated/figures.csv", "utf8"),
+    sources,
+  );
+  const figureIds = [
+    ...new Set([...notability.keys(), ...curatedFigures.map((c) => c.wikidataId)]),
+  ];
+  const people = await fetchEntities(figureIds, options);
+  const linked = new Set<string>();
+  for (const person of people.values()) {
+    const place = mainPlace(person);
+    if (place) linked.add(place);
+    refs(person, "P106")
+      .slice(0, ROLES_MAX)
+      .forEach((r) => linked.add(r));
+  }
+  const figureEntities = new Map([...people, ...(await fetchEntities([...linked], options))]);
+  const { figures, dropped: droppedFigures } = buildFigures({
+    ids: figureIds,
+    notability,
+    entities: figureEntities,
+    known: new Set(graph.entities.map((e) => e.wikidataId)),
+    taken: new Set(graph.entities.map((e) => e.slug)),
+  });
+  graph.entities.push(...figures);
+
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/graph.json", JSON.stringify(graph, null, 1));
   const count = (kind: string) => graph.entities.filter((e) => e.kind === kind).length;
@@ -173,6 +209,16 @@ async function main() {
     );
   if (dropped.events.length > 0)
     console.warn(`${dropped.events.length} événements écartés (sans date ou avant ${MIN_YEAR}).`);
+  console.info(
+    `${figures.length} personnages (${figureIds.length} candidats ; écartés : ${droppedFigures.length}).`,
+  );
+  const missingCurated = curatedFigures.filter(
+    (c) => !figures.some((f) => f.wikidataId === c.wikidataId),
+  );
+  if (missingCurated.length > 0)
+    console.warn(
+      `Personnages de figures.csv écartés : ${missingCurated.map((c) => c.wikidataId).join(", ")}`,
+    );
   const monumentCount = graph.entities.filter((e) => e.subtype === "monument").length;
   console.info(`${monumentCount} monuments sur ${monuments.length}.`);
   if (droppedMonuments.length > 0)
