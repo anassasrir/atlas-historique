@@ -13,6 +13,7 @@ import { unzipSync } from "fflate";
 import mapshaper from "mapshaper";
 import { markBeyondEnd, readLatePhases } from "./geo/beyond-end";
 import { buildTerritories, type ClioFeature, type Territory } from "./geo/cliopatria";
+import { applyDerived, readDerivedShapes } from "./geo/derived";
 import {
   fillGaps,
   markDependencies,
@@ -41,17 +42,37 @@ async function main() {
 
   const polities = readCuratedPolities(readFileSync("data/curated/polities.csv", "utf8"));
   const mapping = slugByWikidata(polities, readFileSync("data/curated/geo-mapping.csv", "utf8"));
-  const { territories, ignoredRelations } = buildTerritories(features, mapping, MIN_YEAR);
+  const { territories: clio, ignoredRelations } = buildTerritories(features, mapping, MIN_YEAR);
   // Formes dessinées à la main (zones absentes de Cliopatria), avec leur source.
   const dir = "data/curated/geo-overrides";
   const slugs = new Set(polities.map((p) => p.slug));
   const manual = readdirSync(dir)
     .filter((f) => f.endsWith(".geojson"))
     .flatMap((f) => readGeoOverrides(f, readFileSync(`${dir}/${f}`, "utf8"), slugs));
-  // États dépendants : mention du suzerain, années fondues dans l'empire comblées (plan 2026-12-12).
   const sources = new Set(
     readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
   );
+  // Formes dérivées (conquêtes mal datées par Cliopatria : Niger saadien, AV-3-027), une à une ;
+  // leurs formes de référence sont celles de Cliopatria, avant toute dérivation.
+  let territories = clio;
+  for (const d of readDerivedShapes(
+    readFileSync("data/curated/derived-shapes.csv", "utf8"),
+    slugs,
+    sources,
+  )) {
+    const base = shapeAt(clio, d.shape.slug, d.shape.year);
+    if (!base)
+      throw new Error(`derived-shapes.csv : ${d.shape.slug} sans forme en ${d.shape.year}`);
+    const cutters = d.minus.map((m) => {
+      const g = shapeAt(clio, m.slug, m.year);
+      if (!g) throw new Error(`derived-shapes.csv : ${m.slug} sans forme en ${m.year}`);
+      return g;
+    });
+    const geometry = await cut(base, cutters, "erase");
+    if (!geometry) throw new Error(`derived-shapes.csv : ${d.slug} ${d.from}-${d.to}, forme vide`);
+    territories = applyDerived(territories, d, geometry);
+  }
+  // États dépendants : mention du suzerain, années fondues dans l'empire comblées (plan 2026-12-12).
   const dependencies = readDependencies(
     readFileSync("data/curated/dependencies.csv", "utf8"),
     slugs,
@@ -106,30 +127,46 @@ async function dependencyFills(
   if (d.shape === null) return [];
   const base = shapeAt(territories, d.shape.slug, d.shape.year);
   if (!base) throw new Error(`dependencies.csv : ${d.shape.slug} sans forme en ${d.shape.year}`);
-  const cut = d.minus.length > 0 ? d.minus : d.within;
-  if (cut.length === 0) return fillGaps(territories, d, base);
-  const cutters = features.filter(
-    (f) =>
-      f.geometry &&
-      cut.includes(f.properties.Wikidata) &&
-      f.properties.FromYear <= d.to &&
-      f.properties.ToYear >= d.from,
-  );
-  const collection = (list: readonly { geometry: unknown }[]) => ({
-    type: "FeatureCollection",
-    features: list.map((f) => ({ type: "Feature", properties: {}, geometry: f.geometry })),
-  });
-  const output = await mapshaper.applyCommands(
-    `-i base.json -${d.minus.length > 0 ? "erase" : "clip"} cut.json -dissolve -filter-slivers min-area=500km2 -o out.json geojson-type=FeatureCollection`,
-    { "base.json": collection([{ geometry: base }]), "cut.json": collection(cutters) },
-  );
-  const geometry = (
-    JSON.parse(String(output["out.json"])) as {
-      features: { geometry: Territory["geometry"] | null }[];
-    }
-  ).features[0]?.geometry;
+  const ids = d.minus.length > 0 ? d.minus : d.within;
+  if (ids.length === 0) return fillGaps(territories, d, base);
+  const cutters = features
+    .filter(
+      (f) =>
+        ids.includes(f.properties.Wikidata) &&
+        f.properties.FromYear <= d.to &&
+        f.properties.ToYear >= d.from,
+    )
+    .flatMap((f) => (f.geometry ? [f.geometry] : []));
+  const geometry = await cut(base, cutters, d.minus.length > 0 ? "erase" : "clip");
   if (!geometry) throw new Error(`dependencies.csv : ${d.slug} ${d.from}-${d.to}, forme vide`);
   return fillGaps(territories, d, geometry);
+}
+
+/**
+ * Forme `base` diminuée des formes `cutters` (`erase`) ou réduite à elles (`clip`), avec
+ * mapshaper ; parts de moins de 500 km² écartées (reliquats de tracés imprécis). null si vide.
+ */
+async function cut(
+  base: Territory["geometry"],
+  cutters: readonly Territory["geometry"][],
+  mode: "erase" | "clip",
+): Promise<Territory["geometry"] | null> {
+  if (cutters.length === 0) return mode === "erase" ? base : null;
+  const collection = (list: readonly Territory["geometry"][]) => ({
+    type: "FeatureCollection",
+    features: list.map((geometry) => ({ type: "Feature", properties: {}, geometry })),
+  });
+  const output = await mapshaper.applyCommands(
+    `-i base.json -${mode} cut.json -dissolve -filter-slivers min-area=500km2 -o out.json geojson-type=FeatureCollection`,
+    { "base.json": collection([base]), "cut.json": collection(cutters) },
+  );
+  return (
+    (
+      JSON.parse(String(output["out.json"])) as {
+        features: { geometry: Territory["geometry"] | null }[];
+      }
+    ).features[0]?.geometry ?? null
+  );
 }
 
 main().catch((error) => {
