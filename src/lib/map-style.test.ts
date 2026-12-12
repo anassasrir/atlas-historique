@@ -175,10 +175,11 @@ describe("mapStyle", () => {
       "routes-casing",
       "routes",
       "cities",
-      "points",
       "monuments",
       "naval",
       "battles",
+      // Repères nommés au-dessus des calques : un État sans forme passe avant un monument.
+      "points",
     ]);
     expect(style.sources.land).toMatchObject({ data: "/atlas/land.json" });
     const fill = style.layers.find((l) => l.id === "territories-fill");

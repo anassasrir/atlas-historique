@@ -73,6 +73,9 @@
     "neighbour": "Outside the atlas of the Muslim world",
     "others": "Other states",
     "extentUnknown": "Extent unknown: marker at the attested centre",
+    "seat": "Seat: {place} ({start} – {end})",
+    "pointSource": "Source: {source}",
+    "noBorder": "No known border (not necessarily empty)",
     "since": "since {start}",
     "notes": {
       "sahara-occidental": "Administered by Morocco. Disputed status: non-self-governing territory according to the UN, claimed by the Polisario Front.",

@@ -11,6 +11,11 @@ import { battleFilter, monumentFilter, spanFilter, type LayerKey } from "@/lib/m
  * L'indice de chaque dynastie est attribué à l'export (`assignColors`) pour que deux voisines
  * contemporaines n'aient pas la même couleur.
  */
+/** Couleur des terres sans forme (aucune frontière connue), reprise dans la légende. */
+export function landColor(theme: Theme): string {
+  return theme.land ?? theme.surface;
+}
+
 export const POLITY_PALETTE = [
   "#c9a24a",
   "#3f8fb5",
@@ -88,6 +93,12 @@ export const TERRITORY_LAYERS = [
 export interface PointProps extends NeighbourProps {
   slug: string;
   atlas: boolean;
+  /** Siège attesté (ville ou région), quand le repère en a un. */
+  pfr?: string;
+  pen?: string;
+  par?: string;
+  /** Ouvrage qui fonde le repère : « auteur, titre, date ». */
+  src?: string;
 }
 
 /** Repères visibles à une année. */
@@ -278,7 +289,7 @@ export function mapStyle(
         id: "land",
         type: "fill",
         source: "land",
-        paint: { "fill-color": theme.land ?? theme.surface, "fill-outline-color": theme.line },
+        paint: { "fill-color": landColor(theme), "fill-outline-color": theme.line },
       },
       {
         id: "neighbours-fill",
@@ -402,20 +413,6 @@ export function mapStyle(
         },
       },
       {
-        // Étendue inconnue : un rond au centre attesté, aucune frontière inventée.
-        id: "points",
-        type: "circle",
-        source: "points",
-        filter,
-        paint: {
-          "circle-radius": 7,
-          "circle-color": ["case", ["get", "atlas"], theme.accent, theme.muted],
-          "circle-opacity": 0.85,
-          "circle-stroke-color": theme.text,
-          "circle-stroke-width": 1.5,
-        },
-      },
-      {
         id: "monuments",
         type: "symbol",
         source: "monuments",
@@ -438,6 +435,21 @@ export function mapStyle(
         layout: {
           ...icon,
           "icon-image": ["match", ["get", "k"], "s", "icon-siege", "icon-battle"],
+        },
+      },
+      {
+        // Étendue inconnue : un rond au centre attesté, aucune frontière inventée. Au-dessus des
+        // calques : un État sans forme compte plus qu'un monument de sa capitale (Fès, 1042).
+        id: "points",
+        type: "circle",
+        source: "points",
+        filter,
+        paint: {
+          "circle-radius": 7,
+          "circle-color": ["case", ["get", "atlas"], theme.accent, theme.muted],
+          "circle-opacity": 0.85,
+          "circle-stroke-color": theme.text,
+          "circle-stroke-width": 1.5,
         },
       },
     ],

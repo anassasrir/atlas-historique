@@ -29,6 +29,7 @@ import {
   occupiedFilter,
   subordinateFilter,
   visiblePoints,
+  landColor,
   visiblePolities,
   yearFilter,
   type NeighbourProps,
@@ -81,7 +82,10 @@ type Hover = (
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
 type Neighbours = { type: "FeatureCollection"; features: { properties: NeighbourProps }[] };
-type Points = { type: "FeatureCollection"; features: { properties: PointProps }[] };
+type Points = {
+  type: "FeatureCollection";
+  features: { properties: PointProps; geometry: { coordinates: [number, number] } }[];
+};
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
 const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
 /** Marge autour du pointeur pour attraper une icône ou une route (px). */
@@ -325,18 +329,22 @@ export function AtlasMap({
         pitchWithRotate: false,
       });
       instance.touchZoomRotate.disableRotation();
-      // Survol : icône ou route d'un calque (avec une marge autour du pointeur), puis repère
-      // nommé, dynastie de l'atlas et voisin en gris. Un calque masqué n'est pas rendu, donc
-      // pas trouvé.
+      // Survol : repère nommé sous le pointeur (dessiné au-dessus des calques), puis icône ou
+      // route d'un calque (avec une marge autour du pointeur), dynastie de l'atlas et voisin en
+      // gris. Un calque masqué n'est pas rendu, donc pas trouvé.
       const hit = (event: MapMouseEvent): Hover | null => {
         const { x, y } = event.point;
-        const marker = instance.queryRenderedFeatures(
-          [
-            [x - HIT_MARGIN, y - HIT_MARGIN],
-            [x + HIT_MARGIN, y + HIT_MARGIN],
-          ],
-          { layers: [...LAYER_HOVER] },
-        )[0];
+        const onPoint =
+          instance.queryRenderedFeatures(event.point, { layers: ["points"] }).length > 0;
+        const marker = onPoint
+          ? undefined
+          : instance.queryRenderedFeatures(
+              [
+                [x - HIT_MARGIN, y - HIT_MARGIN],
+                [x + HIT_MARGIN, y + HIT_MARGIN],
+              ],
+              { layers: [...LAYER_HOVER] },
+            )[0];
         const feature =
           marker ?? instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
         instance.getCanvas().style.cursor = feature ? "pointer" : "";
@@ -615,6 +623,25 @@ export function AtlasMap({
         "neighbour",
         p.lr! * scale,
       );
+    // Repères nommés : nom et siège sous le rond (rayon 7 px), un repère par siège. Aucun nom
+    // n'est écrit sur un rond.
+    const markers: Box[] = [];
+    for (const { properties: p, geometry } of points?.features ?? []) {
+      if (p.from > year || year > p.to) continue;
+      const place = { fr: p.pfr, en: p.pen, ar: p.par }[locale];
+      const lines = [capitalize(p[locale] || p.en), ...(place ? [place] : [])];
+      const { x, y } = projectPoint(geometry.coordinates, camera);
+      markers.push([x - 9, y - 9, x + 9, y + 9]);
+      candidates.push({
+        key: `m:${p.slug}:${geometry.coordinates.join(",")}`,
+        x,
+        y: y + 10 + (lines.length * 11 * 1.3) / 2,
+        radius: 0,
+        lines,
+        kind: "point",
+        priority: 600_000,
+      });
+    }
     for (const sea of SEAS)
       add(`s:${sea.key}`, [...sea.at], 0, [t(`seas.${sea.key}`)], "sea", 500_000);
     // Bataille située depuis le panneau : son repère et son nom restent lisibles.
@@ -627,9 +654,10 @@ export function AtlasMap({
     ];
     const bottomBox: Box | null =
       bottomInset > 0 ? [0, camera.height - bottomInset, camera.width, camera.height] : null;
-    const obstacles = [legendBox, panelBox, focusBox, bottomBox, toolbarBox].filter(
-      (b): b is Box => b !== null,
-    );
+    const obstacles = [
+      ...[legendBox, panelBox, focusBox, bottomBox, toolbarBox].filter((b): b is Box => b !== null),
+      ...markers,
+    ];
     return placeLabels(candidates, camera.width, camera.height, obstacles);
     // nameOf et capitalize ne dépendent que de polities et locale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -637,6 +665,7 @@ export function AtlasMap({
     camera,
     territories,
     neighbours,
+    points,
     year,
     polities,
     locale,
@@ -701,7 +730,7 @@ export function AtlasMap({
             className={`absolute text-center leading-tight whitespace-nowrap ${
               label.kind === "sea"
                 ? "font-body text-muted/80 italic"
-                : label.kind === "neighbour"
+                : label.kind === "neighbour" || label.kind === "point"
                   ? "font-body text-muted/75 font-semibold tracking-wide"
                   : "font-body text-text font-bold tracking-wide"
             }`}
@@ -932,11 +961,25 @@ export function AtlasMap({
                 />
                 {capitalize(tip.props[locale] || tip.props.en)}
               </p>
-              <p className="text-muted" dir="ltr">
-                {t("dates", { start: tip.props.start, end: tip.props.end })}
-              </p>
+              {(() => {
+                const place = { fr: tip.props.pfr, en: tip.props.pen, ar: tip.props.par }[locale];
+                return place ? (
+                  <p data-testid="map-seat" className="text-muted">
+                    {t("seat", { place, start: tip.props.start, end: tip.props.end })}
+                  </p>
+                ) : (
+                  <p className="text-muted" dir="ltr">
+                    {t("dates", { start: tip.props.start, end: tip.props.end })}
+                  </p>
+                );
+              })()}
               <p className="text-muted text-xs">{t("extentUnknown")}</p>
               {!tip.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
+              {tip.props.src && (
+                <p data-testid="map-point-source" className="text-muted mt-1 text-xs">
+                  {t("pointSource", { source: tip.props.src })}
+                </p>
+              )}
             </>
           ) : (
             <>
@@ -984,27 +1027,40 @@ export function AtlasMap({
                   <span>{nameOf(slug)}</span>
                 </li>
               ))}
-              {shownPoints.map((p) => (
-                <li
-                  key={p.slug}
-                  data-slug={p.slug}
-                  className={`flex items-center gap-2 px-1 ${p.atlas ? "" : "text-muted"}`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`inline-block size-3 shrink-0 rounded-full ${
-                      p.atlas ? "bg-accent" : "bg-muted"
-                    }`}
-                  />
-                  <span>{capitalize(p[locale] || p.en)}</span>
-                </li>
-              ))}
+              {shownPoints
+                .filter((p, i) => shownPoints.findIndex((q) => q.slug === p.slug) === i)
+                .map((p) => (
+                  <li
+                    key={p.slug}
+                    data-slug={p.slug}
+                    className={`flex items-center gap-2 px-1 ${p.atlas ? "" : "text-muted"}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`inline-block size-3 shrink-0 rounded-full ${
+                        p.atlas ? "bg-accent" : "bg-muted"
+                      }`}
+                    />
+                    <span>{capitalize(p[locale] || p.en)}</span>
+                  </li>
+                ))}
               <li className="text-muted flex items-center gap-2 px-1">
                 <span
                   aria-hidden="true"
                   className="bg-muted/40 inline-block size-3 shrink-0 rounded-sm"
                 />
                 <span>{t("others")}</span>
+              </li>
+              <li
+                data-testid="map-legend-unknown"
+                className="text-muted flex items-center gap-2 px-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className="border-line inline-block size-3 shrink-0 rounded-sm border"
+                  style={{ backgroundColor: landColor(THEMES[atlas.theme]) }}
+                />
+                <span>{t("noBorder")}</span>
               </li>
               {hasSubordinate && (
                 <li
