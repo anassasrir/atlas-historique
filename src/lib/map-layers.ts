@@ -164,3 +164,27 @@ export function capitalOf(city: CityRecord, year: number): string[] {
   return [...new Set(city.c.filter(([, from, to]) => from <= year && year <= to).map(([s]) => s))];
 }
 
+/** Zoom permis par la carte (AtlasMap). */
+export const VIEW_ZOOM = { min: 1.5, max: 9 } as const;
+
+/** Cadrage partagé dans l'adresse : `?z=4.5&c=12.34,33.21` (longitude, latitude). */
+export interface View {
+  zoom: number;
+  center: [number, number];
+}
+
+/** Cadrage lu dans l'adresse ; `null` si absent ou invalide. */
+export function parseView(z: string | undefined | null, c: string | undefined | null): View | null {
+  if (!z || !c) return null;
+  const zoom = Number(z);
+  const [lon, lat, extra] = c.split(",").map(Number);
+  if (extra !== undefined || lon === undefined || lat === undefined) return null;
+  if (!Number.isFinite(zoom) || zoom < VIEW_ZOOM.min || zoom > VIEW_ZOOM.max) return null;
+  if (!(Math.abs(lon) <= 180) || !(Math.abs(lat) <= 85)) return null;
+  return { zoom, center: [lon, lat] };
+}
+
+/** Paramètres d'adresse d'un cadrage : deux décimales (environ 1 km). */
+export function viewParams({ zoom, center: [lon, lat] }: View): { z: string; c: string } {
+  return { z: zoom.toFixed(2), c: `${lon.toFixed(2)},${lat.toFixed(2)}` };
+}
