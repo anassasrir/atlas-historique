@@ -96,6 +96,9 @@
       },
       "vassal": {
         "ottomans": "Ottoman vassal"
+      },
+      "nominal": {
+        "maroc": "nominal Moroccan suzerainty"
       }
     },
     "occupe": "Under military occupation (UN terminology)",

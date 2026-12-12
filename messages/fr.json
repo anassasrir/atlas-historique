@@ -96,6 +96,9 @@
       },
       "vassal": {
         "ottomans": "vassal des Ottomans"
+      },
+      "nominal": {
+        "maroc": "suzeraineté nominale du Maroc"
       }
     },
     "occupe": "Sous occupation militaire (terminologie de l’ONU)",
