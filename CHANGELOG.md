@@ -40,6 +40,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Détails
 
+- Frise au clavier : après un clic sur la carte ou dans la fiche d'une dynastie, et une fois la fiche fermée, les flèches et Page précédente / suivante font toujours avancer l'année. Avant, elles déplaçaient la carte, ne faisaient rien, ou s'arrêtaient aux dates de la dynastie.
+
 - `pnpm etl:export-map` écrit les données de la carte dans `public/atlas/` (GeoJSON statique plutôt que PMTiles : 180 Ko compressés, voir `docs/specs/2026-12-11-carte.md`).
 - `pnpm etl:export-map` écrit aussi `public/atlas/musulman/details.<langue>.json` : résumé court, lien Wikipédia, souverains datés (avec leur nom arabe) et 3 capitales de chaque dynastie, chargés après la carte.
 - Le worker de MapLibre est versionné dans `public/vendor/` (copié au build, il manquait au déploiement Vercel : carte vide en production). Après une mise à jour de `maplibre-gl`, lancer `pnpm build` et versionner le nouveau fichier ; un test vérifie la correspondance.
