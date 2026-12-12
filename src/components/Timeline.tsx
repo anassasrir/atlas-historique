@@ -185,11 +185,17 @@ export function Timeline({
             aria-valuetext={line}
             onKeyDown={onKey}
             onPointerDown={(event) => {
+              // Pas de sélection ni de glisser-déposer du navigateur : un texte déjà sélectionné
+              // (dans la fiche…) partait en glisser-déposer et le curseur restait bloqué.
+              event.preventDefault();
+              window.getSelection()?.removeAllRanges();
+              event.currentTarget.focus();
               event.currentTarget.setPointerCapture(event.pointerId);
               fromPointer(event);
             }}
+            onDragStart={(event) => event.preventDefault()}
             onPointerMove={(event) => event.buttons === 1 && fromPointer(event)}
-            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded focus-visible:outline-2"
+            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded select-none focus-visible:outline-2"
           >
             <div className="bg-line absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded" />
             <div
