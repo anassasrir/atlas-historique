@@ -291,6 +291,32 @@ test.describe("atlas du monde musulman", () => {
     await expect(page.getByTestId("map-focus")).toHaveCount(0);
   });
 
+  test("un texte sélectionné ne bloque pas le glissement du curseur", async ({ page }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/fr/musulman?annee=724&calques=");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    // Texte sélectionné (dans la fiche, la frise…) : le navigateur le faisait glisser au lieu
+    // du curseur, bloqué à l'année de départ.
+    await page.evaluate(() => {
+      const range = document.createRange();
+      range.selectNodeContents(
+        document.querySelector("[data-testid=year-slider]")!.closest("section")!,
+      );
+      getSelection()!.addRange(range);
+    });
+    const box = (await page.getByTestId("year-slider").boundingBox())!;
+    const y = box.y + box.height / 2;
+    let x = box.x + box.width * 0.21;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    for (let i = 0; i < 40; i++) await page.mouse.move((x += 3), y);
+    await page.mouse.up();
+    // Au-delà des Omeyyades (750).
+    const year = Number((await page.getByTestId("year-line").textContent())!.match(/\d+/)![0]);
+    expect(year).toBeGreaterThan(780);
+  });
+
   test("après un clic sur la carte, les flèches font toujours avancer la frise", async ({
     page,
   }) => {
