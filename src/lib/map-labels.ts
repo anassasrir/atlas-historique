@@ -1,5 +1,5 @@
 /**
- * Noms écrits sur la carte (étape 3.6) : dynasties, voisins et mers, en HTML par-dessus la carte
+ * Noms écrits sur la carte (étape 3.6) : dynasties, voisins, repères nommés et mers, en HTML par-dessus la carte
  * (polices du site, arabe et sens de lecture gérés par le navigateur). Un nom n'est écrit que s'il
  * tient dans son territoire au zoom courant, et deux noms ne se chevauchent pas.
  */
@@ -18,7 +18,8 @@ export interface LabelCandidate {
   radius: number;
   /** Plus grand d'abord en cas de chevauchement. */
   priority: number;
-  kind: "polity" | "neighbour" | "sea";
+  /** Repère nommé (`point`) : nom écrit sous le rond, sans territoire. */
+  kind: "polity" | "neighbour" | "point" | "sea";
 }
 
 export interface PlacedLabel extends LabelCandidate {
@@ -30,7 +31,7 @@ export const textWidth = (text: string, size: number) => text.length * size * 0.
 
 /** Taille de police selon le rayon du territoire : de 10 à 18 px. */
 export const labelSize = (radius: number, kind: LabelCandidate["kind"]) =>
-  kind === "sea" ? 12 : Math.round(Math.min(18, Math.max(10, radius / 4)));
+  kind === "sea" ? 12 : kind === "point" ? 11 : Math.round(Math.min(18, Math.max(10, radius / 4)));
 
 /** Plus petit rayon (px) pour écrire le nom d'un territoire. */
 export const MIN_RADIUS = 12;
@@ -56,7 +57,8 @@ export function placeLabels(
     const size = labelSize(c.radius, c.kind);
     const w = Math.max(...c.lines.map((l, i) => textWidth(l, i === 0 ? size : size * 0.75)));
     const h = size * 1.3 * c.lines.length;
-    if (c.kind !== "sea" && (c.radius < MIN_RADIUS || w > c.radius * MAX_OVERFLOW)) continue;
+    const free = c.kind === "sea" || c.kind === "point";
+    if (!free && (c.radius < MIN_RADIUS || w > c.radius * MAX_OVERFLOW)) continue;
     const box: Box = [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2];
     if (box[0] < 0 || box[1] < 0 || box[2] > width || box[3] > height) continue;
     const overlaps =

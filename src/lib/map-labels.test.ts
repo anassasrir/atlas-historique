@@ -26,6 +26,7 @@ describe("échelle et tailles", () => {
     expect(labelSize(8, "polity")).toBe(10);
     expect(labelSize(48, "polity")).toBe(12);
     expect(labelSize(400, "polity")).toBe(18);
+    expect(labelSize(0, "point")).toBe(11);
     expect(labelSize(0, "sea")).toBe(12);
     expect(textWidth("ABCD", 10)).toBeCloseTo(27.2);
   });
