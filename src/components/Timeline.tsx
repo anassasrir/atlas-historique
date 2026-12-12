@@ -1,18 +1,28 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
 import type { Atlas } from "@/atlases/config";
 import { ERAS, SPEED, eraAt, eraScale, nextYear } from "@/atlases/eras";
 import { direction, type Locale } from "@/i18n/routing";
 import { clampYear } from "@/lib/calendar";
 import { isolateLtr, yearLabel } from "@/lib/year-label";
+import { drivesTimeline, yearStep } from "@/lib/year-keys";
 
 /**
  * Frise (v0.3.0), une seule barre comme la maquette 02 : lecture, année en double calendrier
  * (un clic permet de la saisir), curseur sur les grandes ères (une largeur égale par ère).
- * Clavier : flèches ±1 an, Page haut / Page bas ±10 ans, Début / Fin. L'année est un état du
- * navigateur : la carte la suit sans appel serveur.
+ * Clavier : flèches ±1 an, Page haut / Page bas ±10 ans, Début / Fin. Les flèches et Page
+ * marchent aussi hors du curseur (après un clic sur la carte, dans la fiche…), voir `year-keys`.
+ * L'année est un état du navigateur : la carte la suit sans appel serveur.
  */
 export function Timeline({
   atlas,
@@ -49,6 +59,21 @@ export function Timeline({
     return () => clearTimeout(timer);
   }, [playing, year, max, onYear]);
 
+  // Flèches et Page hors du curseur : la page, un bouton, la fiche… (pas les commandes qui s'en
+  // servent déjà). Le curseur gère lui-même ses touches.
+  const onWindowKey = useEffectEvent((event: globalThis.KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const step = yearStep(event.key, rtl);
+    if (step === null || !drivesTimeline(event.target as Element | null)) return;
+    event.preventDefault();
+    go(year + step);
+  });
+  useEffect(() => {
+    const listener = (event: globalThis.KeyboardEvent) => onWindowKey(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
+
   const label = yearLabel(year, atlas.calendars);
   // En arabe, les nombres et intervalles sont isolés pour garder leur ordre (« 492-493 »).
   const values = rtl
@@ -72,17 +97,8 @@ export function Timeline({
     go(scale.yearAt(rtl ? 1 - x : x));
   };
   const onKey = (event: KeyboardEvent<HTMLDivElement>) => {
-    const forward = rtl ? "ArrowLeft" : "ArrowRight";
-    const backward = rtl ? "ArrowRight" : "ArrowLeft";
-    const steps: Record<string, number> = {
-      [forward]: 1,
-      ArrowUp: 1,
-      [backward]: -1,
-      ArrowDown: -1,
-      PageUp: 10,
-      PageDown: -10,
-    };
-    if (event.key in steps) go(year + steps[event.key]!);
+    const step = yearStep(event.key, rtl);
+    if (step !== null) go(year + step);
     else if (event.key === "Home") go(min);
     else if (event.key === "End") go(max);
     else return;
