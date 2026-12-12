@@ -1,3 +1,7 @@
-wikidata_id,slug,lon,lat,in_atlas,from,to,note
-Q56376888,royaume-de-l-aures,6.35,35.25,non,,,Royaume berbère de l'Aurès (Koceïla puis la Kahina) ; étendue inconnue ; dates Wikidata 484-703 (AV-3-005)
-Q4292856,midrarides,-4.27,31.28,oui,757,977,Émirat de Sijilmassa ; aucune forme Cliopatria ; dates d'après Bosworth à vérifier (AV-3-005)
+wikidata_id,slug,lon,lat,in_atlas,from,to,place,source,note
+Q56376888,royaume-de-l-aures,6.35,35.25,non,,,,,Royaume berbère de l'Aurès (Koceïla puis la Kahina) ; étendue inconnue ; dates Wikidata 484-703 (AV-3-005)
+Q4292856,midrarides,-4.27,31.28,oui,757,977,,,Émirat de Sijilmassa ; aucune forme Cliopatria ; dates d'après Bosworth à vérifier (AV-3-005)
+Q1642579,maghraouas,-5.003,34.043,oui,987,1069,Q80985,encyclopedie-berbere-maghrawa,Principauté de Fès fondée par Ziri ibn Atiyya ; fin à l'arrivée des Almoravides en 1069 (EB) ; début 987-988 d'après Wikipédia (Ziri ibn Atiyya) ; Fès perdue de 998 à 1001 et vers 1033-1038 (AV-3-024)
+Q1642579,maghraouas,-4.28,31.28,oui,976,1056,Q1334331,encyclopedie-berbere-maghrawa,Sijilmassa commandée par Khazrun ibn Falful depuis 976 ; prise par les Almoravides en 1056 (EB) (AV-3-024)
+Q672740,banou-ifren,-6.80,34.04,oui,1029,1066,Q466046,encyclopedie-berbere-ifren,Capitale d'Abou l-Kamal (Tamim ibn Ziri) à Salé (EB ; sans date) ; début 1029 (Tamesna prise aux Berghouata) d'après Wikipédia ; fin 1066 d'après Wikidata (P576) (AV-3-024)
+Q672740,banou-ifren,-6.33,32.5,oui,955,1066,Q6137950,encyclopedie-berbere-ifren,Tadla tenu par les Banou Ifren de Hammama après 954-955 (EB) ; fin 1066 d'après Wikidata (P576) (AV-3-024)
