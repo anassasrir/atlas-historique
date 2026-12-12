@@ -99,3 +99,43 @@ test.describe("calques de la carte (3.4)", () => {
     await expect(row.locator("li").first()).toBeVisible();
   });
 });
+
+test.describe("repères nommés par siège", () => {
+  test("Maghraouas à Fès en 1042 : siège, source, au-dessus du médaillon de la Qarawiyyine", async ({
+    page,
+  }) => {
+    await openMap(page, "annee=1042&z=7&c=-5.003,34.043");
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip.getByTestId("map-seat")).toContainText("Fès", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Maghraouas");
+    await expect(tooltip.getByTestId("map-seat")).toContainText("987 – 1069");
+    await expect(tooltip.getByTestId("map-point-source")).toContainText("Encyclopédie berbère");
+
+    // Légende : une ligne par dynastie, même avec deux sièges ; fond sans frontière expliqué.
+    const legend = page.getByTestId("map-legend");
+    await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(1);
+    await expect(legend.locator('[data-slug="banou-ifren"]')).toHaveCount(1);
+    await expect(page.getByTestId("map-legend-unknown")).toContainText("Pas de frontière connue");
+    await expect(page.getByTestId("map-labels")).toContainText("Fès");
+  });
+
+  test("Maghraouas : présents jusqu'à la prise de Fès en 1069, absents en 1070", async ({
+    page,
+  }) => {
+    await openMap(page, "annee=1056");
+    const legend = page.getByTestId("map-legend");
+    await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(1);
+    await page.getByTestId("year-slider").press("ArrowRight");
+    await expect(page.getByRole("heading", { name: "Territoires en 1057" })).toBeVisible();
+    // Fès reste aux Maghraouas jusqu'en 1069.
+    await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(1);
+    await page.goto("/fr/musulman?annee=1070");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
+    await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(0);
+  });
+});
