@@ -18,6 +18,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 | `geo-mapping.csv`         | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant)                                                                   |
 | `polity-points.csv`       | Repères nommés : royaumes sans forme connue (Aurès…), placés à leur centre attesté, avec `in_atlas` et des dates facultatives                          |
 | `late-phases.csv`         | Dynasties dont une phase tardive est reconnue après la date de fin retenue (royaume Dendi du Songhaï…) : leurs formes ne sont pas atténuées (AV-3-009) |
+| `dependencies.csv`        | États dépendants (vassal, protectorat, mandat, tributaire) : période, suzerain, forme reprise pour les années fondues dans l'empire, source (AV-3-026) |
 | `geo-overrides/*.geojson` | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                 |
 | `overrides.yaml`          | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                                                      |
 | `sources.yaml`            | Ouvrages de référence                                                                                                                                  |
