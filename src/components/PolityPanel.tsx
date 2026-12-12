@@ -5,6 +5,7 @@ import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
 import { battlesNear, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
+import { yearStep } from "@/lib/year-keys";
 
 type Emblem = { src: string; author: string; license: string };
 
@@ -246,6 +247,12 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
                 <input
                   type="range"
                   data-testid="panel-reign-slider"
+                  // Flèches et Page : la frise s'en charge, sans s'arrêter aux dates de la
+                  // dynastie. Début / Fin : premier et dernier règne.
+                  data-year-keys=""
+                  onKeyDown={(event) =>
+                    yearStep(event.key, false) !== null && event.preventDefault()
+                  }
                   aria-label={t("reigns")}
                   aria-valuetext={
                     current.length > 0
