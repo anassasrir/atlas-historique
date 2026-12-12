@@ -1,0 +1,230 @@
+import { describe, expect, it } from "vitest";
+import {
+  ISLAM,
+  MIN_SITELINKS,
+  ROLES_MAX,
+  buildFigures,
+  discoveryQuery,
+  mainPlace,
+  readCuratedFigures,
+  roleLabel,
+  sitelinkCount,
+} from "./figures";
+import type { WbClaim, WbEntity } from "./wikidata/entities";
+
+// --- Constructeurs de déclarations Wikidata ---------------------------------------------------
+const item = (id: string): WbClaim => ({
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P",
+    datavalue: { type: "wikibase-entityid", value: { id } },
+  },
+});
+const time = (year: number): WbClaim => ({
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P",
+    datavalue: {
+      type: "time",
+      value: { time: `+${String(year).padStart(4, "0")}-00-00T00:00:00Z`, precision: 9 },
+    },
+  },
+});
+const text = (value: string, language: string): WbClaim => ({
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P",
+    datavalue: { type: "monolingualtext", value: { text: value, language } },
+  },
+});
+const point = (longitude: number, latitude: number): WbClaim => ({
+  rank: "normal",
+  mainsnak: {
+    snaktype: "value",
+    property: "P625",
+    datavalue: { type: "globecoordinate", value: { longitude, latitude } },
+  },
+});
+const label = (fr: string, en = fr) => ({ fr: { value: fr }, en: { value: en } });
+
+describe("discoveryQuery", () => {
+  it("personnes musulmanes nées entre 560 et 1960, au-dessus du seuil", () => {
+    const q = discoveryQuery();
+    expect(q).toContain(`?n >= ${MIN_SITELINKS}`);
+    expect(q).toContain(`wd:${ISLAM[0]}`);
+    expect(q).toContain("YEAR(?born) >= 560 && YEAR(?born) <= 1960");
+    expect(discoveryQuery(50)).toContain("?n >= 50");
+  });
+});
+
+describe("readCuratedFigures", () => {
+  const sources = new Set(["ei2"]);
+  const head = "wikidata_id,source,note\n";
+
+  it("lit identifiant et source", () => {
+    expect(readCuratedFigures(`${head}Q182363,ei2,fondatrice de la Qarawiyyin\n`, sources)).toEqual(
+      [{ wikidataId: "Q182363", source: "ei2" }],
+    );
+  });
+
+  it("refuse identifiant invalide, doublon, source inconnue et note vide", () => {
+    expect(() => readCuratedFigures(`${head}X1,ei2,n\n`, sources)).toThrow("identifiant « X1 »");
+    expect(() => readCuratedFigures(`${head},ei2,n\n`, sources)).toThrow("identifiant «  »");
+    expect(() => readCuratedFigures(`${head}Q1,ei2,n\nQ1,ei2,n\n`, sources)).toThrow(
+      "ligne 3 : Q1 en double",
+    );
+    expect(() => readCuratedFigures(`${head}Q1,autre,n\n`, sources)).toThrow("« autre » inconnue");
+    expect(() => readCuratedFigures(`${head}Q1,,n\n`, sources)).toThrow("«  » inconnue");
+    expect(() => readCuratedFigures(`${head}Q1,ei2,\n`, sources)).toThrow("note manquante");
+  });
+});
+
+describe("sitelinkCount", () => {
+  it("éditions de Wikipédia, hors projets frères", () => {
+    const e = {
+      id: "Q1",
+      sitelinks: { frwiki: {}, enwiki: {}, commonswiki: {}, frwikisource: {} },
+    } as unknown as WbEntity;
+    expect(sitelinkCount(e)).toBe(2);
+    expect(sitelinkCount({ id: "Q2" })).toBe(0);
+  });
+});
+
+describe("mainPlace", () => {
+  it("activité, sinon mort, sinon naissance", () => {
+    expect(mainPlace({ id: "Q1", claims: { P937: [item("A")], P20: [item("D")] } })).toBe("A");
+    expect(mainPlace({ id: "Q1", claims: { P20: [item("D")], P19: [item("B")] } })).toBe("D");
+    expect(mainPlace({ id: "Q1", claims: { P19: [item("B")] } })).toBe("B");
+    expect(mainPlace({ id: "Q1" })).toBeNull();
+  });
+});
+
+describe("roleLabel", () => {
+  const historian: WbEntity = {
+    id: "Q201788",
+    labels: label("historien ou historienne", "historian"),
+    claims: {
+      P3321: [text("historien", "fr"), text("مؤرخ", "ar"), text("Historiker", "de")],
+      P2521: [text("historienne", "fr")],
+    },
+  };
+
+  it("accorde au sexe quand Wikidata donne la forme", () => {
+    expect(roleLabel(historian, "Q6581097")).toEqual({
+      fr: "historien",
+      en: "historian",
+      ar: "مؤرخ",
+    });
+    expect(roleLabel(historian, "Q6581072").fr).toBe("historienne");
+  });
+
+  it("sinon le libellé", () => {
+    expect(roleLabel(historian, undefined).fr).toBe("historien ou historienne");
+    expect(roleLabel(historian, "Q1097630").fr).toBe("historien ou historienne");
+    expect(roleLabel({ ...historian, claims: {} }, "Q6581097").fr).toBe("historien ou historienne");
+  });
+});
+
+describe("buildFigures", () => {
+  const fes: WbEntity = {
+    id: "Q80985",
+    labels: label("Fès", "Fez"),
+    claims: { P625: [point(-5, 34)] },
+  };
+  const nowhere: WbEntity = { id: "Q9", labels: label("Nulle part") };
+  const roles = ["R1", "R2", "R3", "R4"].map((id): WbEntity => ({
+    id,
+    labels: id === "R4" ? {} : label(`rôle ${id}`),
+  }));
+  const person = (id: string, name: string, claims: WbEntity["claims"]): WbEntity => ({
+    id,
+    labels: label(name),
+    aliases: { fr: [{ value: `${name} bis` }] },
+    claims,
+    sitelinks: { frwiki: { title: name } },
+  });
+  const entities = new Map<string, WbEntity>(
+    [
+      fes,
+      nowhere,
+      ...roles,
+      person("Q1", "Ibn Battuta", {
+        P569: [time(1304)],
+        P570: [time(1369)],
+        P937: [item("Q80985")],
+        P21: [item("Q6581097")],
+        P106: [item("R4"), item("R1"), item("ABSENT"), item("R2"), item("R3")],
+      }),
+      person("Q2", "Sans dates", { P937: [item("Q80985")] }),
+      person("Q3", "Sans lieu", { P569: [time(900)] }),
+      person("Q4", "Lieu sans coordonnées", { P570: [time(900)], P19: [item("Q9")] }),
+      person("Q5", "Ibn Battuta", { P570: [time(1400)], P20: [item("Q80985")] }),
+      { id: "Q7", claims: { P569: [time(1000)], P19: [item("Q80985")] } },
+    ].map((e) => [e.id, e]),
+  );
+
+  const { figures, dropped } = buildFigures({
+    ids: ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"],
+    notability: new Map([["Q1", 168]]),
+    entities,
+    known: new Set(["Q8"]),
+    taken: new Set(["deja-pris"]),
+  });
+
+  it("personnage : dates, lieu principal, rôles, notoriété", () => {
+    expect(figures[0]).toMatchObject({
+      kind: "figure",
+      subtype: "personnage",
+      wikidataId: "Q1",
+      slug: "ibn-battuta",
+      name: { fr: "Ibn Battuta" },
+      altNames: ["Ibn Battuta bis"],
+      startYear: 1304,
+      endYear: 1369,
+      location: [-5, 34],
+      place: "Q80985",
+      roles: [
+        { fr: "rôle R1", en: "rôle R1" },
+        { fr: "rôle R2", en: "rôle R2" },
+      ],
+      notability: 168,
+      wikipedia: { fr: "Ibn Battuta" },
+    });
+    expect(figures[0]!.roles).toHaveLength(ROLES_MAX);
+  });
+
+  it("ajout manuel : au moins le seuil ; slug déjà pris : suffixé de l'identifiant", () => {
+    expect(figures[1]).toMatchObject({
+      wikidataId: "Q5",
+      slug: "ibn-battuta-q5",
+      startYear: null,
+      endYear: 1400,
+      roles: [],
+      notability: MIN_SITELINKS,
+    });
+    expect(figures[2]).toMatchObject({ wikidataId: "Q7", slug: "q7", endYear: null });
+  });
+
+  it("écarte sans dates, sans lieu situé, introuvable ; ignore les souverains connus", () => {
+    expect(dropped).toEqual([
+      { id: "Q2", reason: "sans dates" },
+      { id: "Q3", reason: "sans lieu situé" },
+      { id: "Q4", reason: "sans lieu situé" },
+      { id: "Q6", reason: "introuvable" },
+    ]);
+    expect(figures.map((f) => f.wikidataId)).toEqual(["Q1", "Q5", "Q7"]);
+  });
+
+  it("sans slugs déjà pris", () => {
+    const { figures } = buildFigures({
+      ids: ["Q1"],
+      notability: new Map(),
+      entities,
+      known: new Set(),
+    });
+    expect(figures[0]).toMatchObject({ slug: "ibn-battuta", notability: MIN_SITELINKS });
+  });
+});

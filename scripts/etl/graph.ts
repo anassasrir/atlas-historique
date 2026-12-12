@@ -46,6 +46,10 @@ export interface GraphEntity {
   searchText: string;
   /** Titres des articles Wikipédia (fr, en, ar) : liens des popups de la carte (3.4). */
   wikipedia?: Partial<Record<"fr" | "en" | "ar", string>>;
+  /** Personnage : rôles (occupations P106), lieu principal et notoriété (éditions de Wikipédia). */
+  roles?: Localized[];
+  place?: string;
+  notability?: number;
 }
 
 export interface GraphRelation {
