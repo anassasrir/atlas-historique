@@ -88,7 +88,8 @@ test.describe("atlas du monde musulman", () => {
   });
 
   test("survol : l'infobulle nomme la dynastie (Égypte en 1099 : Fatimides)", async ({ page }) => {
-    await page.goto("/fr/musulman?annee=1099");
+    // Calques masqués (?calques=) : la route du Nil passerait avant le territoire au survol.
+    await page.goto("/fr/musulman?annee=1099&calques=");
     const map = page.getByTestId("atlas-map");
     await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     // Projection Web Mercator du cadrage initial (centre 30° E, 30° N, zoom 3, tuiles de 512 px).
@@ -127,7 +128,8 @@ test.describe("atlas du monde musulman", () => {
   });
 
   test("repère nommé : le royaume de l'Aurès en 690, étendue inconnue", async ({ page }) => {
-    await page.goto("/fr/musulman?annee=690");
+    // Calques masqués : la bataille de Vescera (682) est tout près du repère.
+    await page.goto("/fr/musulman?annee=690&calques=");
     const map = page.getByTestId("atlas-map");
     await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(
@@ -214,7 +216,8 @@ test.describe("atlas du monde musulman", () => {
   test("Fatimides en 1174 (Hedjaz) : forme prolongée par la source, hors légende", async ({
     page,
   }) => {
-    await page.goto("/fr/musulman?annee=1174");
+    // Calques masqués : une route ou un médaillon passerait avant le territoire au survol.
+    await page.goto("/fr/musulman?annee=1174&calques=");
     const map = page.getByTestId("atlas-map");
     await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
     await expect(page.getByTestId("map-legend").locator('[data-slug="fatimides"]')).toHaveCount(0);
