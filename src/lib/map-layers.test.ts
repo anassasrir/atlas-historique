@@ -8,7 +8,9 @@ import {
   mergeSpans,
   monumentFilter,
   parseLayers,
+  parseView,
   spanFilter,
+  viewParams,
   type LayersData,
 } from "./map-layers";
 
@@ -129,5 +131,30 @@ describe("capitalOf", () => {
   it("dynasties dont la ville est la capitale l'année choisie", () => {
     expect(capitalOf(data.cities[0]!, 1130)).toEqual(["almoravides", "almohades"]);
     expect(capitalOf(data.cities[0]!, 1400)).toEqual([]);
+  });
+});
+
+describe("cadrage dans l'adresse", () => {
+  it("lit zoom et centre valides", () => {
+    expect(parseView("4.5", "12.34,33.21")).toEqual({ zoom: 4.5, center: [12.34, 33.21] });
+  });
+
+  it("ignore un cadrage absent ou invalide", () => {
+    expect(parseView(undefined, "1,2")).toBeNull();
+    expect(parseView("4", null)).toBeNull();
+    expect(parseView("abc", "1,2")).toBeNull();
+    expect(parseView("12", "1,2")).toBeNull();
+    expect(parseView("4", "1")).toBeNull();
+    expect(parseView("4", "1,2,3")).toBeNull();
+    expect(parseView("4", "200,2")).toBeNull();
+    expect(parseView("4", "1,89")).toBeNull();
+    expect(parseView("4", "x,y")).toBeNull();
+  });
+
+  it("écrit deux décimales", () => {
+    expect(viewParams({ zoom: 4.256, center: [12.3456, -33.2109] })).toEqual({
+      z: "4.26",
+      c: "12.35,-33.21",
+    });
   });
 });
