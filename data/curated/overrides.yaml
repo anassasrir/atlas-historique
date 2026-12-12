@@ -149,6 +149,12 @@ dates:
     value: 1932
     source: wikidata
     note: Proclamation du royaume d'Arabie saoudite ; Wikidata ne donne pas de fin (AV-6-002).
+  - wikidata_id: Q4899891
+    name: Beylicat de Tunis
+    field: end_year
+    value: 1957
+    source: bosworth-nid
+    note: Les beys husseinites règnent sous le protectorat français (1881-1956) jusqu'à la proclamation de la République (25 juillet 1957) ; Wikidata retient 1881, traité du Bardo (AV-3-026).
 
 names:
   - wikidata_id: Q1005
