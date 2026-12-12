@@ -73,6 +73,9 @@
     "neighbour": "Hors de l’atlas du monde musulman",
     "others": "Autres États",
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
+    "seat": "Siège : {place} ({start} – {end})",
+    "pointSource": "Source : {source}",
+    "noBorder": "Pas de frontière connue (pas forcément vide)",
     "since": "depuis {start}",
     "notes": {
       "sahara-occidental": "Administré par le Maroc. Statut contesté : territoire non autonome selon l’ONU, revendiqué par le Front Polisario.",
