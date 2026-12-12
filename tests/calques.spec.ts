@@ -1,0 +1,101 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Chargement de la carte (MapLibre et données) : plus long quand les tests tournent en parallèle. */
+const MAP_READY = 15_000;
+
+/** Ouvre la carte et attend qu'elle soit prête. */
+async function openMap(page: Page, query: string) {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto(`/fr/musulman?${query}`);
+  const map = page.getByTestId("atlas-map");
+  await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+  return map;
+}
+
+/** Survole le centre de la carte, là où l'adresse `c=` la cadre, jusqu'à voir l'infobulle. */
+async function hoverCenter(page: Page) {
+  const box = (await page.getByTestId("atlas-map").boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  await page.mouse.move(x, y + 1);
+  await page.mouse.move(x, y);
+  return { x, y };
+}
+
+test.describe("calques de la carte (3.4)", () => {
+  test("boutons des calques : tous actifs, l'adresse garde ceux qu'on masque", async ({ page }) => {
+    await openMap(page, "annee=1099");
+    const bar = page.getByRole("toolbar", { name: "Calques de la carte" });
+    for (const key of ["cities", "monuments", "routes", "naval", "battles"])
+      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "true");
+
+    await bar.getByRole("button", { name: "Monuments" }).click();
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
+    await expect(page).toHaveURL(/calques=villes,routes,navales,batailles/);
+
+    await page.reload();
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
+    await bar.getByRole("button", { name: "Monuments" }).click();
+    await expect(page).not.toHaveURL(/calques=/);
+  });
+
+  test("siège de Jérusalem en 1099 : infobulle, puis article Wikipédia une fois épinglée", async ({
+    page,
+  }) => {
+    await openMap(page, "annee=1099&z=7&c=35.22,31.78");
+    const tooltip = page.getByTestId("layer-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toHaveAttribute("data-kind", "battle", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Siège de Jérusalem");
+    await expect(tooltip).toContainText("Siège · 1099 / 492-493 H");
+    await expect(tooltip).toContainText("Califat fatimide");
+    await expect(page.getByTestId("layer-article")).toHaveCount(0);
+
+    const { x, y } = await hoverCenter(page);
+    await page.mouse.click(x, y);
+    await expect(page.getByTestId("layer-article")).toHaveAttribute(
+      "href",
+      /^https:\/\/fr\.wikipedia\.org\/wiki\/Si%C3%A8ge_de_J%C3%A9rusalem/,
+    );
+  });
+
+  test("cadrage dans l'adresse : zoom et centre lus, puis réécrits au déplacement", async ({
+    page,
+  }) => {
+    await openMap(page, "annee=1099&z=5.00&c=35.00,32.00");
+    await expect(page).toHaveURL(/z=5\.00&c=35\.00,32\.00/);
+    await page.getByTestId("atlas-map").locator("canvas").focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(page).not.toHaveURL(/c=35\.00,32\.00/);
+    await expect(page).toHaveURL(/z=5\.00&c=\d+\.\d{2},\d+\.\d{2}/);
+  });
+
+  test("villes : Damas capitale omeyyade en 700, pas encore en 650", async ({ page }) => {
+    await openMap(page, "annee=700&calques=villes&z=7&c=36.29,33.51");
+    const tooltip = page.getByTestId("layer-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toHaveAttribute("data-kind", "city", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Damas");
+    await expect(tooltip).toContainText("Capitale :");
+
+    await openMap(page, "annee=650&calques=villes&z=7&c=36.29,33.51");
+    await hoverCenter(page);
+    await page.waitForTimeout(500);
+    await expect(tooltip).toHaveCount(0);
+  });
+
+  test("sources : routes commerciales avec leurs dates et leurs ouvrages", async ({ page }) => {
+    await page.goto("/fr/sources");
+    const row = page.getByTestId("routes").locator('[data-route="route-de-la-soie"]');
+    await expect(row).toContainText("Route de la soie");
+    await expect(row).toContainText("650 – 1500");
+    await expect(row.locator("li").first()).toBeVisible();
+  });
+});
