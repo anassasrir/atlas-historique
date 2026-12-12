@@ -26,12 +26,12 @@ test.describe("calques de la carte (3.4)", () => {
   test("boutons des calques : tous actifs, l'adresse garde ceux qu'on masque", async ({ page }) => {
     await openMap(page, "annee=1099");
     const bar = page.getByRole("toolbar", { name: "Calques de la carte" });
-    for (const key of ["cities", "monuments", "routes", "naval", "battles"])
+    for (const key of ["cities", "monuments", "routes", "naval", "battles", "figures"])
       await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "true");
 
     await bar.getByRole("button", { name: "Monuments" }).click();
     await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
-    await expect(page).toHaveURL(/calques=villes,routes,navales,batailles/);
+    await expect(page).toHaveURL(/calques=villes,routes,navales,batailles,personnages/);
 
     await page.reload();
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
@@ -86,6 +86,45 @@ test.describe("calques de la carte (3.4)", () => {
     await expect(tooltip).toContainText("Capitale :");
 
     await openMap(page, "annee=650&calques=villes&z=7&c=36.29,33.51");
+    await hoverCenter(page);
+    await page.waitForTimeout(500);
+    await expect(tooltip).toHaveCount(0);
+  });
+
+  test("personnages : Ibn Battuta à Fès en 1340, dans la fiche des Mérinides", async ({ page }) => {
+    await openMap(page, "annee=1340&calques=personnages&z=7&c=-5.003,34.043");
+    const tooltip = page.getByTestId("layer-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toHaveAttribute("data-kind", "figure", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Ibn Battuta");
+    await expect(tooltip).toContainText("1304 / 703-704 H");
+    await expect(tooltip).toContainText("explorateur");
+    await expect(tooltip).toContainText("Dynastie : Mérinides");
+
+    // Clic à côté du repère : la fiche de la dynastie le liste parmi ses personnages.
+    const { x, y } = await hoverCenter(page);
+    await page.mouse.click(x + 120, y + 80);
+    const panel = page.getByTestId("polity-panel");
+    await expect(panel).toHaveAttribute("data-slug", "merinides");
+    await expect(panel.getByTestId("panel-people")).toContainText("Ibn Battuta");
+    await panel.getByTestId("panel-person").filter({ hasText: "Ibn Battuta" }).click();
+    await expect(page).toHaveURL(/annee=1304/);
+    await expect(page.getByTestId("map-focus")).toContainText("Ibn Battuta");
+  });
+
+  test("personnages : Fatima al-Fihriya à Fès en 859, absente en 900", async ({ page }) => {
+    await openMap(page, "annee=859&calques=personnages&z=7&c=-5.003,34.043");
+    const tooltip = page.getByTestId("layer-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toHaveAttribute("data-kind", "figure", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Fatima");
+    await expect(tooltip).toContainText("Idrissides");
+
+    await openMap(page, "annee=900&calques=personnages&z=7&c=-5.003,34.043");
     await hoverCenter(page);
     await page.waitForTimeout(500);
     await expect(tooltip).toHaveCount(0);
