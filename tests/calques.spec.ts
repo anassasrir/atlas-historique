@@ -139,3 +139,22 @@ test.describe("repères nommés par siège", () => {
     await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(0);
   });
 });
+
+test.describe("zones reconstituées (décision 0006)", () => {
+  test("Moyen Atlas en 1042 : zone des Maghraouas, approximative, sièges et source", async ({
+    page,
+  }) => {
+    // Entre Fès et Sijilmassa, loin des ronds : seule la zone est sous le pointeur.
+    await openMap(page, "annee=1042&calques=&z=7&c=-4.60,33.20");
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip.getByTestId("map-extent")).toContainText("approximative", {
+        timeout: 500,
+      });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Maghraouas");
+    await expect(tooltip.getByTestId("map-seat")).toContainText("Fès · Sijilmassa");
+    await expect(tooltip.getByTestId("map-point-source")).toContainText("Encyclopédie berbère");
+  });
+});
