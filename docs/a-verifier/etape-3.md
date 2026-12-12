@@ -157,3 +157,17 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** les descriptions de territoire d'Ibn Khaldoun et d'al-Bakri (tribus soumises, villes tributaires) pour ajuster chaque rayon ; une carte savante, comme l'_Historical Atlas of Islam_ de Kennedy, pour comparer.
 - **Action :** relire les rayons ; ajouter les sièges secondaires attestés (Aghmat, Oujda, Taza…) avec leurs dates.
 - **Statut :** à vérifier
+
+### AV-3-026 — États vassaux et protectorats du Maghreb et d'Égypte
+
+- **Entité :** `data/curated/dependencies.csv` (plan `2026-12-12-atlas-vassaux`, lot 1)
+- **Constat :** Cliopatria fond les protectorats dans l'empire colonial : le Maroc de 1912 à 1955 apparaissait comme « Troisième République française », la Tunisie de 1885 à 1955 comme « Afrique française », l'Égypte de 1885 à 1921 comme « Empire britannique ». Ils sont désormais dans leur couleur, avec la mention entre parenthèses jusqu'à l'indépendance :
+  - **Maroc (Alaouites), 1912-1955 :** la zone française « (protectorat français) » reprend la forme de l'empire chérifien de 1911 sans les formes espagnoles de Cliopatria ; la zone espagnole, « (protectorat espagnol) », est son intersection avec elles. Les parties de moins de 500 km² sont écartées, dont Tanger (zone internationale, 1923-1956), laissée sans couleur. Ifni et le sud de Tarfaya ne sont qu'à peu près tracés.
+  - **Tunisie (beys husseinites) :** « vassal des Ottomans » de 1705 à 1880, puis « protectorat français » de 1881 à 1955 (forme du beylicat de 1884). La date de fin du beylicat passe à 1957 (proclamation de la République) ; Wikidata retient 1881, valeur gardée comme variante.
+  - **Égypte (dynastie de Méhémet Ali) :** « vassal des Ottomans » de 1805 à 1913, avec une note sur l'occupation britannique à partir de 1882 ; « protectorat britannique » de 1914 à 1921. De 1885 à 1921, la forme est celle du royaume d'Égypte de 1922 : le Soudan, perdu face aux mahdistes en 1885 puis condominium anglo-égyptien, n'est pas compté. Le khédivat de Cliopatria (Q127861, 1866-1884) est rattaché à la dynastie par `geo-mapping.csv`.
+  - **Régence d'Alger (jusqu'en 1830) et Karamanli de Tripoli (1711-1835) :** « vassal des Ottomans ».
+  - **Hors du périmètre**, faute d'État local (choix de l'utilisateur) : l'Algérie française (1830-1962) et la Libye italienne (1911-1951) restent dans l'empire colonial.
+- **Sources :** Abun-Nasr, _A History of the Maghrib in the Islamic Period_ (Maghreb) ; Hourani, _Histoire des peuples arabes_ (Égypte) ; Bosworth, _The New Islamic Dynasties_ (Karamanli, Husseinites).
+- **Ce qui trancherait :** pour la zone espagnole, la carte des traités franco-espagnols (1904, 1912) ; pour la suzeraineté ottomane sur Alger et Tunis au XVIIIe siècle, la frontière entre vassalité et suzeraineté nominale.
+- **Action :** relire les dates (Fès, 30 mars 1912 ; Bardo, 12 mai 1881 ; protectorat égyptien, 18 décembre 1914 - 28 février 1922 ; indépendances du Maroc, 2 mars et 7 avril 1956, et de la Tunisie, 20 mars 1956) ; dire si Alger et Tunis au XVIIIe siècle relèvent de « vassal » ou de « suzeraineté nominale ».
+- **Statut :** à vérifier
