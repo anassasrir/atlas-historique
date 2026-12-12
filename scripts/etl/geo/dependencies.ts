@@ -17,12 +17,20 @@ import { parseCsv } from "../lib/csv";
 import type { Territory } from "./cliopatria";
 import type { MultiPolygonGeometry, PolygonGeometry } from "./types";
 
-export const DEPENDENCY_KINDS = ["protectorat", "mandat", "vassal", "tributaire"] as const;
+/** `nominal` : suzeraineté seulement reconnue (prière du vendredi, monnaie), hachures espacées. */
+export const DEPENDENCY_KINDS = [
+  "protectorat",
+  "mandat",
+  "vassal",
+  "tributaire",
+  "nominal",
+] as const;
 export type DependencyKind = (typeof DEPENDENCY_KINDS)[number];
 
 /** Suzerains connus : slug de l'atlas s'il y est (lien au survol), sinon null. */
 export const OVERLORDS: Readonly<Record<string, string | null>> = {
   ottomans: "ottomans",
+  maroc: null,
   france: null,
   espagne: null,
   royaumeUni: null,
@@ -131,7 +139,7 @@ function dependent(t: Territory["properties"], d: Dependency, from: number, to: 
     ...t,
     from,
     to,
-    control: "vassal" as const,
+    control: d.kind === "nominal" ? ("nominal" as const) : ("vassal" as const),
     overlord: OVERLORDS[d.overlord] ?? null,
     overlordName: null,
     dependency: dependencyKey(d),

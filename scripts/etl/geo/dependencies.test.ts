@@ -146,6 +146,18 @@ describe("markDependencies", () => {
     expect(out[0]?.properties.dependency).toBeUndefined();
   });
 
+  it("suzeraineté nominale : hachures espacées (control nominal)", () => {
+    const [t] = markDependencies(
+      [shape("tunis", 1881, 1884)],
+      [dep({ kind: "nominal", overlord: "maroc" })],
+    );
+    expect(t?.properties).toMatchObject({
+      control: "nominal",
+      overlord: null,
+      dependency: "nominal.maroc",
+    });
+  });
+
   it("forme comprise dans la période : marquée entière ; parts découpées : ignorées", () => {
     const out = markDependencies(
       [shape("tunis", 1890, 1900)],
