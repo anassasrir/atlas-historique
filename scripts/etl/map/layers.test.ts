@@ -94,6 +94,15 @@ const input: LayersInput = {
         location: null,
       }),
       entity({
+        wikidataId: "Q13",
+        kind: "place",
+        subtype: "lieu",
+        slug: "rabat",
+        name: { fr: "Rabat" },
+        location: [-6.84, 34.02],
+        startYear: 1150,
+      }),
+      entity({
         wikidataId: "Q20",
         kind: "place",
         subtype: "monument",
@@ -122,6 +131,8 @@ const input: LayersInput = {
       { subject: "Q11", predicate: "capital_of", object: "Qnone", startYear: 1, endYear: 2 },
       { subject: "Q12", predicate: "capital_of", object: "Qalm", startYear: 1070, endYear: 1080 },
       { subject: "Q11", predicate: "capital_of", object: "Qneg", startYear: 1300, endYear: 1200 },
+      { subject: "Q13", predicate: "capital_of", object: "Qalh", startYear: 1631, endYear: null },
+      { subject: "Q13", predicate: "capital_of", object: "Qfat", startYear: null, endYear: null },
     ],
   },
   polities: [
@@ -205,8 +216,16 @@ describe("mapLayers", () => {
     expect(fr.battles[2]!.sides).toBe("Ayyoubides · Royaume de Jérusalem · Comté de Tripoli …");
   });
 
+  it("villes : jamais capitales avant leur fondation", () => {
+    // Fatimides (909-1171) sans dates : ramenés à la fondation de la ville (1150).
+    expect(fr.cities.find((c) => c.id === "rabat")?.c).toEqual([
+      ["fatimides", 1150, 1171],
+      ["alaouites", 1631, 2026],
+    ]);
+  });
+
   it("villes : capitales des dynasties, périodes de la relation ou de la dynastie", () => {
-    expect(fr.cities).toEqual([
+    expect(fr.cities.filter((c) => c.id !== "rabat")).toEqual([
       {
         id: "marrakech",
         at: [-7.98, 31.63],

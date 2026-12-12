@@ -140,7 +140,10 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
   for (const r of input.graph.relations) {
     const polity = polityOf.get(r.object);
     if (r.predicate !== "capital_of" || !polity) continue;
-    const from = r.startYear ?? polity.startYear;
+    const stated = r.startYear ?? polity.startYear;
+    // Jamais avant la fondation de la ville (P571), quand Wikidata la donne.
+    const founded = byId.get(r.subject)?.startYear ?? null;
+    const from = stated === null ? null : Math.max(stated, founded ?? stated);
     const to = r.endYear ?? polity.endYear ?? input.maxYear;
     if (from === null || to < from) continue;
     const list = spans.get(r.subject) ?? [];
