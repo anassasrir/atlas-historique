@@ -2,7 +2,7 @@
  * Étape 3 du pipeline : territoires datés depuis Cliopatria.
  *
  *   pnpm etl:build-geo   # data/sources.lock.json + polities.csv + geo-mapping.csv + geo-overrides/
- *                        #   + late-phases.csv + data/build/polities.json (dates retenues)
+ *                        #   + late-phases.csv + dependencies.csv + data/build/polities.json (dates retenues)
  *                        #   → data/build/territories.geojson (entrée du seed et, à l'étape 3, de tippecanoe)
  *                        #   + data/build/beyond-end.json (formes au-delà de la date de fin)
  *
@@ -10,13 +10,22 @@
  */
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { unzipSync } from "fflate";
+import mapshaper from "mapshaper";
 import { markBeyondEnd, readLatePhases } from "./geo/beyond-end";
-import { buildTerritories, type ClioFeature } from "./geo/cliopatria";
+import { buildTerritories, type ClioFeature, type Territory } from "./geo/cliopatria";
+import {
+  fillGaps,
+  markDependencies,
+  readDependencies,
+  shapeAt,
+  type Dependency,
+} from "./geo/dependencies";
 import { slugByWikidata } from "./geo/mapping";
 import { readGeoOverrides } from "./geo/overrides";
 import { simplifyTerritories } from "./geo/simplify";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { readCuratedPolities, type Polity } from "./polities";
+import { readSources } from "./sources";
 
 /** Début de la période des atlas actifs (Atlas du monde musulman : 610). */
 const MIN_YEAR = 610;
@@ -39,12 +48,25 @@ async function main() {
   const manual = readdirSync(dir)
     .filter((f) => f.endsWith(".geojson"))
     .flatMap((f) => readGeoOverrides(f, readFileSync(`${dir}/${f}`, "utf8"), slugs));
+  // États dépendants : mention du suzerain, années fondues dans l'empire comblées (plan 2026-12-12).
+  const sources = new Set(
+    readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
+  );
+  const dependencies = readDependencies(
+    readFileSync("data/curated/dependencies.csv", "utf8"),
+    slugs,
+    sources,
+  );
+  const fills = (
+    await Promise.all(dependencies.map((d) => dependencyFills(territories, d, features)))
+  ).flat();
+  const dependent = [...markDependencies(territories, dependencies), ...fills];
   // Formes au-delà de la date de fin retenue signalées (AV-3-009), sauf phases tardives reconnues.
   const built = JSON.parse(readFileSync("data/build/polities.json", "utf8")) as Polity[];
   const ends = new Map(built.map((p) => [p.slug, p.endYear]));
   const latePhases = readLatePhases(readFileSync("data/curated/late-phases.csv", "utf8"), slugs);
   const { territories: marked, beyond } = markBeyondEnd(
-    [...territories, ...manual],
+    [...dependent, ...manual],
     ends,
     latePhases,
   );
@@ -73,6 +95,41 @@ async function main() {
     console.warn(`Sans forme dans Cliopatria (${missing.length}) : ${missing.join(", ")}`);
   if (ignoredRelations.length > 0)
     console.warn(`Relations au motif inconnu, ignorées : ${ignoredRelations.join(" ; ")}`);
+}
+
+/** Formes qui comblent une période de dépendance : forme reprise (`shape`), découpée au besoin. */
+async function dependencyFills(
+  territories: Territory[],
+  d: Dependency,
+  features: readonly ClioFeature[],
+): Promise<Territory[]> {
+  if (d.shape === null) return [];
+  const base = shapeAt(territories, d.shape.slug, d.shape.year);
+  if (!base) throw new Error(`dependencies.csv : ${d.shape.slug} sans forme en ${d.shape.year}`);
+  const cut = d.minus.length > 0 ? d.minus : d.within;
+  if (cut.length === 0) return fillGaps(territories, d, base);
+  const cutters = features.filter(
+    (f) =>
+      f.geometry &&
+      cut.includes(f.properties.Wikidata) &&
+      f.properties.FromYear <= d.to &&
+      f.properties.ToYear >= d.from,
+  );
+  const collection = (list: readonly { geometry: unknown }[]) => ({
+    type: "FeatureCollection",
+    features: list.map((f) => ({ type: "Feature", properties: {}, geometry: f.geometry })),
+  });
+  const output = await mapshaper.applyCommands(
+    `-i base.json -${d.minus.length > 0 ? "erase" : "clip"} cut.json -dissolve -filter-slivers min-area=500km2 -o out.json geojson-type=FeatureCollection`,
+    { "base.json": collection([{ geometry: base }]), "cut.json": collection(cutters) },
+  );
+  const geometry = (
+    JSON.parse(String(output["out.json"])) as {
+      features: { geometry: Territory["geometry"] | null }[];
+    }
+  ).features[0]?.geometry;
+  if (!geometry) throw new Error(`dependencies.csv : ${d.slug} ${d.from}-${d.to}, forme vide`);
+  return fillGaps(territories, d, geometry);
 }
 
 main().catch((error) => {
