@@ -18,7 +18,6 @@ import {
   LAYER_SOURCES,
   layerFilters,
 } from "./map-style";
-import { battleOpacity } from "./map-layers";
 
 const feature = (slug: string, from: number, to: number) => ({
   properties: { slug, from, to, control: "direct", overlord: null, color: 0 },
@@ -138,7 +137,6 @@ describe("calques (3.4)", () => {
       type: "symbol",
       source: "battles",
       layout: { "icon-image": "icon-battle", "icon-allow-overlap": true },
-      paint: { "icon-opacity": battleOpacity(1099) },
     });
     expect(byId.get("naval")).toMatchObject({ layout: { "icon-image": "icon-naval" } });
     expect(byId.get("monuments")).toMatchObject({ layout: { "icon-image": "icon-monument" } });

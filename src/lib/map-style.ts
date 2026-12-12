@@ -4,13 +4,7 @@
  */
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "@/theme/themes";
-import {
-  battleFilter,
-  battleOpacity,
-  monumentFilter,
-  spanFilter,
-  type LayerKey,
-} from "@/lib/map-layers";
+import { battleFilter, monumentFilter, spanFilter, type LayerKey } from "@/lib/map-layers";
 
 /**
  * Palette des territoires : douze teintes bien séparées, lisibles sur un fond sombre.
@@ -434,7 +428,6 @@ export function mapStyle(
         source: "battles",
         filter: filters.naval,
         layout: { ...icon, "icon-image": "icon-naval" },
-        paint: { "icon-opacity": battleOpacity(year) },
       },
       {
         id: "battles",
@@ -442,7 +435,6 @@ export function mapStyle(
         source: "battles",
         filter: filters.battles,
         layout: { ...icon, "icon-image": "icon-battle" },
-        paint: { "icon-opacity": battleOpacity(year) },
       },
     ],
   };

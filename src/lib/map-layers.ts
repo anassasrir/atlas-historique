@@ -89,7 +89,10 @@ export function layersParam(active: readonly LayerKey[]): string | null {
     .join(",");
 }
 
-/** Une bataille reste sur la carte dix ans, de plus en plus pâle. */
+/**
+ * Une bataille reste sur la carte dix ans. Sans fondu : une opacité qui dépend de l'âge de la
+ * bataille (expression sur les données) masquait celles de l'année même dans MapLibre.
+ */
 export const BATTLE_YEARS = 10;
 
 /** Batailles de l'année et des neuf années précédentes, du type voulu (navales ou non). */
@@ -100,11 +103,6 @@ export function battleFilter(year: number, naval: boolean): ExpressionSpecificat
     [">", ["get", "y"], year - BATTLE_YEARS],
     naval ? ["==", ["get", "k"], "n"] : ["!=", ["get", "k"], "n"],
   ];
-}
-
-/** Opacité d'une bataille : pleine l'année même, puis de plus en plus pâle. */
-export function battleOpacity(year: number): ExpressionSpecification {
-  return ["interpolate", ["linear"], ["-", year, ["get", "y"]], 0, 1, BATTLE_YEARS - 1, 0.4];
 }
 
 /** Monuments déjà construits. */
@@ -165,3 +163,4 @@ export function mergeSpans(spans: [number, number][]): [number, number][] {
 export function capitalOf(city: CityRecord, year: number): string[] {
   return [...new Set(city.c.filter(([, from, to]) => from <= year && year <= to).map(([s]) => s))];
 }
+

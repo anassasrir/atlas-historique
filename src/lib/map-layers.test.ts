@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   BATTLE_YEARS,
   battleFilter,
-  battleOpacity,
   capitalOf,
   layersGeoJson,
   layersParam,
@@ -40,18 +39,6 @@ describe("filtres par année", () => {
       ["!=", ["get", "k"], "n"],
     ]);
     expect(battleFilter(1099, true)[3]).toEqual(["==", ["get", "k"], "n"]);
-  });
-
-  it("opacité décroissante avec l'âge de la bataille", () => {
-    expect(battleOpacity(1099)).toEqual([
-      "interpolate",
-      ["linear"],
-      ["-", 1099, ["get", "y"]],
-      0,
-      1,
-      BATTLE_YEARS - 1,
-      0.4,
-    ]);
   });
 
   it("monuments construits, capitales et routes en place", () => {
