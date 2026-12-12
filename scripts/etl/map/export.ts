@@ -96,7 +96,14 @@ const NEAR = 3;
  * (à défaut, la moins employée parmi elles).
  */
 export function assignColors(features: readonly Feature<BuiltTerritory>[]): Map<string, number> {
-  const info = new Map<string, { from: number; to: number; box: Box }>();
+  return pickColors(spans(features), new Map());
+}
+
+type Span = { from: number; to: number; box: Box };
+
+/** Période et emprise de chaque dynastie, toutes formes réunies. */
+function spans(features: readonly Feature<{ slug: string; from: number; to: number }>[]) {
+  const info = new Map<string, Span>();
   for (const { properties: p, geometry } of features) {
     const current = info.get(p.slug);
     info.set(p.slug, {
@@ -105,8 +112,14 @@ export function assignColors(features: readonly Feature<BuiltTerritory>[]): Map<
       box: extend(current?.box, geometry),
     });
   }
-  const order = [...info.entries()].sort(([a, x], [b, y]) => x.from - y.from || a.localeCompare(b));
-  const colors = new Map<string, number>();
+  return info;
+}
+
+/** Colore les dynasties de `info` sans couleur dans `colors`, par ordre d'apparition. */
+function pickColors(info: Map<string, Span>, colors: Map<string, number>) {
+  const order = [...info.entries()]
+    .filter(([slug]) => !colors.has(slug))
+    .sort(([a, x], [b, y]) => x.from - y.from || a.localeCompare(b));
   for (const [slug, me] of order) {
     const used = new Map<number, number>();
     for (const [other, color] of colors) {
@@ -147,6 +160,66 @@ export function mapTerritories(features: readonly Feature<BuiltTerritory>[]) {
         // Note au survol (formes manuelles) : absente des autres formes pour garder le fichier léger.
         ...(p.note ? { note: p.note } : {}),
         ...(p.beyondEnd !== undefined ? { beyondEnd: p.beyondEnd } : {}),
+      },
+      geometry: rounded,
+    });
+  }
+  return { type: "FeatureCollection" as const, features: out };
+}
+
+/** Zone reconstituée telle que produite par etl:build-zones (scripts/etl/geo/zones.ts). */
+export interface BuiltZone {
+  slug: string;
+  from: number;
+  to: number;
+}
+
+/**
+ * Zones reconstituées (décision 0006) : couleur choisie après celles des territoires, pour
+ * différer des dynasties voisines ; nom, dates, sièges et sources repris des repères nommés.
+ * `approx` signale à la carte une étendue approximative (contour en pointillés).
+ */
+export function mapZones(
+  zones: readonly Feature<BuiltZone>[],
+  points: readonly BuiltPoint[],
+  sources: readonly Source[],
+  territories: readonly Feature<BuiltTerritory>[],
+) {
+  const colors = assignColors(territories);
+  const info = spans(territories);
+  for (const [slug, span] of spans(zones)) info.set(slug, span);
+  pickColors(info, colors);
+  const sourceOf = new Map(sources.map((s) => [s.slug, s]));
+  const out: Feature<Record<string, unknown>>[] = [];
+  for (const { properties: z, geometry } of zones) {
+    const rounded = roundGeometry(geometry);
+    const own = points.filter((p) => p.slug === z.slug);
+    const first = own[0];
+    if (!rounded || !first) continue;
+    // Sièges actifs pendant la période de la zone.
+    const seats = own.filter((p) => p.from <= z.to && p.to >= z.from && p.place);
+    const join = (lang: "fr" | "en" | "ar") => seats.map((p) => p.place![lang]).join(" · ");
+    const src = [...new Set(seats.flatMap((p) => (p.source ? [p.source] : [])))]
+      .map((slug) => sourceOf.get(slug))
+      .filter((s): s is Source => !!s)
+      .map((s) => sourceLabel(s, "fr"));
+    out.push({
+      type: "Feature",
+      id: out.length,
+      properties: {
+        slug: z.slug,
+        atlas: first.inAtlas,
+        fr: first.name.fr,
+        en: first.name.en,
+        ar: first.name.ar,
+        from: z.from,
+        to: z.to,
+        start: Math.min(...own.map((p) => p.start)),
+        end: Math.max(...own.map((p) => p.end)),
+        color: colors.get(z.slug) ?? 0,
+        approx: true,
+        ...(seats.length ? { pfr: join("fr"), pen: join("en"), par: join("ar") } : {}),
+        ...(src.length ? { src: src.join(" ; ") } : {}),
       },
       geometry: rounded,
     });

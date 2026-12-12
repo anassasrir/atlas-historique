@@ -11,6 +11,7 @@ import {
   mapLand,
   mapNeighbours,
   mapPoints,
+  mapZones,
   mapPolities,
   mapTerritories,
   roundGeometry,
@@ -537,5 +538,104 @@ describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atl
 
   it("fond de carte : moins de 600 Ko compressés", () => {
     expect(gzipSync(read("public/atlas/land.json")).length).toBeLessThan(600 * 1024);
+  });
+});
+
+describe("mapZones", () => {
+  const sq = (x: number) => ({
+    type: "Polygon" as const,
+    coordinates: [
+      [
+        [x, 0],
+        [x + 1, 0],
+        [x + 1, 1],
+        [x, 1],
+        [x, 0],
+      ],
+    ],
+  });
+  const point = (place: string, from: number, to: number) => ({
+    slug: "maghraouas",
+    lon: 0,
+    lat: 0,
+    inAtlas: true,
+    start: from,
+    end: to,
+    from,
+    to,
+    name: { fr: "Maghraouas", en: "Maghrawa", ar: "مغراوة" },
+    place: { fr: place, en: place, ar: place },
+    source: "eb",
+  });
+  const eb = {
+    slug: "eb",
+    kind: "encyclopedie" as const,
+    author: "A. Khelifa",
+    title: { fr: "Maghraoua" },
+    originalDate: "2010",
+    edition: null,
+    isbn: null,
+    url: null,
+    license: null,
+  };
+
+  it("nom, sièges actifs, source et couleur distincte de la dynastie voisine", () => {
+    const territory = {
+      type: "Feature" as const,
+      properties: { slug: "hammadides", from: 1000, to: 1100, control: "direct", overlord: null },
+      geometry: sq(1),
+    };
+    const { features } = mapZones(
+      [
+        {
+          type: "Feature",
+          properties: { slug: "maghraouas", from: 1000, to: 1056 },
+          geometry: sq(0),
+        },
+        // Zone sans repère : ignorée.
+        { type: "Feature", properties: { slug: "inconnu", from: 1000, to: 1001 }, geometry: sq(5) },
+      ],
+      [point("Fès", 987, 1069), point("Sijilmassa", 976, 1056), point("Aghmat", 1060, 1069)],
+      [eb],
+      [territory],
+    );
+    expect(features).toHaveLength(1);
+    expect(features[0]!.properties).toMatchObject({
+      slug: "maghraouas",
+      fr: "Maghraouas",
+      from: 1000,
+      to: 1056,
+      start: 976,
+      end: 1069,
+      approx: true,
+      pfr: "Fès · Sijilmassa",
+      src: "A. Khelifa, Maghraoua, 2010",
+    });
+    expect(features[0]!.properties.color).not.toBe(assignColors([territory]).get("hammadides"));
+  });
+
+  it("État hors de l'atlas sans siège nommé ni source", () => {
+    const aures = {
+      ...point("x", 610, 703),
+      slug: "royaume-de-l-aures",
+      inAtlas: false,
+      place: null,
+      source: null,
+    };
+    const { features } = mapZones(
+      [
+        {
+          type: "Feature",
+          properties: { slug: "royaume-de-l-aures", from: 610, to: 703 },
+          geometry: sq(0),
+        },
+      ],
+      [aures],
+      [],
+      [],
+    );
+    expect(features[0]!.properties).toMatchObject({ atlas: false, approx: true });
+    expect(features[0]!.properties).not.toHaveProperty("pfr");
+    expect(features[0]!.properties).not.toHaveProperty("src");
   });
 });

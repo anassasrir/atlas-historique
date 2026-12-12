@@ -22,6 +22,7 @@ import {
   mapLand,
   mapNeighbours,
   mapPoints,
+  mapZones,
   mapPolities,
   mapTerritories,
 } from "./map/export";
@@ -93,6 +94,12 @@ async function main() {
     write(`public/atlas/musulman/layers.${locale}.json`, mapLayers(layers, locale));
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points, sources));
+  // Zones reconstituées autour des sièges des repères nommés (décision 0006).
+  const zones = JSON.parse(readFileSync("data/build/zones.geojson", "utf8"));
+  write(
+    "public/atlas/musulman/zones.json",
+    mapZones(zones.features, points, sources, territories.features),
+  );
   write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
   // Frontières actuelles, en repère sous les dynasties (3.6c).
   write(
