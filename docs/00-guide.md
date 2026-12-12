@@ -76,18 +76,20 @@ pnpm dev            # http://localhost:3000
 
 En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAssembly) avec PostGIS, `pg_trgm` et `unaccent`, stocké dans `.pglite/`. Pour repartir de zéro : supprimer `.pglite/` puis relancer `pnpm db:migrate`. Pour viser une vraie base Postgres (Neon) : définir `DATABASE_URL` (voir `.env.example`).
 
-| URL                                          | Ce qu'on doit voir                                                                  |
-| -------------------------------------------- | ----------------------------------------------------------------------------------- |
-| http://localhost:3000                        | Redirection vers `/fr` (ou la langue du navigateur)                                 |
-| http://localhost:3000/fr                     | Portail : 6 atlas illustrés, mondial en premier, seul le musulman est actif         |
-| http://localhost:3000/ar                     | Même portail en arabe, de droite à gauche                                           |
-| http://localhost:3000/fr/musulman?annee=1099 | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10        |
-| http://localhost:3000/fr/musulman?annee=615  | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours |
-| http://localhost:3000/fr/europeen            | « Bientôt disponible », carte de l'Europe en fond                                   |
-| http://localhost:3000/ar/africain            | Atlas africain « Bientôt disponible », en arabe                                     |
-| http://localhost:3000/fr/design              | Palettes des 7 thèmes et contrastes calculés                                        |
-| http://localhost:3000/fr/sources             | Sources et licences                                                                 |
-| http://localhost:3000/api/health             | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`      |
+| URL                                                                    | Ce qu'on doit voir                                                                         |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| http://localhost:3000                                                  | Redirection vers `/fr` (ou la langue du navigateur)                                        |
+| http://localhost:3000/fr                                               | Portail : 6 atlas illustrés, mondial en premier, seul le musulman est actif                |
+| http://localhost:3000/ar                                               | Même portail en arabe, de droite à gauche                                                  |
+| http://localhost:3000/fr/musulman?annee=1099                           | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10               |
+| http://localhost:3000/fr/musulman?annee=615                            | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours        |
+| http://localhost:3000/fr/musulman?annee=1099&z=7&c=35.22,31.78         | Calques : médaillon du siège de Jérusalem au centre, infobulle au survol, article au clic  |
+| http://localhost:3000/fr/musulman?annee=1187&calques=batailles,navales | Seules les batailles des dix dernières années ; les autres boutons de calques sont éteints |
+| http://localhost:3000/fr/europeen                                      | « Bientôt disponible », carte de l'Europe en fond                                          |
+| http://localhost:3000/ar/africain                                      | Atlas africain « Bientôt disponible », en arabe                                            |
+| http://localhost:3000/fr/design                                        | Palettes des 7 thèmes et contrastes calculés                                               |
+| http://localhost:3000/fr/sources                                       | Sources et licences                                                                        |
+| http://localhost:3000/api/health                                       | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`             |
 
 Pour tester le build de production : `pnpm build && pnpm start`.
 
@@ -161,6 +163,13 @@ pnpm etl:seed                # data/build/*.json → base (PGlite .pglite/, ou N
 - `etl:check` contrôle les données construites. Il signale les dynasties témoins sans forme ou sans souverain (manque bloquant : la commande échoue), les périodes sans forme, les résumés et noms manquants, les positions et images manquantes. Il calcule les dates disputées : corrections d'`overrides.yaml`, variantes de Wikidata, écarts de plus de 25 ans avec les formes Cliopatria. Le rapport `docs/a-verifier/controle-automatique.md` est versionné : le relancer après le pipeline et le committer avec les données qui le changent.
 - `etl:build-geo` télécharge Cliopatria une fois (≈ 47 Mo, version et empreinte figées dans `data/sources.lock.json`), garde les formes des dynasties de la liste (par identifiant Wikidata, plus les rattachements de `data/curated/geo-mapping.csv`), applique les suzerainetés de Cliopatria (« nominally subject to » → `nominal`, « subject to » → `vassal`, avec le suzerain) et simplifie la couche avec mapshaper. Il signale les dynasties sans forme.
 - `etl:export-map` écrit les fichiers servis à la carte : `public/atlas/musulman/territories.json` (formes avec `from`, `to`, `control`, `overlord` et un indice de couleur), `public/atlas/musulman/polities.json` (nom FR/EN/AR et dates de chaque dynastie) et `public/atlas/land.json` (terres Natural Earth au 1:50 M). Les coordonnées sont arrondies au millième de degré (≈ 110 m). Les couleurs sont attribuées pour que deux dynasties voisines et contemporaines diffèrent. Ces fichiers sont versionnés : les relancer et les committer quand les territoires changent (environ 180 Ko et 340 Ko compressés ; un test borne leur taille).
+- `etl:export-map` écrit aussi les calques de la carte, un fichier par langue : `public/atlas/musulman/layers.<langue>.json` (≈ 90 à 107 Ko compressés, chargés après la carte). On y trouve :
+  - les batailles, sièges et batailles navales : type `k` (`b`, `s`, `n`), année, position, belligérants, lieu et article Wikipédia ;
+  - les villes capitales, avec leurs périodes de capitale ; une ville n'est jamais capitale avant sa fondation (Wikidata P571) ;
+  - les monuments de `data/curated/monuments.csv` ;
+  - les routes commerciales de `data/curated/trade-routes.yaml`.
+- `etl:fetch-graph` complète les batailles avec `data/curated/events.csv` : grandes batailles sans belligérant sur Wikidata (siège de Jérusalem en 1099, Hattin…), avec les dynasties de l'atlas qui y ont pris part et, au besoin, une position. Il ajoute les monuments de `data/curated/monuments.csv` : identifiant Wikidata, catégorie, et une année de construction qui remplace celle de Wikidata quand celle-ci est trop vague (AV-3-020).
+- Les routes commerciales sont tracées à la main dans `data/curated/trade-routes.yaml` : années, nom en trois langues, sources (clés de `sources.yaml`) et tracé fait d'étapes nommées ou de points `[lon, lat]` (AV-3-021). La page des sources liste chaque route avec ses ouvrages.
 - `etl:export-map` écrit aussi `public/atlas/borders.json` : les frontières actuelles de Natural Earth (contrôle de fait), avec `d: 1` sur les frontières contestées, lignes de contrôle et frontières indéfinies, dessinées en pointillés.
 - `etl:relief` télécharge le relief ombré de Natural Earth (SR_50M, ≈ 11 Mo, domaine public) et le découpe en 340 tuiles Web Mercator de 256 px, zooms 1 à 4 (≈ 4,4 Mo, versionnées dans `public/atlas/relief/`). Chaque tuile est un calque translucide : noir pour les ombres, blanc pour les versants éclairés, transparent sur le plat et la mer, posé sur les couleurs des terres et des dynasties. À relancer seulement si la source ou le rendu (`scripts/etl/map/relief.ts`) change.
 - `etl:build-neighbours` choisit dans Cliopatria les États qui ne sont pas dans la liste mais touchent un territoire de l'atlas la même période (marge de 3°, plus de 20 000 km²), les simplifie fortement (10 km) et leur donne un nom FR/EN/AR tiré de Wikidata. `etl:export-map` les découpe en un fichier par siècle dans `public/atlas/musulman/neighbours/`.
