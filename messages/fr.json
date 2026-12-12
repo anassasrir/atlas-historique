@@ -74,6 +74,8 @@
     "others": "Autres États",
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
     "seat": "Siège : {place} ({start} – {end})",
+    "seats": "Sièges : {place} ({start} – {end})",
+    "extentApprox": "Étendue approximative, reconstituée autour des sièges attestés",
     "pointSource": "Source : {source}",
     "noBorder": "Pas de frontière connue (pas forcément vide)",
     "since": "depuis {start}",

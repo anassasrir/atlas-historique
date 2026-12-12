@@ -74,6 +74,8 @@
     "others": "دول أخرى",
     "extentUnknown": "الامتداد غير معروف: علامة في المركز الموثّق",
     "seat": "المقر: {place} ({start} – {end})",
+    "seats": "المقار: {place} ({start} – {end})",
+    "extentApprox": "امتداد تقريبي، أُعيد بناؤه حول المقار الثابتة",
     "pointSource": "المصدر: {source}",
     "noBorder": "لا حدود معروفة (ليست بالضرورة خالية)",
     "since": "منذ {start}",

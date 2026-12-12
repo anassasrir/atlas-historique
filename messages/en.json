@@ -74,6 +74,8 @@
     "others": "Other states",
     "extentUnknown": "Extent unknown: marker at the attested centre",
     "seat": "Seat: {place} ({start} – {end})",
+    "seats": "Seats: {place} ({start} – {end})",
+    "extentApprox": "Approximate extent, reconstructed around attested seats",
     "pointSource": "Source: {source}",
     "noBorder": "No known border (not necessarily empty)",
     "since": "since {start}",

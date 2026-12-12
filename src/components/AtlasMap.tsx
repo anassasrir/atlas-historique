@@ -82,12 +82,14 @@ type Hover = (
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
 type Neighbours = { type: "FeatureCollection"; features: { properties: NeighbourProps }[] };
+/** Zones reconstituées : propriétés des repères, plus la couleur de la dynastie. */
+type Zones = { type: "FeatureCollection"; features: { properties: PointProps }[] };
 type Points = {
   type: "FeatureCollection";
   features: { properties: PointProps; geometry: { coordinates: [number, number] } }[];
 };
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
-const HOVER_LAYERS = ["points", "territories-fill", "neighbours-fill"];
+const HOVER_LAYERS = ["points", "territories-fill", "zones-fill", "neighbours-fill"];
 /** Marge autour du pointeur pour attraper une icône ou une route (px). */
 const HIT_MARGIN = 6;
 
@@ -142,6 +144,7 @@ export function AtlasMap({
   const [territories, setTerritories] = useState<Territories | null>(null);
   const [polities, setPolities] = useState<PolityIndex>({});
   const [points, setPoints] = useState<Points | null>(null);
+  const [zones, setZones] = useState<Zones | null>(null);
   const [ready, setReady] = useState(false);
   const [hover, setHover] = useState<Hover | null>(null);
   // Infobulle épinglée par un clic (ou un appui) : reste ouverte, avec le lien Wikipédia.
@@ -290,26 +293,32 @@ export function AtlasMap({
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [{ Map, getVersion, setWorkerUrl }, data, index, marks, icons] = await Promise.all([
-        import("maplibre-gl"),
-        fetch(`${base}/territories.json`).then((r) => r.json() as Promise<Territories>),
-        fetch(`${base}/polities.json`).then((r) => r.json() as Promise<PolityIndex>),
-        // Repères nommés : facultatifs (un atlas peut ne pas en avoir).
-        fetch(`${base}/points.json`)
-          .then((r) => (r.ok ? (r.json() as Promise<Points>) : (EMPTY as Points)))
-          .catch(() => EMPTY as Points),
-        // Icônes des calques, décodées avant la carte (MapLibre les demande pendant le rendu).
-        Promise.all(
-          (Object.keys(MAP_ICONS) as MapIcon[]).map(
-            async (icon) => [icon, await loadIcon(icon).catch(() => null)] as const,
+      const [{ Map, getVersion, setWorkerUrl }, data, index, marks, zones, icons] =
+        await Promise.all([
+          import("maplibre-gl"),
+          fetch(`${base}/territories.json`).then((r) => r.json() as Promise<Territories>),
+          fetch(`${base}/polities.json`).then((r) => r.json() as Promise<PolityIndex>),
+          // Repères nommés : facultatifs (un atlas peut ne pas en avoir).
+          fetch(`${base}/points.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<Points>) : (EMPTY as Points)))
+            .catch(() => EMPTY as Points),
+          // Zones reconstituées autour des repères (décision 0006) : facultatives elles aussi.
+          fetch(`${base}/zones.json`)
+            .then((r) => (r.ok ? (r.json() as Promise<Zones>) : (EMPTY as Zones)))
+            .catch(() => EMPTY as Zones),
+          // Icônes des calques, décodées avant la carte (MapLibre les demande pendant le rendu).
+          Promise.all(
+            (Object.keys(MAP_ICONS) as MapIcon[]).map(
+              async (icon) => [icon, await loadIcon(icon).catch(() => null)] as const,
+            ),
           ),
-        ),
-      ]);
+        ]);
       if (cancelled || !container.current) return;
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
       setTerritories(data);
       setPolities(index);
       setPoints(marks);
+      setZones(zones);
       const instance = new Map({
         container: container.current,
         style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year, {
@@ -358,7 +367,7 @@ export function AtlasMap({
             id: String(marker.properties.id),
             ...at,
           };
-        return feature.layer.id === "points"
+        return feature.layer.id === "points" || feature.layer.id === "zones-fill"
           ? { kind: "point", props: feature.properties as PointProps, ...at }
           : feature.layer.id === "territories-fill"
             ? { kind: "polity", props: feature.properties as TerritoryProps, ...at }
@@ -406,6 +415,7 @@ export function AtlasMap({
             instance.addImage(id, image, { pixelRatio: ICON_PIXEL_RATIO });
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
+        (instance.getSource("zones") as GeoJSONSource).setData(zones as never);
         instance.once("idle", () => {
           moved();
           setReady(true);
@@ -570,6 +580,10 @@ export function AtlasMap({
           p.from <= year && year <= p.to && (p.control === "vassal" || p.control === "nominal"),
       ) ?? false,
     [territories, year],
+  );
+  const zoneColor = useMemo(
+    () => new Map((zones?.features ?? []).map((f) => [f.properties.slug, f.properties.color ?? 0])),
+    [zones],
   );
   const shownPoints = useMemo(
     () => (points ? visiblePoints(points.features, year) : []),
@@ -958,6 +972,11 @@ export function AtlasMap({
                   className={`inline-block size-3 shrink-0 rounded-full ${
                     tip.props.atlas ? "bg-accent" : "bg-muted"
                   }`}
+                  style={
+                    tip.props.atlas && zoneColor.has(tip.props.slug)
+                      ? { backgroundColor: POLITY_PALETTE[zoneColor.get(tip.props.slug)!] }
+                      : undefined
+                  }
                 />
                 {capitalize(tip.props[locale] || tip.props.en)}
               </p>
@@ -965,7 +984,11 @@ export function AtlasMap({
                 const place = { fr: tip.props.pfr, en: tip.props.pen, ar: tip.props.par }[locale];
                 return place ? (
                   <p data-testid="map-seat" className="text-muted">
-                    {t("seat", { place, start: tip.props.start, end: tip.props.end })}
+                    {t(tip.props.approx ? "seats" : "seat", {
+                      place,
+                      start: tip.props.start,
+                      end: tip.props.end,
+                    })}
                   </p>
                 ) : (
                   <p className="text-muted" dir="ltr">
@@ -973,7 +996,9 @@ export function AtlasMap({
                   </p>
                 );
               })()}
-              <p className="text-muted text-xs">{t("extentUnknown")}</p>
+              <p data-testid="map-extent" className="text-muted text-xs">
+                {t(tip.props.approx ? "extentApprox" : "extentUnknown")}
+              </p>
               {!tip.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
               {tip.props.src && (
                 <p data-testid="map-point-source" className="text-muted mt-1 text-xs">
@@ -1040,6 +1065,12 @@ export function AtlasMap({
                       className={`inline-block size-3 shrink-0 rounded-full ${
                         p.atlas ? "bg-accent" : "bg-muted"
                       }`}
+                      // Dynastie avec une zone reconstituée : sa couleur sur la carte.
+                      style={
+                        p.atlas && zoneColor.has(p.slug)
+                          ? { backgroundColor: POLITY_PALETTE[zoneColor.get(p.slug)!] }
+                          : undefined
+                      }
                     />
                     <span>{capitalize(p[locale] || p.en)}</span>
                   </li>
