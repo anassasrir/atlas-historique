@@ -121,7 +121,45 @@
     "notableFigures": "Notable figures:",
     "seeFull": "See the full profile →",
     "credits": "Sources and credits",
-    "borders": "Present-day borders (dashed: disputed)"
+    "borders": "Present-day borders (dashed: disputed)",
+    "layers": {
+      "label": "Map layers",
+      "cities": "Cities",
+      "monuments": "Monuments",
+      "routes": "Trade routes",
+      "naval": "Naval battles",
+      "battles": "Battles",
+      "kinds": {
+        "b": "Battle",
+        "s": "Siege",
+        "n": "Naval battle"
+      },
+      "yearHijri": "{year} / {hijri} AH",
+      "sides": "Belligerents:",
+      "capitalOf": "Capital: {names}",
+      "built": "Built: {year}",
+      "builtCirca": "Built: c. {year}",
+      "categories": {
+        "mosquee": "Mosque",
+        "madrasa": "Madrasa",
+        "sanctuaire": "Shrine",
+        "mausolee": "Mausoleum",
+        "minaret": "Minaret",
+        "palais": "Palace",
+        "citadelle": "Citadel",
+        "observatoire": "Observatory",
+        "monument": "Monument"
+      },
+      "kind": {
+        "terrestre": "Overland route",
+        "maritime": "Sea route"
+      },
+      "stops": "Stops:",
+      "indicative": "Indicative route; its sources are listed on the sources page.",
+      "article": "Read the Wikipedia article →",
+      "pinHint": "Click to pin and open the article.",
+      "battleHint": "Battles of the last ten years."
+    }
   },
   "timeline": {
     "label": "Timeline",

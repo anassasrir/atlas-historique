@@ -244,8 +244,9 @@ test.describe("atlas du monde musulman", () => {
     const box = (await map.boundingBox())!;
     const world = 512 * 2 ** 3;
     const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-    const x = box.x + box.width / 2 + ((-7 - 30) / 360) * world;
-    const y = box.y + box.height / 2 - ((merc(31) - merc(30)) / (2 * Math.PI)) * world;
+    // Au sud de Marrakech : son médaillon (calque des villes) passe avant le territoire.
+    const x = box.x + box.width / 2 + ((-8 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(29.5) - merc(30)) / (2 * Math.PI)) * world;
     const tooltip = page.getByTestId("map-tooltip");
     await expect(async () => {
       await page.mouse.move(x, y + 1);

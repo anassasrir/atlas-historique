@@ -8,6 +8,7 @@ import { MapArt } from "@/components/MapArt";
 import { AtlasExplorer } from "@/components/AtlasExplorer";
 import { Link } from "@/i18n/navigation";
 import { clampYear } from "@/lib/calendar";
+import { parseLayers, parseView } from "@/lib/map-layers";
 
 export async function generateMetadata({
   params,
@@ -48,13 +49,9 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
   }
 
   const max = maxYear();
-  const { annee } = await searchParams;
-  const year = clampYear(
-    Array.isArray(annee) ? annee[0] : annee,
-    atlas.minYear,
-    max,
-    atlas.defaultYear,
-  );
+  const { annee, calques, z, c } = await searchParams;
+  const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+  const year = clampYear(first(annee), atlas.minYear, max, atlas.defaultYear);
 
   return (
     <div
@@ -64,7 +61,13 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
       <SiteHeader atlas={atlas.slug} />
       <main className="flex flex-1 flex-col">
         <h1 className="sr-only">{name}</h1>
-        <AtlasExplorer atlas={atlas} initialYear={year} max={max} />
+        <AtlasExplorer
+          atlas={atlas}
+          initialYear={year}
+          max={max}
+          initialLayers={parseLayers(first(calques))}
+          initialView={parseView(first(z), first(c))}
+        />
       </main>
     </div>
   );
