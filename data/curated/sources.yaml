@@ -196,6 +196,22 @@
     en: Encyclopaedia of Islam, Second Edition
   original_date: 1960-2005
   edition: Brill
+- slug: encyclopedie-berbere-ifren
+  kind: encyclopedie
+  author: C. Agabi
+  title:
+    fr: « Ifren (Beni) », Encyclopédie berbère, 24, p. 3657-3659
+  original_date: "2001"
+  url: https://doi.org/10.4000/encyclopedieberbere.1543
+  license: CC BY-NC-ND 4.0
+- slug: encyclopedie-berbere-maghrawa
+  kind: encyclopedie
+  author: A. Khelifa
+  title:
+    fr: « Maghraoua - Maghrâwa (Tribu) », Encyclopédie berbère, 30, p. 4486-4487
+  original_date: "2010"
+  url: https://doi.org/10.4000/encyclopedieberbere.409
+  license: CC BY-NC-ND 4.0
 - slug: wikipedia
   kind: encyclopedie
   title:
