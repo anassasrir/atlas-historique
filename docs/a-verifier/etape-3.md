@@ -148,3 +148,12 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** T. Lewicki, « Maghrāwa », et C. Yver, « Ifren », dans l'_Encyclopaedia of Islam_ ; Ibn Khaldoun, _Histoire des Berbères_ (trad. de Slane, t. III) ; al-Bakri, _Description de l'Afrique septentrionale_.
 - **Action :** vérifier les débuts de Fès et Salé et la fin des Banou Ifren ; trancher Tlemcen ; ajouter Aghmat si une date est trouvée.
 - **Statut :** à vérifier
+
+### AV-3-025 — Zones reconstituées du Maghreb : rayons et royaume sufrite de Tlemcen
+
+- **Entité :** zones de `public/atlas/musulman/zones.json` (décision 0006), rayons de `data/curated/polity-points.csv` (colonne `radius_km`)
+- **Constat :** l'étendue des États sans forme est calculée autour de leurs sièges. Les rayons ont été choisis d'après l'étendue décrite par les sources : 200 km autour de Fès et 160 km autour de Sijilmassa, pour couvrir l'axe Fès-Sijilmassa des Maghraouas ; 110 km autour de Salé et 130 km autour du Tadla (Banou Ifren) ; 150 km pour Tlemcen et les Midrarides ; 120 km pour l'Aurès. Les limites entre dynasties tombent à mi-chemin des sièges, ce qui est un choix de calcul et non un fait historique.
+  - Royaume sufrite de Tlemcen (Q3446273), ajouté : les dates 742-789 viennent de Wikidata, la capitale Tlemcen de Wikidata (P36). L'Encyclopédie berbère (« Ifren (Beni) ») cite Tlemcen comme capitale d'un royaume kharijite (Abou Qurra, 765).
+- **Ce qui trancherait :** les descriptions de territoire d'Ibn Khaldoun et d'al-Bakri (tribus soumises, villes tributaires) pour ajuster chaque rayon ; une carte savante, comme l'_Historical Atlas of Islam_ de Kennedy, pour comparer.
+- **Action :** relire les rayons ; ajouter les sièges secondaires attestés (Aghmat, Oujda, Taza…) avec leurs dates.
+- **Statut :** à vérifier
