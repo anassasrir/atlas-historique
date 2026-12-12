@@ -92,7 +92,7 @@ async function main() {
   for (const locale of LOCALES)
     write(`public/atlas/musulman/layers.${locale}.json`, mapLayers(layers, locale));
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
-  write("public/atlas/musulman/points.json", mapPoints(points));
+  write("public/atlas/musulman/points.json", mapPoints(points, sources));
   write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
   // Frontières actuelles, en repère sous les dynasties (3.6c).
   write(

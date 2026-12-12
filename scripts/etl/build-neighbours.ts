@@ -119,6 +119,7 @@ async function main() {
     ...new Set([
       ...simplified.map((f) => f.properties.wikidata).filter((q) => q !== null),
       ...curatedPoints.map((p) => p.wikidataId),
+      ...curatedPoints.flatMap((p) => (p.place ? [p.place] : [])),
     ]),
   ];
   const entities = await fetchEntities(ids, {
@@ -155,7 +156,12 @@ async function main() {
     JSON.stringify({ type: "FeatureCollection", features: out }),
   );
   const points = curatedPoints.flatMap((p) => {
-    const point = buildPoint(p, entities.get(p.wikidataId), MIN_YEAR);
+    const point = buildPoint(
+      p,
+      entities.get(p.wikidataId),
+      MIN_YEAR,
+      p.place ? entities.get(p.place) : undefined,
+    );
     if (!point)
       console.warn(`Repère ${p.slug} écarté : dates inconnues ou antérieures à ${MIN_YEAR}.`);
     return point ? [point] : [];
