@@ -11,6 +11,19 @@ export type Capital = [string, number | null, number | null];
  */
 export type Battle = [string, number, number | null, number | null, string | null];
 
+/**
+ * Personnage lié à la dynastie : [nom, naissance, mort, rôles, longitude, latitude]
+ * (inconnus : `null`).
+ */
+export type PanelFigure = [
+  string,
+  number | null,
+  number | null,
+  string | null,
+  number | null,
+  number | null,
+];
+
 /** Illustration de la dynastie (Commons) : vignette, auteur, licence et page de description. */
 export interface PanelImage {
   src: string;
@@ -27,6 +40,10 @@ export interface PolityPanelData {
   battles: Battle[];
   /** Nombre total de batailles connues (les autres ne sont pas listées). */
   battleCount: number;
+  /** Personnages les plus connus liés à la dynastie, du plus au moins connu. */
+  figures?: PanelFigure[];
+  /** Nombre total de personnages liés. */
+  figureCount?: number;
   image?: PanelImage;
 }
 
@@ -47,4 +64,24 @@ export function battlesNear(battles: Battle[], year: number, count: number): Bat
     .sort((a, b) => Math.abs(a[1] - year) - Math.abs(b[1] - year) || a[1] - b[1])
     .slice(0, count)
     .sort((a, b) => a[1] - b[1]);
+}
+
+/** Écart (années) entre une année et la vie d'un personnage ; 0 s'il est vivant. */
+export function lifeDistance([, born, died]: PanelFigure, year: number): number {
+  const from = born ?? died ?? year;
+  const to = died ?? born ?? year;
+  return year < from ? from - year : year > to ? year - to : 0;
+}
+
+/**
+ * Les `count` personnages les plus proches de l'année (vivants d'abord), à écart égal les plus
+ * connus (ordre du fichier), remis dans l'ordre chronologique.
+ */
+export function figuresNear(figures: readonly PanelFigure[], year: number, count: number) {
+  return figures
+    .map((f, rank) => ({ f, rank, d: lifeDistance(f, year) }))
+    .sort((a, b) => a.d - b.d || a.rank - b.rank)
+    .slice(0, count)
+    .map(({ f }) => f)
+    .sort((a, b) => (a[1] ?? a[2] ?? 0) - (b[1] ?? b[2] ?? 0));
 }

@@ -176,6 +176,7 @@ describe("mapStyle", () => {
       "territories-highlight",
       "routes-casing",
       "routes",
+      "figures",
       "cities",
       "monuments",
       "naval",

@@ -4,7 +4,13 @@ import { useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
-import { battlesNear, yearPosition, type PolityPanelData } from "@/lib/polity-panel";
+import {
+  battlesNear,
+  figuresNear,
+  lifeDistance,
+  yearPosition,
+  type PolityPanelData,
+} from "@/lib/polity-panel";
 import { yearStep } from "@/lib/year-keys";
 
 type Emblem = { src: string; author: string; license: string };
@@ -48,6 +54,20 @@ function SwordsIcon() {
 }
 
 /** Silhouette neutre (figures), sans visage : aucun portrait imaginé. */
+/** Livre ouvert : personnage (savant, voyageur…), sans figuration (décision 0005). */
+function BookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0" fill="none">
+      <path
+        d="M12 6.5C10 5 7 4.6 4 5.2v13c3-.6 6-.2 8 1.3 2-1.5 5-1.9 8-1.3v-13c-3-.6-6-.2-8 1.3zM12 6.5v13"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function PersonIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 shrink-0" fill="currentColor">
@@ -326,6 +346,53 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
                 )}
               </ul>
             )}
+          </section>
+        )}
+
+        {p.panel?.figures && p.panel.figures.length > 0 && (
+          <section aria-labelledby="panel-people-title">
+            <h3 id="panel-people-title" className="text-text mb-1 font-semibold">
+              {t("people", { count: p.panel.figureCount ?? p.panel.figures.length })}
+            </h3>
+            <ul data-testid="panel-people">
+              {figuresNear(p.panel.figures, clamped, ITEMS_MAX).map((f) => {
+                const [name, born, died, role, lon, lat] = f;
+                const alive = lifeDistance(f, p.year) === 0;
+                const life = `${born ?? "?"} – ${died ?? "?"}`;
+                const goTo = born ?? died!;
+                return (
+                  <li key={`${name}-${born}`}>
+                    <button
+                      type="button"
+                      data-testid="panel-person"
+                      aria-current={alive ? "true" : undefined}
+                      aria-label={`${name} (${life}) · ${t("locate", { year: goTo })}`}
+                      onClick={() =>
+                        p.onLocate({
+                          name,
+                          year: goTo,
+                          at: lon === null || lat === null ? null : [lon, lat],
+                        })
+                      }
+                      className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1 text-start"
+                    >
+                      <span className={alive ? "text-accent mt-0.5" : "text-muted mt-0.5"}>
+                        <BookIcon />
+                      </span>
+                      <span className="min-w-0 flex-1 leading-tight">
+                        <span className="text-text block truncate text-[0.8rem] font-semibold">
+                          {name}
+                        </span>
+                        {role && <span className="text-muted block truncate text-xs">{role}</span>}
+                      </span>
+                      <span className="text-accent shrink-0 text-xs font-semibold" dir="ltr">
+                        {life}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
 

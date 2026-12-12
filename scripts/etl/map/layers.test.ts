@@ -269,3 +269,68 @@ describe("mapLayers", () => {
     expect(mapLayers(input, "ar").routes[0]!.stops).toEqual(["سجلماسة"]);
   });
 });
+
+describe("mapLayers : personnages", () => {
+  const person = (patch: Partial<LayersInput["graph"]["entities"][number]>) =>
+    entity({ kind: "figure", subtype: "personnage", startYear: 1304, endYear: 1369, ...patch });
+  const figuresInput: LayersInput = {
+    ...input,
+    graph: {
+      entities: [
+        ...input.graph.entities,
+        person({
+          wikidataId: "F1",
+          slug: "ibn-battuta",
+          name: { fr: "ibn Battuta", ar: "ابن بطوطة" },
+          roles: [{ fr: "explorateur" }, { en: "geographer" }, {}],
+          place: "Q11",
+          notability: 168,
+          wikipedia: { fr: "Ibn Battûta" },
+        }),
+        person({ wikidataId: "F2", slug: "averroes", name: { fr: "Averroès" }, endYear: null }),
+        person({ wikidataId: "F3", slug: "non-situe", name: { fr: "Non situé" } }),
+        person({ wikidataId: "F4", slug: "sans-nom", name: {} }),
+        person({ wikidataId: "F5", slug: "sans-lieu", name: { fr: "X" }, location: null }),
+        entity({ wikidataId: "F6", slug: "bataille-liee", name: { fr: "Y" } }),
+      ],
+      relations: input.graph.relations,
+    },
+    figureLinks: new Map(
+      ["F1", "F2", "F4", "F5", "F6"].map((id) => [id, { slug: "merinides", from: 1304, to: 1369 }]),
+    ),
+  };
+
+  it("personnages situés : vie, dynastie, rôles, lieu et lien ; les plus connus d'abord", () => {
+    const { figures } = mapLayers(figuresInput, "fr");
+    expect(figures).toEqual([
+      {
+        id: "ibn-battuta",
+        at: [1.235, 2.346],
+        n: "Ibn Battuta",
+        from: 1304,
+        to: 1369,
+        life: [1304, 1369],
+        d: "merinides",
+        r: 168,
+        role: "explorateur, geographer",
+        p: "Marrakech",
+        w: "https://fr.wikipedia.org/wiki/Ibn_Batt%C3%BBta",
+      },
+      {
+        id: "averroes",
+        at: [1.235, 2.346],
+        n: "Averroès",
+        from: 1304,
+        to: 1369,
+        life: [1304, null],
+        d: "merinides",
+        r: 0,
+      },
+    ]);
+    expect(mapLayers(figuresInput, "ar").figures[0]!.n).toBe("ابن بطوطة");
+  });
+
+  it("sans liens : aucun personnage", () => {
+    expect(mapLayers(input, "fr").figures).toEqual([]);
+  });
+});

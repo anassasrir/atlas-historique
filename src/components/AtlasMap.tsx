@@ -181,6 +181,7 @@ export function AtlasMap({
       cities: index(layerData?.cities),
       monuments: index(layerData?.monuments),
       routes: index(layerData?.routes),
+      figures: index(layerData?.figures),
     };
   }, [layerData]);
   const [toolbarBox, setToolbarBox] = useState<Box | null>(null);
@@ -456,6 +457,10 @@ export function AtlasMap({
     if (layer === "monuments") {
       const record = records.monuments.get(id);
       return record ? { kind: "monument", record } : null;
+    }
+    if (layer === "figures") {
+      const record = records.figures.get(id);
+      return record ? { kind: "figure", record } : null;
     }
     const record = records.routes.get(id);
     return record ? { kind: "route", record } : null;
@@ -1182,7 +1187,9 @@ export function AtlasMap({
                   ? "icon-monument"
                   : key === "cities"
                     ? "icon-city"
-                    : null;
+                    : key === "figures"
+                      ? "icon-figure"
+                      : null;
           return (
             <button
               key={key}

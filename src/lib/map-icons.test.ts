@@ -14,6 +14,7 @@ describe("icônes des calques", () => {
       "icon-siege",
       "icon-naval",
       "icon-monument",
+      "icon-figure",
       "icon-city",
     ]);
   });

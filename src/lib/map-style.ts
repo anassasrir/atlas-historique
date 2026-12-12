@@ -164,13 +164,21 @@ export const LAYER_IDS: Record<LayerKey, readonly string[]> = {
   routes: ["routes-casing", "routes"],
   naval: ["naval"],
   battles: ["battles"],
+  figures: ["figures"],
 };
 
 /** Couches des calques survolables, de la plus petite à la plus étendue. */
-export const LAYER_HOVER = ["battles", "naval", "monuments", "cities", "routes"] as const;
+export const LAYER_HOVER = [
+  "battles",
+  "naval",
+  "monuments",
+  "cities",
+  "figures",
+  "routes",
+] as const;
 
 /** Sources GeoJSON des calques, remplies une fois les données chargées. */
-export const LAYER_SOURCES = ["battles", "cities", "monuments", "routes"] as const;
+export const LAYER_SOURCES = ["battles", "cities", "monuments", "routes", "figures"] as const;
 
 /** Filtres des calques pour une année (batailles : opacité selon leur âge). */
 export function layerFilters(year: number) {
@@ -179,6 +187,7 @@ export function layerFilters(year: number) {
     naval: battleFilter(year, true),
     monuments: monumentFilter(year),
     cities: spanFilter(year),
+    figures: spanFilter(year),
     routes: spanFilter(year),
     "routes-casing": spanFilter(year),
   } as const;
@@ -429,6 +438,19 @@ export function mapStyle(
             ["literal", [2, 1.5]],
             ["literal", [1, 0]],
           ],
+        },
+      },
+      {
+        // Personnage vivant l'année choisie : livre ouvert (aucune figuration, décision 0005).
+        // Sans chevauchement : quand deux se gênent, le plus connu (r) reste.
+        id: "figures",
+        type: "symbol",
+        source: "figures",
+        filter: filters.figures,
+        layout: {
+          "icon-image": "icon-figure",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 6, 0.85],
+          "symbol-sort-key": ["-", 0, ["get", "r"]],
         },
       },
       {

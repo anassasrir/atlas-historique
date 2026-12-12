@@ -56,15 +56,40 @@ export interface RouteRecord {
   src: string[];
 }
 
+/**
+ * Personnage (plan 2026-12-13) : placé à son lieu principal de sa naissance à sa mort, avec la
+ * dynastie de ce lieu au milieu de sa vie.
+ */
+export interface FigureRecord {
+  id: string;
+  at: [number, number];
+  n: string;
+  /** Années d'affichage (une date manquante est estimée). */
+  from: number;
+  to: number;
+  /** Naissance et mort connues (`null` si Wikidata ne les donne pas). */
+  life: [number | null, number | null];
+  /** Dynastie liée (slug). */
+  d: string;
+  /** Notoriété : nombre d'éditions de Wikipédia. */
+  r: number;
+  /** Rôles (occupations Wikidata). */
+  role?: string;
+  /** Lieu principal (activité, sinon mort, sinon naissance). */
+  p?: string;
+  w?: string;
+}
+
 export interface LayersData {
   battles: BattleRecord[];
   cities: CityRecord[];
   monuments: MonumentRecord[];
   routes: RouteRecord[];
+  figures: FigureRecord[];
 }
 
 /** Boutons de calques, dans l'ordre de la maquette, et leur clé dans l'adresse (`?calques=`). */
-export const LAYERS = ["cities", "monuments", "routes", "naval", "battles"] as const;
+export const LAYERS = ["cities", "monuments", "routes", "naval", "battles", "figures"] as const;
 export type LayerKey = (typeof LAYERS)[number];
 export const LAYER_PARAM: Record<LayerKey, string> = {
   cities: "villes",
@@ -72,6 +97,7 @@ export const LAYER_PARAM: Record<LayerKey, string> = {
   routes: "routes",
   naval: "navales",
   battles: "batailles",
+  figures: "personnages",
 };
 
 /** Calques actifs d'après l'adresse ; sans paramètre, tous. Valeurs inconnues ignorées. */
@@ -137,6 +163,9 @@ export function layersGeoJson(data: LayersData) {
     battles: collection(data.battles.map((b) => point(b.at, { id: b.id, k: b.k, y: b.y }))),
     cities: collection(cities),
     monuments: collection(data.monuments.map((m) => point(m.at, { id: m.id, y: m.y }))),
+    figures: collection(
+      data.figures.map((f) => point(f.at, { id: f.id, from: f.from, to: f.to, r: f.r })),
+    ),
     routes: collection(
       data.routes.map((r) => ({
         type: "Feature",

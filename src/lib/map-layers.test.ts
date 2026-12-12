@@ -16,8 +16,15 @@ import {
 
 describe("calques dans l'adresse", () => {
   it("sans paramètre, tous les calques", () => {
-    expect(parseLayers(undefined)).toEqual(["cities", "monuments", "routes", "naval", "battles"]);
-    expect(parseLayers(null)).toHaveLength(5);
+    expect(parseLayers(undefined)).toEqual([
+      "cities",
+      "monuments",
+      "routes",
+      "naval",
+      "battles",
+      "figures",
+    ]);
+    expect(parseLayers(null)).toHaveLength(6);
   });
 
   it("lit les clés françaises dans l'ordre des boutons, ignore les inconnues", () => {
@@ -28,7 +35,10 @@ describe("calques dans l'adresse", () => {
   it("écrit la liste, ou rien quand tous sont actifs", () => {
     expect(layersParam(["battles", "cities"])).toBe("villes,batailles");
     expect(layersParam([])).toBe("");
-    expect(layersParam(["battles", "naval", "routes", "monuments", "cities"])).toBeNull();
+    expect(
+      layersParam(["figures", "battles", "naval", "routes", "monuments", "cities"]),
+    ).toBeNull();
+    expect(layersParam(["figures"])).toBe("personnages");
   });
 });
 
@@ -84,6 +94,18 @@ const data: LayersData = {
     },
   ],
   monuments: [{ id: "koutoubia", at: [-7.99, 31.62], n: "Koutoubia", k: "mosquee", y: 1147 }],
+  figures: [
+    {
+      id: "ibn-battuta",
+      at: [-5, 34.04],
+      n: "Ibn Battuta",
+      from: 1304,
+      to: 1369,
+      life: [1304, 1369],
+      d: "merinides",
+      r: 168,
+    },
+  ],
   routes: [
     {
       id: "r",
@@ -113,6 +135,9 @@ describe("layersGeoJson", () => {
       },
     ]);
     expect(geo.monuments.features[0]).toMatchObject({ properties: { id: "koutoubia", y: 1147 } });
+    expect(geo.figures.features[0]).toMatchObject({
+      properties: { id: "ibn-battuta", from: 1304, to: 1369, r: 168 },
+    });
     expect(geo.routes.features[0]).toMatchObject({
       geometry: { type: "LineString" },
       properties: { id: "r", kind: "maritime", from: 750, to: 1500 },
