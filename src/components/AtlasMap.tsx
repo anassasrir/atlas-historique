@@ -407,6 +407,13 @@ export function AtlasMap({
         if (id === HATCH.nominal) instance.addImage(id, hatchPattern(12));
       });
       instance.getCanvas().addEventListener("mouseleave", () => setHover(null));
+      // Un clic (souris, doigt) ne garde pas le focus sur la carte : les flèches restent à la
+      // frise. Atteinte au clavier (Tab), la carte garde ses flèches pour se déplacer.
+      let pointing = false;
+      const canvas = instance.getCanvas();
+      canvas.addEventListener("pointerdown", () => (pointing = true));
+      canvas.addEventListener("pointerup", () => (pointing = false));
+      canvas.addEventListener("focus", () => pointing && canvas.blur());
       instance.on("load", () => {
         // Icônes des calques ajoutées avant toute donnée : ajoutées à la demande
         // (styleimagemissing), les tuiles mises en page avant elles perdaient leurs icônes.
