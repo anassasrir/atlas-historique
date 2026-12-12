@@ -136,10 +136,17 @@ describe("calques (3.4)", () => {
     expect(byId.get("battles")).toMatchObject({
       type: "symbol",
       source: "battles",
-      layout: { "icon-image": "icon-battle", "icon-allow-overlap": true },
+      layout: {
+        "icon-image": ["match", ["get", "k"], "s", "icon-siege", "icon-battle"],
+        "icon-allow-overlap": true,
+      },
     });
     expect(byId.get("naval")).toMatchObject({ layout: { "icon-image": "icon-naval" } });
     expect(byId.get("monuments")).toMatchObject({ layout: { "icon-image": "icon-monument" } });
+    expect(byId.get("cities")).toMatchObject({
+      type: "symbol",
+      layout: { "icon-image": "icon-city" },
+    });
     expect(byId.get("routes")).toMatchObject({ paint: { "line-color": THEMES.muslim.accent } });
   });
 

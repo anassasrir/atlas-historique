@@ -390,15 +390,15 @@ export function mapStyle(
         },
       },
       {
+        // Ville capitale : médaillon (map-icons.ts), plus petit que les batailles.
         id: "cities",
-        type: "circle",
+        type: "symbol",
         source: "cities",
         filter: filters.cities,
-        paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 2, 2.5, 6, 4.5],
-          "circle-color": theme.text,
-          "circle-stroke-color": "#0f181f",
-          "circle-stroke-width": 1.2,
+        layout: {
+          ...icon,
+          "icon-image": "icon-city",
+          "icon-size": ["interpolate", ["linear"], ["zoom"], 2, 0.5, 6, 0.75],
         },
       },
       {
@@ -434,7 +434,11 @@ export function mapStyle(
         type: "symbol",
         source: "battles",
         filter: filters.battles,
-        layout: { ...icon, "icon-image": "icon-battle" },
+        // Siège : tour crénelée ; bataille : épées croisées.
+        layout: {
+          ...icon,
+          "icon-image": ["match", ["get", "k"], "s", "icon-siege", "icon-battle"],
+        },
       },
     ],
   };

@@ -1,39 +1,58 @@
 /**
- * Icônes des calques (maquette 02) : épées croisées pour une bataille, ancre pour une bataille
- * navale, coupole pour un monument. Dessinées en SVG par le site (aucun fichier à télécharger),
- * claires sur un contour sombre pour rester lisibles sur toutes les couleurs de territoire.
+ * Icônes des calques (maquette 02), en médaillons d'après les modèles de l'utilisateur : disque
+ * sombre cerclé d'une couleur par type. Épées croisées dorées (bataille), tour crénelée rouge
+ * (siège), ancre bleue (bataille navale), arc turquoise (monument), point doré cerclé de crème
+ * (ville). Dessinées en SVG par le site, sans fichier à télécharger.
  */
 
 /** Taille d'affichage (px CSS) ; l'image est dessinée au double pour les écrans denses. */
-export const ICON_SIZE = 22;
+export const ICON_SIZE = 24;
 export const ICON_PIXEL_RATIO = 2;
 
-const OUTLINE = "#0f181f";
-
-/** Épées croisées : lames, gardes et poignées. */
-const SWORDS =
-  "M4 4 17 17M20 4 7 17M14.5 19.5 19.5 14.5M4.5 14.5 9.5 19.5M17 17 20.5 20.5M7 17 3.5 20.5";
-/** Ancre : anneau, verge, jas et bras. */
-const ANCHOR = "M12 7V20M8 10H16M5 14Q6 20 12 20Q18 20 19 14M12 3A2 2 0 1 0 12 7A2 2 0 1 0 12 3";
-/** Coupole sur sa base, avec son croissant de faîte. */
-const DOME = "M6 14Q6 7.5 12 6.5Q18 7.5 18 14ZM5 14H19V20H5ZM12 6.5V3";
+const DARK = "#1b1c18";
+const LIGHT = "#e5e5e5";
+export const ICON_COLORS = {
+  battle: "#d9b155",
+  siege: "#d64b35",
+  naval: "#5b9bc8",
+  monument: "#42a89c",
+  city: "#f3efe1",
+} as const;
 
 const svg = (body: string) => {
   const px = ICON_SIZE * ICON_PIXEL_RATIO;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${px}" height="${px}">${body}</svg>`;
 };
-const stroked = (d: string, color: string) =>
+/** Médaillon : disque sombre, anneau de couleur, motif au trait de la même couleur. */
+const medallion = (color: string, glyph: string) =>
   svg(
-    `<g fill="none" stroke-linecap="round" stroke-linejoin="round">` +
-      `<path d="${d}" stroke="${OUTLINE}" stroke-opacity="0.85" stroke-width="4.5"/>` +
-      `<path d="${d}" stroke="${color}" stroke-width="2"/></g>`,
+    `<circle cx="12" cy="12" r="10.6" fill="${DARK}" stroke="${color}" stroke-width="1.6"/>` +
+      `<g stroke="${color}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${glyph}</g>`,
   );
 
+/** Épées croisées, gardes en bas, quillons en équerre en haut. */
+const SWORDS =
+  `<path fill="none" d="M7.5 7.5 16.5 16.5M16.5 7.5 7.5 16.5M7.5 9.7V7.5H9.7M14.3 7.5H16.5V9.7` +
+  `M9 13.6 10.4 15M15 13.6 13.6 15"/>`;
+/** Tour crénelée. */
+const TOWER = `<path fill="${LIGHT}" d="M8.2 8.6H10V10.2H11.1V8.6H12.9V10.2H14V8.6H15.8V16H8.2Z"/>`;
+/** Ancre : anneau, verge, jas et bras. */
+const ANCHOR =
+  `<path fill="none" d="M12 9V16.6M9.6 10.6H14.4M8 13.6Q8.6 16.6 12 16.6Q15.4 16.6 16 13.6"/>` +
+  `<circle cx="12" cy="7.8" r="1.2" fill="none"/>`;
+/** Arc brisé sur son socle. */
+const ARCH =
+  `<path fill="${LIGHT}" d="M9.6 15.6V12Q9.6 10.2 12 8.4Q14.4 10.2 14.4 12V15.6Z"/>` +
+  `<path fill="none" d="M8.4 15.6H15.6"/>`;
+
 export const MAP_ICONS = {
-  "icon-battle": stroked(SWORDS, "#f0e2bf"),
-  "icon-naval": stroked(ANCHOR, "#a9cfe6"),
-  "icon-monument": svg(
-    `<path d="${DOME}" fill="#e8d9b5" stroke="${OUTLINE}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  "icon-battle": medallion(ICON_COLORS.battle, SWORDS),
+  "icon-siege": medallion(ICON_COLORS.siege, TOWER),
+  "icon-naval": medallion(ICON_COLORS.naval, ANCHOR),
+  "icon-monument": medallion(ICON_COLORS.monument, ARCH),
+  "icon-city": svg(
+    `<circle cx="12" cy="12" r="7" fill="${DARK}" stroke="${ICON_COLORS.city}" stroke-width="1.8"/>` +
+      `<circle cx="12" cy="12" r="2.8" fill="${ICON_COLORS.battle}"/>`,
   ),
 } as const;
 export type MapIcon = keyof typeof MAP_ICONS;
