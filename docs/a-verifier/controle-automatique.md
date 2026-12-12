@@ -6,14 +6,14 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 248, souverains : 751, batailles et sièges : 2032, lieux : 1519
-- Dates disputées : 82
-- Dynasties aux formes prolongées après leur date de fin : 87
-- Sans résumé Wikipédia : 435 entités (FR 1817, EN 653, AR 1692)
-- Sans nom français : 136 souverains, 1008 batailles, 195 lieux
+- Dynasties : 248, souverains : 751, batailles et sièges : 2045, lieux : 1596
+- Dates disputées : 83
+- Dynasties aux formes prolongées après leur date de fin : 86
+- Sans résumé Wikipédia : 435 entités (FR 1821, EN 653, AR 1693)
+- Sans nom français : 136 souverains, 1008 batailles, 198 lieux
 - Sans nom arabe : 80 souverains, 1123 batailles, 362 lieux
 - Sans position : 149 batailles et lieux
-- Images introuvables sur Commons : 1
+- Images introuvables sur Commons : 2
 
 ## Dynasties
 
@@ -62,7 +62,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-d-adal |  | 7 | 9 | oui | oui | oui |  |
 | califat-de-sokoto |  | 9 | 12 | oui | oui | oui |  |
 | saadiens | oui | 8 | 15 | oui | oui | oui |  |
-| alaouites | oui | 11 | 24 | oui | oui | oui |  |
+| alaouites | oui | 13 | 24 | oui | oui | oui |  |
 | sultanat-de-malacca |  | 3 | 7 | oui | oui | oui |  |
 | sultanat-d-aceh |  | 13 | 35 | oui | oui | oui |  |
 | sultanat-de-brunei |  | 20 | 25 | oui | oui | oui |  |
@@ -163,7 +163,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-jambi |  | 2 | **0** | **non** | oui | oui |  |
 | bani-khalid |  | 3 | 4 | **non** | oui | oui |  |
 | regence-d-alger |  | 7 | **0** | oui | oui | oui |  |
-| beylicat-de-tunis |  | 3 | **0** | oui | oui | oui |  |
+| beylicat-de-tunis |  | 4 | **0** | oui | oui | oui |  |
 | karamanli |  | 3 | **0** | oui | oui | oui |  |
 | hotaki |  | 6 | 2 | oui | oui | oui |  |
 | khanat-de-kokand |  | 11 | 1 | oui | oui | oui |  |
@@ -179,7 +179,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | emirat-du-koweit |  | 9 | 3 | oui | oui | oui | 1873-1899 |
 | emirat-de-boukhara |  | 9 | **0** | **non** | oui | oui | 1868-1917 |
 | qadjars |  | 27 | 8 | oui | oui | oui |  |
-| dynastie-de-mehemet-ali |  | 7 | **0** | oui | oui | oui |  |
+| dynastie-de-mehemet-ali |  | 12 | **0** | oui | oui | oui |  |
 | imamat-du-yemen |  | 4 | **0** | oui | oui | oui |  |
 | empire-du-macina |  | 2 | **0** | oui | oui | oui |  |
 | emirat-du-nejd |  | 16 | **0** | oui | oui | oui |  |
@@ -332,11 +332,12 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | sultanat-de-jambi ([Q1679856](https://www.wikidata.org/wiki/Q1679856)) | start_year | 1615 (wikidata), 1670 (cliopatria) | Les formes de Cliopatria commencent en 1670. |
 | bani-khalid ([Q56376885](https://www.wikidata.org/wiki/Q56376885)) | start_year | 1669 (wikidata), 1640 (cliopatria) | Les formes de Cliopatria commencent en 1640. |
 | regence-d-alger ([Q3045696](https://www.wikidata.org/wiki/Q3045696)) | start_year | 1516 (wikidata), 1706 (cliopatria) | Les formes de Cliopatria commencent en 1706. |
+| beylicat-de-tunis ([Q4899891](https://www.wikidata.org/wiki/Q4899891)) | end_year | 1957 (bosworth-nid), 1881 (wikidata) | Les beys husseinites règnent sous le protectorat français (1881-1956) jusqu'à la proclamation de la République (25 juillet 1957) ; Wikidata retient 1881, traité du Bardo (AV-3-026). |
 | afcharides ([Q63149558](https://www.wikidata.org/wiki/Q63149558)) | end_year | 1796 (wikidata), 1756 (cliopatria) | Les formes de Cliopatria finissent en 1756. |
 | nawabs-du-bengale ([Q4083684](https://www.wikidata.org/wiki/Q4083684)) | start_year | 1576 (wikidata), 1718 (cliopatria) | Les formes de Cliopatria commencent en 1718. |
 | sultanat-d-oman ([Q842](https://www.wikidata.org/wiki/Q842)) | start_year | 1970 (wikidata), 1744 (cliopatria) | Les formes de Cliopatria commencent en 1744. |
 | sultanat-de-yogyakarta ([Q2114397](https://www.wikidata.org/wiki/Q2114397)) | end_year | 1950 (wikidata), 1829 (cliopatria) | Les formes de Cliopatria finissent en 1829. |
-| dynastie-de-mehemet-ali ([Q3057606](https://www.wikidata.org/wiki/Q3057606)) | end_year | 1953 (bosworth-nid), 1865 (cliopatria) | Proclamation de la République ; Wikidata ne donne pas de date (AV-6-002). Les formes de Cliopatria finissent en 1865. |
+| dynastie-de-mehemet-ali ([Q3057606](https://www.wikidata.org/wiki/Q3057606)) | end_year | 1953 (bosworth-nid), 1921 (cliopatria) | Proclamation de la République ; Wikidata ne donne pas de date (AV-6-002). Les formes de Cliopatria finissent en 1921. |
 | imamat-du-yemen ([Q85816686](https://www.wikidata.org/wiki/Q85816686)) | start_year | 1597 (wikidata), 1814 (cliopatria) | Les formes de Cliopatria commencent en 1814. |
 | emirat-d-afghanistan ([Q1335260](https://www.wikidata.org/wiki/Q1335260)) | start_year | 1823 (wikidata), 1900 (wikidata) |  |
 | sultanat-de-zanzibar ([Q157904](https://www.wikidata.org/wiki/Q157904)) | end_year | 1964 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
@@ -371,7 +372,6 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | aydinides | 1426 | 1428 | 1 |
 | bahrein-et-dependances | 1971 | 1972 | 2 |
 | berghouata | 1058 | 1065 | 1 |
-| beylicat-de-tunis | 1881 | 1884 | 1 |
 | califat-de-cordoue | 1031 | 1033 | 1 |
 | califat-de-sokoto | 1903 | 1904 | 1 |
 | danichmendides | 1178 | 1187 | 1 |
@@ -605,4 +605,5 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 
 ## Images introuvables sur Commons
 
+- [Q856361](https://www.wikidata.org/wiki/Q856361) : « Shaybani ger.jpg »
 - [Q16014682](https://www.wikidata.org/wiki/Q16014682) : « Быллым.jpg »
