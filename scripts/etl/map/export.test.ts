@@ -102,9 +102,14 @@ describe("mapTerritories", () => {
         properties: { ...built, from: 1151, to: 1155, beyondEnd: 1147 },
         geometry,
       },
+      {
+        type: "Feature",
+        properties: { ...built, from: 1156, to: 1160, dependency: "protectorat.france" },
+        geometry,
+      },
     ]);
-    expect(result.features).toHaveLength(3);
-    expect(result.features.map((f) => f.id)).toEqual([0, 1, 2]);
+    expect(result.features).toHaveLength(4);
+    expect(result.features.map((f) => f.id)).toEqual([0, 1, 2, 3]);
     // Nom écrit au centre du carré d'un degré, cercle inscrit d'un demi-degré.
     expect(result.features[0]?.properties).toEqual({
       ...built,
@@ -116,6 +121,8 @@ describe("mapTerritories", () => {
     expect(result.features[1]?.properties.note).toBe("x");
     expect(result.features[1]?.properties).not.toHaveProperty("beyondEnd");
     expect(result.features[2]?.properties.beyondEnd).toBe(1147);
+    expect(result.features[2]?.properties).not.toHaveProperty("dependency");
+    expect(result.features[3]?.properties.dependency).toBe("protectorat.france");
   });
 });
 
