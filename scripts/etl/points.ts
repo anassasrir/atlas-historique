@@ -23,6 +23,8 @@ export interface CuratedPoint {
   place: string | null;
   /** Ouvrage qui fonde le repère (clé de sources.yaml). */
   source: string | null;
+  /** Rayon de la zone reconstituée autour du siège (km) ; null : pas de zone. */
+  radiusKm: number | null;
 }
 
 const optionalYear = (value: string | undefined, file: string, line: number) => {
@@ -51,6 +53,9 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
     const source = row.source || null;
     if (source !== null && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(source))
       throw new Error(`${file} ligne ${line} : source « ${source} »`);
+    const radiusKm = row.radius_km ? Number(row.radius_km) : null;
+    if (radiusKm !== null && !(radiusKm > 0 && radiusKm <= 1000))
+      throw new Error(`${file} ligne ${line} : rayon « ${row.radius_km} »`);
     return {
       wikidataId,
       slug: row.slug ?? "",
@@ -61,6 +66,7 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
       to: optionalYear(row.to, file, line),
       place,
       source,
+      radiusKm,
     };
   });
 }
@@ -81,6 +87,7 @@ export interface PolityPoint {
   /** Nom du siège, quand le repère en a un. */
   place: { fr: string; en: string; ar: string } | null;
   source: string | null;
+  radiusKm: number | null;
 }
 
 /**
@@ -114,5 +121,6 @@ export function buildPoint(
     name: { fr: l.fr ?? en, en, ar: l.ar ?? en },
     place: placeEn ? { fr: p.fr ?? placeEn, en: placeEn, ar: p.ar ?? placeEn } : null,
     source: point.source,
+    radiusKm: point.radiusKm,
   };
 }
