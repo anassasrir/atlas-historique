@@ -291,6 +291,39 @@ test.describe("atlas du monde musulman", () => {
     await expect(page.getByTestId("map-focus")).toHaveCount(0);
   });
 
+  test("après un clic sur la carte, les flèches font toujours avancer la frise", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1600, height: 900 });
+    await page.goto("/fr/musulman?annee=1099&calques=");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    const box = (await map.boundingBox())!;
+    const world = 512 * 2 ** 3;
+    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((-8 - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(29.5) - merc(30)) / (2 * Math.PI)) * world;
+    const year = page.getByTestId("year-line");
+    const panel = page.getByTestId("polity-panel");
+    await expect(async () => {
+      await page.mouse.click(x, y);
+      await expect(panel).toHaveAttribute("data-slug", "almoravides", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    // La carte ne garde pas le focus : les flèches déplacent l'année, pas la carte.
+    await page.keyboard.press("ArrowRight");
+    await expect(year).toContainText("1100");
+    // Curseur des règnes (fin des Almoravides : 1147) : la frise continue au-delà.
+    await panel.getByTestId("panel-reign-slider").focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press("PageUp");
+    await expect(year).toContainText("1160");
+    // Fiche fermée : toujours la frise.
+    await panel.getByTestId("panel-close").click();
+    await expect(panel).toHaveCount(0);
+    await page.keyboard.press("PageDown");
+    await expect(year).toContainText("1150");
+    await expect(page).toHaveURL(/annee=1150/);
+  });
+
   test("panneau en arabe : de droite à gauche, titres arabes", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/ar/musulman?annee=1099");
