@@ -184,3 +184,17 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** al-Saʿdi, _Tarikh al-Sudan_, et le _Tarikh al-Fattash_ (chroniques de Tombouctou), sur la date à partir de laquelle Marrakech ne nomme plus les pachas, et sur la reconnaissance des sultans alaouites par les Arma (Moulay Ismaïl).
 - **Action :** vérifier 1618 et 1659 ; dire si la reconnaissance nominale des Alaouites doit apparaître après 1659 ; borner l'étendue du pachalik au fleuve.
 - **Statut :** à vérifier
+
+### AV-3-028 — Personnages : sélection automatique et rattachement aux dynasties
+
+- **Entité :** `scripts/etl/figures.ts`, `scripts/etl/map/figures.ts`, `data/curated/figures.csv` (plan `2026-12-13-atlas-personnages`)
+- **Constat :** 1 102 personnes trouvées sur Wikidata (religion musulmane, 30 éditions de Wikipédia ou plus, nées entre 560 et 1960), plus 4 ajoutées à la main. 882 entrent dans le graphe ; 664 sont situées dans un territoire de l'atlas et affichées. Points à relire :
+  - **Seuil de 30 éditions :** il laisse de côté des figures régionales importantes. Fatima al-Fihriya, Maïmonide, Judar Pacha et Moha ou Hammou ont été ajoutés à la main ; d'autres manquent sûrement (savants maghrébins, saints, femmes).
+  - **Lieu principal :** le lieu d'activité de Wikidata, sinon le lieu de mort. Beaucoup de contemporains sont morts en exil ou à l'étranger (Arafat à Paris, Mohamed Ali aux États-Unis) et ne sont donc pas affichés. Certains lieux d'activité sont discutables : Ibn Khaldoun est au Caire (Mamelouks) et non à Tunis ou Fès.
+  - **Dynastie liée :** celle du territoire au milieu de la vie. Ibn Rushd est ainsi rattaché aux Almohades à Marrakech, Avicenne aux Bouyides à Hamadan.
+  - **Le Prophète :** il n'est pas affiché, faute de territoire à Médine avant 632. C'est à trancher : un repère sans dynastie, ou rien. Dans tous les cas, sans aucune figuration (décision 0005 ; l'icône est un livre ouvert).
+  - **Rôles :** ce sont les deux premières occupations de Wikidata. Elles sont parfois anachroniques (« anthropologue » pour Ibn Khaldoun). 16 personnes n'en ont aucune.
+- **Sources :** Wikidata (CC0) et Wikipédia (CC BY-SA). Pour les ajouts : _Encyclopaedia of Islam_ (2e éd.), Hunwick, Abun-Nasr.
+- **Ce qui trancherait :** une liste de référence par région, par exemple les index de Bosworth ou de l'_Encyclopaedia of Islam_ ; pour le Maroc, la vidéo « The Entire History of Morocco » signalée par l'utilisateur.
+- **Action :** proposer des ajouts à `figures.csv` (identifiant Wikidata, source, note) ; signaler un lieu ou une dynastie faux ; décider pour le Prophète.
+- **Statut :** à vérifier
