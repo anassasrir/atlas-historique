@@ -212,7 +212,12 @@
       "fr": "français",
       "en": "anglais",
       "ar": "arabe"
-    }
+    },
+    "routesTitle": "Routes commerciales : tracés et sources",
+    "routesIntro": "Les routes de la carte sont tracées à la main d’après ces ouvrages : tracés indicatifs (étapes principales), dates approximatives, à vérifier.",
+    "route": "Route",
+    "years": "Années",
+    "works": "Ouvrages"
   },
   "design": {
     "title": "Système de design",
