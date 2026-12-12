@@ -195,7 +195,7 @@ export function Timeline({
             }}
             onDragStart={(event) => event.preventDefault()}
             onPointerMove={(event) => event.buttons === 1 && fromPointer(event)}
-            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded select-none focus-visible:outline-2"
+            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded select-none [-webkit-user-drag:none] focus-visible:outline-2 [&_*]:[-webkit-user-drag:none]"
           >
             <div className="bg-line absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded" />
             <div
