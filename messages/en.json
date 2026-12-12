@@ -85,7 +85,18 @@
       "gaza-egypte": "Gaza Strip under Egyptian administration (1948-1967); All-Palestine Government until 1959.",
       "sinai": "Egyptian territory occupied by Israel from 1967 to 1982, returned to Egypt under the 1979 peace treaty.",
       "sinai-1956": "Occupied by Israel during the Suez Crisis, from November 1956 to March 1957.",
-      "golan": "Syrian territory occupied by Israel since 1967. The 1981 annexation was declared null and void by the UN Security Council (Resolution 497)."
+      "golan": "Syrian territory occupied by Israel since 1967. The 1981 annexation was declared null and void by the UN Security Council (Resolution 497).",
+      "egypte-occupation": "Occupied by the United Kingdom from 1882 (the “veiled protectorate”); Ottoman suzerainty remains nominal until the British protectorate of 1914."
+    },
+    "dependency": {
+      "protectorat": {
+        "france": "French protectorate",
+        "espagne": "Spanish protectorate",
+        "royaumeUni": "British protectorate"
+      },
+      "vassal": {
+        "ottomans": "Ottoman vassal"
+      }
     },
     "occupe": "Under military occupation (UN terminology)",
     "emblemAlt": "Emblem: {name}",
