@@ -48,6 +48,8 @@ export interface TerritoryProps {
   note?: string;
   /** Date de fin retenue quand la source prolonge la forme au-delà (AV-3-009) : forme atténuée. */
   beyondEnd?: number;
+  /** État dépendant : clé de la mention entre parenthèses (`map.dependency.protectorat.france`). */
+  dependency?: string;
   /** Point où écrire le nom (pôle d'inaccessibilité) et rayon du cercle inscrit, en degrés (3.6). */
   lx?: number;
   ly?: number;
