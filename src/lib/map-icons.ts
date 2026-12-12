@@ -2,7 +2,7 @@
  * Icônes des calques (maquette 02), en médaillons d'après les modèles de l'utilisateur : disque
  * sombre cerclé d'une couleur par type. Épées croisées dorées (bataille), tour crénelée rouge
  * (siège), ancre bleue (bataille navale), arc turquoise (monument), point doré cerclé de crème
- * (ville). Dessinées en SVG par le site, sans fichier à télécharger.
+ * (ville), livre ouvert violet (personnage, sans figuration : décision 0005). Dessinées en SVG par le site, sans fichier à télécharger.
  */
 
 /** Taille d'affichage (px CSS) ; l'image est dessinée au double pour les écrans denses. */
@@ -17,6 +17,7 @@ export const ICON_COLORS = {
   naval: "#5b9bc8",
   monument: "#42a89c",
   city: "#f3efe1",
+  figure: "#b48ad6",
 } as const;
 
 const svg = (body: string) => {
@@ -45,11 +46,17 @@ const ARCH =
   `<path fill="${LIGHT}" d="M9.6 15.6V12Q9.6 10.2 12 8.4Q14.4 10.2 14.4 12V15.6Z"/>` +
   `<path fill="none" d="M8.4 15.6H15.6"/>`;
 
+/** Livre ouvert : deux pages et le dos. */
+const BOOK =
+  `<path fill="none" d="M12 9.2Q9.8 7.8 7.2 8.2V15.6Q9.8 15.2 12 16.6Q14.2 15.2 16.8 15.6V8.2Q14.2 7.8 12 9.2Z` +
+  `M12 9.2V16.6"/>`;
+
 export const MAP_ICONS = {
   "icon-battle": medallion(ICON_COLORS.battle, SWORDS),
   "icon-siege": medallion(ICON_COLORS.siege, TOWER),
   "icon-naval": medallion(ICON_COLORS.naval, ANCHOR),
   "icon-monument": medallion(ICON_COLORS.monument, ARCH),
+  "icon-figure": medallion(ICON_COLORS.figure, BOOK),
   "icon-city": svg(
     `<circle cx="12" cy="12" r="7" fill="${DARK}" stroke="${ICON_COLORS.city}" stroke-width="1.8"/>` +
       `<circle cx="12" cy="12" r="2.8" fill="${ICON_COLORS.battle}"/>`,

@@ -8,6 +8,7 @@ import type {
   BattleKind,
   BattleRecord,
   CityRecord,
+  FigureRecord,
   LayersData,
   MonumentRecord,
   RouteRecord,
@@ -15,6 +16,7 @@ import type {
 import { sourceLabel, type Source } from "../sources";
 import type { TradeRoute } from "../trade-routes";
 import { fallbacks, type Locale } from "./details";
+import type { FigureLink } from "./figures";
 
 /** Belligérants nommés sous une bataille. */
 export const SIDES_MAX = 3;
@@ -28,8 +30,12 @@ interface LayerEntity {
   name: Localized;
   startYear: number | null;
   startPrecision?: string;
+  endYear?: number | null;
   location: [number, number] | null;
   wikipedia?: Partial<Record<Locale, string>>;
+  roles?: Localized[];
+  place?: string;
+  notability?: number;
 }
 
 export interface LayersInput {
@@ -55,6 +61,8 @@ export interface LayersInput {
   sources: readonly Source[];
   /** Dernière année de l'atlas : fin des capitales encore en place. */
   maxYear: number;
+  /** Personnages situés dans l'atlas (map/figures.ts) : dynastie liée et années d'affichage. */
+  figureLinks?: ReadonlyMap<string, FigureLink>;
 }
 
 const KIND: Record<string, BattleKind> = { bataille: "b", siege: "s", bataille_navale: "n" };
@@ -194,5 +202,30 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
     src: r.sources.map((slug) => sourceLabel(sourceOf.get(slug)!, locale)),
   }));
 
-  return { battles, cities, monuments, routes };
+  const figures: FigureRecord[] = [];
+  for (const e of input.graph.entities) {
+    const link = input.figureLinks?.get(e.wikidataId);
+    const n = name(e.name);
+    if (e.subtype !== "personnage" || !link || !e.location || !n) continue;
+    const roles = (e.roles ?? []).map(name).filter((r): r is string => !!r);
+    const placeName = e.place ? name(byId.get(e.place)?.name) : undefined;
+    const w = wiki(e);
+    figures.push({
+      id: e.slug,
+      at: round(e.location),
+      n: capitalize(n),
+      from: link.from,
+      to: link.to,
+      life: [e.startYear, e.endYear ?? null],
+      d: link.slug,
+      r: e.notability ?? 0,
+      ...(roles.length > 0 ? { role: roles.join(", ") } : {}),
+      ...(placeName ? { p: capitalize(placeName) } : {}),
+      ...(w ? { w } : {}),
+    });
+  }
+  // Les plus connus d'abord : la carte les dessine au-dessus et garde leur nom.
+  figures.sort((a, b) => b.r - a.r || a.id.localeCompare(b.id));
+
+  return { battles, cities, monuments, routes, figures };
 }

@@ -7,6 +7,7 @@ import {
   capitalOf,
   type BattleRecord,
   type CityRecord,
+  type FigureRecord,
   type MonumentRecord,
   type RouteRecord,
 } from "@/lib/map-layers";
@@ -16,6 +17,7 @@ export type LayerTarget =
   | { kind: "battle"; record: BattleRecord }
   | { kind: "city"; record: CityRecord }
   | { kind: "monument"; record: MonumentRecord }
+  | { kind: "figure"; record: FigureRecord }
   | { kind: "route"; record: RouteRecord };
 
 const BATTLE_ICON: Record<BattleRecord["k"], MapIcon> = {
@@ -26,8 +28,8 @@ const BATTLE_ICON: Record<BattleRecord["k"], MapIcon> = {
 
 /**
  * Contenu de l'infobulle d'un calque (3.4) : bataille (type, année en double calendrier,
- * belligérants, lieu), ville (dynasties dont elle est la capitale), monument (catégorie, date) ou
- * route (type, années, étapes). Épinglée, elle donne le lien vers l'article Wikipédia.
+ * belligérants, lieu), ville (dynasties dont elle est la capitale), monument (catégorie, date),
+ * personnage (vie en double calendrier, rôles, lieu, dynastie) ou route (type, années, étapes). Épinglée, elle donne le lien vers l'article Wikipédia.
  */
 export function LayerTooltip({
   target,
@@ -118,6 +120,22 @@ export function LayerTooltip({
             <span>{m.circa ? t("builtCirca", { year: m.y }) : t("built", { year: m.y })}</span>
           </p>
           {link(m.w)}
+        </div>
+      );
+    }
+    case "figure": {
+      const f = target.record;
+      const [born, died] = f.life;
+      return (
+        <div data-testid="layer-tooltip" data-kind="figure">
+          {title(f.n, "icon-figure")}
+          <p className="text-muted text-xs" dir="ltr">
+            {born === null ? "?" : withHijri(born)} – {died === null ? "?" : withHijri(died)}
+          </p>
+          {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
+          {f.p && <p className="text-muted text-xs">{f.p}</p>}
+          <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>
+          {link(f.w)}
         </div>
       );
     }

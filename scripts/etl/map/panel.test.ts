@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BATTLES_MAX, INTRO_MAX, intro, mapPanel } from "./panel";
+import { BATTLES_MAX, FIGURES_MAX, INTRO_MAX, intro, mapPanel } from "./panel";
 
 describe("intro", () => {
   it("phrases entières du premier paragraphe, sans parenthèses", () => {
@@ -155,5 +155,63 @@ describe("mapPanel", () => {
     const alm = mapPanel(polities, texts, graph, "ar").almoravides!;
     expect(alm.battles[0]![0]).toBe("الزلاقة");
     expect(alm.capitals[0]![0]).toBe("Aghmat");
+  });
+});
+
+describe("mapPanel : personnages", () => {
+  const person = (id: string, notability: number | undefined, startYear: number | null) => ({
+    wikidataId: id,
+    kind: "figure",
+    subtype: "personnage",
+    slug: id.toLowerCase(),
+    name: { fr: `personne ${id}`, ar: `شخص ${id}` },
+    startYear,
+    endYear: startYear === null ? 1400 : startYear + 50,
+    roles: [{ fr: "savant" }, {}],
+    location: [-5.004, 34.046] as [number, number],
+    ...(notability === undefined ? {} : { notability }),
+  });
+  const people = [
+    ...Array.from({ length: FIGURES_MAX + 2 }, (_, i) => person(`P${i}`, 100 - i, 1300 + i)),
+    person("A", undefined, null),
+    person("B", undefined, 1200),
+    { ...person("C", 500, 1000), location: null, roles: undefined },
+    { ...person("D", 999, 1000), name: {} },
+    { ...person("E", 999, 1000), subtype: "souverain" },
+  ];
+  const graph = { entities: people, relations: [] };
+  const links = new Map(
+    [...people.map((p) => p.wikidataId), "Z"].map((id) => [
+      id,
+      { slug: "merinides", from: 1300, to: 1400 },
+    ]),
+  );
+  const polities = [
+    { wikidataId: "Q1", slug: "merinides" },
+    { wikidataId: "Q2", slug: "vide" },
+  ];
+
+  it("les plus connus, rôles et position ; total des personnages liés", () => {
+    const out = mapPanel(polities, [], graph, "fr", [], undefined, links);
+    const figures = out.merinides!.figures!;
+    expect(figures).toHaveLength(FIGURES_MAX);
+    expect(figures[0]).toEqual(["Personne C", 1000, 1050, null, null, null]);
+    expect(figures[1]).toEqual(["Personne P0", 1300, 1350, "savant", -5, 34.05]);
+    expect(out.merinides!.figureCount).toBe(FIGURES_MAX + 2 + 3);
+    expect(out.vide!.figures).toBeUndefined();
+  });
+
+  it("à notoriété égale, ordre des identifiants", () => {
+    const tied = mapPanel(
+      polities,
+      [],
+      { entities: [person("B", undefined, 1200), person("A", undefined, null)], relations: [] },
+      "ar",
+      [],
+      undefined,
+      links,
+    );
+    expect(tied.merinides!.figures!.map((f) => f[0])).toEqual(["شخص A", "شخص B"]);
+    expect(tied.merinides!.figures![0]![1]).toBeNull();
   });
 });

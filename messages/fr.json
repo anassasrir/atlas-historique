@@ -133,7 +133,8 @@
       "title": "Fiche dynastie : {name}",
       "reigns": "Frise interactive des souverains",
       "figures": "Figures historiques liées",
-      "imageAlt": "Illustration : {name}"
+      "imageAlt": "Illustration : {name}",
+      "people": "Personnages ({count})"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",
@@ -177,7 +178,9 @@
       "indicative": "Tracé indicatif ; ses sources sont sur la page des sources.",
       "article": "Lire l’article Wikipédia →",
       "pinHint": "Cliquez pour épingler et ouvrir l’article.",
-      "battleHint": "Batailles des dix dernières années."
+      "battleHint": "Batailles des dix dernières années.",
+      "figures": "Personnages",
+      "figureOf": "Dynastie : {name}"
     }
   },
   "timeline": {

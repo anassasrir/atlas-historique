@@ -4,14 +4,17 @@
  * (CC BY-SA), capitales datées et batailles les plus connues, tirées du graphe Wikidata.
  */
 import type { Localized } from "../../../src/db/schema";
-import type { Battle, Capital, PolityPanelData } from "../../../src/lib/polity-panel";
+import type { Battle, Capital, PanelFigure, PolityPanelData } from "../../../src/lib/polity-panel";
 import { fallbacks, firstParagraph, shortSummary, type Locale } from "./details";
 import { emblemThumb, shortCredit, type BuiltMedia } from "./export";
+import type { FigureLink } from "./figures";
 
 /** Longueur maximale de l'introduction du panneau (caractères). */
 export const INTRO_MAX = 600;
 /** Nombre de batailles listées par dynastie. */
 export const BATTLES_MAX = 8;
+/** Nombre de personnages listés par dynastie. */
+export const FIGURES_MAX = 8;
 /** Belligérants nommés sous une bataille. */
 export const SIDES_MAX = 3;
 /** Largeur de l'illustration (pixels) : une des largeurs standard de Wikimedia (640 est refusé). */
@@ -42,6 +45,12 @@ interface PanelGraph {
     name: Localized;
     altNames?: string[];
     location?: [number, number] | null;
+    slug?: string;
+    subtype?: string;
+    startYear?: number | null;
+    endYear?: number | null;
+    roles?: Localized[];
+    notability?: number;
   }[];
   relations: {
     subject: string;
@@ -51,6 +60,9 @@ interface PanelGraph {
     endYear: number | null;
   }[];
 }
+
+/** Deux décimales (1 km environ) : assez pour centrer la carte. */
+const round = (n: number | undefined) => (n === undefined ? null : Math.round(n * 100) / 100);
 
 /**
  * Introduction : premier paragraphe, sans parenthèses, en phrases entières jusqu'à `max`
@@ -76,6 +88,7 @@ export function mapPanel(
   locale: Locale,
   media: readonly PanelMedia[] = [],
   participants: PanelParticipants = { events: {}, names: {} },
+  figureLinks: ReadonlyMap<string, FigureLink> = new Map(),
 ): Record<string, PolityPanelData> {
   const imageOf = new Map(
     media.filter((m) => m.kind === "illustration" && m.allowed).map((m) => [m.wikidataId, m]),
@@ -124,6 +137,14 @@ export function mapPanel(
     }
   }
 
+  // Personnages : par dynastie liée, les plus connus d'abord.
+  const figuresOf = new Map<string, (typeof graph.entities)[number][]>();
+  for (const e of graph.entities) {
+    const link = figureLinks.get(e.wikidataId);
+    if (e.subtype !== "personnage" || !link || !localName(e.name)) continue;
+    figuresOf.set(link.slug, [...(figuresOf.get(link.slug) ?? []), e]);
+  }
+
   const out: Record<string, PolityPanelData> = {};
   for (const p of polities) {
     const text = textOf.get(p.wikidataId);
@@ -140,9 +161,6 @@ export function mapPanel(
         // Sans coordonnées propres, la bataille est placée à son lieu.
         const place = placeOf.get(id);
         const at = entityOf.get(id)?.location ?? (place ? entityOf.get(place)?.location : null);
-        // Deux décimales (1 km environ) : assez pour centrer la carte.
-        const round = (n: number | undefined) =>
-          n === undefined ? null : Math.round(n * 100) / 100;
         // Belligérants (sans camp : Wikidata ne les sépare pas), à défaut le lieu.
         const sides = (participants.events[id] ?? [])
           .map((s) => localName(participants.names[s]) ?? label(s))
@@ -156,11 +174,30 @@ export function mapPanel(
               : null;
         return [capitalize(label(id)!), year, round(at?.[0]), round(at?.[1]), detail];
       });
+    const people = figuresOf.get(p.slug) ?? [];
+    const figures: PanelFigure[] = [...people]
+      .sort(
+        (a, b) =>
+          (b.notability ?? 0) - (a.notability ?? 0) || a.wikidataId.localeCompare(b.wikidataId),
+      )
+      .slice(0, FIGURES_MAX)
+      .map((e) => {
+        const roles = (e.roles ?? []).map(localName).filter((r): r is string => !!r);
+        return [
+          capitalize(localName(e.name)!),
+          e.startYear ?? null,
+          e.endYear ?? null,
+          roles.length > 0 ? roles.join(", ") : null,
+          round(e.location?.[0]),
+          round(e.location?.[1]),
+        ];
+      });
     out[p.slug] = {
       ...(lang && text ? { intro: intro(text.summary[lang]!) } : {}),
       capitals,
       battles,
       battleCount: all.length,
+      ...(figures.length > 0 ? { figures, figureCount: people.length } : {}),
       ...(imageOf.has(p.wikidataId)
         ? {
             image: {
