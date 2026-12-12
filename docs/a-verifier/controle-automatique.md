@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 248, souverains : 751, batailles et sièges : 2045, lieux : 1596
-- Dates disputées : 83
+- Dynasties : 249, souverains : 751, batailles et sièges : 2050, lieux : 1600
+- Dates disputées : 85
 - Dynasties aux formes prolongées après leur date de fin : 86
-- Sans résumé Wikipédia : 435 entités (FR 1821, EN 653, AR 1693)
-- Sans nom français : 136 souverains, 1008 batailles, 198 lieux
-- Sans nom arabe : 80 souverains, 1123 batailles, 362 lieux
+- Sans résumé Wikipédia : 435 entités (FR 1825, EN 654, AR 1697)
+- Sans nom français : 136 souverains, 1008 batailles, 201 lieux
+- Sans nom arabe : 80 souverains, 1124 batailles, 364 lieux
 - Sans position : 149 batailles et lieux
 - Images introuvables sur Commons : 2
 
@@ -57,11 +57,11 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | bahmanides |  | 5 | 7 | oui | oui | oui |  |
 | sultanat-du-bengale |  | 10 | 12 | oui | oui | oui |  |
 | empire-du-mali | oui | 8 | 1 | oui | oui | oui |  |
-| songhai | oui | 8 | 1 | oui | oui | oui |  |
+| songhai | oui | 9 | 1 | oui | oui | oui |  |
 | kanem-bornou |  | 12 | **0** | oui | oui | oui |  |
 | sultanat-d-adal |  | 7 | 9 | oui | oui | oui |  |
 | califat-de-sokoto |  | 9 | 12 | oui | oui | oui |  |
-| saadiens | oui | 8 | 15 | oui | oui | oui |  |
+| saadiens | oui | 10 | 15 | oui | oui | oui |  |
 | alaouites | oui | 13 | 24 | oui | oui | oui |  |
 | sultanat-de-malacca |  | 3 | 7 | oui | oui | oui |  |
 | sultanat-d-aceh |  | 13 | 35 | oui | oui | oui |  |
@@ -267,6 +267,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | tughluqides |  | 10 | 5 | oui | oui | oui |  |
 | sayyides-de-delhi |  | 2 | 2 | oui | oui | oui |  |
 | lodis |  | 8 | **0** | oui | oui | oui |  |
+| pachalik-de-tombouctou |  | 2 | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -357,6 +358,8 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | republique-syrienne ([Q146885](https://www.wikidata.org/wiki/Q146885)) | end_year | 1963 (wikidata), 1958 (wikidata) |  |
 | sultanat-de-mascate-et-oman ([Q157734](https://www.wikidata.org/wiki/Q157734)) | start_year | 1820 (wikidata), 1900 (cliopatria) | Les formes de Cliopatria commencent en 1900. |
 | palestine ([Q219060](https://www.wikidata.org/wiki/Q219060)) | start_year | 1988 (wikidata), 1948 (cliopatria) | Les formes de Cliopatria commencent en 1948. |
+| pachalik-de-tombouctou ([Q3360048](https://www.wikidata.org/wiki/Q3360048)) | start_year | 1591 (wikidata), 1618 (cliopatria) | Les formes de Cliopatria commencent en 1618. |
+| pachalik-de-tombouctou ([Q3360048](https://www.wikidata.org/wiki/Q3360048)) | end_year | 1833 (wikidata), 1736 (cliopatria) | Les formes de Cliopatria finissent en 1736. |
 
 ## Formes prolongées après la date de fin
 
