@@ -6,6 +6,50 @@
 import { parse } from "yaml";
 
 export const ROUTE_KINDS = ["terrestre", "maritime"] as const;
+
+/**
+ * Principaux échanges d'une route (vocabulaire fermé, traduit dans `map.goods.*`) : ceux que les
+ * ouvrages cités pour la route mettent en avant, pas une liste exhaustive.
+ */
+export const GOODS = [
+  "ambre",
+  "argent",
+  "armes",
+  "bois",
+  "cafe",
+  "cauris",
+  "cereales",
+  "chevaux",
+  "cire",
+  "coton",
+  "cuir",
+  "cuivre",
+  "dattes",
+  "encens",
+  "epices",
+  "esclaves",
+  "fourrures",
+  "huile-d-olive",
+  "indigo",
+  "ivoire",
+  "livres",
+  "miel",
+  "noix-de-cola",
+  "or",
+  "papier",
+  "pelerins",
+  "perles",
+  "plumes-d-autruche",
+  "poivre",
+  "porcelaine",
+  "sel",
+  "soie",
+  "sucre",
+  "tapis",
+  "textiles",
+  "verre",
+] as const;
+export type Good = (typeof GOODS)[number];
 type Names = { fr: string; en: string; ar: string };
 
 export interface TradeRoute {
@@ -15,6 +59,8 @@ export interface TradeRoute {
   to: number;
   name: Names;
   sources: string[];
+  /** Principaux échanges, dans l'ordre d'importance. */
+  goods: Good[];
   /** Tracé (longitude, latitude), étapes nommées et points de passage. */
   path: [number, number][];
   /** Étapes nommées, dans l'ordre du tracé. */
@@ -57,6 +103,12 @@ export function readTradeRoutes(yaml: string, sources: ReadonlySet<string>): Tra
     for (const ref of refs)
       if (!sources.has(String(ref)))
         throw new Error(`${where} : source « ${String(ref)} » absente de sources.yaml`);
+    const goods = entry.goods;
+    if (!Array.isArray(goods) || goods.length === 0)
+      throw new Error(`${where} : principaux échanges (goods) attendus`);
+    for (const good of goods)
+      if (!GOODS.includes(good as Good))
+        throw new Error(`${where} : échange « ${String(good)} » hors du vocabulaire (GOODS)`);
     if (!Array.isArray(entry.path) || entry.path.length < 2)
       throw new Error(`${where} : tracé de deux étapes au moins attendu`);
     const path: [number, number][] = [];
@@ -79,6 +131,7 @@ export function readTradeRoutes(yaml: string, sources: ReadonlySet<string>): Tra
       to: to as number,
       name: entry.name,
       sources: refs.map(String),
+      goods: goods as Good[],
       path,
       stops,
     };
