@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { hijriLabel } from "@/lib/calendar";
+import { isFamous, type FamousFigure } from "@/lib/famous";
 import { iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   capitalOf,
@@ -36,14 +37,18 @@ export function LayerTooltip({
   year,
   pinned,
   nameOf,
+  onOpenFigure,
 }: {
   target: LayerTarget;
   year: number;
   pinned: boolean;
   /** Nom d'une dynastie de l'atlas (slug). */
   nameOf: (slug: string) => string;
+  /** Ouvre la fiche d'un personnage célèbre (infobulle épinglée). */
+  onOpenFigure?: (figure: FamousFigure) => void;
 }) {
   const t = useTranslations("map.layers");
+  const tf = useTranslations("map.famous");
   const withHijri = (value: number) => {
     const hijri = hijriLabel(value);
     return hijri ? t("yearHijri", { year: value, hijri }) : String(value);
@@ -135,7 +140,22 @@ export function LayerTooltip({
           {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
           {f.p && <p className="text-muted text-xs">{f.p}</p>}
           {f.d && <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>}
+          {isFamous(f) && (
+            <p className="text-accent text-xs font-semibold">{tf(`domains.${f.f}`)}</p>
+          )}
           {link(f.w)}
+          {pinned && isFamous(f) && onOpenFigure && (
+            <div className="border-line mt-2 border-t pt-1.5 text-end text-xs">
+              <button
+                type="button"
+                data-testid="figure-see"
+                onClick={() => onOpenFigure(f)}
+                className="text-accent hover:text-text underline-offset-2 hover:underline"
+              >
+                {tf("see")}
+              </button>
+            </div>
+          )}
         </div>
       );
     }

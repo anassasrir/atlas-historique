@@ -449,7 +449,16 @@ export function mapStyle(
         filter: filters.figures,
         layout: {
           "icon-image": "icon-figure",
-          "icon-size": ["interpolate", ["linear"], ["zoom"], 2, 0.6, 6, 0.85],
+          // Personnage célèbre (f) : médaillon plus grand, son nom écrit dessous (map-labels.ts).
+          "icon-size": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            2,
+            ["case", ["has", "f"], 0.8, 0.6],
+            6,
+            ["case", ["has", "f"], 1.1, 0.85],
+          ],
           "symbol-sort-key": ["-", 0, ["get", "r"]],
         },
       },
