@@ -14,6 +14,14 @@ DATABASE_URL="<URL Neon de production>" pnpm db:migrate
 DATABASE_URL="<URL Neon de production>" pnpm etl:seed   # idempotent
 ```
 
+Sans l'URL en local, passer par GitHub : joindre l'archive de `data/build/` à une préversion, puis lancer le workflow `seed-production` avec son tag (il charge l'archive au lieu de relancer le pipeline, que Wikidata limite depuis GitHub) :
+
+```sh
+tar -czf data-build.tar.gz -C data/build .
+gh release create data-build-AAAA-MM-JJ data-build.tar.gz --prerelease --title "Données construites AAAA-MM-JJ" --notes "Archive de data/build/ pour seed-production."
+gh workflow run seed-production --ref main -f build_tag=data-build-AAAA-MM-JJ
+```
+
 L'URL de production se trouve dans les variables d'environnement du projet Vercel ; elle n'est jamais versionnée. Vérifier ensuite https://atlas-historique.vercel.app/api/health (version et nombre d'entités).
 
 PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionner dans l'ordre, et redonner `main` comme base à la suivante avant de la fusionner.
