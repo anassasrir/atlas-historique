@@ -118,6 +118,7 @@ const data: LayersData = {
         [1, 1],
       ],
       stops: [],
+      goods: [],
       src: [],
     },
   ],

@@ -52,6 +52,8 @@ export interface RouteRecord {
   path: [number, number][];
   /** Étapes nommées. */
   stops: string[];
+  /** Principaux échanges (clés traduites dans `map.goods`). */
+  goods: string[];
   /** Sources (auteur, titre, date), détaillées sur la page des sources. */
   src: string[];
 }

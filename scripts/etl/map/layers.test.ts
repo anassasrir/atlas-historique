@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Source } from "../sources";
 import type { TradeRoute } from "../trade-routes";
+import { smoothPath } from "./curve";
 import { mapLayers, type LayersInput } from "./layers";
 
 const entity = (patch: Partial<LayersInput["graph"]["entities"][number]>) => ({
@@ -32,6 +33,7 @@ const route: TradeRoute = {
   to: 1100,
   name: { fr: "Route d'essai", en: "Test route", ar: "طريق" },
   sources: ["bovill-golden-trade"],
+  goods: ["or", "sel"],
   path: [
     [-4.27, 31.28],
     [-5, 25],
@@ -261,8 +263,9 @@ describe("mapLayers", () => {
         from: 750,
         to: 1100,
         n: "Route d'essai",
-        path: route.path,
+        path: smoothPath(route.path),
         stops: ["Sijilmassa"],
+        goods: route.goods,
         src: ["E. W. Bovill, The Golden Trade of the Moors, 1958"],
       },
     ]);

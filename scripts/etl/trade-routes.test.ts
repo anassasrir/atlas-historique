@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readSources } from "./sources";
-import { readTradeRoutes } from "./trade-routes";
+import { GOODS, readTradeRoutes } from "./trade-routes";
 
 const known = new Set(["bovill-golden-trade"]);
 const route = (patch: string) => `
@@ -11,6 +11,7 @@ const route = (patch: string) => `
   to: 1100
   name: { fr: Route, en: Route, ar: طريق }
   sources: [bovill-golden-trade]
+  goods: [or, sel]
   path:
     - { at: [-4.27, 31.28], fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة }
     - [-5.0, 25.0]
@@ -26,6 +27,7 @@ describe("readTradeRoutes", () => {
       from: 750,
       to: 1100,
       sources: ["bovill-golden-trade"],
+      goods: ["or", "sel"],
       path: [
         [-4.27, 31.28],
         [-5, 25],
@@ -48,6 +50,8 @@ describe("readTradeRoutes", () => {
     bad("name: { fr: Route, en: Route, ar: طريق }", "name: { fr: Route }").toThrow(/nom/);
     bad("sources: [bovill-golden-trade]", "sources: []").toThrow(/source attendue/);
     bad("sources: [bovill-golden-trade]", "sources: [inconnue]").toThrow(/absente/);
+    bad("goods: [or, sel]", "goods: []").toThrow(/échanges/);
+    bad("goods: [or, sel]", "goods: [or, licornes]").toThrow(/vocabulaire/);
     bad("    - [-5.0, 25.0]", "    - [-500, 25.0]").toThrow(/étape/);
     bad(", fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة", "").toThrow(/sans nom/);
     expect(() =>
@@ -62,5 +66,14 @@ describe("readTradeRoutes", () => {
     const routes = readTradeRoutes(readFileSync("data/curated/trade-routes.yaml", "utf8"), sources);
     expect(routes.length).toBeGreaterThanOrEqual(8);
     for (const r of routes) expect(r.stops.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("chaque échange du vocabulaire est traduit en français, en anglais et en arabe", () => {
+    for (const lang of ["fr", "en", "ar"]) {
+      const messages = JSON.parse(readFileSync(`messages/${lang}.json`, "utf8")) as {
+        map: { goods: Record<string, string> };
+      };
+      expect(Object.keys(messages.map.goods).sort()).toEqual([...GOODS].sort());
+    }
   });
 });

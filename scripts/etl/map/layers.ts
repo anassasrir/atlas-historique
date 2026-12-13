@@ -16,6 +16,7 @@ import type {
 } from "../../../src/lib/map-layers";
 import { sourceLabel, type Source } from "../sources";
 import type { TradeRoute } from "../trade-routes";
+import { smoothPath } from "./curve";
 import { fallbacks, type Locale } from "./details";
 import type { FigureLink } from "./figures";
 
@@ -199,8 +200,10 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
     from: r.from,
     to: r.to,
     n: r.name[locale],
-    path: r.path,
+    // Tracé courbe (spline par les étapes) plutôt que des segments droits.
+    path: smoothPath(r.path),
     stops: r.stops.map((s) => s.name[locale]),
+    goods: r.goods,
     src: r.sources.map((slug) => sourceLabel(sourceOf.get(slug)!, locale)),
   }));
 
