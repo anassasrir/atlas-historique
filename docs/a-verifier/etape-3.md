@@ -380,3 +380,16 @@ Format et statuts : voir [README.md](README.md).
   - les noms arabes, saisis à la main.
 - **Action :** `polities.csv`, `polity-points.csv`, `overrides.yaml` ; sous-types `tribu` et `confederation` ajoutés.
 - **Statut :** à vérifier
+
+### AV-3-040 — Dynasties sans nom français ; imams zaydites du Yémen
+
+- **Entité :** emirat-de-sicile, sultanat-du-cachemire, sultanat-de-kedah, qasimides, sultanat-de-jambi, sultanat-majeerteen
+- **Constat (signalé par l'utilisateur) :** six dynasties n'avaient pas de libellé français dans Wikidata. Deux conséquences :
+  - l'infobulle affichait le nom anglais (« Rassid dynasty » au Yémen en 1745) ;
+  - leur entrée de l'index de recherche n'avait pas de nom, et taper « ra » faisait planter toute l'application (v0.4.0).
+- **Action :**
+  - noms français dans `overrides.yaml` ;
+  - l'index de recherche reprend un autre nom connu quand celui de la langue manque ;
+  - un test vérifie que chaque dynastie a un nom dans les trois langues.
+- **Ce qui trancherait :** `qasimides` (Q5261548, « Rassid dynasty ») désigne en fait l'ensemble des imams zaydites du Yémen depuis Yahya al-Hadi (897, Bosworth), alors que `imamat-du-yemen` (Q85816686) porte le nom « Qasimides ». Faut-il renommer le slug, ou fusionner les deux entrées sur la période qasimide ?
+- **Statut :** à vérifier
