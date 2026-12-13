@@ -270,3 +270,21 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** Rosemarie Said Zahlan, _The Making of the Modern Gulf States_ ; Peter Sluglett, _Britain in Iraq_ ; Philip Khoury, _Syria and the French Mandate_.
 - **Action :** vérifier les bornes (Bahreïn surtout) ; dire s'il faut ajouter des entrées pour le Grand Liban, la Transjordanie et l'État de Syrie.
 - **Statut :** à vérifier
+
+### AV-3-034 — États dépendants, lot 3 (Asie centrale, Inde, océan Indien)
+
+- **Entité :** `dependencies.csv` (8 lignes) ; messages `map.dependency.protectorat.russie`, `protectorat.italie`, `vassal.russie`, `vassal.royaumeUni`
+- **Constat :** même mécanisme que AV-3-026 et AV-3-033.
+  - **Émirat de Boukhara :** protectorat russe de 1868 (traité après la prise de Samarcande) à 1919 (révolution de 1920). Cliopatria fond l'émirat dans l'Empire russe de 1868 à 1917 : la forme de 1918 est reprise pour ces années.
+  - **Khanat de Khiva :** protectorat russe du traité de Gandomian (1873) à 1919 ; forme de 1918 reprise.
+  - **Khanat de Kokand :** vassal de la Russie de 1868 à 1875, annexé en 1876.
+  - **Principauté d'Hyderabad :** suzeraineté britannique de l'alliance subsidiaire (1798, mention à partir de 1799) à 1946. Cliopatria fond l'État dans l'Inde britannique : la forme de 1947 est reprise, ce qui reste approximatif (frontières de 1947, pas celles de 1800, avant la cession des Circars et du Bérar).
+  - **Émirat d'Afghanistan :** « protectorat britannique » du traité de Gandamak (1879) à 1918 (indépendance au traité de Rawalpindi, 1919). Le terme est discuté : les Britanniques ne contrôlaient que la politique étrangère.
+  - **Sultanat de Zanzibar :** protectorat britannique de 1890 à l'indépendance (10 décembre 1963) ; forme de 1889.
+  - **Sultanat de Johor :** protectorat britannique de 1914 (conseiller général) à 1945 ; forme de 1884.
+  - **Sultanat Majeerteen :** protectorat italien de 1889 à 1926 ; forme de 1889.
+- **Non traités :** Bhopal, Rampur, Junagadh et les autres États princiers (pas d'entrée dans l'atlas) ; les autres sultanats malais et les sultanats indonésiens sous tutelle néerlandaise (pas d'entrée, ou entrée sans forme).
+- **Sources :** Bosworth, _The New Islamic Dynasties_.
+- **Ce qui trancherait :** Seymour Becker, _Russia's Protectorates in Central Asia_ ; Barbara Ramusack, _The Indian Princes and their States_ ; Abdul Sheriff, _Slaves, Spices and Ivory in Zanzibar_.
+- **Action :** vérifier les bornes ; dire si « protectorat » convient pour l'Afghanistan et s'il faut garder la forme de 1947 pour Hyderabad.
+- **Statut :** à vérifier
