@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /** Chargement de la carte (MapLibre et données, 400 Ko) : plus long quand les tests tournent en parallèle. */
 const MAP_READY = 15_000;
@@ -213,27 +213,49 @@ test.describe("atlas du monde musulman", () => {
     await expect(tooltip).toContainText("Sous occupation militaire");
   });
 
-  test("Fatimides en 1174 (Hedjaz) : forme prolongée par la source, hors légende", async ({
-    page,
-  }) => {
-    // Calques masqués : une route ou un médaillon passerait avant le territoire au survol.
-    await page.goto("/fr/musulman?annee=1174&calques=");
+  /** Survole un point (lng, lat) de la vue par défaut (centre 30°E 30°N, zoom 3). */
+  async function hoverLngLat(page: Page, lng: number, lat: number, check: () => Promise<void>) {
     const map = page.getByTestId("atlas-map");
-    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
-    await expect(page.getByTestId("map-legend").locator('[data-slug="fatimides"]')).toHaveCount(0);
     const box = (await map.boundingBox())!;
     const world = 512 * 2 ** 3;
-    const merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-    const x = box.x + box.width / 2 + ((39.5 - 30) / 360) * world;
-    const y = box.y + box.height / 2 - ((merc(22) - merc(30)) / (2 * Math.PI)) * world;
-    const tooltip = page.getByTestId("map-tooltip");
+    const merc = (l: number) => Math.log(Math.tan(Math.PI / 4 + (l * Math.PI) / 360));
+    const x = box.x + box.width / 2 + ((lng - 30) / 360) * world;
+    const y = box.y + box.height / 2 - ((merc(lat) - merc(30)) / (2 * Math.PI)) * world;
     await expect(async () => {
       await page.mouse.move(x, y + 1);
       await page.mouse.move(x, y);
-      await expect(tooltip.getByTestId("map-beyond-end")).toContainText("finie en 1171", {
-        timeout: 500,
-      });
+      await check();
     }).toPass({ timeout: 10_000 });
+  }
+
+  test("Égypte en 1175 : ayyoubide (Saladin), plus zengide ni fatimide (AV-3-036)", async ({
+    page,
+  }) => {
+    // Calques masqués : une route ou un médaillon passerait avant le territoire au survol.
+    await page.goto("/fr/musulman?annee=1175&calques=");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    const legend = page.getByTestId("map-legend");
+    await expect(legend.locator('[data-slug="ayyoubides"]')).toBeVisible();
+    await expect(legend.locator('[data-slug="fatimides"]')).toHaveCount(0);
+    await expect(legend.locator('[data-slug="mahdides"]')).toHaveCount(0);
+    const tooltip = page.getByTestId("map-tooltip");
+    await hoverLngLat(page, 31, 26.5, () =>
+      expect(tooltip).toContainText("Ayyoubides", { timeout: 500 }),
+    );
+  });
+
+  test("Mamelouks en 1518 : forme prolongée par la source, hors légende", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=1518&calques=");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+    await expect(page.getByTestId("map-legend").locator('[data-slug="mamelouks"]')).toHaveCount(0);
+    const tooltip = page.getByTestId("map-tooltip");
+    await hoverLngLat(page, 31.08, 26.53, () =>
+      expect(tooltip.getByTestId("map-beyond-end")).toContainText("finie en 1517", {
+        timeout: 500,
+      }),
+    );
   });
 
   test("Almoravides en 1099 : dates hégiriennes, souverain, résumé, panneau au clic", async ({
