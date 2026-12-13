@@ -254,7 +254,104 @@ dates:
     source: wikipedia
     note: Traité de Turkmanchai, derniers khanats annexés par la Russie (AV-3-038).
 
+  - wikidata_id: Q790108
+    name: Banou Hilal
+    field: start_year
+    value: 1052
+    source: abun-nasr-maghrib
+    note: "Bataille de Haydaran, les Hilaliens maîtres des campagnes d'Ifriqiya (AV-3-039)."
+  - wikidata_id: Q790108
+    name: Banou Hilal
+    field: end_year
+    value: 1160
+    source: abun-nasr-maghrib
+    note: "Soumission aux Almohades (Sétif 1153, Mahdia 1160) ; les tribus restent au Maghreb (AV-3-039)."
+  - wikidata_id: Q2456206
+    name: Banou Sulaym
+    field: start_year
+    value: 1052
+    source: ibn-khaldoun-ibar
+    note: "Installation à Barqa lors de la migration hilalienne (AV-3-039)."
+  - wikidata_id: Q2456206
+    name: Banou Sulaym
+    field: end_year
+    value: 1849
+    source: ibn-khaldoun-ibar
+    note: "Borne de la carte : administration ottomane directe de la Cyrénaïque ; les tribus demeurent (AV-3-039)."
+  - wikidata_id: Q16174313
+    name: Banou Khattab
+    field: start_year
+    value: 918
+    source: encyclopaedia-of-islam-2
+    note: "Émirat ibadite de Zawila (306 H) (AV-3-039)."
+  - wikidata_id: Q16174313
+    name: Banou Khattab
+    field: end_year
+    value: 1172
+    source: encyclopaedia-of-islam-2
+    note: "Conquête de Zawila par Qaraqush (568 H) (AV-3-039)."
+  - wikidata_id: Q30879487
+    name: Awlad Muhammad
+    field: start_year
+    value: 1550
+    source: encyclopaedia-of-islam-2
+    note: "Fondation du sultanat du Fezzan à Mourzouk (AV-3-039)."
+  - wikidata_id: Q30879487
+    name: Awlad Muhammad
+    field: end_year
+    value: 1812
+    source: encyclopaedia-of-islam-2
+    note: "Conquête par Muhammad al-Mukni pour les Karamanli (AV-3-039)."
+  - wikidata_id: Q3818153
+    name: Ukhaydirides
+    field: start_year
+    value: 867
+    source: encyclopaedia-of-islam-2
+    note: "Muhammad ibn Yusuf al-Ukhaydir maître de la Yamama (253 H) (AV-3-039)."
+  - wikidata_id: Q3818153
+    name: Ukhaydirides
+    field: end_year
+    value: 1050
+    source: encyclopaedia-of-islam-2
+    note: "Fin mal datée, milieu du Ve siècle H ; Nasir-i Khusraw les mentionne vers 1051 (AV-3-039)."
+  - wikidata_id: Q1738137
+    name: Kel Ahaggar
+    field: end_year
+    value: 1902
+    source: encyclopaedia-of-islam-2
+    note: "Bataille de Tit et soumission à la France ; la fonction d'amenokal subsiste jusqu'en 1977 (AV-3-039)."
+
 names:
+  - wikidata_id: Q790108
+    name: Banou Hilal
+    fr: "Banou Hilal (tribus arabes)"
+    en: "Banu Hilal (Arab tribes)"
+    ar: "بنو هلال"
+    source: abun-nasr-maghrib
+  - wikidata_id: Q2456206
+    name: Banou Sulaym
+    fr: "Banou Sulaym (tribus arabes)"
+    en: "Banu Sulaym (Arab tribes)"
+    ar: "بنو سليم"
+    source: ibn-khaldoun-ibar
+  - wikidata_id: Q16174313
+    name: Banou Khattab
+    fr: "Banou Khattab de Zawila"
+    en: "Banu Khattab of Zawila"
+    ar: "بنو الخطاب في زويلة"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q30879487
+    name: Awlad Muhammad
+    fr: "Awlad Muhammad (sultanat du Fezzan)"
+    en: "Awlad Muhammad (Sultanate of Fezzan)"
+    ar: "أولاد محمد (سلطنة فزان)"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q3818153
+    name: Ukhaydirides
+    fr: "Ukhaydirides (Yamama)"
+    en: "Ukhaydirids (Yamama)"
+    ar: "الدولة الأخيضرية"
+    source: encyclopaedia-of-islam-2
   - wikidata_id: Q4116181
     name: Jabrides
     fr: "Jabrides"

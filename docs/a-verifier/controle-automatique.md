@@ -6,10 +6,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 271, souverains : 1676, batailles et sièges : 2063, lieux : 1614
-- Dates disputées : 100
+- Dynasties : 278, souverains : 1676, batailles et sièges : 2064, lieux : 1616
+- Dates disputées : 101
 - Dynasties aux formes prolongées après leur date de fin : 91
-- Sans résumé Wikipédia : 436 entités (FR 1849, EN 661, AR 1723)
+- Sans résumé Wikipédia : 436 entités (FR 1851, EN 661, AR 1723)
 - Sans nom français : 146 souverains, 1013 batailles, 201 lieux
 - Sans nom arabe : 90 souverains, 1128 batailles, 368 lieux
 - Sans position : 150 batailles et lieux
@@ -290,6 +290,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | pahang |  | 3 | **0** | **non** | oui | **non** |  |
 | sultanat-de-bulungan |  | 1 | **0** | oui | oui | oui |  |
 | republique-democratique-d-azerbaidjan |  | 2 | **0** | oui | oui | oui |  |
+| banou-hilal |  | **0** | **0** | oui | oui | oui |  |
+| banou-sulaym |  | **0** | **0** | oui | oui | oui |  |
+| banou-khattab |  | **0** | **0** | **non** | oui | oui |  |
+| awlad-muhammad |  | **0** | **0** | **non** | oui | oui |  |
+| sultanat-de-l-air |  | **0** | **0** | oui | oui | oui |  |
+| kel-ahaggar |  | **0** | **0** | oui | oui | oui |  |
+| ukhaydirides |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -397,6 +404,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | sultanat-de-riau-lingga ([Q3503553](https://www.wikidata.org/wiki/Q3503553)) | end_year | 1911 (wikidata), 1856 (cliopatria) | Les formes de Cliopatria finissent en 1856. |
 | pahang ([Q48724193](https://www.wikidata.org/wiki/Q48724193)) | start_year | 1770 (wikidata), 1853 (cliopatria) | Les formes de Cliopatria commencent en 1853. |
 | sultanat-de-bulungan ([Q3503548](https://www.wikidata.org/wiki/Q3503548)) | end_year | 1964 (wikidata), 1747 (cliopatria) | Les formes de Cliopatria finissent en 1747. |
+| kel-ahaggar ([Q1738137](https://www.wikidata.org/wiki/Q1738137)) | end_year | 1902 (encyclopaedia-of-islam-2), 1977 (wikidata) | Bataille de Tit et soumission à la France ; la fonction d'amenokal subsiste jusqu'en 1977 (AV-3-039). |
 
 ## Formes prolongées après la date de fin
 
