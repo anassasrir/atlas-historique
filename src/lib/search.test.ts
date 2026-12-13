@@ -58,6 +58,23 @@ describe("buildSearchIndex", () => {
     expect(INDEX[0]![4]).toBe("youssef ibn tachfine | yusuf ibn tashfin | يوسف بن تاشفين");
   });
 
+  it("sans nom dans la langue : premier nom connu, sinon l'identifiant (v0.4.0, « ra »)", () => {
+    const [named, bare] = buildSearchIndex([
+      {
+        kind: "dynasties",
+        id: "qasimides",
+        label: undefined as unknown as string,
+        detail: "",
+        names: [undefined, "Rassid dynasty", "بنو الرسي"],
+        weight: 1000,
+      },
+      { kind: "dynasties", id: "sans-nom", label: "", detail: "", names: [], weight: 0 },
+    ]);
+    expect(named![2]).toBe("Rassid dynasty");
+    expect(bare![2]).toBe("sans-nom");
+    expect(search([named!, bare!], "ra").map((e) => e[1])).toEqual(["qasimides"]);
+  });
+
   it("adresse d'une entrée", () => {
     expect(entryHref("musulman", INDEX[3]!)).toBe("/musulman/places/marrakech");
   });
@@ -87,6 +104,11 @@ describe("search", () => {
 
   it("une partie de mot au milieu est trouvée en dernier", () => {
     expect(search(INDEX, "rajas").map((e) => e[1])).toEqual(["bataille-de-sagrajas"]);
+  });
+
+  it("une entrée sans nom affiché (index altéré) ne fait pas planter la recherche", () => {
+    const broken = [2, "x", null, "", "rabat", 0] as unknown as (typeof INDEX)[number];
+    expect(search([broken], "ra").map((e) => e[1])).toEqual(["x"]);
   });
 
   it("à rang et poids égaux, le nom le plus court d'abord", () => {

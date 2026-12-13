@@ -29,9 +29,14 @@ export interface SearchSource {
   weight: number;
 }
 
-/** Index compact : noms normalisés et dédoublonnés, une ligne par entité. */
+/**
+ * Index compact : noms normalisés et dédoublonnés, une ligne par entité. Une entité sans nom dans la
+ * langue (libellé Wikidata manquant) prend son premier nom connu, sinon son identifiant : un nom
+ * vide faisait planter la recherche (« ra », v0.4.0).
+ */
 export function buildSearchIndex(sources: readonly SearchSource[]): SearchEntry[] {
-  return sources.map((s) => {
+  return sources.map((source) => {
+    const s = { ...source, label: source.label || source.names.find(Boolean) || source.id };
     const seen = new Set<string>();
     for (const name of [s.label, ...s.names]) {
       const n = name ? normalizeForSearch(name) : "";
@@ -58,7 +63,8 @@ export function search(index: readonly SearchEntry[], query: string, max = 10): 
   for (const entry of index) {
     const text = entry[4];
     if (!words.every((w) => text.includes(w))) continue;
-    const label = normalizeForSearch(entry[2]);
+    // Index antérieur ou altéré : une entrée sans nom affiché ne doit pas casser la recherche.
+    const label = normalizeForSearch(entry[2] ?? "");
     const rank = label.startsWith(q)
       ? 3
       : text.startsWith(q) || text.includes(` ${q}`) || text.includes(`| ${q}`)
