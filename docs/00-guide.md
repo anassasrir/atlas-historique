@@ -127,7 +127,9 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
 - `scripts/maps/` : génération des cartes d'illustration ; `src/components/MapArt.tsx` les affiche.
 - `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
 - `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
-- `src/lib/panel-offset.ts` : position des panneaux déplaçables de la carte (légende). Elle est stockée comme un décalage depuis la place par défaut, ramenée dans le cadre et gardée dans le navigateur (`atlas.legendOffset`). La poignée porte `data-own-keys` : les flèches la déplacent au lieu de changer l'année.
+- `src/lib/panel-offset.ts` : position des panneaux déplaçables de la carte. Elle est stockée comme un décalage depuis la place par défaut, ramenée dans le cadre et gardée dans le navigateur : `atlas.legendOffset`, `atlas.panelOffset`, `atlas.toolbarOffset`, `atlas.timelineOffset`.
+  - `src/components/use-draggable.ts` : le crochet qui rend un panneau déplaçable. Il fournit la référence, la translation, les gestionnaires de la poignée et la remise en place, et émet `atlas:panel-moved` pour que la carte remesure ce que ses noms doivent éviter.
+  - `DragHandle` et `ResetPlace` (`src/components/DragHandle.tsx`) : la poignée ⋮⋮ et le bouton ↺. La poignée porte `data-own-keys`, donc les flèches la déplacent au lieu de changer l'année.
 - `src/lib/year-keys.ts` : les flèches et Page précédente / suivante déplacent l'année depuis toute la page (après un clic sur la carte, dans la fiche, fiche fermée), sauf sur les commandes qui se servent elles-mêmes des flèches (champs, curseurs, carte atteinte avec Tab). Un clic sur la carte ne lui laisse pas le focus.
 - `messages/{fr,en,ar}.json` : tous les libellés. Un test vérifie que les trois fichiers ont les mêmes clés.
 - `src/db/` : schéma Drizzle (`schema.ts`), connexion Neon ou PGlite (`index.ts`, `pglite.ts`), migrations (`migrate.ts`) ; les fichiers SQL sont dans `drizzle/`.
