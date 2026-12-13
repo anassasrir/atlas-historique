@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Nouveautés
 
+- **Pages des personnages** (étape 4b) : chacun des 906 personnages a sa page, `/fr/musulman/figures/ibn-khaldoun` par exemple. Pour les 175 personnages célèbres, elle reprend en pleine page la fiche du modèle Lumni : nom arabe, vie en double calendrier, domaine, contemporain mondial, biographie Wikipédia, œuvres majeures. Les autres ont leur rôle, leur lieu et leur dynastie. Chaque page liste les personnages contemporains et a un bouton « Situer sur la carte ». Une liste par siècle (`/fr/musulman/figures`) les rassemble. La fiche de personnage de la carte et les pages de dynastie mènent à ces pages.
 - **Pages des dynasties** (étape 4a) : chaque dynastie a sa page, `/fr/musulman/dynasties/almoravides` par exemple, sur le modèle de la maquette 03. On y trouve l'emblème, le nom arabe, la période en double calendrier, les capitales, la frise des souverains, les batailles principales, les figures liées, les monuments bâtis sous la dynastie, la mini-carte de l'étendue à l'apogée, les dynasties contemporaines et le bouton « Situer sur la carte interactive ». Une liste par siècle (`/fr/musulman/dynasties`) mène aux 251 pages, en français, anglais et arabe. La fiche de la carte a un lien « Fiche complète de la dynastie ».
 
 ## [0.3.0] — 2026-12-13 — Carte et frise
