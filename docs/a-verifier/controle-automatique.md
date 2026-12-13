@@ -6,10 +6,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 285, souverains : 1676, batailles et sièges : 2068, lieux : 1621
+- Dynasties : 286, souverains : 1676, batailles et sièges : 2068, lieux : 1621
 - Dates disputées : 102
 - Dynasties aux formes prolongées après leur date de fin : 91
-- Sans résumé Wikipédia : 436 entités (FR 1858, EN 661, AR 1723)
+- Sans résumé Wikipédia : 436 entités (FR 1858, EN 662, AR 1723)
 - Sans nom français : 146 souverains, 1016 batailles, 202 lieux
 - Sans nom arabe : 90 souverains, 1128 batailles, 368 lieux
 - Sans position : 150 batailles et lieux
@@ -304,6 +304,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-mahra |  | **0** | **0** | oui | oui | oui |  |
 | sultanat-de-lahej |  | **0** | **0** | oui | oui | oui |  |
 | bani-yas |  | **0** | **0** | oui | oui | oui |  |
+| nul-lamta |  | **0** | **0** | oui | **non** | oui |  |
 
 ## Dates disputées
 
@@ -606,10 +607,10 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q16531707](https://www.wikidata.org/wiki/Q16531707) bataille de Lebouirate (bataille)
 - [Q56306231](https://www.wikidata.org/wiki/Q56306231) bataille de Ras-el-Khanfra (bataille)
 - [Q56306338](https://www.wikidata.org/wiki/Q56306338) bataille de Ras-el-Khanfra (bataille)
+- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
-- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q17182139](https://www.wikidata.org/wiki/Q17182139) Attack on Bari Alai (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)

@@ -376,6 +376,18 @@ dates:
     value: 1819
     source: encyclopaedia-of-islam-2
     note: "Traité général de 1820 avec les Britanniques (AV-3-041)."
+  - wikidata_id: Q20421126
+    name: Nûl Lamta (Asrir)
+    field: start_year
+    value: 750
+    source: culture-gouv-nul-lamta
+    note: "Cité fondée « aux alentours du VIIIe siècle » ; borne conventionnelle (AV-3-044)."
+  - wikidata_id: Q20421126
+    name: Nûl Lamta (Asrir)
+    field: end_year
+    value: 1255
+    source: culture-gouv-nul-lamta
+    note: "Occupation attestée jusqu'au XIIIe siècle ; borne conventionnelle, aucune date d'abandon connue (AV-3-044)."
 
 names:
   - wikidata_id: Q4155828
@@ -396,6 +408,12 @@ names:
     en: "Shammar (tribes of Jabal Shammar)"
     ar: "شمر"
     source: encyclopaedia-of-islam-2
+  - wikidata_id: Q20421126
+    name: Nûl Lamta (Asrir)
+    fr: "Nûl Lamta (Asrir)"
+    en: "Nul Lamta (Asrir)"
+    ar: "نول لمطة (أسرير)"
+    source: culture-gouv-nul-lamta
   - wikidata_id: Q2732874
     name: Bani Yas
     fr: "Bani Yas (Liwa, Abou Dhabi)"
