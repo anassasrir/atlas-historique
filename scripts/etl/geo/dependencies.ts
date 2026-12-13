@@ -30,6 +30,8 @@ export type DependencyKind = (typeof DEPENDENCY_KINDS)[number];
 /** Suzerains connus : slug de l'atlas s'il y est (lien au survol), sinon null. */
 export const OVERLORDS: Readonly<Record<string, string | null>> = {
   ottomans: "ottomans",
+  abbassides: "abbassides",
+  moghols: "moghols",
   maroc: null,
   france: null,
   espagne: null,
