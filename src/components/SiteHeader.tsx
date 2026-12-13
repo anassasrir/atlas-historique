@@ -4,7 +4,11 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SearchBox } from "./SearchBox";
 import { StarMark } from "./StarMark";
+
+/** Atlas cherché depuis le portail et les pages communes : le seul ouvert en V1. */
+const DEFAULT_SEARCH_ATLAS = "musulman";
 
 /**
  * En-tête commun, d'après la maquette 02 : emblème, titre en capitales dorées et, dessous, le
@@ -52,26 +56,7 @@ export async function SiteHeader({ atlas }: { atlas?: string }) {
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
-          <label className="border-line bg-bg/60 text-muted hidden items-center gap-2 rounded-md border px-3 py-1.5 text-sm md:flex">
-            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4" fill="none">
-              <circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" />
-              <path
-                d="M16 16l4.5 4.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span className="sr-only">{t("search")}</span>
-            {/* Recherche : étape 5 ; le champ est visible mais inactif d'ici là. */}
-            <input
-              type="search"
-              disabled
-              placeholder={t("searchSoon")}
-              title={t("searchSoon")}
-              className="placeholder:text-muted/80 w-44 bg-transparent disabled:cursor-not-allowed"
-            />
-          </label>
+          <SearchBox atlas={DEFAULT_SEARCH_ATLAS} />
         </div>
       </div>
     </header>

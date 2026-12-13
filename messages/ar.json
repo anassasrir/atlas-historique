@@ -11,9 +11,7 @@
   "header": {
     "title": "أطلس التاريخ",
     "languages": "اللغة",
-    "backToPortal": "العودة إلى البوابة",
-    "search": "بحث",
-    "searchSoon": "بحث… (قريبًا)"
+    "backToPortal": "العودة إلى البوابة"
   },
   "portal": {
     "heading": "أطلس التاريخ",
@@ -378,5 +376,19 @@
     "figures": "شخصيات عاشت فيها",
     "article": "مقالة ويكيبيديا",
     "battlesAround": "معارك على بعد أقل من 50 كم"
+  },
+  "search": {
+    "label": "ابحث عن سلالة أو شخصية أو معركة أو مدينة",
+    "placeholder": "بحث…",
+    "open": "فتح البحث",
+    "close": "إغلاق البحث",
+    "loading": "جارٍ التحميل…",
+    "none": "لا نتائج لـ«{query}»",
+    "kinds": {
+      "dynasties": "سلالة",
+      "figures": "شخصية",
+      "battles": "معركة",
+      "places": "مدينة"
+    }
   }
 }
