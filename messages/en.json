@@ -102,7 +102,9 @@
         "royaumeUni": "British paramountcy"
       },
       "nominal": {
-        "maroc": "nominal Moroccan suzerainty"
+        "maroc": "nominal Moroccan suzerainty",
+        "abbassides": "nominal Abbasid suzerainty",
+        "moghols": "nominal Mughal suzerainty"
       },
       "mandat": {
         "royaumeUni": "British mandate",
