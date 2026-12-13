@@ -4,15 +4,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
-### Outils
+## [0.4.0] — 2026-12-13 — Fiches
 
-- **Audit des vides de la carte** (`pnpm etl:audit-gaps`) : relève, tous les 10 ans, les terres proches de l'atlas qu'aucune dynastie, aucun voisin ni aucune zone ne couvre, et les classe dans `docs/a-verifier/vides-carte.md`, avec un lien vers la carte. Il sert de liste de travail pour nommer tous les voisins et combler les trous (Sahara, intérieur de l'Arabie, steppes, Inde du Nord-Ouest…).
+### En bref
 
-### Corrections
-
-- **Saladin et les Ayyoubides (1169-1176)** : l'Égypte reste fatimide jusqu'en 1171, devient ayyoubide en 1172, et dès 1174 les Ayyoubides tiennent aussi Damas et le Yémen. Avant, la carte de 1175 montrait l'Égypte « zengide », aucun Ayyoubide, et les Fatimides encore au Hedjaz (AV-3-036).
-- **Maghreb de 740 à 800** : la carte ne passe plus des Omeyyades au vide puis aux Abbassides. Elle montre la révolte berbère (Maroc perdu par le califat dès 742), les Fihrides de Kairouan dès 745, les Berghouata dès 744, les Warfajuma sufrites à Kairouan (757-758), l'imamat ibadite d'Abu al-Khattab (Tripoli et Kairouan, 757-761), le retour abbasside en 761 et les Idrissides dès 789, à côté du royaume sufrite de Tlemcen, de Nekor, de Sijilmassa et des Rostémides déjà présents. Les zones approximatives portent maintenant le nom corrigé de la dynastie (AV-3-037).
-- **États musulmans dessinés en gris** : 18 États musulmans étaient affichés « hors de l'atlas », comme s'ils étaient des voisins non musulmans. Ils ont maintenant leur couleur, leur fiche et leur page. Il s'agit des Ziyadides du Yémen ; des Usfurides, Jarwanides et Jabrides d'al-Hasa et de Bahreïn ; des Nabhanides, des Ya'ariba et de l'imamat d'Oman ; des nawabs du Carnatic et des Talpurs du Sind ; du Moghulistan, des khanats de Tourfan et de Yarkand, de la Horde nogaï et des khanats du Caucase ; de Riau-Lingga, Pahang et Bulungan ; et de la République démocratique d'Azerbaïdjan. Six autres formes sont rattachées à une dynastie qui existait déjà : Hussain Shahi, Tripolitaine ottomane, côte swahilie omanaise, Durrani de Hérat, Hordes blanche et bleue (AV-3-038).
+Chaque dynastie, personnage, bataille et ville a sa page, illustrée et reliée à la carte, en français, en anglais et en arabe. La recherche de l'en-tête trouve aussitôt n'importe quelle fiche, dans n'importe quelle écriture. La carte nomme mieux qui gouverne : zones contestées hachurées, Maghreb de 740 à 800, Ayyoubides de 1169 à 1176, et 18 États musulmans qui étaient affichés en gris.
 
 ### Nouveautés
 
@@ -23,6 +19,30 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - **Pages des batailles et des villes** (étape 4c) : chaque bataille a sa page, `/fr/musulman/battles/bataille-de-sagrajas` par exemple. On y lit l'année en double calendrier, les belligérants, le lieu, l'État qui tenait le lieu cette année-là et les autres batailles des environs. Chaque ville a aussi la sienne, `/fr/musulman/places/marrakech` par exemple : les dynasties dont elle a été la capitale, la succession des pouvoirs qui l'ont tenue, ses monuments, les personnages qui y ont vécu et les batailles des environs. Les pages de dynastie y renvoient. Points à vérifier : AV-4-001 à 005.
 - **Pages des personnages** (étape 4b) : chacun des 906 personnages a sa page, `/fr/musulman/figures/ibn-khaldoun` par exemple. Pour les 175 personnages célèbres, elle reprend en pleine page la fiche du modèle Lumni : nom arabe, vie en double calendrier, domaine, contemporain mondial, biographie Wikipédia, œuvres majeures. Les autres ont leur rôle, leur lieu et leur dynastie. Chaque page liste les personnages contemporains et a un bouton « Situer sur la carte ». Une liste par siècle (`/fr/musulman/figures`) les rassemble. La fiche de personnage de la carte et les pages de dynastie mènent à ces pages.
 - **Pages des dynasties** (étape 4a) : chaque dynastie a sa page, `/fr/musulman/dynasties/almoravides` par exemple, sur le modèle de la maquette 03. On y trouve l'emblème, le nom arabe, la période en double calendrier, les capitales, la frise des souverains, les batailles principales, les figures liées, les monuments bâtis sous la dynastie, la mini-carte de l'étendue à l'apogée, les dynasties contemporaines et le bouton « Situer sur la carte interactive ». Une liste par siècle (`/fr/musulman/dynasties`) mène aux 251 pages, en français, anglais et arabe. La fiche de la carte a un lien « Fiche complète de la dynastie ».
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr/musulman/dynasties/almoravides, puis `/figures/ibn-khaldoun`, `/battles/bataille-de-sagrajas` et `/places/marrakech`.
+- La recherche de l'en-tête : taper « يوسف » ou « Youssef ».
+- Sur la carte : `/fr/musulman?annee=2000&z=6&c=33.4,35.2` (nord de Chypre hachuré), `?annee=746&z=6&c=10.1,35.4` (Fihrides), `?annee=1175&z=5&c=31,27` (Égypte ayyoubide), `?annee=1290&z=6&c=50,26.55` (Usfurides).
+- En local : `pnpm build && pnpm test:e2e` ; le rapport s'ouvre avec `pnpm exec playwright show-report`.
+
+### Limites connues
+
+- La version de repli testée reste la v0.3.0 : en cas de problème, redéployer son déploiement depuis Vercel.
+- Les références académiques saisies à la main (étape 4d) et les débats historiographiques ne sont pas encore sur les pages.
+- 84 vides restent sur la carte (`docs/a-verifier/vides-carte.md`) : Sahara, intérieur de l'Arabie, steppes, Inde du Nord-Ouest.
+- Entrées du journal à relire : AV-3-036 à 038, AV-4-001 à 006, AV-6-010.
+
+### Outils
+
+- **Audit des vides de la carte** (`pnpm etl:audit-gaps`) : relève, tous les 10 ans, les terres proches de l'atlas qu'aucune dynastie, aucun voisin ni aucune zone ne couvre, et les classe dans `docs/a-verifier/vides-carte.md`, avec un lien vers la carte. Il sert de liste de travail pour nommer tous les voisins et combler les trous (Sahara, intérieur de l'Arabie, steppes, Inde du Nord-Ouest…).
+
+### Corrections
+
+- **Saladin et les Ayyoubides (1169-1176)** : l'Égypte reste fatimide jusqu'en 1171, devient ayyoubide en 1172, et dès 1174 les Ayyoubides tiennent aussi Damas et le Yémen. Avant, la carte de 1175 montrait l'Égypte « zengide », aucun Ayyoubide, et les Fatimides encore au Hedjaz (AV-3-036).
+- **Maghreb de 740 à 800** : la carte ne passe plus des Omeyyades au vide puis aux Abbassides. Elle montre la révolte berbère (Maroc perdu par le califat dès 742), les Fihrides de Kairouan dès 745, les Berghouata dès 744, les Warfajuma sufrites à Kairouan (757-758), l'imamat ibadite d'Abu al-Khattab (Tripoli et Kairouan, 757-761), le retour abbasside en 761 et les Idrissides dès 789, à côté du royaume sufrite de Tlemcen, de Nekor, de Sijilmassa et des Rostémides déjà présents. Les zones approximatives portent maintenant le nom corrigé de la dynastie (AV-3-037).
+- **États musulmans dessinés en gris** : 18 États musulmans étaient affichés « hors de l'atlas », comme s'ils étaient des voisins non musulmans. Ils ont maintenant leur couleur, leur fiche et leur page. Il s'agit des Ziyadides du Yémen ; des Usfurides, Jarwanides et Jabrides d'al-Hasa et de Bahreïn ; des Nabhanides, des Ya'ariba et de l'imamat d'Oman ; des nawabs du Carnatic et des Talpurs du Sind ; du Moghulistan, des khanats de Tourfan et de Yarkand, de la Horde nogaï et des khanats du Caucase ; de Riau-Lingga, Pahang et Bulungan ; et de la République démocratique d'Azerbaïdjan. Six autres formes sont rattachées à une dynastie qui existait déjà : Hussain Shahi, Tripolitaine ottomane, côte swahilie omanaise, Durrani de Hérat, Hordes blanche et bleue (AV-3-038).
 
 ## [0.3.0] — 2026-12-13 — Carte et frise
 
@@ -222,7 +242,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.3.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.0
 [0.3.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.3.0
 [0.2.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.2.0
 [0.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.1.0
