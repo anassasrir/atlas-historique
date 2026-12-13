@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Nouveautés
 
+- **Zones contestées** (étape 6) : le nord de Chypre (gris hachuré, rien n'est attribué à la Turquie), la zone tampon de l'ONU, le Cachemire (zones administrées par l'Inde, le Pakistan et la Chine) et le Haut-Karabagh (2020-2023) sont hachurés, avec au survol leur nom selon l'ONU et une note sur les positions des parties. Points à vérifier : AV-6-010.
 - **Illustrations des pages** : les pages des personnages, des batailles et des villes ne sont plus seulement du texte. Elles montrent le portrait d'un personnage (ou sa calligraphie), une miniature ou une gravure de la bataille, une photo de la ville, et une vignette pour chaque monument. 1 447 images de Wikimedia Commons, chacune avec son auteur et sa licence. Le Prophète et les Compagnons ne sont jamais représentés (décision 0005) : un bandeau orné prend la place de l'image. Point à vérifier : AV-4-006.
 - **Recherche** (étape 5) : le champ de l'en-tête trouve aussitôt dynasties, personnages, batailles et villes, quelle que soit l'écriture. « يوسف » et « Youssef » mènent à Youssef ibn Tachfine, avec ou sans accents et voyelles. Au clavier : flèches, Entrée, Échap. Sur téléphone, une loupe ouvre le champ.
 - **Référencement** : plan du site (`/sitemap.xml`, avec les versions dans les trois langues), `robots.txt` et métadonnées Open Graph.

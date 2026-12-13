@@ -37,6 +37,7 @@
      - Résumé historique court (2-3 lignes).
      - Liste cliquable des **Figures notables** actives dans cette région à cette époque.
      - Lien _"Voir la fiche complète →"_.
+   - **Zones contestées contemporaines** (décision 0005, étape 6) : nord de Chypre et zone tampon de l'ONU (depuis 1974), Cachemire (zones administrées par l'Inde, le Pakistan et la Chine, depuis 1949, 1962 ou 1984), Haut-Karabagh (2020-2023). Hachures dans l'autre sens que les vassaux et contour en tirets, par-dessus la couleur du contrôle de fait : gris pour un voisin (nord de Chypre, Cachemire administré par l'Inde), couleur du Pakistan ou de l'Azerbaïdjan sinon. Au survol : nom selon l'ONU, « Zone contestée » et une note sur les positions des parties. Formes de Natural Earth `ne_10m_admin_0_disputed_areas` v5.1.2, dates dans `data/curated/contested-zones.csv`.
 2. **Marqueurs d'Événements (Batailles / Sièges) :**
    - Icônes distinctives affichées uniquement lorsque la frise est positionnée sur l'année de l'événement (avec option pour afficher les batailles de la décennie).
    - **Au survol du marqueur :** Popup affichant le titre de la bataille, la date exacte, les belligérants, les commandants, l'issue, et un lien _"Consulter les détails →"_.
