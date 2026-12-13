@@ -4,25 +4,32 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.5.0] — 2026-12-13 — Carte modulable et routes commerciales
+
+### En bref
+
+La carte s'arrange à la main : légende, fiche, barre des calques et frise se déplacent et restent à leur place. Les routes commerciales passent de 8 à 25, avec des tracés courbes et leurs principales marchandises au survol. Toutes les pages partagent le même gabarit, présenté sur `/design`, et l'intérieur de l'Arabie n'est plus vide après les Abbassides.
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr/musulman : déplacer la légende, la fiche d'une dynastie, la barre des calques et la frise par leur poignée ⋮⋮, puis recharger la page. Chacune est restée à sa place, et ↺ la remet à sa place d'origine.
+- `/fr/musulman?annee=900&calques=routes&z=5&c=42,28` : survoler Darb Zubayda. L'infobulle affiche « Principaux échanges : pèlerins · textiles · or… ».
+- `/fr/musulman?annee=1500&calques=routes&z=3.5&c=88,12` : les routes du golfe du Bengale et des épices sont courbes et restent en mer.
+- `/fr/musulman?annee=1745&z=5&c=45,22` : le Najd est nommé (Banou Lam, Shammar).
+- `/fr/design` : le catalogue des composants communs.
+
 ### Améliorations
 
 - **Page `/design`, catalogue des composants** : la page du système de design montre maintenant, rendus tels quels, tous les composants communs : gabarit et largeurs, fil d'Ariane, titres, encadrés, étiquette de monument, images (avec et sans illustration), emblème et carte d'atlas. Viennent ensuite les palettes, les contrastes et la typographie. Chaque exemple indique le nom du composant et son fichier.
 - **Panneaux déplaçables** (ordinateur) : la légende, la fiche (dynastie, personnage, personnages célèbres), la barre des calques et la frise se déplacent par leur poignée ⋮⋮, en la tirant ou avec les flèches du clavier une fois sélectionnée (Maj pour aller plus vite). Chacun reste à sa place d'une visite à l'autre et ne sort jamais de la carte, et les noms écrits sur la carte l'évitent. Le bouton ↺ le remet à sa place. La frise, de toute la largeur, se déplace verticalement. Sur téléphone, rien ne change : tiroir, menu et feuille.
-- **Routes commerciales** : on passe de 8 à 20 routes. Les nouvelles :
-  - routes du pèlerinage : Darb Zubayda, routes égyptienne et syrienne ;
+- **Routes commerciales** : on passe de 8 à 25 routes. Les nouvelles :
+  - pèlerinage : Darb Zubayda, routes du hajj égyptienne, syrienne et maghrébine ;
   - Sahara : Tlemcen – Touat – Tombouctou, Tripoli – Ghadamès – Kano, Darb al-Arba'in ;
-  - Méditerranée : Alexandrie – Mahdia – Palerme – Almería, Istanbul – Alexandrie ;
-  - Asie : soie persane Tabriz – Bursa, Ghazni – Lahore – Delhi ;
-  - océan Indien : Mascate – Zanzibar, et la route des épices Malacca – Moluques.
+  - Méditerranée : Alexandrie – Mahdia – Palerme – Almería (Geniza), Istanbul – Alexandrie, Fès – Cordoue ;
+  - Asie : Tabriz – Bursa (soie persane), Ghazni – Lahore – Delhi ;
+  - océan Indien : mer Rouge ottomane, Ormuz – Cambay, Calicut – Aceh – Malacca, Mascate – Zanzibar, et la route des épices Malacca – Moluques.
 
-  Les tracés sont maintenant courbes et non plus faits de segments droits ; ils passent toujours par chaque étape. Au survol, l'infobulle donne les principaux échanges de la route (or, sel, soie, épices, pèlerins…) (AV-3-042).
-
-  Après relecture :
-  - 25 routes ; les nouvelles sont la mer Rouge ottomane (Aden – Djeddah – Suez), Ormuz – Cambay, Fès – Cordoue, le pèlerinage maghrébin et le golfe du Bengale (Calicut – Aceh – Malacca) ;
-  - dates corrigées ;
-  - échanges plus précis (girofle, muscade, gomme arabique…) ;
-  - un ouvrage de référence propre à chaque route ;
-  - les routes maritimes ne coupent plus aucune côte ni île (AV-3-043).
+  Les tracés sont courbes au lieu d'être faits de segments droits ; ils passent toujours par chaque étape, et les routes maritimes ne coupent plus aucune côte ni île. Au survol, l'infobulle donne les principaux échanges de la route (or, sel, girofle, gomme arabique, pèlerins…). Chaque route a son ouvrage de référence (AV-3-042, AV-3-043).
 
 - **Gabarit commun des pages** : toutes les pages partagent maintenant le même en-tête, le même fil d'Ariane, les mêmes titres, les mêmes marges et deux largeurs seulement : une pour les listes et les sources, une pour les fiches et le portail. Avant, chaque page avait ses propres réglages, et les largeurs et les espacements variaient d'une page à l'autre.
 
@@ -289,7 +296,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.4.1...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.5.0
 [0.4.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.1
 [0.4.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.0
 [0.3.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.3.0
