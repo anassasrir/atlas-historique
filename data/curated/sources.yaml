@@ -188,6 +188,119 @@
   original_date: "2000"
   edition: Blackwell, 2000
 
+- slug: margariti-aden
+  kind: etude_moderne
+  author: Roxani Eleni Margariti
+  title:
+    en: "Aden and the Indian Ocean Trade: 150 Years in the Life of a Medieval Arabian Port"
+  original_date: "2007"
+  edition: University of North Carolina Press, 2007
+- slug: hourani-arab-seafaring
+  kind: etude_moderne
+  author: George F. Hourani
+  title:
+    en: Arab Seafaring in the Indian Ocean in Ancient and Early Medieval Times
+  original_date: "1951"
+  edition: Princeton University Press, 1995 (édition revue par John Carswell)
+- slug: al-rashid-darb-zubaydah
+  kind: etude_moderne
+  author: Saad A. al-Rashid
+  title:
+    en: "Darb Zubaydah: The Pilgrim Road from Kufa to Mecca"
+  original_date: "1980"
+  edition: Riyadh University Libraries, 1980
+- slug: jomier-mahmal
+  kind: etude_moderne
+  author: Jacques Jomier
+  title:
+    fr: Le Mahmal et la caravane égyptienne des pèlerins de La Mecque (XIIIe-XXe siècles)
+  original_date: "1953"
+  edition: Institut français d'archéologie orientale, 1953
+- slug: faroqhi-pilgrims-sultans
+  kind: etude_moderne
+  author: Suraiya Faroqhi
+  title:
+    en: "Pilgrims and Sultans: The Hajj under the Ottomans, 1517-1683"
+  original_date: "1994"
+  edition: I.B. Tauris, 1994
+- slug: ofahey-dar-fur
+  kind: etude_moderne
+  author: R. S. O'Fahey
+  title:
+    en: State and Society in Dār Fūr
+  original_date: "1980"
+  edition: C. Hurst & Co., 1980
+- slug: walz-trade-sudan
+  kind: etude_moderne
+  author: Terence Walz
+  title:
+    en: Trade between Egypt and Bilād as-Sūdān, 1700-1820
+  original_date: "1978"
+  edition: Institut français d'archéologie orientale, 1978
+- slug: goitein-mediterranean-society
+  kind: etude_moderne
+  author: S. D. Goitein
+  title:
+    en: "A Mediterranean Society, vol. I: Economic Foundations"
+  original_date: "1967"
+  edition: University of California Press, 1967
+- slug: constable-muslim-spain
+  kind: etude_moderne
+  author: Olivia Remie Constable
+  title:
+    en: "Trade and Traders in Muslim Spain: The Commercial Realignment of the Iberian Peninsula, 900-1500"
+  original_date: "1994"
+  edition: Cambridge University Press, 1994
+- slug: lovejoy-caravans-kola
+  kind: etude_moderne
+  author: Paul E. Lovejoy
+  title:
+    en: "Caravans of Kola: The Hausa Kola Trade, 1700-1900"
+  original_date: "1980"
+  edition: Ahmadu Bello University Press, 1980
+- slug: inalcik-quataert-ottoman-economy
+  kind: etude_moderne
+  author: Halil İnalcık, Donald Quataert (éd.)
+  title:
+    en: An Economic and Social History of the Ottoman Empire, 1300-1914
+  original_date: "1994"
+  edition: Cambridge University Press, 1994
+- slug: panzac-caravane-maritime
+  kind: etude_moderne
+  author: Daniel Panzac
+  title:
+    fr: "La caravane maritime : marins européens et marchands ottomans en Méditerranée (1680-1830)"
+  original_date: "2004"
+  edition: CNRS Éditions, 2004
+- slug: sheriff-zanzibar
+  kind: etude_moderne
+  author: Abdul Sheriff
+  title:
+    en: "Slaves, Spices and Ivory in Zanzibar: Integration of an East African Commercial Empire into the World Economy, 1770-1873"
+  original_date: "1987"
+  edition: James Currey, 1987
+- slug: reid-age-of-commerce
+  kind: etude_moderne
+  author: Anthony Reid
+  title:
+    en: "Southeast Asia in the Age of Commerce, 1450-1680, vol. 2: Expansion and Crisis"
+  original_date: "1993"
+  edition: Yale University Press, 1993
+- slug: golden-turkic-peoples
+  kind: etude_moderne
+  author: Peter B. Golden
+  title:
+    en: An Introduction to the History of the Turkic Peoples
+  original_date: "1992"
+  edition: Harrassowitz, 1992
+- slug: le-strange-eastern-caliphate
+  kind: etude_moderne
+  author: Guy Le Strange
+  title:
+    en: The Lands of the Eastern Caliphate
+  original_date: "1905"
+  edition: Cambridge University Press, 1905
+
 # Encyclopédies
 - slug: encyclopaedia-of-islam-2
   kind: encyclopedie
