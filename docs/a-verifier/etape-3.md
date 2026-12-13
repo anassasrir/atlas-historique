@@ -315,4 +315,19 @@ Format et statuts : voir [README.md](README.md).
   - 1174-1176 : forme ayyoubide de 1177 (Égypte, Damas, Yémen conquis par Turan-Shah, Hedjaz) ; Zengides réduits à Alep, Mossoul et la Djézireh ; Fatimides, Mahdides et Zurayides retirés.
 - **Ce qui trancherait :** la suzeraineté de Nur ad-Din sur l'Égypte en 1172-1173 (vassalité ou simple prière en son nom) et le statut du Hedjaz (chérifs de La Mecque, prière pour les Abbassides) : à préciser avec Humphreys ou l'_Encyclopaedia of Islam_.
 - **Action :** formes dérivées ; une ligne sans forme retire désormais une dynastie prolongée à tort.
+
+### AV-3-037 — Maghreb de 740 à 800 : révolte berbère, Fihrides, sufrites et ibadites
+
+- **Entité :** omeyyades, fihrides, berghouata, idrissides, abbassides ; ajoutés : warfajuma, imamat-d-abu-l-khattab
+- **Constat (signalé par l'utilisateur) :** Cliopatria laisse le Maroc omeyyade jusqu'en 749, puis l'Afrique du Nord se vide d'un coup jusqu'aux Abbassides (Ifriqiya vide de 757 à 762, ouest du Maghreb sans nom jusqu'aux Idrissides). Les pouvoirs musulmans, arabes et berbères, de cette période manquaient. Corrigé (Abun-Nasr, _Encyclopédie berbère_) :
+  - **Omeyyades** : Maroc et Maghreb central retirés dès 742 (révolte berbère, bataille des Nobles en 740, Bagdoura en 741), Ifriqiya retirée dès 745. Découpe approchée par les formes idrisside, berghouata, de Nekor et rostémide, plus trois rectangles (Maroc, Algérie jusqu'à 7,5° E, Sahara au sud de 30,5° N) faute de forme sourcée pour la perte du Maghreb occidental ;
+  - **Fihrides** : Ifriqiya dès 745 (Abd al-Rahman ibn Habib), au lieu de 750 ;
+  - **Berghouata** : forme de 793 dès 744 (Salih ibn Tarif) ;
+  - **Warfajuma** (sufrites) : Kairouan en 757-758, repère et zone approximative ;
+  - **imamat ibadite d'Abu al-Khattab** : forme Cliopatria « Kharijites » (Tripolitanie et Ifriqiya) de 757 à 761, qui était dessinée en gris, hors de l'atlas, sous le nom « kharidjisme » ; sa partie de 751-754 en Tripolitanie est rendue aux Fihrides ;
+  - **Abbassides** : Ifriqiya dès 761 (Ibn al-Ash'ath), au lieu de 763 ;
+  - **Idrissides** : forme de 793 dès 789, sans doute trop large ;
+  - déjà présents : émirat de Nekor (depuis 710), royaume sufrite de Tlemcen des Banou Ifren (742-789, AV-3-025), Midrarides de Sijilmassa (757), Rostémides de Tahert (778).
+- **Ce qui trancherait :** le début des Rostémides (Abd al-Rahman ibn Rustam imam en 776-778), et les étendues : aucune n'est connue précisément (repères à rayon fixe, décision 0006). La révolte de 739-743 elle-même (Maysara al-Matghari, Khalid ibn Hamid az-Zanati) n'a pas d'État ni de repère : l'ouest du Maghreb reste gris en 742-743.
+- **Action :** formes dérivées et repères nommés ; identifiants Wikidata de la tribu ou de l'imam faute d'entité pour l'État, noms corrigés dans `overrides.yaml`, désormais repris aussi par les zones reconstituées (qui montraient le libellé Wikidata).
 - **Statut :** à vérifier
