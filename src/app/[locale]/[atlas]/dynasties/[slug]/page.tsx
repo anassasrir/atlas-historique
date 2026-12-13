@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
+import { MonumentChip } from "@/components/MonumentChip";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -17,6 +18,7 @@ import {
   cities as allCities,
   details,
   figures as allFigures,
+  images,
   monuments,
   neighbours,
   panels,
@@ -366,12 +368,11 @@ export default async function DynastyPage({
                 <ul className="mt-3 flex flex-wrap gap-2" data-testid="dynasty-monuments">
                   {built.map((m) => (
                     <li key={m.id}>
-                      <Link
+                      <MonumentChip
+                        monument={m}
+                        image={images(atlasSlug)[m.id]}
                         href={mapHref(`annee=${m.y}&z=8&c=${m.at[0]},${m.at[1]}`)}
-                        className="border-line hover:border-accent inline-block rounded-md border px-3 py-1.5"
-                      >
-                        {m.n} <span className="text-muted text-sm">({y(m.y)})</span>
-                      </Link>
+                      />
                     </li>
                   ))}
                 </ul>

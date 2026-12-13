@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
+import { EntityImage } from "@/components/EntityImage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
 import { contemporaryFigures, figureQuery } from "@/lib/figure-page";
-import { ENTITY_ATLASES, famous, figures, polities } from "../../data";
+import { ENTITY_ATLASES, famous, figures, images, polities } from "../../data";
 
 export const dynamicParams = false;
 
@@ -88,6 +89,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)_15rem]">
           <aside className="space-y-4" data-testid="figure-identity">
+            <EntityImage image={images(atlasSlug)[id]} name={f.n} variant="portrait" />
             <dl className={`${card} space-y-2 p-4 text-sm`}>
               {f.f && (
                 <div>
