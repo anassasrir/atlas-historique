@@ -102,7 +102,9 @@
         "royaumeUni": "suzeraineté britannique"
       },
       "nominal": {
-        "maroc": "suzeraineté nominale du Maroc"
+        "maroc": "suzeraineté nominale du Maroc",
+        "abbassides": "suzeraineté nominale des Abbassides",
+        "moghols": "suzeraineté nominale des Moghols"
       },
       "mandat": {
         "royaumeUni": "mandat britannique",
