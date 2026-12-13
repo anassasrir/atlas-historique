@@ -189,7 +189,37 @@
     },
     "legendToggle": "Legend",
     "legendFold": "Collapse the legend",
-    "legendUnfold": "Expand the legend"
+    "legendUnfold": "Expand the legend",
+    "famous": {
+      "button": "Famous figures",
+      "listLabel": "List of famous figures",
+      "alive": "Alive in {year}",
+      "count": "{count, plural, one {# figure} other {# figures}}",
+      "none": "No famous figure alive in {year}.",
+      "label": "Figure: {name}",
+      "loading": "Loading…",
+      "contemporary": "Contemporary of",
+      "works": "Major works",
+      "bio": "Biography",
+      "source": "Source: Wikipedia",
+      "bioLang": "Text in another language, no version in English.",
+      "locate": "Show on the map ({year})",
+      "dynasty": "Dynasty: {name}",
+      "see": "Open the page",
+      "domains": {
+        "sciences": "Sciences",
+        "medecine": "Medicine",
+        "philosophie": "Philosophy",
+        "lettres": "Literature and poetry",
+        "histoire": "History",
+        "voyage": "Geography and travel",
+        "mystique": "Mysticism and Sufism",
+        "droit": "Law and theology",
+        "arts": "Arts and architecture",
+        "politique": "Rulers and politics",
+        "resistance": "Resistance"
+      }
+    }
   },
   "timeline": {
     "label": "Timeline",

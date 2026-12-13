@@ -189,7 +189,37 @@
     },
     "legendToggle": "Légende",
     "legendFold": "Replier la légende",
-    "legendUnfold": "Déplier la légende"
+    "legendUnfold": "Déplier la légende",
+    "famous": {
+      "button": "Personnages célèbres",
+      "listLabel": "Liste des personnages célèbres",
+      "alive": "Vivants en {year}",
+      "count": "{count, plural, one {# personnage} other {# personnages}}",
+      "none": "Aucun personnage célèbre en vie en {year}.",
+      "label": "Fiche du personnage : {name}",
+      "loading": "Chargement…",
+      "contemporary": "Contemporain de",
+      "works": "Œuvres majeures",
+      "bio": "Biographie",
+      "source": "Source : Wikipédia",
+      "bioLang": "Texte dans une autre langue, sans version en français.",
+      "locate": "Situer sur la carte ({year})",
+      "dynasty": "Dynastie : {name}",
+      "see": "Voir la fiche",
+      "domains": {
+        "sciences": "Sciences",
+        "medecine": "Médecine",
+        "philosophie": "Philosophie",
+        "lettres": "Lettres et poésie",
+        "histoire": "Histoire",
+        "voyage": "Géographie et voyages",
+        "mystique": "Mystique et soufisme",
+        "droit": "Droit et théologie",
+        "arts": "Arts et architecture",
+        "politique": "Souverains et politique",
+        "resistance": "Résistance"
+      }
+    }
   },
   "timeline": {
     "label": "Frise chronologique",

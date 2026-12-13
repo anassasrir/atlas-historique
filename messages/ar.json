@@ -189,7 +189,37 @@
     },
     "legendToggle": "مفتاح الخريطة",
     "legendFold": "طيّ مفتاح الخريطة",
-    "legendUnfold": "إظهار مفتاح الخريطة"
+    "legendUnfold": "إظهار مفتاح الخريطة",
+    "famous": {
+      "button": "شخصيات مشهورة",
+      "listLabel": "قائمة الشخصيات المشهورة",
+      "alive": "الأحياء سنة {year}",
+      "count": "{count, plural, one {شخصية واحدة} other {# شخصية}}",
+      "none": "لا شخصية مشهورة على قيد الحياة سنة {year}.",
+      "label": "بطاقة الشخصية: {name}",
+      "loading": "جارٍ التحميل…",
+      "contemporary": "معاصر لـ",
+      "works": "أهم المؤلفات",
+      "bio": "سيرة",
+      "source": "المصدر: ويكيبيديا",
+      "bioLang": "النص بلغة أخرى، لا نسخة عربية له.",
+      "locate": "إظهار على الخريطة ({year})",
+      "dynasty": "السلالة: {name}",
+      "see": "عرض البطاقة",
+      "domains": {
+        "sciences": "العلوم",
+        "medecine": "الطب",
+        "philosophie": "الفلسفة",
+        "lettres": "الأدب والشعر",
+        "histoire": "التاريخ",
+        "voyage": "الجغرافيا والرحلات",
+        "mystique": "التصوف",
+        "droit": "الفقه وعلم الكلام",
+        "arts": "الفنون والعمارة",
+        "politique": "الحكام والسياسة",
+        "resistance": "المقاومة"
+      }
+    }
   },
   "timeline": {
     "label": "الخط الزمني",
