@@ -13,6 +13,8 @@ import {
   type ReactNode,
 } from "react";
 import type { Atlas } from "@/atlases/config";
+import { COMPACT_QUERY, useMediaQuery } from "@/lib/use-media-query";
+import { useStoredFlag } from "@/lib/use-stored-flag";
 import {
   BORDER_LAYERS,
   HATCH,
@@ -118,6 +120,9 @@ const replaceParams = (params: Record<string, string | null>) => {
  * navigateur. Les données sont chargées une fois ; changer d'année ne fait aucun appel réseau.
  * Le survol d'un territoire (ou d'une ligne de la légende) nomme la dynastie et la met en évidence.
  */
+/** Clé du repli de la légende (bureau), gardé dans le navigateur. */
+const LEGEND_FOLDED = "atlas.legendFolded";
+
 export function AtlasMap({
   atlas,
   year,
@@ -147,10 +152,27 @@ export function AtlasMap({
   const [zones, setZones] = useState<Zones | null>(null);
   const [ready, setReady] = useState(false);
   const [hover, setHover] = useState<Hover | null>(null);
+  // Disposition compacte (téléphone) : légende en tiroir, calques en menu, infobulle posée en bas,
+  // fiche en feuille du bas ; un appui épingle l'infobulle sans ouvrir la fiche.
+  const compact = useMediaQuery(COMPACT_QUERY);
+  const compactRef = useRef(compact);
+  useEffect(() => {
+    compactRef.current = compact;
+  }, [compact]);
+  const [legendOpen, setLegendOpen] = useState(false);
+  const [layersOpen, setLayersOpen] = useState(false);
+  // Bureau : légende repliable, gardée repliée d'une visite à l'autre.
+  const [legendFolded, foldLegend] = useStoredFlag(LEGEND_FOLDED);
   // Infobulle épinglée par un clic (ou un appui) : reste ouverte, avec le lien Wikipédia.
   // Gardée avec son année : changer d'année la ferme (la forme peut disparaître).
   const [pin, setPin] = useState<(Hover & { year: number }) | null>(null);
   const pinned = pin?.year === year ? pin : null;
+  // Territoire de l'infobulle épinglée, lu par le gestionnaire de clic de la carte : au toucher,
+  // un second appui sur le même territoire ouvre sa fiche.
+  const pinnedSlug = useRef<string | null>(null);
+  useEffect(() => {
+    pinnedSlug.current = pinned?.kind === "polity" ? pinned.props.slug : null;
+  }, [pinned]);
   const yearRef = useRef(year);
   useEffect(() => {
     yearRef.current = year;
@@ -396,11 +418,15 @@ export function AtlasMap({
       // cliquable) et, sur une dynastie, ouvre aussi son panneau ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
         const target = hit(event);
-        if (target?.kind === "polity") {
+        const again = target?.kind === "polity" && target.props.slug === pinnedSlug.current;
+        if (target?.kind === "polity" && (!compactRef.current || again)) {
           setSelected(target.props.slug);
           setFocus(null);
         }
-        setPin(target ? { ...target, year: yearRef.current } : null);
+        // Second appui (téléphone) : la fiche remplace l'infobulle.
+        setPin(
+          target && !(compactRef.current && again) ? { ...target, year: yearRef.current } : null,
+        );
       });
       // Hachures des territoires sous suzeraineté, dessinées à la demande.
       instance.on("styleimagemissing", ({ id }) => {
@@ -442,7 +468,8 @@ export function AtlasMap({
 
   // Infobulle affichée : l'épinglée, sinon celle du survol. Un repère de calque n'en a que si
   // son enregistrement est chargé.
-  const shownTip = pinned ?? hover;
+  // Au toucher, pas de survol : seule l'infobulle épinglée par un appui s'affiche.
+  const shownTip = pinned ?? (compact ? null : hover);
   const layerTarget = ((): LayerTarget | null => {
     if (shownTip?.kind !== "layer") return null;
     const { layer, id } = shownTip;
@@ -551,6 +578,8 @@ export function AtlasMap({
       setPin(null);
       setSelected(null);
       setFocus(null);
+      setLegendOpen(false);
+      setLayersOpen(false);
     };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
@@ -818,15 +847,21 @@ export function AtlasMap({
           aria-label={pinned ? t("pinnedLabel") : undefined}
           data-testid="map-tooltip"
           data-pinned={pinned ? "true" : undefined}
-          className={`border-line bg-surface/95 absolute z-10 w-80 max-w-[90vw] rounded-lg border px-3 py-2.5 text-sm shadow-xl backdrop-blur ${
-            pinned ? "pointer-events-auto" : "pointer-events-none"
-          }`}
-          // Position en pixels du canvas (repère gauche-haut, identique en LTR et en RTL).
-          style={{
-            left: flipX ? tip.x - 14 : tip.x + 14,
-            top: flipY ? tip.y - 14 : tip.y + 14,
-            transform: `translate(${flipX ? "-100%" : "0"}, ${flipY ? "-100%" : "0"})`,
-          }}
+          data-docked={compact ? "true" : undefined}
+          className={`border-line bg-surface/95 absolute z-30 rounded-lg border px-3 py-2.5 text-sm shadow-xl backdrop-blur ${
+            compact ? "inset-x-2 max-h-[40%] overflow-y-auto" : "w-80 max-w-[90vw]"
+          } ${pinned ? "pointer-events-auto" : "pointer-events-none"}`}
+          // Bureau : à côté du pointeur, en pixels du canvas (repère gauche-haut, identique en LTR
+          // et en RTL). Téléphone : posée au-dessus de la frise, sur toute la largeur.
+          style={
+            compact
+              ? { bottom: bottomInset + 8 }
+              : {
+                  left: flipX ? tip.x - 14 : tip.x + 14,
+                  top: flipY ? tip.y - 14 : tip.y + 14,
+                  transform: `translate(${flipX ? "-100%" : "0"}, ${flipY ? "-100%" : "0"})`,
+                }
+          }
         >
           {pinned && (
             <button
@@ -1058,12 +1093,68 @@ export function AtlasMap({
         </div>
       )}
 
+      {compact && !legendOpen && (
+        <button
+          type="button"
+          data-testid="legend-toggle"
+          aria-expanded={false}
+          onClick={() => {
+            setLegendOpen(true);
+            setLayersOpen(false);
+          }}
+          className="border-line bg-surface/95 text-text absolute start-3 top-3 z-20 flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm shadow-xl backdrop-blur"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" />
+          </svg>
+          {t("legendToggle")}
+        </button>
+      )}
       <div
         ref={legend}
-        className="border-line bg-surface/90 absolute start-3 top-3 max-h-[60%] max-w-64 overflow-auto rounded-lg border p-3 text-sm shadow-xl backdrop-blur"
+        data-testid="legend-panel"
+        hidden={compact && !legendOpen}
+        className={`border-line bg-surface/95 absolute overflow-auto border p-3 text-sm shadow-xl backdrop-blur ${
+          compact
+            ? "inset-y-0 start-0 z-40 w-[85%] max-w-xs rounded-e-lg"
+            : "start-3 top-3 max-h-[60%] max-w-64 rounded-lg"
+        }`}
+        style={compact ? { bottom: bottomInset } : undefined}
       >
-        <h2 className="text-accent font-heading mb-2">{t("legend", { year })}</h2>
-        {shown.length === 0 && shownPoints.length === 0 ? (
+        <div className="mb-2 flex items-start gap-2">
+          <h2 className="text-accent font-heading min-w-0 flex-1">{t("legend", { year })}</h2>
+          {compact ? (
+            <button
+              type="button"
+              data-testid="legend-close"
+              onClick={() => setLegendOpen(false)}
+              aria-label={t("close")}
+              className="text-muted hover:text-text -me-1 flex size-11 items-center justify-center text-2xl leading-none"
+            >
+              ×
+            </button>
+          ) : (
+            <button
+              type="button"
+              data-testid="legend-fold"
+              aria-expanded={!legendFolded}
+              onClick={() => foldLegend(!legendFolded)}
+              aria-label={legendFolded ? t("legendUnfold") : t("legendFold")}
+              title={legendFolded ? t("legendUnfold") : t("legendFold")}
+              className="text-muted hover:text-text -me-1 leading-none"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={`size-5 transition-transform ${legendFolded ? "" : "rotate-180"}`}
+                fill="none"
+              >
+                <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </button>
+          )}
+        </div>
+        {!compact && legendFolded ? null : shown.length === 0 && shownPoints.length === 0 ? (
           <p className="text-muted">{territories ? t("empty") : t("loading")}</p>
         ) : (
           <>
@@ -1152,7 +1243,10 @@ export function AtlasMap({
             <p className="text-muted mt-2 text-xs">{t("hint")}</p>
           </>
         )}
-        <label className="text-muted hover:text-text border-line mt-2 flex cursor-pointer items-center gap-2 border-t pt-2 text-xs">
+        <label
+          hidden={!compact && legendFolded}
+          className="text-muted hover:text-text border-line mt-2 flex cursor-pointer items-center gap-2 border-t pt-2 text-xs"
+        >
           <input
             type="checkbox"
             data-testid="borders-toggle"
@@ -1169,12 +1263,41 @@ export function AtlasMap({
       </div>
 
       {/* Boutons des calques, en haut côté fin comme la maquette 02 ; la fiche s'ouvre dessous. */}
+      {compact && (
+        <button
+          type="button"
+          data-testid="layers-toggle"
+          aria-expanded={layersOpen}
+          aria-controls="map-layers"
+          onClick={() => {
+            setLayersOpen(!layersOpen);
+            setLegendOpen(false);
+          }}
+          className="border-line bg-surface/95 text-text absolute end-3 top-3 z-20 flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm shadow-xl backdrop-blur"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
+            <path
+              d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {t("layers.toggle")}
+        </button>
+      )}
       <div
         ref={toolbarRef}
+        id="map-layers"
         role="toolbar"
         aria-label={t("layers.label")}
         data-testid="map-layers"
-        className="absolute end-3 top-3 z-20 flex max-w-[calc(100%-18rem)] flex-wrap justify-end gap-1.5"
+        hidden={compact && !layersOpen}
+        className={`absolute end-3 z-20 flex gap-1.5 ${
+          compact
+            ? "border-line bg-surface/95 top-16 w-56 flex-col rounded-lg border p-2 shadow-xl"
+            : "top-3 max-w-[calc(100%-18rem)] flex-wrap justify-end"
+        }`}
       >
         {LAYERS.map((key) => {
           const on = active.includes(key);
@@ -1198,7 +1321,9 @@ export function AtlasMap({
               aria-pressed={on}
               onClick={() => toggleLayer(key)}
               title={key === "battles" || key === "naval" ? t("layers.battleHint") : undefined}
-              className={`border-line flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs shadow-lg backdrop-blur transition-colors ${
+              className={`border-line flex items-center gap-1.5 rounded-md border px-2.5 text-xs shadow-lg backdrop-blur transition-colors ${
+                compact ? "min-h-11 text-sm" : "py-1"
+              } ${
                 on
                   ? "bg-surface/95 text-text"
                   : "bg-surface/60 text-muted hover:text-text opacity-75"
@@ -1221,7 +1346,8 @@ export function AtlasMap({
         <PolityPanel
           ref={panelRef}
           titleRef={panelTitle}
-          topInset={toolbarBox ? toolbarBox[3] + 8 : undefined}
+          sheet={compact}
+          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
           bottomInset={bottomInset}
           slug={selected}
           year={year}
