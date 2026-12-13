@@ -129,7 +129,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-jaunpur |  | 3 | **0** | oui | oui | oui |  |
 | khanat-de-sibir |  | 15 | **0** | oui | oui | oui |  |
 | khanat-de-kazan |  | 4 | **0** | oui | oui | oui |  |
-| khanat-de-crimee |  | 22 | **0** | oui | oui | oui |  |
+| khanat-de-crimee |  | 24 | **0** | oui | oui | oui |  |
 | khanat-de-kassimov |  | 4 | **0** | oui | oui | **non** |  |
 | khanat-d-astrakhan |  | 3 | **0** | oui | oui | oui |  |
 | tahirides-du-yemen |  | 1 | **0** | oui | oui | oui |  |
@@ -169,7 +169,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | khanat-de-kokand |  | 12 | 1 | oui | oui | oui |  |
 | afcharides |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-du-bengale |  | 6 | **0** | **non** | oui | oui |  |
-| nawabs-d-awadh |  | 11 | **0** | **non** | oui | oui |  |
+| nawabs-d-awadh |  | 12 | **0** | **non** | oui | oui |  |
 | etat-d-hyderabad |  | 14 | **0** | oui | oui | oui |  |
 | sultanat-d-oman |  | 18 | 1 | oui | oui | oui | 1900-1972 |
 | emirat-de-diriyah |  | 23 | 4 | oui | oui | oui |  |
