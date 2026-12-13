@@ -86,7 +86,10 @@ describe("readDerivedShapes", () => {
     expect(csv("slug,from,to,shape,replace,source", "songhai,1,2,songhai@1,oui,hunwick")).toThrow(
       "note",
     );
-    expect(csv("slug,from,to,replace,source,note", "songhai,1,2,oui,hunwick,n")).toThrow("forme");
+    expect(csv("slug,from,to,replace,source,note", "songhai,1,2,non,hunwick,n")).toThrow("forme");
+    expect(csv("slug,from,to,replace,source,note", "songhai,1,2,oui,hunwick,n")()[0]?.shape).toBe(
+      null,
+    );
     expect(
       csv("slug,from,to,shape,replace,source,note", "songhai,1,2,songhai@1,oui,hunwick,n")()[0]
         ?.minus,
@@ -106,6 +109,19 @@ describe("readDerivedShapes", () => {
 });
 
 describe("applyDerived", () => {
+  it("retrait seul : coupe les formes de la dynastie sans rien ajouter", () => {
+    const out = applyDerived(
+      [shape("songhai", 1564, 1600), shape("saadiens", 1582, 1594)],
+      { ...derived(), shape: null },
+      null,
+    );
+    expect(out.map((t) => [t.properties.slug, t.properties.from, t.properties.to])).toEqual([
+      ["songhai", 1564, 1590],
+      ["songhai", 1595, 1600],
+      ["saadiens", 1582, 1594],
+    ]);
+  });
+
   it("remplacement : coupe les formes de la dynastie et ajoute la forme dérivée", () => {
     const out = applyDerived(
       [shape("songhai", 1564, 1600), shape("songhai", 1592, 1593), shape("saadiens", 1582, 1594)],

@@ -60,6 +60,10 @@ async function main() {
     slugs,
     sources,
   )) {
+    if (!d.shape) {
+      territories = applyDerived(territories, d, null);
+      continue;
+    }
     const base = shapeAt(clio, d.shape.slug, d.shape.year);
     if (!base)
       throw new Error(`derived-shapes.csv : ${d.shape.slug} sans forme en ${d.shape.year}`);
