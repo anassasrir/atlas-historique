@@ -109,8 +109,10 @@ test.describe("calques de la carte (3.4)", () => {
     const panel = page.getByTestId("polity-panel");
     await expect(panel).toHaveAttribute("data-slug", "merinides");
     await expect(panel.getByTestId("panel-people")).toContainText("Ibn Battuta");
+    // Personnage célèbre : sa fiche remplace celle de la dynastie, il est situé sur la carte.
     await panel.getByTestId("panel-person").filter({ hasText: "Ibn Battuta" }).click();
-    await expect(page).toHaveURL(/annee=1304/);
+    await expect(page.getByTestId("figure-panel")).toContainText("Ibn Battuta");
+    await expect(panel).toHaveCount(0);
     await expect(page.getByTestId("map-focus")).toContainText("Ibn Battuta");
   });
 
