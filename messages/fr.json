@@ -208,6 +208,8 @@
     "legendToggle": "Légende",
     "legendFold": "Replier la légende",
     "legendUnfold": "Déplier la légende",
+    "legendMove": "Déplacer la légende (glisser ou flèches)",
+    "legendReset": "Replacer la légende",
     "famous": {
       "button": "Personnages célèbres",
       "listLabel": "Liste des personnages célèbres",

@@ -208,6 +208,8 @@
     "legendToggle": "Legend",
     "legendFold": "Collapse the legend",
     "legendUnfold": "Expand the legend",
+    "legendMove": "Move the legend (drag or arrow keys)",
+    "legendReset": "Reset the legend position",
     "famous": {
       "button": "Famous figures",
       "listLabel": "List of famous figures",

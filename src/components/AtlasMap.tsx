@@ -14,6 +14,7 @@ import {
 } from "react";
 import type { Atlas } from "@/atlases/config";
 import { COMPACT_QUERY, useMediaQuery } from "@/lib/use-media-query";
+import { clampOffset, keyOffset, ORIGIN, usePanelOffset, type Offset } from "@/lib/panel-offset";
 import { useStoredFlag } from "@/lib/use-stored-flag";
 import { isFamous, yearFor, type FamousFigure } from "@/lib/famous";
 import type { FamousData } from "@/lib/map-layers";
@@ -147,6 +148,8 @@ function smallestTerritory<
 
 /** Clé du repli de la légende (bureau), gardé dans le navigateur. */
 const LEGEND_FOLDED = "atlas.legendFolded";
+/** Clé de la position de la légende déplacée (bureau), gardée dans le navigateur. */
+const LEGEND_OFFSET = "atlas.legendOffset";
 
 export function AtlasMap({
   atlas,
@@ -188,6 +191,51 @@ export function AtlasMap({
   const [layersOpen, setLayersOpen] = useState(false);
   // Bureau : légende repliable, gardée repliée d'une visite à l'autre.
   const [legendFolded, foldLegend] = useStoredFlag(LEGEND_FOLDED);
+  // Bureau : légende déplaçable par sa poignée (souris ou flèches), position gardée ; le
+  // téléphone garde le tiroir. Pendant un glissement, la position suit le pointeur sans être écrite.
+  const [savedLegendOffset, saveLegendOffset] = usePanelOffset(LEGEND_OFFSET);
+  const [dragOffset, setDragOffset] = useState<Offset | null>(null);
+  const legendOffset = compact ? ORIGIN : (dragOffset ?? savedLegendOffset);
+  const dragStart = useRef<{ x: number; y: number; base: Offset } | null>(null);
+  /** Décalage ramené dans le cadre de la carte (place par défaut : offsetLeft/Top, hors transformation). */
+  const clampLegend = useCallback((offset: Offset): Offset | null => {
+    const box = legend.current;
+    const frame = box?.offsetParent as HTMLElement | null | undefined;
+    if (!box || !frame) return null;
+    return clampOffset(
+      offset,
+      { x: box.offsetLeft, y: box.offsetTop },
+      { width: box.offsetWidth, height: box.offsetHeight },
+      { width: frame.clientWidth, height: frame.clientHeight },
+    );
+  }, []);
+  const legendDrag = {
+    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.currentTarget.setPointerCapture(e.pointerId);
+      dragStart.current = { x: e.clientX, y: e.clientY, base: legendOffset };
+    },
+    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
+      const start = dragStart.current;
+      if (!start) return;
+      const next = { x: start.base.x + e.clientX - start.x, y: start.base.y + e.clientY - start.y };
+      setDragOffset(clampLegend(next) ?? next);
+    },
+    onPointerUp: () => {
+      if (!dragStart.current) return;
+      dragStart.current = null;
+      if (dragOffset) saveLegendOffset(dragOffset);
+      setDragOffset(null);
+    },
+    onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      const next = keyOffset(legendOffset, e.key, e.shiftKey);
+      if (!next) return;
+      e.preventDefault();
+      saveLegendOffset(clampLegend(next) ?? next);
+    },
+  };
+  const legendMoved = legendOffset.x !== 0 || legendOffset.y !== 0;
   // Infobulle épinglée par un clic (ou un appui) : reste ouverte, avec le lien Wikipédia.
   // Gardée avec son année : changer d'année la ferme (la forme peut disparaître).
   const [pin, setPin] = useState<(Hover & { year: number }) | null>(null);
@@ -295,6 +343,10 @@ export function AtlasMap({
     const frame = container.current?.parentElement;
     if (!box || !frame) return;
     const observer = new ResizeObserver(() => {
+      // Carte rétrécie : la légende déplacée revient dans le cadre.
+      const kept = clampLegend(legendOffset);
+      if (kept && !dragStart.current && (kept.x !== legendOffset.x || kept.y !== legendOffset.y))
+        saveLegendOffset(kept);
       const outer = frame.getBoundingClientRect();
       const r = box.getBoundingClientRect();
       setLegendBox([
@@ -307,7 +359,8 @@ export function AtlasMap({
     observer.observe(box);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, []);
+    // Une légende déplacée (transformée) ne change pas de taille : la remesurer à chaque position.
+  }, [legendOffset, clampLegend, saveLegendOffset]);
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -1254,10 +1307,54 @@ export function AtlasMap({
             ? "inset-y-0 start-0 z-40 w-[85%] max-w-xs rounded-e-lg"
             : "start-3 top-3 max-h-[60%] max-w-64 rounded-lg"
         }`}
-        style={compact ? { bottom: bottomInset } : undefined}
+        style={
+          compact
+            ? { bottom: bottomInset }
+            : legendMoved
+              ? { transform: `translate(${legendOffset.x}px, ${legendOffset.y}px)` }
+              : undefined
+        }
+        data-moved={legendMoved || undefined}
       >
         <div className="mb-2 flex items-start gap-2">
+          {!compact && (
+            <button
+              type="button"
+              data-testid="legend-drag"
+              data-own-keys
+              {...legendDrag}
+              onPointerCancel={legendDrag.onPointerUp}
+              aria-label={t("legendMove")}
+              title={t("legendMove")}
+              className={`text-muted hover:text-text -ms-1 touch-none leading-none ${dragOffset ? "cursor-grabbing" : "cursor-grab"}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
+                {[6, 12, 18].flatMap((y) =>
+                  [9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />),
+                )}
+              </svg>
+            </button>
+          )}
           <h2 className="text-accent font-heading min-w-0 flex-1">{t("legend", { year })}</h2>
+          {!compact && legendMoved && (
+            <button
+              type="button"
+              data-testid="legend-reset"
+              onClick={() => saveLegendOffset(ORIGIN)}
+              aria-label={t("legendReset")}
+              title={t("legendReset")}
+              className="text-muted hover:text-text leading-none"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
+                <path
+                  d="M5 12a7 7 0 1 0 2.05-4.95M5 4v4h4"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          )}
           {compact ? (
             <button
               type="button"
