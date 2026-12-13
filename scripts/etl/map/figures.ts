@@ -20,6 +20,8 @@ export interface FigureLike {
   location: [number, number] | null;
   /** Dynastie imposée par figures.csv (`null` : aucune). */
   polity?: string | null;
+  /** Personnage célèbre : toujours affiché, sans dynastie hors des territoires de l'atlas. */
+  famous?: string;
 }
 
 export interface TerritoryLike {
@@ -123,6 +125,10 @@ export function linkFigures(
         break;
       }
     }
+    // Personnage célèbre hors des territoires (résistants sous domination coloniale, Zheng He) :
+    // affiché quand même, sans dynastie.
+    if (f.famous && !links.has(f.wikidataId))
+      links.set(f.wikidataId, { slug: null, from, to: Math.min(to, maxYear) });
   }
   return links;
 }

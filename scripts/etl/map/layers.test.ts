@@ -293,6 +293,7 @@ describe("mapLayers : personnages", () => {
           place: "Q11",
           notability: 168,
           wikipedia: { fr: "Ibn Battûta" },
+          famous: "voyage",
         }),
         person({ wikidataId: "F2", slug: "averroes", name: { fr: "Averroès" }, endYear: null }),
         person({ wikidataId: "F3", slug: "non-situe", name: { fr: "Non situé" } }),
@@ -329,6 +330,8 @@ describe("mapLayers : personnages", () => {
         role: "explorateur, geographer",
         p: "Marrakech",
         w: "https://fr.wikipedia.org/wiki/Ibn_Batt%C3%BBta",
+        // Personnage célèbre : son domaine.
+        f: "voyage",
       },
       {
         id: "averroes",

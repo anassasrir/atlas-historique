@@ -14,6 +14,7 @@ import { gzipSync } from "node:zlib";
 import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { linkFigures } from "./map/figures";
+import { mapFamous, readContemporaries } from "./map/famous";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
@@ -29,6 +30,8 @@ import {
   mapTerritories,
 } from "./map/export";
 
+/** Introductions Wikipédia des personnages célèbres (etl:fetch-wikipedia). */
+const FAMOUS_INTROS = "data/build/famous-intros.json";
 /** Début de l'atlas du monde musulman. */
 const MIN_YEAR = 610;
 const NATURAL_EARTH =
@@ -105,6 +108,16 @@ async function main() {
   };
   for (const locale of LOCALES)
     write(`public/atlas/musulman/layers.${locale}.json`, mapLayers(layers, locale));
+  // Personnages célèbres : biographie, œuvres et contemporain, chargés à la première fiche.
+  const intros = existsSync(FAMOUS_INTROS) ? JSON.parse(readFileSync(FAMOUS_INTROS, "utf8")) : {};
+  const contemporaries = readContemporaries(
+    readFileSync("data/curated/world-contemporaries.csv", "utf8"),
+  );
+  for (const locale of LOCALES)
+    write(
+      `public/atlas/musulman/famous.${locale}.json`,
+      mapFamous(graph.entities, intros, contemporaries, locale),
+    );
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
   write("public/atlas/musulman/points.json", mapPoints(points, sources));
   // Zones reconstituées autour des sièges des repères nommés (décision 0006).

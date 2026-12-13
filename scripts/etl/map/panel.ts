@@ -51,6 +51,7 @@ interface PanelGraph {
     endYear?: number | null;
     roles?: Localized[];
     notability?: number;
+    famous?: string;
   }[];
   relations: {
     subject: string;
@@ -190,7 +191,9 @@ export function mapPanel(
           roles.length > 0 ? roles.join(", ") : null,
           round(e.location?.[0]),
           round(e.location?.[1]),
-        ];
+          // Personnage célèbre : sa fiche s'ouvre depuis la liste.
+          ...(e.famous && e.slug ? [e.slug] : []),
+        ] as PanelFigure;
       });
     out[p.slug] = {
       ...(lang && text ? { intro: intro(text.summary[lang]!) } : {}),

@@ -111,6 +111,7 @@ describe("linkFigures", () => {
       figure("Q9", 2000, null, [5, 5]),
       { ...figure("Q10", 571, 632, [39.6, 24.5]), polity: null },
       { ...figure("Q11", 1882, 1963, [31, 30]), polity: "rif" },
+      { ...figure("Q12", 1000, 1050, [12, 5]), famous: "voyage" },
     ],
     [...territories, territory("present", 2000, 2026, west)],
     2026,
@@ -136,6 +137,10 @@ describe("linkFigures", () => {
   it("dynastie imposée par figures.csv, ou aucune", () => {
     expect(links.get("Q10")).toEqual({ slug: null, from: 571, to: 632 });
     expect(links.get("Q11")).toEqual({ slug: "rif", from: 1882, to: 1963 });
+  });
+
+  it("personnage célèbre hors des territoires : affiché sans dynastie", () => {
+    expect(links.get("Q12")).toEqual({ slug: null, from: 1000, to: 1050 });
   });
 
   it("années d'affichage bornées à la fin de l'atlas", () => {

@@ -8,6 +8,7 @@ import type {
   BattleKind,
   BattleRecord,
   CityRecord,
+  FamousDomain,
   FigureRecord,
   LayersData,
   MonumentRecord,
@@ -36,6 +37,7 @@ interface LayerEntity {
   roles?: Localized[];
   place?: string;
   notability?: number;
+  famous?: FamousDomain;
 }
 
 export interface LayersInput {
@@ -222,6 +224,7 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
       ...(roles.length > 0 ? { role: roles.join(", ") } : {}),
       ...(placeName ? { p: capitalize(placeName) } : {}),
       ...(w ? { w } : {}),
+      ...(e.famous ? { f: e.famous } : {}),
     });
   }
   // Les plus connus d'abord : la carte les dessine au-dessus et garde leur nom.

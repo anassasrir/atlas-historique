@@ -18,6 +18,7 @@ import { createHttp } from "./lib/http";
 import { readOverrides } from "./overrides";
 import type { Polity } from "./polities";
 import { fetchCommonsCategories, fetchCommonsFiles } from "./wikipedia/commons";
+import { fetchIntros } from "./wikipedia/intros";
 import { fetchPageImages } from "./wikipedia/pageimages";
 import { fetchSummaries, type Summary } from "./wikipedia/summaries";
 import { fetchEntities, LANGS, type Lang } from "./wikidata/entities";
@@ -53,6 +54,24 @@ async function main() {
       `Wikipédia ${lang} : ${summaries[lang].size} résumés sur ${titles.length} articles.`,
     );
   }
+
+  // Personnages célèbres : introduction complète (2 ou 3 paragraphes) pour leur fiche.
+  const famous = graph.entities.filter((e) => e.famous);
+  const intros: Record<string, Partial<Record<Lang, string[]>>> = {};
+  for (const lang of LANGS) {
+    const titles = famous.flatMap((e) => e.wikipedia?.[lang] ?? []);
+    const found = await fetchIntros(lang, titles, { ...http, cache: wikiCache });
+    for (const e of famous) {
+      const title = e.wikipedia?.[lang];
+      const paragraphs = title ? found.get(title) : undefined;
+      if (paragraphs) (intros[e.wikidataId] ??= {})[lang] = paragraphs;
+    }
+    console.info(
+      `Introductions ${lang} : ${found.size} sur ${famous.length} personnages célèbres.`,
+    );
+  }
+  mkdirSync("data/build", { recursive: true });
+  writeFileSync("data/build/famous-intros.json", JSON.stringify(intros));
 
   // Illustration des dynasties : choix à la main, sinon P18, sinon image de tête Wikipédia.
   const curated = existsSync(POLITY_IMAGES)
