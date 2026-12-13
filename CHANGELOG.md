@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Améliorations
+
+- **Gabarit commun des pages** : toutes les pages partagent maintenant le même en-tête, le même fil d'Ariane, les mêmes titres, les mêmes marges et deux largeurs seulement : une pour les listes et les sources, une pour les fiches et le portail. Avant, chaque page avait ses propres réglages, et les largeurs et les espacements variaient d'une page à l'autre.
+
 ### Corrections
 
 - **Intérieur de l'Arabie de 1258 à 1800** : il n'est plus vide entre la chute des Abbassides et l'émirat de Diriyah. Sont désormais nommés :

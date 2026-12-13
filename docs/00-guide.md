@@ -114,6 +114,13 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
 
 - `src/proxy.ts` : préfixe de langue (`next-intl`), `/` → `/fr`.
 - `src/app/[locale]/` : pages (portail, atlas, design, sources) ; `layout.tsx` pose `lang`, `dir`, les polices et les thèmes.
+- `src/components/ui/` : gabarit commun des pages, à utiliser pour toute nouvelle page plutôt que des classes recopiées. Une page hors carte tient en `<PageLayout atlas theme width breadcrumb>` puis `<PageTitle>`.
+  - `PageLayout` : thème, en-tête, fil d'Ariane, colonne de contenu. Deux largeurs : `text` (1 024 px) pour les listes et les sources, `wide` (1 280 px) pour les fiches et le portail. Marges identiques partout.
+  - `PageTitle` et `SectionTitle` : titres h1 et h2.
+  - `styles.ts` : classe `card` des encadrés.
+
+  Le test `tests/gabarit.spec.ts` vérifie, page par page, l'en-tête, le titre unique, la largeur, les marges et le pied de page.
+
 - `src/atlases/config.ts` : la liste des atlas, dans l'ordre du portail (statut, thème, période, cadrage de la carte `view`, cadrage de l'illustration `frame`).
 - `scripts/maps/` : génération des cartes d'illustration ; `src/components/MapArt.tsx` les affiche.
 - `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
