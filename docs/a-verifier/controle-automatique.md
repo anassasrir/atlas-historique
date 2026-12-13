@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 249, souverains : 751, batailles et sièges : 2050, lieux : 1600
+- Dynasties : 251, souverains : 1672, batailles et sièges : 2054, lieux : 1602
 - Dates disputées : 85
 - Dynasties aux formes prolongées après leur date de fin : 86
-- Sans résumé Wikipédia : 435 entités (FR 1825, EN 654, AR 1697)
-- Sans nom français : 136 souverains, 1008 batailles, 201 lieux
-- Sans nom arabe : 80 souverains, 1124 batailles, 364 lieux
+- Sans résumé Wikipédia : 435 entités (FR 1833, EN 655, AR 1711)
+- Sans nom français : 142 souverains, 1008 batailles, 201 lieux
+- Sans nom arabe : 90 souverains, 1125 batailles, 364 lieux
 - Sans position : 149 batailles et lieux
 - Images introuvables sur Commons : 2
 
@@ -176,7 +176,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-yogyakarta |  | 1 | **0** | oui | oui | oui |  |
 | empire-durrani |  | 17 | **0** | oui | oui | oui |  |
 | zand |  | 10 | **0** | oui | oui | oui |  |
-| emirat-du-koweit |  | 9 | 3 | oui | oui | oui | 1873-1899 |
+| emirat-du-koweit |  | 10 | 3 | oui | oui | oui | 1873-1898 |
 | emirat-de-boukhara |  | 9 | **0** | **non** | oui | oui | 1868-1917 |
 | qadjars |  | 27 | 8 | oui | oui | oui |  |
 | dynastie-de-mehemet-ali |  | 12 | **0** | oui | oui | oui |  |
@@ -219,8 +219,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | yemen |  | 1 | 1 | oui | oui | oui |  |
 | yemen-du-sud |  | 2 | 5 | oui | oui | oui |  |
 | bahrein |  | 1 | 1 | oui | oui | oui |  |
-| qatar |  | 8 | 1 | oui | oui | oui |  |
-| etats-de-la-treve |  | 9 | **0** | oui | oui | oui |  |
+| qatar |  | 11 | 1 | oui | oui | oui |  |
+| etats-de-la-treve |  | 11 | **0** | oui | oui | oui |  |
 | emirats-arabes-unis |  | 1 | 1 | oui | oui | oui |  |
 | iran-pahlavi |  | 7 | **0** | oui | oui | oui |  |
 | iran |  | 7 | 1 | oui | oui | oui |  |
@@ -241,7 +241,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-mutawakkilite-du-yemen |  | 7 | 2 | oui | oui | oui |  |
 | koweit |  | 3 | 1 | oui | oui | oui |  |
 | brunei |  | 1 | 1 | oui | oui | oui |  |
-| maroc |  | 7 | 1 | oui | oui | oui |  |
+| maroc |  | 7 | 3 | oui | oui | oui |  |
 | federation-du-mali |  | 1 | **0** | oui | oui | oui |  |
 | royaume-de-libye |  | 4 | **0** | oui | oui | oui |  |
 | republique-arabe-libyenne |  | 2 | **0** | **non** | oui | oui |  |
@@ -249,12 +249,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-d-egypte |  | 12 | **0** | oui | oui | oui |  |
 | republique-d-egypte |  | 3 | **0** | oui | oui | oui |  |
 | republique-arabe-unie |  | 7 | 1 | oui | oui | oui |  |
-| republique-syrienne |  | 4 | **0** | oui | oui | oui |  |
-| royaume-d-irak |  | 4 | **0** | oui | oui | oui |  |
+| republique-syrienne |  | 5 | **0** | oui | oui | oui |  |
+| royaume-d-irak |  | 5 | **0** | oui | oui | oui |  |
 | federation-arabe |  | 2 | **0** | oui | oui | oui |  |
 | troisieme-etat-saoudien |  | 10 | **0** | oui | oui | oui |  |
 | republique-arabe-du-yemen |  | 1 | **0** | oui | oui | oui |  |
-| bahrein-et-dependances |  | 15 | **0** | **non** | oui | oui |  |
+| bahrein-et-dependances |  | 18 | **0** | **non** | oui | oui |  |
 | sultanat-de-mascate-et-oman |  | 8 | **0** | oui | oui | oui |  |
 | royaume-d-afghanistan |  | 6 | **0** | oui | oui | oui |  |
 | republique-d-afghanistan |  | 2 | 1 | oui | oui | oui |  |
@@ -268,6 +268,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sayyides-de-delhi |  | 2 | 2 | oui | oui | oui |  |
 | lodis |  | 8 | **0** | oui | oui | oui |  |
 | pachalik-de-tombouctou |  | 2 | **0** | oui | oui | oui |  |
+| emirat-d-iligh |  | **0** | **0** | oui | oui | oui |  |
+| zaouia-de-dila |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
