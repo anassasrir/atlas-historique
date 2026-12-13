@@ -38,6 +38,7 @@ describe("drivesTimeline", () => {
     expect(drivesTimeline(el("input"))).toBe(false);
     expect(drivesTimeline(el('[role="slider"]'))).toBe(false);
     expect(drivesTimeline(el("canvas"))).toBe(false);
+    expect(drivesTimeline(el("[data-own-keys]"))).toBe(false);
   });
 
   it("curseur des règnes : rendu à la frise", () => {
