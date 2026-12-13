@@ -208,7 +208,7 @@ Format et statuts : voir [README.md](README.md).
 - **Constat :** à partir de 1609, Cliopatria réduit le Maroc saadien au nord du 28e parallèle : guerre civile après la mort d'al-Mansour (1603). Le sud passe à des pouvoirs locaux. Ils sont ajoutés en repères, avec une zone reconstituée (décision 0006), à la demande de l'utilisateur :
   - **Iligh, 1614-1670 :** Abou Hassoun as-Semlali, maître du Souss depuis Iligh (Tazeroualt), jusqu'à la prise d'Iligh par Moulay Rachid. Rayon de 200 km. Position : sanctuaire de Sidi Ahmed ou Moussa.
   - **Dila, 1637-1668 :** les Dilaïtes du Moyen Atlas, maîtres de Fès en 1641, jusqu'à la destruction de la zaouïa par Moulay Rachid. Rayon de 150 km. Position approximative au sud-ouest de Khénifra ; les coordonnées de Wikidata (près de Mohammedia) semblent fausses.
-  - Le repère porte le nom Wikidata (« Tazeroualt », « Zaouïa Dila'iya ») ; la légende et l'infobulle portent le nom corrigé.
+  - Le repère porte désormais le nom corrigé de la dynastie (« Émirat d'Iligh (Tazeroualt) », « Zaouïa de Dila (Dilaïtes) »), comme la légende et l'infobulle ; le siège n'est plus répété sous Dila.
 - **Sources :** Abun-Nasr, _A History of the Maghrib in the Islamic Period_.
 - **Ce qui trancherait :** al-Ifrani, _Nuzhat al-hadi_ ; al-Nasiri, _Kitab al-Istiqsa_ ; l'article « Dilāʾ » de l'_Encyclopaedia of Islam_.
 - **Action :** vérifier les dates de début (1614 et 1637), la position de Dila, et l'étendue réelle (Iligh tenait aussi le Draa et le Tafilalet par moments).
@@ -237,4 +237,19 @@ Format et statuts : voir [README.md](README.md).
 - **Sources :** _Encyclopaedia of Islam_ (2e éd.) pour le choix ; Wikidata et Wikipédia pour les données.
 - **Ce qui trancherait :** les index de l'_Encyclopaedia of Islam_ et de Bosworth ; l'avis de l'utilisateur sur la liste.
 - **Action :** ajouter ou retirer des noms (une ligne dans `famous-figures.csv`) ; corriger un domaine ou un nom ; proposer d'autres repères mondiaux (Asie, Afrique).
+- **Statut :** à vérifier
+
+### AV-3-032 — Maroc : rois depuis 1957, El Herri, Anoual, Agadir
+
+- **Entité :** `ruler-positions.csv` (fonction « roi du Maroc », Q14566719, pour `maroc`), `events.csv` (Q5432140, Q2887939, Q1138460)
+- **Constat :** corrections tirées de la vidéo « The Entire History of Morocco » signalée par l'utilisateur :
+  - **rois :** le royaume du Maroc n'avait que Mohammed VI (chef de l'État, P35). Avec la fonction « roi du Maroc » : Mohammed V (1957-1961), Hassan II (1961-1999), Mohammed VI (depuis 1999). De 1956 à 1957, Mohammed V portait encore le titre de sultan : la fiche ne le montre qu'à partir de 1957 ;
+  - **prise d'Agadir (1541) :** Santa Cruz do Cabo de Gué enlevée aux Portugais, rattachée aux Saadiens (aucun belligérant sur Wikidata) ;
+  - **El Herri (13 novembre 1914) :** victoire des Zayanes de Moha ou Hammou sur la colonne française près de Khénifra. Rattachée au sultanat alaouite (sous protectorat), faute d'entité pour la confédération zayane ;
+  - **Anoual (juillet 1921) :** victoire d'Abdelkrim, rattachée à la république du Rif (Wikidata cite les « Rifains », pas la république) ;
+  - **noms :** ceux de Wikidata (« Chute d'Agadir », « Bataille d'el-Hri »).
+- **Carte :** la république du Rif était dessinée sous la zone espagnole du protectorat, donc invisible et inaccessible au clic. Les formes les plus petites sont maintenant dessinées et choisies au-dessus.
+- **Sources :** Abun-Nasr, _A History of the Maghrib in the Islamic Period_ ; Wikidata.
+- **Ce qui trancherait :** Daniel Rivet, _Lyautey et l'institution du protectorat français au Maroc_ (El Herri) ; C. R. Pennell, _A Country with a Government and a Flag_ (Anoual).
+- **Action :** vérifier le rattachement d'El Herri, et les noms français des trois batailles.
 - **Statut :** à vérifier
