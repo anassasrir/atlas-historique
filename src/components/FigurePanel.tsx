@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import type { Ref, RefObject } from "react";
 import { hijriLabel } from "@/lib/calendar";
 import { yearFor, type FamousFigure } from "@/lib/famous";
@@ -19,6 +20,8 @@ export interface FigurePanelProps {
   onPolity: (slug: string) => void;
   /** Situe le personnage sur la carte, à l'année donnée. */
   onLocate: (year: number) => void;
+  /** Page complète du personnage (étape 4b). */
+  fullHref?: string;
   ref?: Ref<HTMLElement>;
   titleRef?: RefObject<HTMLHeadingElement | null>;
   sheet?: boolean;
@@ -88,6 +91,15 @@ export function FigurePanel({ figure: f, famous, ref, titleRef, ...p }: FigurePa
           >
             {t("locate", { year: at })}
           </button>
+          {p.fullHref && (
+            <Link
+              href={p.fullHref}
+              data-testid="figure-full-page"
+              className="border-accent text-accent hover:bg-accent/10 rounded border px-2 py-1 text-xs font-semibold"
+            >
+              {t("fullPage")}
+            </Link>
+          )}
         </div>
       </header>
 
