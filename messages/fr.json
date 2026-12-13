@@ -229,7 +229,8 @@
         "arts": "Arts et architecture",
         "politique": "Souverains et politique",
         "resistance": "Résistance"
-      }
+      },
+      "fullPage": "Fiche complète du personnage"
     }
   },
   "timeline": {
@@ -341,5 +342,20 @@
     "emblemAlt": "Emblème : {name}",
     "summaryFrom": "Résumé tiré de Wikipédia",
     "noShape": "Pas de frontière connue : la carte montre un repère ou une zone approchée."
+  },
+  "figurePage": {
+    "indexTitle": "Personnages",
+    "indexIntro": "{count} savants, souverains, voyageurs, mystiques et résistants de l’atlas, par siècle de naissance. Les personnages célèbres sont marqués d’une étoile.",
+    "figures": "Personnages",
+    "life": "Vie",
+    "role": "Rôle",
+    "place": "Lieu principal",
+    "dynasty": "Dynastie",
+    "domain": "Domaine",
+    "contemporaries": "Personnages contemporains",
+    "worldContemporary": "Contemporain de {name} ({born} – {died})",
+    "noBio": "Pas de biographie détaillée : voir l’article Wikipédia.",
+    "famous": "Personnage célèbre",
+    "unknown": "?"
   }
 }

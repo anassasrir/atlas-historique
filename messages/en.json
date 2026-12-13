@@ -229,7 +229,8 @@
         "arts": "Arts and architecture",
         "politique": "Rulers and politics",
         "resistance": "Resistance"
-      }
+      },
+      "fullPage": "Full page of the figure"
     }
   },
   "timeline": {
@@ -341,5 +342,20 @@
     "emblemAlt": "Emblem: {name}",
     "summaryFrom": "Summary from Wikipedia",
     "noShape": "No known border: the map shows a marker or an approximate zone."
+  },
+  "figurePage": {
+    "indexTitle": "People",
+    "indexIntro": "{count} scholars, rulers, travellers, mystics and resistance leaders in the atlas, by century of birth. Famous figures are marked with a star.",
+    "figures": "People",
+    "life": "Life",
+    "role": "Role",
+    "place": "Main place",
+    "dynasty": "Dynasty",
+    "domain": "Field",
+    "contemporaries": "Contemporary figures",
+    "worldContemporary": "Contemporary of {name} ({born} – {died})",
+    "noBio": "No detailed biography: see the Wikipedia article.",
+    "famous": "Famous figure",
+    "unknown": "?"
   }
 }
