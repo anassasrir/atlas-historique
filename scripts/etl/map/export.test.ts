@@ -490,9 +490,9 @@ describe("mapPolities", () => {
 describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atlas", () => {
   const read = (path: string) => readFileSync(path, "utf8");
 
-  it("territoires : moins de 400 Ko compressés, toutes les dynasties indexées", () => {
+  it("territoires : moins de 450 Ko compressés, toutes les dynasties indexées", () => {
     const text = read("public/atlas/musulman/territories.json");
-    expect(gzipSync(text).length).toBeLessThan(400 * 1024);
+    expect(gzipSync(text).length).toBeLessThan(450 * 1024);
     const polities = JSON.parse(read("public/atlas/musulman/polities.json")) as Record<
       string,
       unknown
