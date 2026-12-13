@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 253, souverains : 1672, batailles et sièges : 2054, lieux : 1602
-- Dates disputées : 81
-- Dynasties aux formes prolongées après leur date de fin : 85
-- Sans résumé Wikipédia : 435 entités (FR 1834, EN 656, AR 1712)
-- Sans nom français : 142 souverains, 1008 batailles, 201 lieux
-- Sans nom arabe : 90 souverains, 1125 batailles, 364 lieux
-- Sans position : 149 batailles et lieux
+- Dynasties : 271, souverains : 1676, batailles et sièges : 2063, lieux : 1614
+- Dates disputées : 100
+- Dynasties aux formes prolongées après leur date de fin : 91
+- Sans résumé Wikipédia : 436 entités (FR 1849, EN 661, AR 1723)
+- Sans nom français : 146 souverains, 1013 batailles, 201 lieux
+- Sans nom arabe : 90 souverains, 1128 batailles, 368 lieux
+- Sans position : 150 batailles et lieux
 - Images introuvables sur Commons : 2
 
 ## Dynasties
@@ -49,13 +49,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | wattassides |  | 9 | 6 | oui | oui | oui |  |
 | nasrides | oui | 14 | 4 | oui | oui | oui |  |
 | ilkhanat |  | 5 | 2 | oui | oui | oui |  |
-| horde-d-or |  | 16 | **0** | oui | oui | oui | 1363-1384 |
-| ottomans | oui | 136 | 43 | oui | oui | oui |  |
+| horde-d-or |  | 21 | **0** | oui | oui | oui |  |
+| ottomans | oui | 143 | 43 | oui | oui | oui |  |
 | timourides |  | 20 | 1 | oui | oui | oui |  |
 | safavides | oui | 32 | 11 | oui | oui | oui |  |
 | moghols | oui | 52 | 20 | oui | oui | oui |  |
 | bahmanides |  | 5 | 7 | oui | oui | oui |  |
-| sultanat-du-bengale |  | 10 | 12 | oui | oui | oui |  |
+| sultanat-du-bengale |  | 11 | 12 | oui | oui | oui |  |
 | empire-du-mali | oui | 8 | 1 | oui | oui | oui |  |
 | songhai | oui | 9 | 1 | oui | oui | oui |  |
 | kanem-bornou |  | 12 | **0** | oui | oui | oui |  |
@@ -171,10 +171,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | nawabs-du-bengale |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-d-awadh |  | 12 | **0** | **non** | oui | oui |  |
 | etat-d-hyderabad |  | 14 | **0** | oui | oui | oui |  |
-| sultanat-d-oman |  | 18 | 1 | oui | oui | oui | 1900-1972 |
+| sultanat-d-oman |  | 22 | 1 | oui | oui | oui | 1900-1972 |
 | emirat-de-diriyah |  | 23 | 4 | oui | oui | oui |  |
 | sultanat-de-yogyakarta |  | 1 | **0** | oui | oui | oui |  |
-| empire-durrani |  | 17 | **0** | oui | oui | oui |  |
+| empire-durrani |  | 19 | **0** | oui | oui | oui | 1828-1839 |
 | zand |  | 10 | **0** | oui | oui | oui |  |
 | emirat-du-koweit |  | 10 | 3 | oui | oui | oui | 1873-1898 |
 | emirat-de-boukhara |  | 10 | **0** | **non** | oui | oui |  |
@@ -272,6 +272,24 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | zaouia-de-dila |  | **0** | **0** | oui | oui | oui |  |
 | warfajuma |  | **0** | **0** | oui | **non** | **non** |  |
 | imamat-d-abu-l-khattab |  | 1 | **0** | **non** | oui | oui |  |
+| ziyadides |  | 23 | **0** | oui | oui | oui |  |
+| nabhanides |  | 5 | **0** | oui | oui | oui |  |
+| usfurides |  | 1 | **0** | oui | oui | oui |  |
+| jarwanides |  | 2 | **0** | oui | oui | oui |  |
+| jabrides |  | 4 | 4 | **non** | oui | oui |  |
+| yarubides |  | 8 | **0** | oui | oui | oui |  |
+| imamat-d-oman |  | 1 | **0** | oui | oui | oui |  |
+| nawabs-du-carnatic |  | 5 | **0** | oui | oui | oui |  |
+| talpurs |  | 15 | **0** | **non** | oui | oui |  |
+| moghulistan |  | 7 | **0** | oui | oui | **non** |  |
+| khanat-de-tourfan |  | 8 | **0** | **non** | oui | **non** |  |
+| khanat-de-yarkand |  | 6 | **0** | oui | oui | oui |  |
+| horde-nogai |  | 18 | **0** | oui | oui | **non** |  |
+| khanats-du-caucase |  | 5 | **0** | oui | oui | oui |  |
+| sultanat-de-riau-lingga |  | 2 | **0** | oui | oui | oui |  |
+| pahang |  | 3 | **0** | **non** | oui | **non** |  |
+| sultanat-de-bulungan |  | 1 | **0** | oui | oui | oui |  |
+| republique-democratique-d-azerbaidjan |  | 2 | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -292,7 +310,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | ilkhanat ([Q178084](https://www.wikidata.org/wiki/Q178084)) | start_year | 1256 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
 | horde-d-or ([Q79965](https://www.wikidata.org/wiki/Q79965)) | start_year | 1243 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
 | bahmanides ([Q374521](https://www.wikidata.org/wiki/Q374521)) | end_year | 1527 (wikidata), 1491 (cliopatria) | Les formes de Cliopatria finissent en 1491. |
-| sultanat-du-bengale ([Q4083686](https://www.wikidata.org/wiki/Q4083686)) | end_year | 1576 (wikidata), 1533 (cliopatria) | Les formes de Cliopatria finissent en 1533. |
+| sultanat-du-bengale ([Q4083686](https://www.wikidata.org/wiki/Q4083686)) | end_year | 1576 (wikidata), 1539 (cliopatria) | Les formes de Cliopatria finissent en 1539. |
 | empire-du-mali ([Q184536](https://www.wikidata.org/wiki/Q184536)) | end_year | 1670 (wikidata), 1611 (cliopatria) | Les formes de Cliopatria finissent en 1611. |
 | kanem-bornou ([Q1139762](https://www.wikidata.org/wiki/Q1139762)) | start_year | 1100 (wikidata), 1072 (cliopatria) | Les formes de Cliopatria commencent en 1072. |
 | saadiens ([Q1136188](https://www.wikidata.org/wiki/Q1136188)) | start_year | 1510 (bosworth-nid), 1549 (wikidata), 1556 (cliopatria) | Proclamation au Souss ; Wikidata retient 1549, prise de Fès (AV-2-003). Les formes de Cliopatria commencent en 1556. |
@@ -360,6 +378,25 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | palestine ([Q219060](https://www.wikidata.org/wiki/Q219060)) | start_year | 1988 (wikidata), 1948 (cliopatria) | Les formes de Cliopatria commencent en 1948. |
 | pachalik-de-tombouctou ([Q3360048](https://www.wikidata.org/wiki/Q3360048)) | start_year | 1591 (wikidata), 1618 (cliopatria) | Les formes de Cliopatria commencent en 1618. |
 | pachalik-de-tombouctou ([Q3360048](https://www.wikidata.org/wiki/Q3360048)) | end_year | 1833 (wikidata), 1736 (cliopatria) | Les formes de Cliopatria finissent en 1736. |
+| ziyadides ([Q207017](https://www.wikidata.org/wiki/Q207017)) | start_year | 819 (bosworth-nid), 866 (cliopatria) | Muhammad ibn Ziyad gouverneur abbasside de Zabid (203 H) (AV-3-038). Les formes de Cliopatria commencent en 866. |
+| ziyadides ([Q207017](https://www.wikidata.org/wiki/Q207017)) | end_year | 1018 (bosworth-nid), 1138 (cliopatria) | Fin de la dynastie (409 H) ; les esclaves affranchis najahides prennent Zabid (AV-3-038). Les formes de Cliopatria finissent en 1138. |
+| nabhanides ([Q11938308](https://www.wikidata.org/wiki/Q11938308)) | end_year | 1624 (wikidata), 1506 (cliopatria) | Les formes de Cliopatria finissent en 1506. |
+| usfurides ([Q3818611](https://www.wikidata.org/wiki/Q3818611)) | start_year | 1232 (wikidata), 1260 (cliopatria) | Les formes de Cliopatria commencent en 1260. |
+| usfurides ([Q3818611](https://www.wikidata.org/wiki/Q3818611)) | end_year | 1392 (wikidata), 1313 (cliopatria) | Les formes de Cliopatria finissent en 1313. |
+| jarwanides ([Q13639109](https://www.wikidata.org/wiki/Q13639109)) | start_year | 1392 (wikidata), 1314 (cliopatria) | Les formes de Cliopatria commencent en 1314. |
+| imamat-d-oman ([Q2342282](https://www.wikidata.org/wiki/Q2342282)) | start_year | 751 (wikidata), 1913 (cliopatria) | Les formes de Cliopatria commencent en 1913. |
+| imamat-d-oman ([Q2342282](https://www.wikidata.org/wiki/Q2342282)) | end_year | 1970 (wikidata), 1919 (cliopatria) | Les formes de Cliopatria finissent en 1919. |
+| nawabs-du-carnatic ([Q3277580](https://www.wikidata.org/wiki/Q3277580)) | end_year | 1855 (wikidata), 1802 (cliopatria) | Les formes de Cliopatria finissent en 1802. |
+| talpurs ([Q19569014](https://www.wikidata.org/wiki/Q19569014)) | start_year | 1783 (wikidata), 1820 (cliopatria) | Les formes de Cliopatria commencent en 1820. |
+| talpurs ([Q19569014](https://www.wikidata.org/wiki/Q19569014)) | end_year | 1843 (encyclopaedia-of-islam-2), 1894 (cliopatria) | Conquête britannique du Sind (bataille de Miani) (AV-3-038). Les formes de Cliopatria finissent en 1894. |
+| moghulistan ([Q1191125](https://www.wikidata.org/wiki/Q1191125)) | start_year | 1347 (wikidata), 1463 (cliopatria) | Les formes de Cliopatria commencent en 1463. |
+| moghulistan ([Q1191125](https://www.wikidata.org/wiki/Q1191125)) | end_year | 1570 (wikidata), 1518 (cliopatria) | Les formes de Cliopatria finissent en 1518. |
+| khanat-de-yarkand ([Q1188459](https://www.wikidata.org/wiki/Q1188459)) | end_year | 1679 (wikidata), 1635 (cliopatria) | Les formes de Cliopatria finissent en 1635. |
+| horde-nogai ([Q631210](https://www.wikidata.org/wiki/Q631210)) | end_year | 1634 (wikidata), 1737 (cliopatria) | Les formes de Cliopatria finissent en 1737. |
+| khanats-du-caucase ([Q406684](https://www.wikidata.org/wiki/Q406684)) | end_year | 1828 (wikipedia), 1796 (cliopatria) | Traité de Turkmanchai, derniers khanats annexés par la Russie (AV-3-038). Les formes de Cliopatria finissent en 1796. |
+| sultanat-de-riau-lingga ([Q3503553](https://www.wikidata.org/wiki/Q3503553)) | end_year | 1911 (wikidata), 1856 (cliopatria) | Les formes de Cliopatria finissent en 1856. |
+| pahang ([Q48724193](https://www.wikidata.org/wiki/Q48724193)) | start_year | 1770 (wikidata), 1853 (cliopatria) | Les formes de Cliopatria commencent en 1853. |
+| sultanat-de-bulungan ([Q3503548](https://www.wikidata.org/wiki/Q3503548)) | end_year | 1964 (wikidata), 1747 (cliopatria) | Les formes de Cliopatria finissent en 1747. |
 
 ## Formes prolongées après la date de fin
 
@@ -386,18 +423,20 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | emirat-du-nejd | 1891 | 1904 | 2 |
 | emirat-islamique-d-afghanistan | 2001 | 2005 | 1 |
 | empire-du-ouaddai | 1909 | 1910 | 1 |
-| empire-durrani | 1826 | 1827 | 1 |
+| empire-durrani | 1826 | 1845 | 3 |
 | etats-de-la-treve | 1971 | 1972 | 1 |
 | federation-arabe | 1958 | 1959 | 1 |
 | germiyanides | 1429 | 1439 | 1 |
 | ghaznevides | 1187 | 1209 | 2 |
 | hamdanides | 1004 | 1009 | 1 |
+| horde-nogai | 1634 | 1737 | 9 |
 | idrissides | 974 | 979 | 1 |
 | ilkhanat | 1335 | 1343 | 1 |
 | imamat-du-yemen | 1849 | 1869 | 1 |
 | indjouides | 1357 | 1362 | 1 |
 | isfendiyarides | 1461 | 1462 | 1 |
 | jamahiriya-arabe-libyenne | 2011 | 2013 | 1 |
+| jarwanides | 1417 | 1421 | 1 |
 | kartides | 1381 | 1384 | 1 |
 | khaljis | 1320 | 1325 | 1 |
 | khanat-de-boukhara | 1785 | 1787 | 1 |
@@ -412,6 +451,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | nawabs-du-bengale | 1757 | 1761 | 1 |
 | omeyyades | 750 | 756 | 2 |
 | ottomans | 1922 | 1923 | 1 |
+| pahang | 1881 | 1889 | 1 |
 | rashidun | 661 | 665 | 1 |
 | rassoulides | 1454 | 1458 | 1 |
 | regence-d-alger | 1830 | 1845 | 4 |
@@ -443,6 +483,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | taifa-de-seville | 1091 | 1093 | 1 |
 | taifa-de-tolede | 1085 | 1093 | 1 |
 | taifa-de-valence | 1094 | 1098 | 1 |
+| talpurs | 1843 | 1894 | 10 |
 | tchoupanides | 1357 | 1362 | 1 |
 | tekkeogullari | 1423 | 1428 | 1 |
 | timourides | 1507 | 1511 | 1 |
@@ -450,8 +491,10 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | troisieme-etat-saoudien | 1932 | 1935 | 1 |
 | tughluqides | 1413 | 1414 | 1 |
 | wattassides | 1554 | 1555 | 1 |
+| yarubides | 1742 | 1743 | 1 |
 | zengides | 1250 | 1259 | 1 |
 | zirides | 1148 | 1151 | 1 |
+| ziyadides | 1018 | 1138 | 5 |
 
 ## Batailles et lieux sans position
 
@@ -547,10 +590,10 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q16531707](https://www.wikidata.org/wiki/Q16531707) bataille de Lebouirate (bataille)
 - [Q56306231](https://www.wikidata.org/wiki/Q56306231) bataille de Ras-el-Khanfra (bataille)
 - [Q56306338](https://www.wikidata.org/wiki/Q56306338) bataille de Ras-el-Khanfra (bataille)
+- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
-- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q17182139](https://www.wikidata.org/wiki/Q17182139) Attack on Bari Alai (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
@@ -559,6 +602,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q3342340](https://www.wikidata.org/wiki/Q3342340) Njimi (lieu)
 - [Q98972377](https://www.wikidata.org/wiki/Q98972377) Al-Ahsa (lieu)
 - [Q110800198](https://www.wikidata.org/wiki/Q110800198) Chanderkot (lieu)
+- [Q26201348](https://www.wikidata.org/wiki/Q26201348) Bahla (lieu)
 - [Q12184223](https://www.wikidata.org/wiki/Q12184223) El Baten (lieu)
 - [Q3446210](https://www.wikidata.org/wiki/Q3446210) royaume de Pampelune (lieu)
 - [Q3960268](https://www.wikidata.org/wiki/Q3960268) Siffin (lieu)
