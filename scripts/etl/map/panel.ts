@@ -141,7 +141,7 @@ export function mapPanel(
   const figuresOf = new Map<string, (typeof graph.entities)[number][]>();
   for (const e of graph.entities) {
     const link = figureLinks.get(e.wikidataId);
-    if (e.subtype !== "personnage" || !link || !localName(e.name)) continue;
+    if (e.subtype !== "personnage" || !link?.slug || !localName(e.name)) continue;
     figuresOf.set(link.slug, [...(figuresOf.get(link.slug) ?? []), e]);
   }
 

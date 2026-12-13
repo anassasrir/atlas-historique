@@ -206,7 +206,7 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
   for (const e of input.graph.entities) {
     const link = input.figureLinks?.get(e.wikidataId);
     const n = name(e.name);
-    if (e.subtype !== "personnage" || !link || !e.location || !n) continue;
+    if (e.notability === undefined || !link || !e.location || !n) continue;
     const roles = (e.roles ?? []).map(name).filter((r): r is string => !!r);
     const placeName = e.place ? name(byId.get(e.place)?.name) : undefined;
     const w = wiki(e);
@@ -217,7 +217,7 @@ export function mapLayers(input: LayersInput, locale: Locale): LayersData {
       from: link.from,
       to: link.to,
       life: [e.startYear, e.endYear ?? null],
-      d: link.slug,
+      ...(link.slug ? { d: link.slug } : {}),
       r: e.notability ?? 0,
       ...(roles.length > 0 ? { role: roles.join(", ") } : {}),
       ...(placeName ? { p: capitalize(placeName) } : {}),

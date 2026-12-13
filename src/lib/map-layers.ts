@@ -69,8 +69,8 @@ export interface FigureRecord {
   to: number;
   /** Naissance et mort connues (`null` si Wikidata ne les donne pas). */
   life: [number | null, number | null];
-  /** Dynastie liée (slug). */
-  d: string;
+  /** Dynastie liée (slug) ; absente avant tout État de l'atlas (le Prophète). */
+  d?: string;
   /** Notoriété : nombre d'éditions de Wikipédia. */
   r: number;
   /** Rôles (occupations Wikidata). */
