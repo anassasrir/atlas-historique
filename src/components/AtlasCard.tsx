@@ -13,7 +13,7 @@ export async function AtlasCard({ atlas }: { atlas: Atlas }) {
       data-testid={`atlas-card-${atlas.slug}`}
       data-status={atlas.status}
       className={`bg-surface relative flex flex-col overflow-hidden rounded-lg border ${
-        active ? "border-accent shadow-accent/20 shadow-lg" : "border-line opacity-85"
+        active ? "border-accent shadow-accent/20 shadow-lg" : "border-line"
       }`}
     >
       <div className="border-line bg-bg relative h-40 border-b">
