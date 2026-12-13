@@ -4,12 +4,13 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { EntityImage } from "@/components/EntityImage";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
 import { nearby, ruledAt } from "@/lib/place-page";
-import { ENTITY_ATLASES, battles, polities, territories } from "../../data";
+import { ENTITY_ATLASES, battles, images, polities, territories } from "../../data";
 
 export const dynamicParams = false;
 
@@ -75,6 +76,9 @@ export default async function BattlePage({ params }: PageProps<"/[locale]/[atlas
             <h1 className="font-heading text-accent text-3xl" data-testid="battle-title">
               {b.n}
             </h1>
+            <div className="mt-5">
+              <EntityImage image={images(atlasSlug)[b.id]} name={b.n} variant="banner" />
+            </div>
             <dl className="mt-5 space-y-2" data-testid="battle-facts">
               <div>
                 <dt className="text-muted inline">{t("placePage.year")} : </dt>

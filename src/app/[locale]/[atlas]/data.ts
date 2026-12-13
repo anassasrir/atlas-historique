@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import type { PageImage } from "@/components/EntityImage";
 import { join } from "node:path";
 import type { ContextFeature, Monument, PolityIndex, TerritoryFeature } from "@/lib/dynasty-page";
 import type { BattleRecord, CityRecord, FamousData, FigureRecord } from "@/lib/map-layers";
@@ -43,3 +44,5 @@ export const famous = (atlas: string, locale: string) =>
 /** Voisins hors de l'atlas du siècle d'une année (fond de la mini-carte). */
 export const neighbours = (atlas: string, year: number) =>
   cached<{ features: ContextFeature[] }>(atlas, `neighbours/${centuryOf(year)}.json`).features;
+/** Illustrations des pages d'entités, par slug (`images.json`, sans langue). */
+export const images = (atlas: string) => cached<Record<string, PageImage>>(atlas, "images.json");

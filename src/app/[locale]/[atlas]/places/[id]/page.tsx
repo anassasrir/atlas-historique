@@ -4,6 +4,8 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { EntityImage } from "@/components/EntityImage";
+import { MonumentChip } from "@/components/MonumentChip";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
@@ -13,6 +15,7 @@ import {
   battles,
   cities,
   figures,
+  images,
   monuments,
   polities,
   territories,
@@ -94,6 +97,9 @@ export default async function PlacePage({ params }: PageProps<"/[locale]/[atlas]
             <h1 className="font-heading text-accent text-3xl" data-testid="place-title">
               {c.n}
             </h1>
+            <div className="mt-5">
+              <EntityImage image={images(atlasSlug)[c.id]} name={c.n} variant="banner" />
+            </div>
             {c.c.length > 0 && (
               <section className="mt-5" aria-labelledby="capitale">
                 <h2 id="capitale" className="font-heading text-accent text-xl">
@@ -136,8 +142,8 @@ export default async function PlacePage({ params }: PageProps<"/[locale]/[atlas]
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-2" data-testid="place-monuments">
                   {built.map((m) => (
-                    <li key={m.id} className="border-line rounded-md border px-3 py-1.5">
-                      {m.n} <span className="text-muted text-sm">({String(m.y)})</span>
+                    <li key={m.id}>
+                      <MonumentChip monument={m} image={images(atlasSlug)[m.id]} />
                     </li>
                   ))}
                 </ul>
