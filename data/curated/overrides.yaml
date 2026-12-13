@@ -180,7 +180,44 @@ dates:
     source: bosworth-nid
     note: Les beys husseinites règnent sous le protectorat français (1881-1956) jusqu'à la proclamation de la République (25 juillet 1957) ; Wikidata retient 1881, traité du Bardo (AV-3-026).
 
+  - wikidata_id: Q97184913
+    name: Warfajuma
+    field: start_year
+    value: 757
+    source: abun-nasr-maghrib
+    note: Prise de Kairouan (140 H) (AV-3-037).
+  - wikidata_id: Q97184913
+    name: Warfajuma
+    field: end_year
+    value: 758
+    source: abun-nasr-maghrib
+    note: Chassés de Kairouan par les Ibadites d'Abu al-Khattab (141 H) (AV-3-037).
+  - wikidata_id: Q20410634
+    name: Imamat d'Abu al-Khattab
+    field: start_year
+    value: 757
+    source: abun-nasr-maghrib
+    note: Imam ibadite proclamé en Tripolitaine (140 H) (AV-3-037).
+  - wikidata_id: Q20410634
+    name: Imamat d'Abu al-Khattab
+    field: end_year
+    value: 761
+    source: abun-nasr-maghrib
+    note: Défaite et mort d'Abu al-Khattab à Tawargha face à Muhammad ibn al-Ash'ath (144 H) (AV-3-037).
+
 names:
+  - wikidata_id: Q97184913
+    name: Warfajuma
+    fr: "Warfajuma (sufrites de Kairouan)"
+    en: "Warfajuma (Sufris of Kairouan)"
+    ar: "ورفجومة (الصفرية في القيروان)"
+    source: abun-nasr-maghrib
+  - wikidata_id: Q20410634
+    name: Imamat d'Abu al-Khattab
+    fr: "Imamat ibadite d'Abu al-Khattab"
+    en: "Ibadi imamate of Abu al-Khattab"
+    ar: "إمامة أبي الخطاب الإباضية"
+    source: abun-nasr-maghrib
   - wikidata_id: Q3516517
     name: Émirat d'Iligh
     fr: "Émirat d'Iligh (Tazeroualt)"
