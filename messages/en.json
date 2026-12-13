@@ -156,7 +156,9 @@
       "unfold": "Expand the panel",
       "expand": "Enlarge the panel",
       "shrink": "Shrink the panel",
-      "fullPage": "Full page of the dynasty"
+      "fullPage": "Full page of the dynasty",
+      "move": "Move the panel (drag or arrow keys)",
+      "reset": "Put the panel back on the side"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",
@@ -203,7 +205,9 @@
       "battleHint": "Battles of the last ten years.",
       "figures": "People",
       "figureOf": "Dynasty: {name}",
-      "toggle": "Layers"
+      "toggle": "Layers",
+      "move": "Move the layer bar (drag or arrow keys)",
+      "reset": "Reset the layer bar position"
     },
     "legendToggle": "Legend",
     "legendFold": "Collapse the legend",
@@ -252,7 +256,9 @@
       "demchok": "Demchok (administered by India)",
       "siachen": "Siachen Glacier",
       "haut-karabagh": "Nagorno-Karabakh (territory of Azerbaijan)"
-    }
+    },
+    "timelineMove": "Move the timeline (drag or up and down arrows)",
+    "timelineReset": "Put the timeline back at the bottom"
   },
   "timeline": {
     "label": "Timeline",

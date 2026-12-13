@@ -14,8 +14,9 @@ import {
 } from "react";
 import type { Atlas } from "@/atlases/config";
 import { COMPACT_QUERY, useMediaQuery } from "@/lib/use-media-query";
-import { clampOffset, keyOffset, ORIGIN, usePanelOffset, type Offset } from "@/lib/panel-offset";
 import { useStoredFlag } from "@/lib/use-stored-flag";
+import { DragHandle, ResetPlace } from "./DragHandle";
+import { PANEL_MOVED, useDraggable } from "./use-draggable";
 import { isFamous, yearFor, type FamousFigure } from "@/lib/famous";
 import type { FamousData } from "@/lib/map-layers";
 import { FamousList } from "./FamousList";
@@ -150,6 +151,8 @@ function smallestTerritory<
 const LEGEND_FOLDED = "atlas.legendFolded";
 /** Clé de la position de la légende déplacée (bureau), gardée dans le navigateur. */
 const LEGEND_OFFSET = "atlas.legendOffset";
+const TOOLBAR_OFFSET = "atlas.toolbarOffset";
+const TIMELINE_OFFSET = "atlas.timelineOffset";
 
 export function AtlasMap({
   atlas,
@@ -191,51 +194,14 @@ export function AtlasMap({
   const [layersOpen, setLayersOpen] = useState(false);
   // Bureau : légende repliable, gardée repliée d'une visite à l'autre.
   const [legendFolded, foldLegend] = useStoredFlag(LEGEND_FOLDED);
-  // Bureau : légende déplaçable par sa poignée (souris ou flèches), position gardée ; le
-  // téléphone garde le tiroir. Pendant un glissement, la position suit le pointeur sans être écrite.
-  const [savedLegendOffset, saveLegendOffset] = usePanelOffset(LEGEND_OFFSET);
-  const [dragOffset, setDragOffset] = useState<Offset | null>(null);
-  const legendOffset = compact ? ORIGIN : (dragOffset ?? savedLegendOffset);
-  const dragStart = useRef<{ x: number; y: number; base: Offset } | null>(null);
-  /** Décalage ramené dans le cadre de la carte (place par défaut : offsetLeft/Top, hors transformation). */
-  const clampLegend = useCallback((offset: Offset): Offset | null => {
-    const box = legend.current;
-    const frame = box?.offsetParent as HTMLElement | null | undefined;
-    if (!box || !frame) return null;
-    return clampOffset(
-      offset,
-      { x: box.offsetLeft, y: box.offsetTop },
-      { width: box.offsetWidth, height: box.offsetHeight },
-      { width: frame.clientWidth, height: frame.clientHeight },
-    );
-  }, []);
-  const legendDrag = {
-    onPointerDown: (e: React.PointerEvent<HTMLButtonElement>) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      e.currentTarget.setPointerCapture(e.pointerId);
-      dragStart.current = { x: e.clientX, y: e.clientY, base: legendOffset };
-    },
-    onPointerMove: (e: React.PointerEvent<HTMLButtonElement>) => {
-      const start = dragStart.current;
-      if (!start) return;
-      const next = { x: start.base.x + e.clientX - start.x, y: start.base.y + e.clientY - start.y };
-      setDragOffset(clampLegend(next) ?? next);
-    },
-    onPointerUp: () => {
-      if (!dragStart.current) return;
-      dragStart.current = null;
-      if (dragOffset) saveLegendOffset(dragOffset);
-      setDragOffset(null);
-    },
-    onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      const next = keyOffset(legendOffset, e.key, e.shiftKey);
-      if (!next) return;
-      e.preventDefault();
-      saveLegendOffset(clampLegend(next) ?? next);
-    },
-  };
-  const legendMoved = legendOffset.x !== 0 || legendOffset.y !== 0;
+  // Bureau : légende, barre des calques et frise déplaçables par leur poignée (souris ou flèches),
+  // position gardée ; le téléphone garde tiroir, menu et frise fixes.
+  const legendDrag = useDraggable(LEGEND_OFFSET, !compact);
+  const toolbarDrag = useDraggable(TOOLBAR_OFFSET, !compact);
+  const timelineDrag = useDraggable(TIMELINE_OFFSET, !compact);
+  const { ref: legendDragRef } = legendDrag;
+  const { ref: toolbarDragRef } = toolbarDrag;
+  const { ref: timelineDragRef } = timelineDrag;
   // Infobulle épinglée par un clic (ou un appui) : reste ouverte, avec le lien Wikipédia.
   // Gardée avec son année : changer d'année la ferme (la forme peut disparaître).
   const [pin, setPin] = useState<(Hover & { year: number }) | null>(null);
@@ -290,39 +256,70 @@ export function AtlasMap({
     };
   }, [layerData]);
   const [toolbarBox, setToolbarBox] = useState<Box | null>(null);
-  const toolbarRef = useCallback((el: HTMLElement | null) => {
-    if (!el) return;
-    const observer = new ResizeObserver(() => {
-      const outer = el.parentElement!.getBoundingClientRect();
-      const r = el.getBoundingClientRect();
-      setToolbarBox([
-        r.left - outer.left,
-        r.top - outer.top,
-        r.right - outer.left,
-        r.bottom - outer.top,
-      ]);
-    });
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      setToolbarBox(null);
-    };
-  }, []);
+  // Bas de la barre des calques à sa place par défaut : les fiches s'ouvrent dessous, même si la
+  // barre a été déplacée ailleurs.
+  const [toolbarBottom, setToolbarBottom] = useState<number | null>(null);
+  const toolbarRef = useCallback(
+    (el: HTMLElement | null) => {
+      toolbarDragRef(el);
+      if (!el) return;
+      const measure = () => {
+        const outer = el.parentElement!.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        setToolbarBox([
+          r.left - outer.left,
+          r.top - outer.top,
+          r.right - outer.left,
+          r.bottom - outer.top,
+        ]);
+        setToolbarBottom(el.offsetTop + el.offsetHeight);
+      };
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      window.addEventListener(PANEL_MOVED, measure);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener(PANEL_MOVED, measure);
+        setToolbarBox(null);
+      };
+    },
+    [toolbarDragRef],
+  );
   // Hauteur du bandeau du bas (frise) : les noms, la fiche et l'attribution restent au-dessus.
   const [bottomInset, setBottomInset] = useState(0);
-  const overlayRef = useCallback((el: HTMLElement | null) => {
-    if (!el) return;
-    const observer = new ResizeObserver(() => setBottomInset(el.getBoundingClientRect().height));
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      setBottomInset(0);
-    };
-  }, []);
+  // Emplacement réel de la frise (déplaçable sur ordinateur) : les noms l'évitent où qu'elle soit.
+  const [timelineBox, setTimelineBox] = useState<Box | null>(null);
+  const overlayRef = useCallback(
+    (el: HTMLElement | null) => {
+      timelineDragRef(el);
+      if (!el) return;
+      const measure = () => {
+        const outer = el.parentElement!.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        setBottomInset(r.height);
+        setTimelineBox([
+          r.left - outer.left,
+          r.top - outer.top,
+          r.right - outer.left,
+          r.bottom - outer.top,
+        ]);
+      };
+      const observer = new ResizeObserver(measure);
+      observer.observe(el);
+      window.addEventListener(PANEL_MOVED, measure);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener(PANEL_MOVED, measure);
+        setBottomInset(0);
+        setTimelineBox(null);
+      };
+    },
+    [timelineDragRef],
+  );
   const panelTitle = useRef<HTMLHeadingElement>(null);
   const panelRef = useCallback((el: HTMLElement | null) => {
     if (!el) return;
-    const observer = new ResizeObserver(() => {
+    const measure = () => {
       const outer = el.parentElement!.getBoundingClientRect();
       const r = el.getBoundingClientRect();
       setPanelBox([
@@ -331,10 +328,14 @@ export function AtlasMap({
         r.right - outer.left,
         r.bottom - outer.top,
       ]);
-    });
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(el);
+    // Fiche déplacée (ordinateur) : les noms de la carte l'évitent à sa nouvelle place.
+    window.addEventListener(PANEL_MOVED, measure);
     return () => {
       observer.disconnect();
+      window.removeEventListener(PANEL_MOVED, measure);
       setPanelBox(null);
     };
   }, []);
@@ -342,11 +343,7 @@ export function AtlasMap({
     const box = legend.current;
     const frame = container.current?.parentElement;
     if (!box || !frame) return;
-    const observer = new ResizeObserver(() => {
-      // Carte rétrécie : la légende déplacée revient dans le cadre.
-      const kept = clampLegend(legendOffset);
-      if (kept && !dragStart.current && (kept.x !== legendOffset.x || kept.y !== legendOffset.y))
-        saveLegendOffset(kept);
+    const measure = () => {
       const outer = frame.getBoundingClientRect();
       const r = box.getBoundingClientRect();
       setLegendBox([
@@ -355,12 +352,24 @@ export function AtlasMap({
         r.right - outer.left,
         r.bottom - outer.top,
       ]);
-    });
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(box);
     observer.observe(frame);
-    return () => observer.disconnect();
     // Une légende déplacée (transformée) ne change pas de taille : la remesurer à chaque position.
-  }, [legendOffset, clampLegend, saveLegendOffset]);
+    window.addEventListener(PANEL_MOVED, measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener(PANEL_MOVED, measure);
+    };
+  }, []);
+  const legendRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      legend.current = el;
+      legendDragRef(el);
+    },
+    [legendDragRef],
+  );
   const [legendSlug, setLegendSlug] = useState<string | null>(null);
 
   useEffect(() => {
@@ -891,7 +900,8 @@ export function AtlasMap({
       focusAt.y + 34,
     ];
     const bottomBox: Box | null =
-      bottomInset > 0 ? [0, camera.height - bottomInset, camera.width, camera.height] : null;
+      timelineBox ??
+      (bottomInset > 0 ? [0, camera.height - bottomInset, camera.width, camera.height] : null);
     const obstacles = [
       ...[legendBox, panelBox, focusBox, bottomBox, toolbarBox].filter((b): b is Box => b !== null),
       ...markers,
@@ -912,6 +922,7 @@ export function AtlasMap({
     focus,
     bottomInset,
     toolbarBox,
+    timelineBox,
     active,
     layerData,
   ]);
@@ -1299,7 +1310,7 @@ export function AtlasMap({
         </button>
       )}
       <div
-        ref={legend}
+        ref={legendRef}
         data-testid="legend-panel"
         hidden={compact && !legendOpen}
         className={`border-line bg-surface/95 absolute overflow-auto border p-3 text-sm shadow-xl backdrop-blur ${
@@ -1307,53 +1318,21 @@ export function AtlasMap({
             ? "inset-y-0 start-0 z-40 w-[85%] max-w-xs rounded-e-lg"
             : "start-3 top-3 max-h-[60%] max-w-64 rounded-lg"
         }`}
-        style={
-          compact
-            ? { bottom: bottomInset }
-            : legendMoved
-              ? { transform: `translate(${legendOffset.x}px, ${legendOffset.y}px)` }
-              : undefined
-        }
-        data-moved={legendMoved || undefined}
+        style={compact ? { bottom: bottomInset } : legendDrag.style}
+        data-moved={legendDrag.moved || undefined}
       >
         <div className="mb-2 flex items-start gap-2">
           {!compact && (
-            <button
-              type="button"
-              data-testid="legend-drag"
-              data-own-keys
-              {...legendDrag}
-              onPointerCancel={legendDrag.onPointerUp}
-              aria-label={t("legendMove")}
-              title={t("legendMove")}
-              className={`text-muted hover:text-text -ms-1 touch-none leading-none ${dragOffset ? "cursor-grabbing" : "cursor-grab"}`}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
-                {[6, 12, 18].flatMap((y) =>
-                  [9, 15].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />),
-                )}
-              </svg>
-            </button>
+            <DragHandle
+              drag={legendDrag}
+              label={t("legendMove")}
+              testId="legend-drag"
+              className="-ms-1"
+            />
           )}
           <h2 className="text-accent font-heading min-w-0 flex-1">{t("legend", { year })}</h2>
-          {!compact && legendMoved && (
-            <button
-              type="button"
-              data-testid="legend-reset"
-              onClick={() => saveLegendOffset(ORIGIN)}
-              aria-label={t("legendReset")}
-              title={t("legendReset")}
-              className="text-muted hover:text-text leading-none"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
-                <path
-                  d="M5 12a7 7 0 1 0 2.05-4.95M5 4v4h4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
+          {!compact && (
+            <ResetPlace drag={legendDrag} label={t("legendReset")} testId="legend-reset" />
           )}
           {compact ? (
             <button
@@ -1525,12 +1504,20 @@ export function AtlasMap({
         aria-label={t("layers.label")}
         data-testid="map-layers"
         hidden={compact && !layersOpen}
+        style={compact ? undefined : toolbarDrag.style}
+        data-moved={toolbarDrag.moved || undefined}
         className={`absolute end-3 z-20 flex gap-1.5 ${
           compact
             ? "border-line bg-surface/95 top-16 w-56 flex-col rounded-lg border p-2 shadow-xl"
             : "top-3 max-w-[calc(100%-18rem)] flex-wrap justify-end"
         }`}
       >
+        {!compact && (
+          <span className="border-line bg-surface/95 flex items-center gap-1 rounded-full border px-1.5 shadow-xl backdrop-blur">
+            <DragHandle drag={toolbarDrag} label={t("layers.move")} testId="layers-drag" />
+            <ResetPlace drag={toolbarDrag} label={t("layers.reset")} testId="layers-reset" />
+          </span>
+        )}
         {LAYERS.map((key) => {
           const on = active.includes(key);
           const icon: MapIcon | null =
@@ -1598,7 +1585,7 @@ export function AtlasMap({
           ref={panelRef}
           titleRef={panelTitle}
           sheet={compact}
-          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
+          topInset={toolbarBottom !== null && !compact ? toolbarBottom + 8 : undefined}
           bottomInset={bottomInset}
           figures={layerData.figures}
           year={year}
@@ -1614,7 +1601,7 @@ export function AtlasMap({
           ref={panelRef}
           titleRef={panelTitle}
           sheet={compact}
-          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
+          topInset={toolbarBottom !== null && !compact ? toolbarBottom + 8 : undefined}
           bottomInset={bottomInset}
           figure={shownFigure}
           fullHref={`/${atlas.slug}/figures/${shownFigure.id}`}
@@ -1639,7 +1626,7 @@ export function AtlasMap({
           ref={panelRef}
           titleRef={panelTitle}
           sheet={compact}
-          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
+          topInset={toolbarBottom !== null && !compact ? toolbarBottom + 8 : undefined}
           bottomInset={bottomInset}
           slug={selected}
           fullHref={`/${atlas.slug}/dynasties/${selected}`}
@@ -1674,8 +1661,17 @@ export function AtlasMap({
       {overlay && (
         <div
           ref={overlayRef}
+          data-testid="timeline-dock"
+          style={compact ? undefined : timelineDrag.style}
+          data-moved={timelineDrag.moved || undefined}
           className="pointer-events-none absolute inset-x-0 bottom-0 z-20 *:pointer-events-auto"
         >
+          {!compact && (
+            <span className="border-line bg-surface/95 absolute start-3 bottom-full mb-1 flex items-center gap-1 rounded-t-lg border border-b-0 px-1.5 py-0.5 shadow-xl backdrop-blur">
+              <DragHandle drag={timelineDrag} label={t("timelineMove")} testId="timeline-drag" />
+              <ResetPlace drag={timelineDrag} label={t("timelineReset")} testId="timeline-reset" />
+            </span>
+          )}
           {overlay}
         </div>
       )}
