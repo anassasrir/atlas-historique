@@ -47,6 +47,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
    - Le type `RELATION` donne `control` et `overlord_id`.
    - `mapshaper` simplifie toute la couche de façon topologique (frontières partagées).
    - `export-map` écrit `public/atlas/musulman/territories.json` (avec `from`, `to`, `slug`, `control`) et `public/atlas/land.json` (Natural Earth, domaine public, sans frontières modernes). GeoJSON statique plutôt que PMTiles tant que la taille le permet : voir `docs/specs/2026-12-11-carte.md`.
+   - `export-map` écrit aussi `public/atlas/musulman/images.json` : l'image des pages d'entités (`scripts/etl/map/images.ts`), pour les personnages, batailles, villes et monuments publiés. Une entrée par entité : `[vignette, auteur, licence, page Commons, type]`. Ordre de préférence : portrait puis calligraphie pour un personnage, illustration pour une bataille, photo pour un lieu. Vignettes aux largeurs standard de Wikimedia (500 px pour un portrait, 960 px pour un bandeau) : une largeur non standard comme 640 px renvoie une erreur 400.
 4. **`seed`** : insertion ou mise à jour Drizzle, idempotente sur `wikidata_id` (ou `slug` pour les entités manuelles).
 5. **`check`** : rapport de qualité.
    - dynasties sans forme ou sans souverain ;

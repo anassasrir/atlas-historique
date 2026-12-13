@@ -41,3 +41,11 @@ Format et statuts : voir [README.md](README.md). Les pages de l'étape 4 sont g�
 - **Ce qui trancherait :** saisie à la main, ouvrage en main (aucun texte généré), par l'utilisateur ou un contributeur.
 - **Action :** non commencé. Les références ne seront jamais générées automatiquement.
 - **Statut :** à vérifier
+
+### AV-4-006 — Images choisies automatiquement
+
+- **Entité :** plusieurs (images des pages de personnage, de bataille, de ville et vignettes des monuments)
+- **Constat :** les 1 447 images (631 portraits, 5 calligraphies, 545 illustrations, 266 photos) sont choisies sans relecture : première image Commons à licence ouverte du bon type, hors cartes, blasons et drapeaux. Un portrait peut être bien plus tardif que le personnage (gravure européenne du XIXᵉ siècle pour un savant du XIᵉ), une illustration de bataille peut montrer une autre bataille du même nom, et une photo récente peut montrer un quartier moderne. Sagrajas n'a pas d'image (sa seule image Commons est une carte).
+- **Ce qui trancherait :** relecture des pages, en commençant par les 175 personnages célèbres ; la page Commons de chaque image (lien du crédit) donne sa date et son origine.
+- **Action :** retirer une image en ajoutant l'entité à `no_figurative_images` si elle la représente à tort ; un choix manuel d'image (fichier de surcharge) n'existe pas encore.
+- **Statut :** à vérifier

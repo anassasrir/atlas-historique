@@ -249,7 +249,7 @@ Ajouter une entrée à `data/curated/sources.yaml` : `slug`, `kind` (`chronique_
 
 ### Masquer les images d'une personne (décision 0005)
 
-Ajouter une entrée à `no_figurative_images` dans `data/curated/overrides.yaml` : `wikidata_id`, `name`, `group` (`prophete`, `compagnon`, `ahl-al-bayt`, ou `scene` pour un événement dont l'illustration les représente). Puis `pnpm etl:fetch-wikipedia && pnpm etl:seed`.
+Ajouter une entrée à `no_figurative_images` dans `data/curated/overrides.yaml` : `wikidata_id`, `name`, `group` (`prophete`, `compagnon`, `ahl-al-bayt`, ou `scene` pour un événement dont l'illustration les représente). Puis `pnpm etl:fetch-wikipedia && pnpm etl:seed && pnpm etl:export-map` : le dernier retire aussi l'image de la page de l'entité (`public/atlas/musulman/images.json`).
 
 ### Données à vérifier
 
