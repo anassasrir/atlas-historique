@@ -26,6 +26,11 @@ export interface DerivedShape {
   /** `null` : retrait seul des formes de la période. */
   shape: ShapeRef | null;
   minus: ShapeRef[];
+  /**
+   * Rectangles retirés (`box(ouest sud est nord)` dans `minus`), en degrés : découpe approchée quand
+   * aucune forme sourcée ne borne la perte (Maghreb perdu par les Omeyyades en 742, AV-3-037).
+   */
+  boxes: [number, number, number, number][];
   replace: boolean;
   source: string;
 }
@@ -36,6 +41,43 @@ export function readRef(cell: string, slugs: ReadonlySet<string>, where: string)
   if (!slug || !year) throw new Error(`${where} : forme « ${cell} » (attendu slug@année)`);
   if (!slugs.has(slug)) throw new Error(`${where} : slug « ${slug} » inconnu`);
   return { slug, year: Number(year) };
+}
+
+const cells = (value: string | undefined) =>
+  (value ?? "")
+    .split(";")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/** Lit `box(ouest sud est nord)` ; vérifie l'ordre et les bornes. */
+export function readBox(cell: string, where: string): [number, number, number, number] {
+  const values = /^box\(([^)]*)\)$/.exec(cell)?.[1]?.trim().split(/\s+/).map(Number) ?? [];
+  const [w, s, e, n] = values;
+  if (
+    values.length !== 4 ||
+    values.some((v) => !Number.isFinite(v)) ||
+    !(w! < e! && s! < n!) ||
+    Math.abs(s!) > 90 ||
+    Math.abs(n!) > 90
+  )
+    throw new Error(`${where} : rectangle « ${cell} » (attendu box(ouest sud est nord))`);
+  return [w!, s!, e!, n!];
+}
+
+/** Rectangle en polygone GeoJSON, pour la découpe. */
+export function boxPolygon([w, s, e, n]: [number, number, number, number]) {
+  return {
+    type: "Polygon" as const,
+    coordinates: [
+      [
+        [w, s],
+        [e, s],
+        [e, n],
+        [w, n],
+        [w, s],
+      ],
+    ],
+  };
 }
 
 /** Lit `derived-shapes.csv` ; vérifie dynastie, années, formes, remplacement, source et note. */
@@ -66,10 +108,12 @@ export function readDerivedShapes(
       from,
       to,
       shape: empty ? null : readRef(row.shape ?? "", slugs, where),
-      minus: (row.minus ?? "")
-        .split(";")
-        .filter((s) => s.trim())
+      minus: cells(row.minus)
+        .filter((s) => !s.startsWith("box("))
         .map((s) => readRef(s, slugs, where)),
+      boxes: cells(row.minus)
+        .filter((s) => s.startsWith("box("))
+        .map((s) => readBox(s, where)),
       replace: replace === "oui",
       source,
     };
@@ -97,7 +141,10 @@ export function applyDerived(
       })
     : [...territories];
   if (!d.shape || !geometry) return kept;
-  const minus = d.minus.map((m) => `${m.slug}@${m.year}`).join(", ");
+  const minus = [
+    ...d.minus.map((m) => `${m.slug}@${m.year}`),
+    ...d.boxes.map((b) => `box(${b.join(" ")})`),
+  ].join(", ");
   return [
     ...kept,
     {
