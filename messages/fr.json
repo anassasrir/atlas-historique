@@ -11,9 +11,7 @@
   "header": {
     "title": "Atlas historique",
     "languages": "Langue",
-    "backToPortal": "Retour au portail",
-    "search": "Rechercher",
-    "searchSoon": "Rechercher… (bientôt)"
+    "backToPortal": "Retour au portail"
   },
   "portal": {
     "heading": "Atlas historique",
@@ -378,5 +376,19 @@
     "figures": "Personnages qui y ont vécu",
     "article": "Article Wikipédia",
     "battlesAround": "Batailles à moins de 50 km"
+  },
+  "search": {
+    "label": "Rechercher une dynastie, un personnage, une bataille ou une ville",
+    "placeholder": "Rechercher…",
+    "open": "Ouvrir la recherche",
+    "close": "Fermer la recherche",
+    "loading": "Chargement…",
+    "none": "Aucun résultat pour « {query} »",
+    "kinds": {
+      "dynasties": "Dynastie",
+      "figures": "Personnage",
+      "battles": "Bataille",
+      "places": "Ville"
+    }
   }
 }

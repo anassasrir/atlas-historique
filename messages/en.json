@@ -11,9 +11,7 @@
   "header": {
     "title": "Historical Atlas",
     "languages": "Language",
-    "backToPortal": "Back to the portal",
-    "search": "Search",
-    "searchSoon": "Search… (coming soon)"
+    "backToPortal": "Back to the portal"
   },
   "portal": {
     "heading": "Historical Atlas",
@@ -378,5 +376,19 @@
     "figures": "People who lived there",
     "article": "Wikipedia article",
     "battlesAround": "Battles within 50 km"
+  },
+  "search": {
+    "label": "Search for a dynasty, person, battle or city",
+    "placeholder": "Search…",
+    "open": "Open search",
+    "close": "Close search",
+    "loading": "Loading…",
+    "none": "No results for “{query}”",
+    "kinds": {
+      "dynasties": "Dynasty",
+      "figures": "Person",
+      "battles": "Battle",
+      "places": "City"
+    }
   }
 }
