@@ -188,13 +188,36 @@ Format et statuts : voir [README.md](README.md).
 ### AV-3-028 — Personnages : sélection automatique et rattachement aux dynasties
 
 - **Entité :** `scripts/etl/figures.ts`, `scripts/etl/map/figures.ts`, `data/curated/figures.csv` (plan `2026-12-13-atlas-personnages`)
-- **Constat :** 1 102 personnes trouvées sur Wikidata (religion musulmane, 30 éditions de Wikipédia ou plus, nées entre 560 et 1960), plus 4 ajoutées à la main. 882 entrent dans le graphe ; 664 sont situées dans un territoire de l'atlas et affichées. Points à relire :
+- **Constat :** 1 102 personnes trouvées sur Wikidata (religion musulmane, 30 éditions de Wikipédia ou plus, nées entre 560 et 1960), plus les ajouts et corrections de `figures.csv`. 882 personnages et 195 souverains connus ; 850 sont situés et affichés. Points à relire :
   - **Seuil de 30 éditions :** il laisse de côté des figures régionales importantes. Fatima al-Fihriya, Maïmonide, Judar Pacha et Moha ou Hammou ont été ajoutés à la main ; d'autres manquent sûrement (savants maghrébins, saints, femmes).
   - **Lieu principal :** le lieu d'activité de Wikidata, sinon le lieu de mort. Beaucoup de contemporains sont morts en exil ou à l'étranger (Arafat à Paris, Mohamed Ali aux États-Unis) et ne sont donc pas affichés. Certains lieux d'activité sont discutables : Ibn Khaldoun est au Caire (Mamelouks) et non à Tunis ou Fès.
   - **Dynastie liée :** celle du territoire au milieu de la vie. Ibn Rushd est ainsi rattaché aux Almohades à Marrakech, Avicenne aux Bouyides à Hamadan.
-  - **Le Prophète :** il n'est pas affiché, faute de territoire à Médine avant 632. C'est à trancher : un repère sans dynastie, ou rien. Dans tous les cas, sans aucune figuration (décision 0005 ; l'icône est un livre ouvert).
+  - **Le Prophète (tranché par l'utilisateur) :** il est affiché à Médine, sans dynastie, puisqu'aucun territoire de l'atlas n'existe avant 633. Son rôle est « prophète, fondateur de l'islam ». Aucune figuration (décision 0005 ; l'icône est un livre ouvert).
+  - **Noms (demande de l'utilisateur) :** le nom arabe vient d'abord, le nom latin entre parenthèses : « Ibn Rushd (Averroès) ». La même règle pourrait s'appliquer à Avicenne (Ibn Sina) et Rhazès (al-Razi).
+  - **Souverains connus :** ils sont aussi sur le calque (195, dont Saladin et Abdelkrim), mais pas dans la section « Personnages » de leur propre fiche, qui a déjà sa frise des souverains. Saladin est rattaché aux Zengides (Damas, au milieu de sa vie) et non aux Ayyoubides : la règle du milieu de vie est à revoir pour les fondateurs.
+  - **Abdelkrim el-Khattabi :** il est placé à Ajdir et rattaché à la république du Rif, et non au Caire, où il est mort en exil.
   - **Rôles :** ce sont les deux premières occupations de Wikidata. Elles sont parfois anachroniques (« anthropologue » pour Ibn Khaldoun). 16 personnes n'en ont aucune.
 - **Sources :** Wikidata (CC0) et Wikipédia (CC BY-SA). Pour les ajouts : _Encyclopaedia of Islam_ (2e éd.), Hunwick, Abun-Nasr.
 - **Ce qui trancherait :** une liste de référence par région, par exemple les index de Bosworth ou de l'_Encyclopaedia of Islam_ ; pour le Maroc, la vidéo « The Entire History of Morocco » signalée par l'utilisateur.
 - **Action :** proposer des ajouts à `figures.csv` (identifiant Wikidata, source, note) ; signaler un lieu ou une dynastie faux ; décider pour le Prophète.
+- **Statut :** à vérifier
+
+### AV-3-029 — Émirat d'Iligh et zaouïa de Dila
+
+- **Entité :** `polities.csv`, `polity-points.csv`, `overrides.yaml` (dates et noms) : émirat d'Iligh (Q3516517, région du Tazeroualt faute d'entité pour l'émirat) et zaouïa de Dila (Q1225399)
+- **Constat :** à partir de 1609, Cliopatria réduit le Maroc saadien au nord du 28e parallèle : guerre civile après la mort d'al-Mansour (1603). Le sud passe à des pouvoirs locaux. Ils sont ajoutés en repères, avec une zone reconstituée (décision 0006), à la demande de l'utilisateur :
+  - **Iligh, 1614-1670 :** Abou Hassoun as-Semlali, maître du Souss depuis Iligh (Tazeroualt), jusqu'à la prise d'Iligh par Moulay Rachid. Rayon de 200 km. Position : sanctuaire de Sidi Ahmed ou Moussa.
+  - **Dila, 1637-1668 :** les Dilaïtes du Moyen Atlas, maîtres de Fès en 1641, jusqu'à la destruction de la zaouïa par Moulay Rachid. Rayon de 150 km. Position approximative au sud-ouest de Khénifra ; les coordonnées de Wikidata (près de Mohammedia) semblent fausses.
+  - Le repère porte le nom Wikidata (« Tazeroualt », « Zaouïa Dila'iya ») ; la légende et l'infobulle portent le nom corrigé.
+- **Sources :** Abun-Nasr, _A History of the Maghrib in the Islamic Period_.
+- **Ce qui trancherait :** al-Ifrani, _Nuzhat al-hadi_ ; al-Nasiri, _Kitab al-Istiqsa_ ; l'article « Dilāʾ » de l'_Encyclopaedia of Islam_.
+- **Action :** vérifier les dates de début (1614 et 1637), la position de Dila, et l'étendue réelle (Iligh tenait aussi le Draa et le Tafilalet par moments).
+- **Statut :** à vérifier
+
+### AV-3-030 — Noms français des batailles déduits de l'anglais
+
+- **Entité :** `scripts/etl/map/names.ts` (appliqué par `etl:export-map`)
+- **Constat :** Wikidata ne nomme que 1 006 des 1 948 batailles en français ; les autres s'affichaient en anglais (« Action of 2 July 1518 »). 948 noms sont désormais déduits par des règles fixes, sans LLM : « Battle of X » → « Bataille de X », « Siege of » → « Siège de », « Action of 2 July 1518 » → « Combat du 2 juillet 1518 », « Capture of » → « Prise de »… Le nom de lieu reste celui de Wikidata, souvent en anglais (« Bataille d'Oxus River »). Les noms sans date (« Action of 1440 ») restent en anglais. La page arabe garde le repli sur l'anglais.
+- **Ce qui trancherait :** les libellés français à ajouter sur Wikidata même (contribution communautaire).
+- **Action :** relever les noms faux ou maladroits ; les corriger de préférence sur Wikidata.
 - **Statut :** à vérifier
