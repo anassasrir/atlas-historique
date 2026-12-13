@@ -17,6 +17,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
   Les tracés sont maintenant courbes et non plus faits de segments droits ; ils passent toujours par chaque étape. Au survol, l'infobulle donne les principaux échanges de la route (or, sel, soie, épices, pèlerins…) (AV-3-042).
 
+  Après relecture :
+  - 25 routes ; les nouvelles sont la mer Rouge ottomane (Aden – Djeddah – Suez), Ormuz – Cambay, Fès – Cordoue, le pèlerinage maghrébin et le golfe du Bengale (Calicut – Aceh – Malacca) ;
+  - dates corrigées ;
+  - échanges plus précis (girofle, muscade, gomme arabique…) ;
+  - un ouvrage de référence propre à chaque route ;
+  - les routes maritimes ne coupent plus aucune côte ni île (AV-3-043).
+
 - **Gabarit commun des pages** : toutes les pages partagent maintenant le même en-tête, le même fil d'Ariane, les mêmes titres, les mêmes marges et deux largeurs seulement : une pour les listes et les sources, une pour les fiches et le portail. Avant, chaque page avait ses propres réglages, et les largeurs et les espacements variaient d'une page à l'autre.
 
 ### Corrections

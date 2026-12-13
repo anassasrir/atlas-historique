@@ -431,4 +431,68 @@ Format et statuts : voir [README.md](README.md).
   - la liste des échanges de chaque route, indicative (les plus cités par les sources de la route, pas un inventaire) ;
   - le tracé lissé, qui peut frôler une côte entre deux points en mer (Tunisie entre Mahdia et Palerme, Indonésie).
 - **Action :** `trade-routes.yaml`, `scripts/etl/trade-routes.ts` (`GOODS`), `scripts/etl/map/curve.ts`.
+- **Statut :** relu ; dates, échanges et sources arbitrés dans AV-3-043
+
+### AV-3-043 — Routes commerciales : relecture appliquée, sources précises, six routes de plus
+
+- **Origine :** relecture d'AV-3-042 fournie par l'utilisateur (propositions éditoriales, pages des ouvrages à confirmer).
+- **Appliqué :**
+  - **bornes** :
+    - Darb Zubayda 780-1258 ;
+    - hajj égyptien 1266-1882 (mahmal de Baybars, puis vapeurs en mer Rouge) ;
+    - hajj syrien 1516-1908 (chemin de fer du Hedjaz) ;
+    - Tlemcen – Touat – Tombouctou 1250-1591 (expédition saadienne) ;
+    - Tripoli – Ghadamès – Kano 1450-1903 ;
+    - Darb al-Arba'in 1600-1880 ;
+    - route de la Geniza 969-1200 ;
+    - Istanbul – Alexandrie 1517-1869 (canal de Suez) ;
+    - Tabriz – Bursa 1350-1639 (traité de Qasr-e Chirin) ;
+    - Ghazni – Delhi 1000-1739 (Nader Chah) ;
+    - Mascate – Zanzibar 1698-1890 ;
+    - Malacca – Moluques 1400-1667 (traité de Bongaya) ;
+  - **échanges** : ceux de la relecture, avec 18 clés de plus dans le vocabulaire (54 en tout) : girofle, muscade, santal, copal, gomme arabique, natron, tamarin, lin, laine, corail, riz, fer, étain, céramique, ambre gris, pierres précieuses, fruits secs, parfums ;
+  - **sources précises** ajoutées à `sources.yaml` et rattachées aux routes :
+    - al-Rashid (Darb Zubayda) ;
+    - Jomier (mahmal) ;
+    - Faroqhi (hajj ottoman) ;
+    - O'Fahey et Walz (Darfour) ;
+    - Goitein (Geniza) ;
+    - Constable (al-Andalus) ;
+    - Lovejoy (kola) ;
+    - İnalcık et Quataert, Panzac (axes ottomans) ;
+    - Sheriff (Zanzibar) ;
+    - Reid (Asie du Sud-Est) ;
+    - Margariti (Aden) ;
+    - G. Hourani (navigation arabe) ;
+    - Golden (Volga) ;
+    - Le Strange (grande route du Khorassan) ;
+  - **routes existantes ajustées** :
+    - Sijilmassa – Ghana : part de Fès, 800-1240 ;
+    - côte swahilie jusqu'en 1505 (sac de Kilwa) ;
+    - Volga jusqu'en 1395 (Horde d'or) ;
+  - **six routes nouvelles** :
+    - mer Rouge ottomane Aden – Moka – Djeddah – Qusayr – Suez (1500-1869) ;
+    - Ormuz – Mascate – Cambay (750-1622, prise d'Ormuz) ;
+    - Fès – Ceuta – Séville – Cordoue (800-1236) ;
+    - pèlerinage maghrébin Fès – Kairouan – Tripoli – Barqa – Alexandrie – Fostat (800-1850) ;
+    - Calicut – Chittagong – Aceh – Malacca (1400-1641) ;
+    - en tout, 25 routes ;
+  - **tracés** : la spline était déjà centripète (α = 0,5). Un test contrôle maintenant chaque tronçon maritime, en ligne droite et une fois lissé, sur les terres de Natural Earth. Il a relevé seize passages, que des points en mer ont corrigés : golfe Persique, Oman, cap Comorin, Socotra, Pemba, Bangka, Bawean, Selayar, Naxos, Anambas, golfe de Suez, Sri Lanka, Nicobar, Sumatra. Seuls restent exemptés les tronçons fluviaux ou terrestres voulus : Chatt al-Arab, rivière des Perles, Nil et piste d'Aydhab.
+- **Non retenu, et pourquoi :**
+  - « eau / ravitaillement » (Darb Zubayda) : un service rendu, pas un bien échangé ;
+  - routes proposées déjà présentes :
+    - Sijilmassa – Aoudaghost – Kumbi (c'est Sijilmassa – Ghana) ;
+    - Kilwa – Sofala (côte swahilie) ;
+    - Samarcande – Kachgar et Bagdad – Rayy – Nichapour (route de la soie) ;
+    - Khwarezm – Bolghar (Volga). Celles-ci ont été prolongées ou ont reçu les sources proposées ;
+  - Marrakech en tête de la route vers Cordoue : la ville est fondée vers 1070, après le début de la route (800) ;
+  - Le Caire au bout de la route maghrébine dès 800 : la ville est fondée en 969, l'étape est donc Fostat ;
+  - Saraï (Horde d'or) : à placer avec une source sur l'emplacement de Saraï Batou et de Saraï Berké ;
+  - Aubin, _Mare Luso-Indicum_ (revue) et Beckwith : pas rattachés, faute de route propre ;
+  - mer Rouge 969-1500 par Djeddah : la route d'Aydhab couvre déjà 1060-1500, et la nouvelle commence en 1500.
+- **Ce qui trancherait :**
+  - les pages et chapitres de chaque ouvrage, à saisir à l'étape 4 dans `data/curated/citations/` ;
+  - le recouvrement de Tlemcen – Touat (après 1591, le commerce continue sous d'autres formes) ;
+  - la route d'Ormuz avant 1300 (Ormuz ancien, sur le continent).
+- **Action :** `trade-routes.yaml`, `sources.yaml`, `GOODS`, test `routes maritimes : aucun tronçon ne coupe les terres`.
 - **Statut :** à vérifier
