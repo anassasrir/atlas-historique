@@ -328,7 +328,80 @@ dates:
     source: bosworth-nid
     note: "Yahya al-Hadi ila l-Haqq, premier imam zaydite du Yémen à Saada (284 H) (AV-3-040)."
 
+  - wikidata_id: Q4155828
+    name: Banou Lam
+    field: start_year
+    value: 1258
+    source: encyclopaedia-of-islam-2
+    note: "Borne de la carte : chute de Bagdad ; tribus attestées au Najd dans les sources mameloukes (AV-3-041)."
+  - wikidata_id: Q4155828
+    name: Banou Lam
+    field: end_year
+    value: 1699
+    source: encyclopaedia-of-islam-2
+    note: "Borne de la carte : départ vers l'Irak et montée des Anaza (AV-3-041)."
+  - wikidata_id: Q24911817
+    name: Al Fadl
+    field: start_year
+    value: 1260
+    source: encyclopaedia-of-islam-2
+    note: "Émirat des Arabes reconnu par Baybars (AV-3-041)."
+  - wikidata_id: Q24911817
+    name: Al Fadl
+    field: end_year
+    value: 1600
+    source: encyclopaedia-of-islam-2
+    note: "Borne de la carte : déclin sous les Ottomans, remplacés par les Mawali (AV-3-041)."
+  - wikidata_id: Q2230906
+    name: Shammar
+    field: start_year
+    value: 1600
+    source: encyclopaedia-of-islam-2
+    note: "Borne de la carte : tribus du Jabal Shammar (AV-3-041)."
+  - wikidata_id: Q2230906
+    name: Shammar
+    field: end_year
+    value: 1799
+    source: encyclopaedia-of-islam-2
+    note: "Conquête saoudienne du Jabal Shammar (AV-3-041)."
+  - wikidata_id: Q2732874
+    name: Bani Yas
+    field: start_year
+    value: 1700
+    source: encyclopaedia-of-islam-2
+    note: "Borne de la carte : confédération de Liwa (AV-3-041)."
+  - wikidata_id: Q2732874
+    name: Bani Yas
+    field: end_year
+    value: 1819
+    source: encyclopaedia-of-islam-2
+    note: "Traité général de 1820 avec les Britanniques (AV-3-041)."
+
 names:
+  - wikidata_id: Q4155828
+    name: Banou Lam
+    fr: "Banou Lam (tribus du Najd)"
+    en: "Banu Lam (tribes of Najd)"
+    ar: "بنو لام"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q24911817
+    name: Al Fadl
+    fr: "Al Fadl (émirs des Arabes)"
+    en: "Al Fadl (amirs of the Arabs)"
+    ar: "آل فضل"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q2230906
+    name: Shammar
+    fr: "Shammar (tribus du Jabal Shammar)"
+    en: "Shammar (tribes of Jabal Shammar)"
+    ar: "شمر"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q2732874
+    name: Bani Yas
+    fr: "Bani Yas (Liwa, Abou Dhabi)"
+    en: "Bani Yas (Liwa, Abu Dhabi)"
+    ar: "بنو ياس"
+    source: encyclopaedia-of-islam-2
   - wikidata_id: Q118780154
     name: Émirat de Sicile
     fr: "Émirat de Sicile"

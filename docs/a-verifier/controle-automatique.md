@@ -6,11 +6,11 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 278, souverains : 1676, batailles et sièges : 2064, lieux : 1616
-- Dates disputées : 101
+- Dynasties : 285, souverains : 1676, batailles et sièges : 2068, lieux : 1621
+- Dates disputées : 102
 - Dynasties aux formes prolongées après leur date de fin : 91
-- Sans résumé Wikipédia : 436 entités (FR 1851, EN 661, AR 1723)
-- Sans nom français : 146 souverains, 1013 batailles, 201 lieux
+- Sans résumé Wikipédia : 436 entités (FR 1858, EN 661, AR 1723)
+- Sans nom français : 146 souverains, 1016 batailles, 202 lieux
 - Sans nom arabe : 90 souverains, 1128 batailles, 368 lieux
 - Sans position : 150 batailles et lieux
 - Images introuvables sur Commons : 2
@@ -297,6 +297,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-l-air |  | **0** | **0** | oui | oui | oui |  |
 | kel-ahaggar |  | **0** | **0** | oui | oui | oui |  |
 | ukhaydirides |  | **0** | **0** | oui | oui | oui |  |
+| banou-lam |  | **0** | **0** | **non** | oui | oui |  |
+| al-fadl |  | **0** | **0** | **non** | oui | oui |  |
+| shammar |  | **0** | **0** | oui | oui | oui |  |
+| sultanat-kathiri |  | **0** | **0** | oui | oui | oui |  |
+| sultanat-de-mahra |  | **0** | **0** | oui | oui | oui |  |
+| sultanat-de-lahej |  | **0** | **0** | oui | oui | oui |  |
+| bani-yas |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -357,6 +364,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | sultanat-de-patani ([Q584435](https://www.wikidata.org/wiki/Q584435)) | end_year | 1902 (wikidata), 1690 (cliopatria) | Les formes de Cliopatria finissent en 1690. |
 | sultanat-du-darfour ([Q1474791](https://www.wikidata.org/wiki/Q1474791)) | start_year | 1603 (wikidata), 1898 (wikidata) |  |
 | sultanat-du-darfour ([Q1474791](https://www.wikidata.org/wiki/Q1474791)) | end_year | 1916 (wikidata), 1874 (wikidata), 1876 (cliopatria) | Les formes de Cliopatria finissent en 1876. |
+| qasimides ([Q5261548](https://www.wikidata.org/wiki/Q5261548)) | start_year | 897 (bosworth-nid), 1636 (cliopatria) | Yahya al-Hadi ila l-Haqq, premier imam zaydite du Yémen à Saada (284 H) (AV-3-040). Les formes de Cliopatria commencent en 1636. |
 | sultanat-de-jambi ([Q1679856](https://www.wikidata.org/wiki/Q1679856)) | start_year | 1615 (wikidata), 1670 (cliopatria) | Les formes de Cliopatria commencent en 1670. |
 | bani-khalid ([Q56376885](https://www.wikidata.org/wiki/Q56376885)) | start_year | 1669 (wikidata), 1640 (cliopatria) | Les formes de Cliopatria commencent en 1640. |
 | regence-d-alger ([Q3045696](https://www.wikidata.org/wiki/Q3045696)) | start_year | 1516 (wikidata), 1706 (cliopatria) | Les formes de Cliopatria commencent en 1706. |
@@ -598,10 +606,10 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q16531707](https://www.wikidata.org/wiki/Q16531707) bataille de Lebouirate (bataille)
 - [Q56306231](https://www.wikidata.org/wiki/Q56306231) bataille de Ras-el-Khanfra (bataille)
 - [Q56306338](https://www.wikidata.org/wiki/Q56306338) bataille de Ras-el-Khanfra (bataille)
-- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
+- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q17182139](https://www.wikidata.org/wiki/Q17182139) Attack on Bari Alai (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
