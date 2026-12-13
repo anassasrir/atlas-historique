@@ -1,5 +1,8 @@
-wikidata_id,source,note
-Q182363,encyclopaedia-of-islam-2,"Fatima al-Fihriya : fondatrice de la mosquée al-Qarawiyyin de Fès (859), sous les Idrissides ; article « al-Karawiyyin » (AV-3-028)"
-Q127398,encyclopaedia-of-islam-2,"Maïmonide (Moïse ben Maïmon) : philosophe et médecin juif, à Fès puis au Caire auprès de Saladin ; article « Ibn Maymun » (AV-3-028)"
-Q2474917,hunwick-songhay,"Judar Pacha : chef de l'expédition saadienne à travers le Sahara et vainqueur de Tondibi (1591) (AV-3-028)"
-Q3325467,abun-nasr-maghrib,"Moha ou Hammou Zayani : chef des Zayanes du Moyen Atlas, vainqueur à El Herri (1914) (AV-3-028)"
+wikidata_id,source,note,place,polity,name_fr,name_en,name_ar,role_fr,role_en,role_ar
+Q182363,encyclopaedia-of-islam-2,"Fatima al-Fihriya : fondatrice de la mosquée al-Qarawiyyin de Fès (859), sous les Idrissides ; article « al-Karawiyyin » (AV-3-028)",,,,,,,,
+Q127398,encyclopaedia-of-islam-2,"Maïmonide (Moïse ben Maïmon) : philosophe et médecin juif, à Fès puis au Caire auprès de Saladin ; article « Ibn Maymun » (AV-3-028)",,,,,,,,
+Q2474917,hunwick-songhay,"Judar Pacha : chef de l'expédition saadienne à travers le Sahara et vainqueur de Tondibi (1591) (AV-3-028)",,,,,,,,
+Q3325467,abun-nasr-maghrib,"Moha ou Hammou Zayani : chef des Zayanes du Moyen Atlas, vainqueur à El Herri (1914) (AV-3-028)",,,,,,,,
+Q9458,encyclopaedia-of-islam-2,"Le Prophète, fondateur de l'islam : affiché à Médine sans dynastie, aucun territoire de l'atlas n'existant avant 633 ; aucune figuration (décision 0005) (AV-3-028)",,-,,,,"prophète, fondateur de l'islam","prophet, founder of Islam",نبي الإسلام
+Q39837,encyclopaedia-of-islam-2,"Ibn Rushd : nom arabe d'abord, nom latin entre parenthèses (demande de l'utilisateur) ; article « Ibn Rushd » (AV-3-028)",,,Ibn Rushd (Averroès),Ibn Rushd (Averroes),ابن رشد,,,
+Q202650,abun-nasr-maghrib,"Abdelkrim el-Khattabi : chef de la résistance du Rif et président de la république du Rif (1921-1926), vainqueur à Anoual ; placé à Ajdir, sa ville natale et capitale de la république, et non au Caire où il est mort en exil (AV-3-028)",Q412703,republique-du-rif,Abdelkrim el-Khattabi,,,"chef de la résistance rifaine, président de la république du Rif","leader of the Rif resistance, president of the Republic of the Rif",قائد المقاومة الريفية ورئيس جمهورية الريف
