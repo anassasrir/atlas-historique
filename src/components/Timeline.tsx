@@ -106,8 +106,11 @@ export function Timeline({
   };
 
   return (
-    <section aria-label={t("label")} className="px-3 pt-2 pb-3">
-      <div className="border-line bg-surface/90 mx-auto flex max-w-7xl items-center gap-4 rounded-lg border px-4 py-2 shadow-xl backdrop-blur">
+    <section
+      aria-label={t("label")}
+      className="px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3 sm:pb-3"
+    >
+      <div className="border-line bg-surface/90 mx-auto flex max-w-7xl items-center gap-2 rounded-lg border px-2 py-1.5 shadow-xl backdrop-blur sm:gap-4 sm:px-4 sm:py-2">
         <button
           type="button"
           data-testid="play"
@@ -118,7 +121,7 @@ export function Timeline({
             if (!playing && year >= max) onYear(min);
             setPlaying(!playing);
           }}
-          className="text-accent hover:text-text shrink-0"
+          className="text-accent hover:text-text flex size-11 shrink-0 items-center justify-center sm:size-auto"
         >
           <svg
             viewBox="0 0 24 24"
@@ -195,7 +198,7 @@ export function Timeline({
             }}
             onDragStart={(event) => event.preventDefault()}
             onPointerMove={(event) => event.buttons === 1 && fromPointer(event)}
-            className="focus-visible:outline-accent relative mt-1 h-5 cursor-pointer touch-none rounded select-none [-webkit-user-drag:none] focus-visible:outline-2 [&_*]:[-webkit-user-drag:none]"
+            className="focus-visible:outline-accent relative mt-1 h-8 cursor-pointer touch-none rounded select-none [-webkit-user-drag:none] focus-visible:outline-2 sm:h-5 [&_*]:[-webkit-user-drag:none]"
           >
             <div className="bg-line absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded" />
             <div
@@ -218,7 +221,7 @@ export function Timeline({
           </div>
 
           {/* Grandes ères sous la barre, nom court ; nom complet au survol ; un clic y mène. */}
-          <div className="relative h-4">
+          <div className="relative hidden h-4 sm:block">
             {scale.segments.map((s, i) => {
               const active = s.era.id === era?.id;
               return (

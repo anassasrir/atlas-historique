@@ -27,9 +27,9 @@ export async function SiteHeader({ atlas }: { atlas?: string }) {
 
   return (
     <header className="border-line bg-surface border-b">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-3 py-2 sm:px-6 sm:py-3">
         <Link href="/" className="flex items-center gap-3" title={t("backToPortal")}>
-          <StarMark className="text-accent size-10 shrink-0" />
+          <StarMark className="text-accent size-8 shrink-0 sm:size-10" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span
               data-testid="header-title"
@@ -37,7 +37,7 @@ export async function SiteHeader({ atlas }: { atlas?: string }) {
             >
               {title}
             </span>
-            <span className="text-muted truncate text-xs sm:text-sm">
+            <span className="text-muted hidden truncate text-xs sm:block sm:text-sm">
               {others.map(({ l, text }, i) => (
                 <span key={l} lang={l}>
                   {i > 0 && " / "}
