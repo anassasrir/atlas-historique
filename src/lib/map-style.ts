@@ -71,7 +71,12 @@ export function visiblePolities(
 }
 
 /** Noms des motifs de hachures (images de la carte) par type de suzeraineté. */
-export const HATCH = { vassal: "hatch-vassal", nominal: "hatch-nominal" } as const;
+export const HATCH = {
+  vassal: "hatch-vassal",
+  nominal: "hatch-nominal",
+  /** Zone contestée (décision 0005) : hachures dans l'autre sens. */
+  contested: "hatch-contested",
+} as const;
 
 /** Territoires de l'année sous suzeraineté (vassal ou nominale) : hachurés. */
 export function subordinateFilter(year: number): ExpressionSpecification {
@@ -87,6 +92,8 @@ export const TERRITORY_LAYERS = [
   "zones-fill",
   "zones-line",
   "points",
+  "contested-hatch",
+  "contested-line",
 ] as const;
 
 /**
@@ -290,6 +297,11 @@ export function mapStyle(
             },
           }
         : {}),
+      contested: {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] },
+        attribution: "Natural Earth",
+      },
       ...(bordersUrl
         ? {
             borders: {
@@ -405,6 +417,22 @@ export function mapStyle(
         source: "territories",
         filter: occupiedFilter(year),
         paint: { "line-color": theme.text, "line-width": 1.5, "line-dasharray": [2, 2] },
+      },
+      // Zones contestées (décision 0005) : hachurées sur la couleur du contrôle de fait (gris pour
+      // un voisin), contour en tirets.
+      {
+        id: "contested-hatch",
+        type: "fill",
+        source: "contested",
+        filter,
+        paint: { "fill-pattern": HATCH.contested },
+      },
+      {
+        id: "contested-line",
+        type: "line",
+        source: "contested",
+        filter,
+        paint: { "line-color": theme.text, "line-width": 1, "line-dasharray": [3, 2] },
       },
       ...borders,
       {

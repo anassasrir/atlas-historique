@@ -173,6 +173,8 @@ describe("mapStyle", () => {
       "zones-fill",
       "zones-line",
       "territories-occupied",
+      "contested-hatch",
+      "contested-line",
       "territories-highlight",
       "routes-casing",
       "routes",
@@ -212,8 +214,13 @@ describe("mapStyle", () => {
     });
     const ids = style.layers.map((l) => l.id);
     expect(
-      ids.slice(ids.indexOf("territories-occupied") + 1, ids.indexOf("territories-highlight")),
+      ids.slice(ids.indexOf("contested-line") + 1, ids.indexOf("territories-highlight")),
     ).toEqual([...BORDER_LAYERS]);
+    // Zones contestées (décision 0005) : hachures et tirets, sous les frontières actuelles.
+    expect(style.layers.find((l) => l.id === "contested-hatch")).toMatchObject({
+      source: "contested",
+      paint: { "fill-pattern": "hatch-contested" },
+    });
     expect(style.sources.borders).toMatchObject({ data: "/atlas/borders.json" });
     const disputed = style.layers.find((l) => l.id === "borders-disputed");
     expect(disputed).toMatchObject({ filter: ["has", "d"], paint: { "line-dasharray": [3, 3] } });

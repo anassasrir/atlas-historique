@@ -45,10 +45,11 @@ export function rulersAt(
  * Motif de hachures diagonales (RVBA) pour `fill-pattern` : un trait clair tous les `spacing`
  * pixels, sur un carré de `size` pixels qui se répète sans couture.
  */
-export function hatchPattern(spacing: number, size = 12, alpha = 150) {
+export function hatchPattern(spacing: number, size = 12, alpha = 150, reverse = false) {
   const data = new Uint8Array(size * size * 4);
   for (let y = 0; y < size; y++)
     for (let x = 0; x < size; x++)
-      if ((x + y) % spacing === 0) data.set([255, 255, 255, alpha], (y * size + x) * 4);
+      if ((reverse ? x - y + size : x + y) % spacing === 0)
+        data.set([255, 255, 255, alpha], (y * size + x) * 4);
   return { width: size, height: size, data };
 }
