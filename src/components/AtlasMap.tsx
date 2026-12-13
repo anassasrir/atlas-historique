@@ -85,6 +85,7 @@ type Hover = (
   | { kind: "polity"; props: TerritoryProps }
   | { kind: "neighbour"; props: NeighbourProps }
   | { kind: "point"; props: PointProps }
+  | { kind: "contested"; props: { key: string; from: number; to: number } }
   | { kind: "layer"; layer: (typeof LAYER_HOVER)[number]; id: string }
 ) & { x: number; y: number; width: number; height: number };
 type Collection = { type: "FeatureCollection"; features: unknown[] };
@@ -96,7 +97,13 @@ type Points = {
   features: { properties: PointProps; geometry: { coordinates: [number, number] } }[];
 };
 const EMPTY: Collection = { type: "FeatureCollection", features: [] };
-const HOVER_LAYERS = ["points", "territories-fill", "zones-fill", "neighbours-fill"];
+const HOVER_LAYERS = [
+  "points",
+  "contested-hatch",
+  "territories-fill",
+  "zones-fill",
+  "neighbours-fill",
+];
 /** Marge autour du pointeur pour attraper une icône ou une route (px). */
 const HIT_MARGIN = 6;
 
@@ -423,6 +430,12 @@ export function AtlasMap({
             id: String(marker.properties.id),
             ...at,
           };
+        if (feature.layer.id === "contested-hatch")
+          return {
+            kind: "contested",
+            props: feature.properties as { key: string; from: number; to: number },
+            ...at,
+          };
         return feature.layer.id === "points" || feature.layer.id === "zones-fill"
           ? { kind: "point", props: feature.properties as PointProps, ...at }
           : feature.layer.id === "territories-fill"
@@ -497,6 +510,14 @@ export function AtlasMap({
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
         (instance.getSource("zones") as GeoJSONSource).setData(zones as never);
+        // Zones contestées : motif ajouté avant les données, sinon les tuiles déjà mises en page
+        // restent sans hachures.
+        if (!instance.hasImage(HATCH.contested))
+          instance.addImage(HATCH.contested, hatchPattern(6, 12, 170, true));
+        fetch(`${base}/contested.json`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => d && (instance.getSource("contested") as GeoJSONSource).setData(d))
+          .catch(() => undefined);
         instance.once("idle", () => {
           moved();
           setReady(true);
@@ -1137,6 +1158,16 @@ export function AtlasMap({
                 }}
               />
             )
+          ) : tip.kind === "contested" ? (
+            <>
+              <p data-testid="map-contested" className="text-text font-semibold">
+                {t(`contested.${tip.props.key}`)}
+              </p>
+              <p className="text-muted text-xs">{t("contestedZone")}</p>
+              <p data-testid="map-note" className="text-muted mt-1 text-xs">
+                {t(`notes.${tip.props.key}`)}
+              </p>
+            </>
           ) : tip.kind === "point" ? (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">

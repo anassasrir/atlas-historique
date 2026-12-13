@@ -36,4 +36,12 @@ describe("hatchPattern", () => {
     // Raccord : la diagonale continue d'une tuile à l'autre (8 multiple de 4).
     expect(alpha(7, 1)).toBe(150);
   });
+
+  it("dans l'autre sens pour les zones contestées", () => {
+    const { data } = hatchPattern(4, 8, 170, true);
+    const alpha = (x: number, y: number) => data[(y * 8 + x) * 4 + 3];
+    expect(alpha(0, 0)).toBe(170);
+    expect(alpha(1, 1)).toBe(170);
+    expect(alpha(1, 3)).toBe(0);
+  });
 });
