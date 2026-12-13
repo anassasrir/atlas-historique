@@ -1,6 +1,8 @@
 # Chargement de la base de production (Neon) par le pipeline de données.
 # Lancement manuel uniquement (Actions → seed-production → Run workflow), jamais au build Vercel.
 # Prérequis : secret DATABASE_URL (chaîne de connexion Neon) dans l'environnement « production ».
+# Deux sources : le pipeline complet (par défaut), ou une archive de data/build/ construite sur un
+# poste et jointe à une préversion GitHub (`build_tag`) : rapide, et Wikidata ne limite pas.
 name: seed-production
 
 on:
@@ -10,6 +12,10 @@ on:
         description: "Retélécharger Wikidata, Wikipédia et Commons (ignorer le cache)"
         type: boolean
         default: false
+      build_tag:
+        description: "Tag de la préversion dont l'archive data-build.tar.gz est chargée (vide : pipeline complet)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -49,7 +55,7 @@ jobs:
 
       # Cache des téléchargements (data/raw/) : les relances ne refont que les appels manquants.
       - name: Cache des sources
-        if: ${{ !inputs.refresh }}
+        if: ${{ !inputs.refresh && inputs.build_tag == '' }}
         uses: actions/cache@v4
         with:
           path: data/raw
@@ -60,7 +66,23 @@ jobs:
         run: pnpm db:migrate
 
       - name: Pipeline (fetch, build-geo, check, seed)
+        if: ${{ inputs.build_tag == '' }}
         run: pnpm etl:all
+
+      - name: Données construites (archive de la préversion)
+        if: ${{ inputs.build_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_TAG: ${{ inputs.build_tag }}
+        run: |
+          gh release download "$BUILD_TAG" --pattern data-build.tar.gz --dir "$RUNNER_TEMP"
+          mkdir -p data/build
+          tar -xzf "$RUNNER_TEMP/data-build.tar.gz" -C data/build
+          ls -l data/build
+
+      - name: Seed (archive)
+        if: ${{ inputs.build_tag != '' }}
+        run: pnpm etl:seed
 
       - name: Rapport de contrôle
         if: always()
