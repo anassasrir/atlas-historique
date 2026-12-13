@@ -8,6 +8,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Page `/design`, catalogue des composants** : la page du système de design montre maintenant, rendus tels quels, tous les composants communs : gabarit et largeurs, fil d'Ariane, titres, encadrés, étiquette de monument, images (avec et sans illustration), emblème et carte d'atlas. Viennent ensuite les palettes, les contrastes et la typographie. Chaque exemple indique le nom du composant et son fichier.
 - **Panneaux déplaçables** (ordinateur) : la légende, la fiche (dynastie, personnage, personnages célèbres), la barre des calques et la frise se déplacent par leur poignée ⋮⋮, en la tirant ou avec les flèches du clavier une fois sélectionnée (Maj pour aller plus vite). Chacun reste à sa place d'une visite à l'autre et ne sort jamais de la carte, et les noms écrits sur la carte l'évitent. Le bouton ↺ le remet à sa place. La frise, de toute la largeur, se déplace verticalement. Sur téléphone, rien ne change : tiroir, menu et feuille.
+- **Routes commerciales** : on passe de 8 à 20 routes. Les nouvelles :
+  - routes du pèlerinage : Darb Zubayda, routes égyptienne et syrienne ;
+  - Sahara : Tlemcen – Touat – Tombouctou, Tripoli – Ghadamès – Kano, Darb al-Arba'in ;
+  - Méditerranée : Alexandrie – Mahdia – Palerme – Almería, Istanbul – Alexandrie ;
+  - Asie : soie persane Tabriz – Bursa, Ghazni – Lahore – Delhi ;
+  - océan Indien : Mascate – Zanzibar, et la route des épices Malacca – Moluques.
+
+  Les tracés sont maintenant courbes et non plus faits de segments droits ; ils passent toujours par chaque étape. Au survol, l'infobulle donne les principaux échanges de la route (or, sel, soie, épices, pèlerins…) (AV-3-042).
+
 - **Gabarit commun des pages** : toutes les pages partagent maintenant le même en-tête, le même fil d'Ariane, les mêmes titres, les mêmes marges et deux largeurs seulement : une pour les listes et les sources, une pour les fiches et le portail. Avant, chaque page avait ses propres réglages, et les largeurs et les espacements variaient d'une page à l'autre.
 
 ### Corrections

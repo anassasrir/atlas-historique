@@ -416,3 +416,19 @@ Format et statuts : voir [README.md](README.md).
   - le recouvrement des zones kathiri et de Mahra avec les formes rassoulide et tahiride avant 1525.
 - **Action :** `polities.csv`, `polity-points.csv`, `overrides.yaml`.
 - **Statut :** à vérifier
+
+### AV-3-042 — Routes commerciales : 12 nouvelles routes, principaux échanges, tracés courbes
+
+- **Entité :** `data/curated/trade-routes.yaml`, nouvelles routes : darb-zubayda, route-du-hajj-egyptien, route-du-hajj-syrien, route-tlemcen-touat-tombouctou, route-tripoli-ghadames-kano, darb-al-arbain, route-mediterraneenne-geniza, route-istanbul-alexandrie, route-de-la-soie-tabriz-bursa, route-ghazni-delhi, route-mascate-zanzibar, route-des-epices-moluques
+- **Constat (signalé par l'utilisateur) :** peu de routes, tracées en segments droits, sans indication de ce qui y circulait.
+- **Ajouts :**
+  - douze routes, avec leurs étapes principales et des points en mer pour les routes maritimes ;
+  - pour chacune des 20 routes, les principaux échanges (`goods`), pris dans un vocabulaire fermé de 36 clés ;
+  - le lissage des tracés à l'export, sans changer les étapes.
+- **Ce qui trancherait :**
+  - les bornes de dates, conventionnelles. Par exemple Darb Zubayda de 780 (aménagement sous Harun al-Rashid) à 1258 ; le hajj égyptien depuis le mahmal de Baybars (vers 1270) ; le Darb al-Arba'in jusqu'à la fin de la traite (vers 1880) ;
+  - les sources rattachées : pour le Darb al-Arba'in et les routes du hajj, l'_Encyclopaedia of Islam_ (articles « Ḥadjdj », « Dār Fūr ») et Hourani sont génériques. Une référence précise (Faroqhi, _Pilgrims and Sultans_ ; O'Fahey pour le Darfour) serait à ajouter dans `sources.yaml` ;
+  - la liste des échanges de chaque route, indicative (les plus cités par les sources de la route, pas un inventaire) ;
+  - le tracé lissé, qui peut frôler une côte entre deux points en mer (Tunisie entre Mahdia et Palerme, Indonésie).
+- **Action :** `trade-routes.yaml`, `scripts/etl/trade-routes.ts` (`GOODS`), `scripts/etl/map/curve.ts`.
+- **Statut :** à vérifier
