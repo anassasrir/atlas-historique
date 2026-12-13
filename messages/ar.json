@@ -92,10 +92,14 @@
       "protectorat": {
         "france": "حماية فرنسية",
         "espagne": "حماية إسبانية",
-        "royaumeUni": "حماية بريطانية"
+        "royaumeUni": "حماية بريطانية",
+        "russie": "حماية روسية",
+        "italie": "حماية إيطالية"
       },
       "vassal": {
-        "ottomans": "تابعة للعثمانيين"
+        "ottomans": "تابعة للعثمانيين",
+        "russie": "تابعة لروسيا",
+        "royaumeUni": "سيادة بريطانية"
       },
       "nominal": {
         "maroc": "سيادة مغربية اسمية"
