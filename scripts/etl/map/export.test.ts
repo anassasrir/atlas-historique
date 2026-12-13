@@ -521,15 +521,17 @@ describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atl
     }
   });
 
-  it("calques : un fichier par langue, sous 150 Ko compressés, les quatre calques remplis", () => {
+  // 200 Ko depuis les personnages (plan 2026-12-13) : fichier chargé après la carte.
+  it("calques : un fichier par langue, sous 200 Ko compressés, les calques remplis", () => {
     const polities = JSON.parse(read("public/atlas/musulman/polities.json")) as Record<
       string,
       unknown
     >;
     for (const locale of ["fr", "en", "ar"]) {
       const text = read(`public/atlas/musulman/layers.${locale}.json`);
-      expect(gzipSync(text).length).toBeLessThan(150 * 1024);
+      expect(gzipSync(text).length).toBeLessThan(200 * 1024);
       const layers = JSON.parse(text) as LayersData;
+      expect(layers.figures.length).toBeGreaterThan(700);
       expect(layers.battles.length).toBeGreaterThan(1500);
       expect(layers.battles.some((b) => b.k === "n")).toBe(true);
       expect(layers.cities.length).toBeGreaterThan(100);
