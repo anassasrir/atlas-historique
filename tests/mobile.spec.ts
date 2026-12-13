@@ -1,0 +1,121 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Chargement de la carte (MapLibre et données) : plus long quand les tests tournent en parallèle. */
+const MAP_READY = 15_000;
+
+/** Ouvre la carte centrée sur le Maroc (calques masqués : l'appui tombe sur le territoire). */
+async function openMorocco(page: Page, locale = "fr") {
+  await page.goto(`/${locale}/musulman?annee=1099&calques=&z=5&c=-6.5,32`);
+  const map = page.getByTestId("atlas-map");
+  await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
+  const box = (await map.boundingBox())!;
+  // Au-dessus du centre : la carte posée en bas (infobulle épinglée) ne couvre pas ce point.
+  return { x: box.x + box.width / 2, y: box.y + box.height * 0.4 };
+}
+
+/** Second appui espacé du premier : deux appuis rapprochés font un double appui (zoom). */
+async function tapAgain(page: Page, at: { x: number; y: number }) {
+  await page.waitForTimeout(600);
+  await page.touchscreen.tap(at.x, at.y);
+}
+
+test.describe("téléphone", () => {
+  test("aucun défilement horizontal, en-tête et frise compacts", async ({ page }) => {
+    await openMorocco(page);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    // Légende et calques repliés derrière leurs boutons.
+    await expect(page.getByTestId("legend-panel")).toBeHidden();
+    await expect(page.getByTestId("map-layers")).toBeHidden();
+    await expect(page.getByTestId("legend-toggle")).toBeVisible();
+    await expect(page.getByTestId("layers-toggle")).toBeVisible();
+    // Cible tactile du bouton de lecture : au moins 44 px.
+    const play = (await page.getByRole("button", { name: /lecture/i }).boundingBox())!;
+    expect(play.height).toBeGreaterThanOrEqual(44);
+  });
+
+  test("un appui épingle l'infobulle en bas, un second ouvre la fiche en feuille", async ({
+    page,
+  }) => {
+    const at = await openMorocco(page);
+    const tooltip = page.getByTestId("map-tooltip");
+    await page.touchscreen.tap(at.x, at.y);
+    await expect(tooltip).toHaveAttribute("data-pinned", "true");
+    await expect(tooltip).toHaveAttribute("data-docked", "true");
+    await expect(tooltip).toContainText("Almoravides");
+    // Pas de fiche au premier appui.
+    const panel = page.getByTestId("polity-panel");
+    await expect(panel).toHaveCount(0);
+    await tapAgain(page, at);
+    await expect(panel).toHaveAttribute("data-slug", "almoravides");
+    await expect(panel).toHaveAttribute("data-sheet", "half");
+    await expect(tooltip).toHaveCount(0);
+    // La feuille tient dans la largeur de l'écran, au-dessus de la frise.
+    const sheet = (await panel.boundingBox())!;
+    const viewport = page.viewportSize()!;
+    expect(sheet.width).toBeLessThanOrEqual(viewport.width);
+    const timeline = (await page.getByTestId("year-slider").boundingBox())!;
+    expect(sheet.y + sheet.height).toBeLessThanOrEqual(timeline.y);
+    // Poignée : un appui l'agrandit, un autre la réduit ; × la ferme.
+    await panel.getByTestId("panel-handle").tap();
+    await expect(panel).toHaveAttribute("data-sheet", "full");
+    await panel.getByTestId("panel-handle").tap();
+    await expect(panel).toHaveAttribute("data-sheet", "half");
+    await panel.getByTestId("panel-close").tap();
+    await expect(panel).toHaveCount(0);
+  });
+
+  test("« Voir la fiche complète » ouvre la feuille depuis l'infobulle", async ({ page }) => {
+    const at = await openMorocco(page);
+    await page.touchscreen.tap(at.x, at.y);
+    await page.getByTestId("map-see-full").tap();
+    await expect(page.getByTestId("polity-panel")).toHaveAttribute("data-sheet", "half");
+  });
+
+  test("légende en tiroir, calques en menu", async ({ page }) => {
+    await openMorocco(page);
+    await page.getByTestId("legend-toggle").tap();
+    const legend = page.getByTestId("legend-panel");
+    await expect(legend).toBeVisible();
+    await expect(legend).toContainText("Almoravides");
+    await legend.getByTestId("legend-close").tap();
+    await expect(legend).toBeHidden();
+
+    await page.getByTestId("layers-toggle").tap();
+    const layers = page.getByTestId("map-layers");
+    await expect(layers).toBeVisible();
+    const cities = layers.locator("[data-layer=cities]");
+    await expect(cities).toHaveAttribute("aria-pressed", "false");
+    await cities.tap();
+    await expect(cities).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/calques=villes/);
+    // Ouvrir la légende referme le menu des calques.
+    await page.getByTestId("legend-toggle").tap();
+    await expect(layers).toBeHidden();
+  });
+
+  test("un appui sur la frise change l'année", async ({ page }) => {
+    await openMorocco(page);
+    const slider = (await page.getByTestId("year-slider").boundingBox())!;
+    expect(slider.height).toBeGreaterThanOrEqual(28);
+    await page.touchscreen.tap(slider.x + slider.width * 0.9, slider.y + slider.height / 2);
+    const year = Number((await page.getByTestId("year-line").textContent())!.match(/\d+/)![0]);
+    expect(year).toBeGreaterThan(1700);
+  });
+
+  test("en arabe : feuille et tiroir de droite à gauche", async ({ page }) => {
+    const at = await openMorocco(page, "ar");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await page.touchscreen.tap(at.x, at.y);
+    await expect(page.getByTestId("map-tooltip")).toHaveAttribute("data-pinned", "true");
+    await tapAgain(page, at);
+    await expect(page.getByTestId("polity-panel")).toHaveAttribute("data-slug", "almoravides");
+    await page.getByTestId("panel-close").tap();
+    await page.getByTestId("legend-toggle").tap();
+    // Tiroir collé au bord droit en arabe.
+    const legend = (await page.getByTestId("legend-panel").boundingBox())!;
+    expect(legend.x + legend.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1);
+  });
+});
