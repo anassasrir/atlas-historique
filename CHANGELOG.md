@@ -4,6 +4,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Améliorations
+
+- **Nûl Lamta (Asrir)** : la cité caravanière de l'oasis d'Asrir, dans l'oued Noun (13 km au sud-est de Guelmim), est sur la carte.
+  - Du VIIIe siècle à 1055, son repère et sa zone remplissent l'oued Noun, qui était vide.
+  - De 1056 au XIIIe siècle, son repère reste visible dans le territoire almoravide puis almohade.
+  - Elle a sa fiche et se trouve dans la recherche (« asrir », « lamta »).
+  - Elle est une étape de la route de l'or Aghmat – Nûl Lamta – Awdaghust – Koumbi Saleh (900-1200).
+
+  Source : _Grands sites archéologiques_ du ministère de la Culture (AV-3-044).
+
 ## [0.5.0] — 2026-12-13 — Carte modulable et routes commerciales
 
 ### En bref
