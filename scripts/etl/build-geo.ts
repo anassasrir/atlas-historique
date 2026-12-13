@@ -13,7 +13,7 @@ import { unzipSync } from "fflate";
 import mapshaper from "mapshaper";
 import { markBeyondEnd, readLatePhases } from "./geo/beyond-end";
 import { buildTerritories, type ClioFeature, type Territory } from "./geo/cliopatria";
-import { applyDerived, readDerivedShapes } from "./geo/derived";
+import { applyDerived, boxPolygon, readDerivedShapes } from "./geo/derived";
 import {
   fillGaps,
   markDependencies,
@@ -72,7 +72,7 @@ async function main() {
       if (!g) throw new Error(`derived-shapes.csv : ${m.slug} sans forme en ${m.year}`);
       return g;
     });
-    const geometry = await cut(base, cutters, "erase");
+    const geometry = await cut(base, [...cutters, ...d.boxes.map(boxPolygon)], "erase");
     if (!geometry) throw new Error(`derived-shapes.csv : ${d.slug} ${d.from}-${d.to}, forme vide`);
     territories = applyDerived(territories, d, geometry);
   }

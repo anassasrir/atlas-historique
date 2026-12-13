@@ -3,7 +3,14 @@ import { describe, expect, it } from "vitest";
 import { readCuratedPolities } from "../polities";
 import { readSources } from "../sources";
 import type { Territory } from "./cliopatria";
-import { applyDerived, readDerivedShapes, readRef, type DerivedShape } from "./derived";
+import {
+  applyDerived,
+  boxPolygon,
+  readBox,
+  readDerivedShapes,
+  readRef,
+  type DerivedShape,
+} from "./derived";
 
 const HEADER = "slug,from,to,shape,minus,replace,source,note";
 const slugs = new Set(["saadiens", "songhai"]);
@@ -41,9 +48,28 @@ const derived = (over: Partial<DerivedShape> = {}): DerivedShape => ({
   to: 1594,
   shape: { slug: "songhai", year: 1595 },
   minus: [],
+  boxes: [],
   replace: true,
   source: "hunwick",
   ...over,
+});
+
+describe("readBox", () => {
+  it("lit un rectangle ouest sud est nord et le change en polygone fermé", () => {
+    expect(readBox("box(-20 10 7.5 40)", "x")).toEqual([-20, 10, 7.5, 40]);
+    expect(boxPolygon([-20, 10, 7.5, 40]).coordinates[0]).toEqual([
+      [-20, 10],
+      [7.5, 10],
+      [7.5, 40],
+      [-20, 40],
+      [-20, 10],
+    ]);
+  });
+
+  it.each(["box(1 2 3)", "box(5 0 1 1)", "box(0 5 1 1)", "box(a b c d)", "box(0 -95 1 1)"])(
+    "refuse %s",
+    (cell) => expect(() => readBox(cell, "x")).toThrow("rectangle"),
+  );
 });
 
 describe("readRef", () => {
@@ -67,7 +93,9 @@ describe("readDerivedShapes", () => {
         { slug: "songhai", year: 1595 },
       ],
     });
-    expect(b).toMatchObject({ replace: true, minus: [] });
+    expect(b).toMatchObject({ replace: true, minus: [], boxes: [] });
+    const [c] = read("songhai,1,2,songhai@1,songhai@2;box(0 0 1 1),oui,hunwick,n");
+    expect(c).toMatchObject({ minus: [{ slug: "songhai", year: 2 }], boxes: [[0, 0, 1, 1]] });
   });
 
   it("rejette slug, années, remplacement, source et note invalides", () => {
