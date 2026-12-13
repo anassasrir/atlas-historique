@@ -81,9 +81,17 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 - colonne droite : dynasties contemporaines (plus longue période commune) ;
 - la fiche de la carte a un lien « Fiche complète de la dynastie ».
 
-**Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, nom arabe, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). Aucune image (décision 0005). Liens depuis la fiche de personnage de la carte (« Fiche complète du personnage ») et depuis les figures liées des pages de dynastie.
+**Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, nom arabe, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). Pas de portrait sur la carte (décision 0005) ; la page porte le portrait ou la calligraphie quand il y en a un (voir « Illustrations »). Liens depuis la fiche de personnage de la carte (« Fiche complète du personnage ») et depuis les figures liées des pages de dynastie.
 
 **Étape 4c, fait : pages des batailles et des villes.** `/[locale]/musulman/battles` (1 952 batailles par siècle) et `/[locale]/musulman/battles/[id]` : type, année en double calendrier, belligérants, lieu, État qui tenait le lieu cette année-là (calculé sur les formes), autres batailles à moins de 50 km, carte, Wikipédia. `/[locale]/musulman/places` (221 villes) et `/[locale]/musulman/places/[id]` : capitale de quelles dynasties, succession des pouvoirs qui ont tenu la ville (calculée sur les formes), monuments à moins de 30 km, personnages qui y ont vécu, batailles à moins de 50 km. Les pages de dynastie renvoient à ces pages (batailles, capitales). Points ouverts : `docs/a-verifier/etape-4.md`.
+
+**Illustrations, fait** (plan `2026-12-13-atlas-illustrations`). Chaque page de personnage, de bataille et de ville montre une image de Wikimedia Commons, avec son crédit (auteur, licence, lien vers la page Commons) :
+
+- personnage : portrait, ou à défaut calligraphie (signature, tughra), en médaillon vertical en tête de la colonne d'identité ;
+- bataille : illustration (miniature, gravure, peinture), en bandeau au-dessus des faits ;
+- ville : photo, en bandeau sous le titre ; les monuments de la ville et de la dynastie ont une vignette de 120 px.
+
+Les images viennent du même filtre que les emblèmes : licence ouverte, jamais une carte, un blason ou un drapeau, et aucune image d'une personne ou d'une scène listée dans `no_figurative_images` (décision 0005). Sans image, un bandeau orné aux couleurs du thème prend la place : c'est toujours le cas pour le Prophète et les Compagnons. Texte alternatif traduit (« Portrait d'Ibn Khaldoun »), chargement différé. Points ouverts : AV-4-006.
 
 Reste pour l'étape 4d : encadré « Débats historiographiques » (`disputes`), ouvrages d'historiens saisis à la main, identifiant Wikidata.
 
