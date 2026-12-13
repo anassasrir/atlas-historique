@@ -144,7 +144,7 @@ test.describe("calques de la carte (3.4)", () => {
     }).toPass({ timeout: 10_000 });
     await expect(tooltip).toContainText("Darb Zubayda");
     await expect(tooltip.getByTestId("route-goods")).toContainText(
-      "Principaux échanges : pèlerins · textiles · dattes · chevaux",
+      "Principaux échanges : pèlerins · textiles · or · argent (métal) · encens · parfums",
     );
   });
 

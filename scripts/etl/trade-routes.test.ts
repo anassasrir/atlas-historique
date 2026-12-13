@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { covering, indexShapes, type Geometry } from "./geo/gaps";
+import { legsOnLand } from "./map/curve";
 import { readSources } from "./sources";
 import { GOODS, readTradeRoutes } from "./trade-routes";
 
@@ -75,5 +77,38 @@ describe("readTradeRoutes", () => {
       };
       expect(Object.keys(messages.map.goods).sort()).toEqual([...GOODS].sort());
     }
+  });
+
+  it("routes maritimes : aucun tronçon ne coupe les terres, en ligne droite ni lissé", () => {
+    const sources = new Set(
+      readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
+    );
+    const routes = readTradeRoutes(readFileSync("data/curated/trade-routes.yaml", "utf8"), sources);
+    const land = indexShapes(
+      (
+        JSON.parse(readFileSync("public/atlas/land.json", "utf8")) as {
+          features: { geometry: Geometry }[];
+        }
+      ).features,
+    );
+    // Tronçons par voie d'eau ou par terre, voulus : les escales nommées ici en sont une extrémité
+    // (Chatt al-Arab pour Bassora, rivière des Perles pour Canton, Nil et désert d'Aydhab à Qûs).
+    const overland: Record<string, string[]> = {
+      "route-de-l-ocean-indien": ["Bassora", "Canton"],
+      "route-de-la-mer-rouge": ["Qûs", "Fostat"],
+    };
+    const crossings = routes
+      .filter((r) => r.kind === "maritime")
+      .flatMap((r) => {
+        const ends = (overland[r.slug] ?? []).map((n) => r.stops.find((s) => s.name.fr === n)!.at);
+        const isEnd = (p: [number, number]) => ends.some((e) => e[0] === p[0] && e[1] === p[1]);
+        return legsOnLand(r.path, (x, y) => covering(land, x, y) !== undefined)
+          .filter((f) => !isEnd(r.path[f.leg]!) && !isEnd(r.path[f.leg + 1]!))
+          .map(
+            (f) =>
+              `${r.slug} : tronçon ${f.leg} (${f.smoothed ? "lissé" : "droit"}) en ${f.at.join(", ")}`,
+          );
+      });
+    expect(crossings).toEqual([]);
   });
 });
