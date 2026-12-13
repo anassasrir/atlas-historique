@@ -642,6 +642,23 @@ describe("mapZones", () => {
     expect(features[0]!.properties.color).not.toBe(assignColors([territory]).get("hammadides"));
   });
 
+  it("nom corrigé de la dynastie plutôt que le libellé Wikidata du repère", () => {
+    const { features } = mapZones(
+      [
+        {
+          type: "Feature",
+          properties: { slug: "maghraouas", from: 1000, to: 1056 },
+          geometry: sq(0),
+        },
+      ],
+      [point("Fès", 987, 1069)],
+      [eb],
+      [],
+      new Map([["maghraouas", { fr: "Maghraoua (Fès)", en: "Maghrawa (Fez)", ar: "مغراوة" }]]),
+    );
+    expect(features[0]!.properties).toMatchObject({ fr: "Maghraoua (Fès)", en: "Maghrawa (Fez)" });
+  });
+
   it("État hors de l'atlas sans siège nommé ni source", () => {
     const aures = {
       ...point("x", 610, 703),

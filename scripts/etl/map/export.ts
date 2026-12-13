@@ -187,6 +187,8 @@ export function mapZones(
   points: readonly BuiltPoint[],
   sources: readonly Source[],
   territories: readonly Feature<BuiltTerritory>[],
+  /** Noms corrigés des dynasties (comme pour les repères, AV-3-029). */
+  names: ReadonlyMap<string, Localized> = new Map(),
 ) {
   const colors = assignColors(territories);
   const info = spans(territories);
@@ -199,6 +201,7 @@ export function mapZones(
     const own = points.filter((p) => p.slug === z.slug);
     const first = own[0];
     if (!rounded || !first) continue;
+    const name = { ...first.name, ...names.get(z.slug) };
     // Sièges actifs pendant la période de la zone.
     const seats = own.filter((p) => p.from <= z.to && p.to >= z.from && p.place);
     const join = (lang: "fr" | "en" | "ar") => seats.map((p) => p.place![lang]).join(" · ");
@@ -212,9 +215,9 @@ export function mapZones(
       properties: {
         slug: z.slug,
         atlas: first.inAtlas,
-        fr: first.name.fr,
-        en: first.name.en,
-        ar: first.name.ar,
+        fr: name.fr,
+        en: name.en,
+        ar: name.ar,
         from: z.from,
         to: z.to,
         start: Math.min(...own.map((p) => p.start)),
