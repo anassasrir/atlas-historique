@@ -119,6 +119,8 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
   - `PageTitle` et `SectionTitle` : titres h1 et h2.
   - `styles.ts` : classe `card` des encadrés.
 
+  La page `/fr/design` (non indexée) est le catalogue vivant de ces composants : chaque exemple est rendu avec le vrai composant, son nom et son fichier. Ajouter tout nouveau composant commun à ce catalogue.
+
   Le test `tests/gabarit.spec.ts` vérifie, page par page, l'en-tête, le titre unique, la largeur, les marges et le pied de page.
 
 - `src/atlases/config.ts` : la liste des atlas, dans l'ordre du portail (statut, thème, période, cadrage de la carte `view`, cadrage de l'illustration `frame`).

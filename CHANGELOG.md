@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Améliorations
 
+- **Page `/design`, catalogue des composants** : la page du système de design montre maintenant, rendus tels quels, tous les composants communs : gabarit et largeurs, fil d'Ariane, titres, encadrés, étiquette de monument, images (avec et sans illustration), emblème et carte d'atlas. Viennent ensuite les palettes, les contrastes et la typographie. Chaque exemple indique le nom du composant et son fichier.
 - **Légende déplaçable** (ordinateur) : la légende de la carte se déplace en tirant sa poignée (⋮⋮), ou avec les flèches du clavier une fois la poignée sélectionnée (Maj pour aller plus vite). Elle reste là d'une visite à l'autre, ne sort jamais de la carte, et les noms écrits sur la carte l'évitent. Le bouton ↺ la remet à sa place. Sur téléphone, elle reste en tiroir.
 - **Gabarit commun des pages** : toutes les pages partagent maintenant le même en-tête, le même fil d'Ariane, les mêmes titres, les mêmes marges et deux largeurs seulement : une pour les listes et les sources, une pour les fiches et le portail. Avant, chaque page avait ses propres réglages, et les largeurs et les espacements variaient d'une page à l'autre.
 
