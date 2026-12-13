@@ -6,5 +6,12 @@
     "url": "https://github.com/Seshat-Global-History-Databank/cliopatria/raw/v0.2.2/cliopatria.geojson.zip",
     "file": "cliopatria.geojson.zip",
     "sha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003"
+  },
+  "naturalEarthDisputed": {
+    "version": "v5.1.2",
+    "license": "Domaine public",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_disputed_areas.geojson",
+    "file": "ne_10m_admin_0_disputed_areas-v5.1.2.geojson",
+    "sha256": "9cafef8b7dfb6b164dc58f218f981f4ace9f716f6c03795d4c62d1ac9f3d50f5"
   }
 }
