@@ -4,8 +4,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.4.1] — 2026-12-13 — Correctif de la recherche
+
+### En bref
+
+La recherche ne fait plus planter l'application quand on tape « ra » (en cherchant « Rabat », par exemple). La carte nomme aussi les pouvoirs musulmans du Sahara et du Najd qui manquaient.
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr/musulman : taper « rabat » lettre à lettre dans la recherche ; la ville est proposée et rien ne casse.
+- `/fr/musulman?annee=1745&z=5&c=45,18` : le Yémen porte « Imams zaydites du Yémen (Rassides) », et non plus « Rassid dynasty ».
+
 ### Corrections
 
+- **Recherche** : taper « ra » faisait planter toute l'application. Six dynasties n'avaient pas de nom français, et leur entrée de l'index de recherche était vide. Elles ont maintenant un nom français : émirat de Sicile, sultanat du Cachemire, Kedah, Jambi, Majeerteen et imams zaydites du Yémen (au lieu de « Rassid dynasty »). Une entrée sans nom ne peut plus casser la recherche (AV-3-040).
 - **Vides du Sahara et du Najd** : sept pouvoirs musulmans, tribaux ou princiers, sont nommés là où la carte restait vide. Ce sont les Banou Hilal dans l'intérieur de l'Ifriqiya (1057-1160), les Banou Sulaym en Cyrénaïque, les Banou Khattab de Zawila et les Awlad Muhammad de Mourzouk au Fezzan, le sultanat de l'Aïr (Agadez), les Kel Ahaggar du Hoggar et les Ukhaydirides de la Yamama. Chacun a un repère et une zone approximative (AV-3-039).
 
 ## [0.4.0] — 2026-12-13 — Fiches
@@ -246,7 +258,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.4.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.1
 [0.4.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.0
 [0.3.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.3.0
 [0.2.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.2.0
