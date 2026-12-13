@@ -16,6 +16,7 @@ import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { linkFigures } from "./map/figures";
 import { mapFamous, readContemporaries } from "./map/famous";
+import { mapImages } from "./map/images";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
@@ -107,8 +108,15 @@ async function main() {
     maxYear,
     figureLinks,
   };
-  for (const locale of LOCALES)
-    write(`public/atlas/musulman/layers.${locale}.json`, mapLayers(layers, locale));
+  const published = new Set<string>();
+  for (const locale of LOCALES) {
+    const data = mapLayers(layers, locale);
+    for (const list of [data.figures, data.battles, data.cities, data.monuments])
+      for (const item of list) published.add(item.id);
+    write(`public/atlas/musulman/layers.${locale}.json`, data);
+  }
+  // Illustrations des pages d'entités : portrait, illustration de bataille, photo de lieu.
+  write("public/atlas/musulman/images.json", mapImages(graph.entities, media, published));
   // Personnages célèbres : biographie, œuvres et contemporain, chargés à la première fiche.
   const intros = existsSync(FAMOUS_INTROS) ? JSON.parse(readFileSync(FAMOUS_INTROS, "utf8")) : {};
   const contemporaries = readContemporaries(

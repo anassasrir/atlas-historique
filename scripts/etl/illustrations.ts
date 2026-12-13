@@ -13,10 +13,10 @@
 import { parseCsv } from "./lib/csv";
 
 /** Cartes, drapeaux, blasons : déjà sur la carte ou dans l'emblème. */
-const NOT_ARTWORK =
+export const NOT_ARTWORK =
   /\b(maps?|carte|karte|mapa|mappa|location|locator|territor(y|ies|ial)?|extent|expansion|flag|drapeau|bandera|coat of arms|blason|wappen|emblem|orthographic)\b|خريطة|خارطة/i;
 /** Décision 0005 : aucune représentation figurative des prophètes. */
-const SACRED =
+export const SACRED =
   /mu?hamm?[ae]d|moh?amm?[ae]d|mahomet|prophet|proph[eè]te|nabi\b|النبي|رسول|محمد|mi['’]?raj|isra\b/i;
 /** Formats des photographies et des reproductions d'œuvres. */
 const PHOTO = /\.(jpe?g|tiff?)$/i;
