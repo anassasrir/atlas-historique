@@ -12,6 +12,7 @@ import {
   type PolityPanelData,
 } from "@/lib/polity-panel";
 import { yearStep } from "@/lib/year-keys";
+import { Link } from "@/i18n/navigation";
 import { PanelShell } from "./PanelShell";
 
 type Emblem = { src: string; author: string; license: string };
@@ -30,6 +31,8 @@ export interface PolityPanelProps {
   onClose: () => void;
   onYear?: (year: number) => void;
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
+  /** Page complète de la dynastie (étape 4a). */
+  fullHref?: string;
   /** Ouvre la fiche d'un personnage célèbre (slug). */
   onFigure?: (slug: string) => void;
   ref?: Ref<HTMLElement>;
@@ -204,6 +207,15 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
         <p data-testid="panel-intro" className="text-text/90 text-[0.8rem] leading-snug">
           {p.detail.summary}
         </p>
+      )}
+      {p.fullHref && (
+        <Link
+          href={p.fullHref}
+          data-testid="panel-full-page"
+          className="text-accent self-start text-[0.8rem] font-semibold underline-offset-4 hover:underline"
+        >
+          {t("fullPage")} <span className="rtl:inline-block rtl:rotate-180">→</span>
+        </Link>
       )}
 
       <section aria-labelledby="panel-reigns-title">

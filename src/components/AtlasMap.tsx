@@ -1513,6 +1513,7 @@ export function AtlasMap({
           topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
           bottomInset={bottomInset}
           slug={selected}
+          fullHref={`/${atlas.slug}/dynasties/${selected}`}
           year={year}
           name={nameOf(selected)}
           color={POLITY_PALETTE[colorOf(selected)] ?? "var(--at-accent)"}
