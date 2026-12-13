@@ -156,7 +156,9 @@
       "unfold": "Déplier la fiche",
       "expand": "Agrandir la fiche",
       "shrink": "Réduire la fiche",
-      "fullPage": "Fiche complète de la dynastie"
+      "fullPage": "Fiche complète de la dynastie",
+      "move": "Déplacer la fiche (glisser ou flèches)",
+      "reset": "Replacer la fiche à droite"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",
@@ -203,7 +205,9 @@
       "battleHint": "Batailles des dix dernières années.",
       "figures": "Personnages",
       "figureOf": "Dynastie : {name}",
-      "toggle": "Calques"
+      "toggle": "Calques",
+      "move": "Déplacer la barre des calques (glisser ou flèches)",
+      "reset": "Replacer la barre des calques"
     },
     "legendToggle": "Légende",
     "legendFold": "Replier la légende",
@@ -252,7 +256,9 @@
       "demchok": "Demchok (administré par l’Inde)",
       "siachen": "Glacier de Siachen",
       "haut-karabagh": "Haut-Karabagh (territoire de l’Azerbaïdjan)"
-    }
+    },
+    "timelineMove": "Déplacer la frise (glisser ou flèches haut et bas)",
+    "timelineReset": "Replacer la frise en bas"
   },
   "timeline": {
     "label": "Frise chronologique",
