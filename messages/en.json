@@ -134,7 +134,11 @@
       "reigns": "Interactive timeline of rulers",
       "figures": "Related historical figures",
       "imageAlt": "Illustration: {name}",
-      "people": "People ({count})"
+      "people": "People ({count})",
+      "fold": "Collapse the panel",
+      "unfold": "Expand the panel",
+      "expand": "Enlarge the panel",
+      "shrink": "Shrink the panel"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",
@@ -180,8 +184,12 @@
       "pinHint": "Click to pin and open the article.",
       "battleHint": "Battles of the last ten years.",
       "figures": "People",
-      "figureOf": "Dynasty: {name}"
-    }
+      "figureOf": "Dynasty: {name}",
+      "toggle": "Layers"
+    },
+    "legendToggle": "Legend",
+    "legendFold": "Collapse the legend",
+    "legendUnfold": "Expand the legend"
   },
   "timeline": {
     "label": "Timeline",
