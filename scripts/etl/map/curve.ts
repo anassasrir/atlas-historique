@@ -33,21 +33,57 @@ function catmullRom(p0: Point, p1: Point, p2: Point, p3: Point, u: number): Poin
 }
 
 /**
- * Tracé lissé : passe par tous les points d'origine (arrondis au millième de degré), avec des
- * points intermédiaires sur chaque tronçon. Un tracé de deux points reste droit.
+ * Points intermédiaires de la courbe, tronçon par tronçon (le tronçon i va de path[i] à
+ * path[i + 1], extrémités exclues). Un tracé de deux points reste droit (aucun point).
  */
-export function smoothPath(path: readonly Point[], step = STEP): Point[] {
-  if (path.length < 3) return path.map(round);
-  const out: Point[] = [round(path[0]!)];
-  for (let i = 0; i < path.length - 1; i++) {
+export function smoothLegs(path: readonly Point[], step = STEP): Point[][] {
+  if (path.length < 3) return path.slice(1).map(() => []);
+  return path.slice(1).map((p2, i) => {
     const p1 = path[i]!;
-    const p2 = path[i + 1]!;
     // Extrémités : point fantôme dans le prolongement du premier et du dernier tronçon.
     const p0 = path[i - 1] ?? [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]];
     const p3 = path[i + 2] ?? [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]];
     const n = Math.max(2, Math.ceil(distance(p1, p2) / step));
-    for (let k = 1; k < n; k++) out.push(round(catmullRom(p0, p1, p2, p3, k / n)));
-    out.push(round(p2));
-  }
-  return out;
+    return Array.from({ length: n - 1 }, (_, k) => round(catmullRom(p0, p1, p2, p3, (k + 1) / n)));
+  });
+}
+
+/**
+ * Tracé lissé : passe par tous les points d'origine (arrondis au millième de degré), avec des
+ * points intermédiaires sur chaque tronçon. Un tracé de deux points reste droit.
+ */
+export function smoothPath(path: readonly Point[], step = STEP): Point[] {
+  const legs = smoothLegs(path, step);
+  return [round(path[0]!), ...legs.flatMap((leg, i) => [...leg, round(path[i + 1]!)])];
+}
+
+/**
+ * Tronçons d'un tracé qui passent sur terre, en ligne droite ou une fois lissés : un point
+ * compte s'il est sur terre à plus de `harbour` degrés des deux extrémités du tronçon (une
+ * escale est un port, parfois au fond d'un estuaire). Sert au contrôle des routes maritimes.
+ */
+export function legsOnLand(
+  path: readonly Point[],
+  onLand: (x: number, y: number) => boolean,
+  harbour = 0.5,
+  step = STEP,
+): { leg: number; at: Point; smoothed: boolean }[] {
+  const found: { leg: number; at: Point; smoothed: boolean }[] = [];
+  const inland = (leg: number, [x, y]: Point) =>
+    onLand(x, y) &&
+    distance([x, y], path[leg]!) > harbour &&
+    distance([x, y], path[leg + 1]!) > harbour;
+  smoothLegs(path, step).forEach((curve, leg) => {
+    const a = path[leg]!;
+    const b = path[leg + 1]!;
+    const chord = curve.map((_, k): Point => {
+      const u = (k + 1) / (curve.length + 1);
+      return round([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]);
+    });
+    const straight = chord.find((p) => inland(leg, p));
+    if (straight) found.push({ leg, at: straight, smoothed: false });
+    const smoothed = curve.find((p) => inland(leg, p));
+    if (smoothed) found.push({ leg, at: smoothed, smoothed: true });
+  });
+  return found;
 }

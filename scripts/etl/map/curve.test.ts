@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { smoothPath } from "./curve";
+import { legsOnLand, smoothLegs, smoothPath } from "./curve";
 
 describe("smoothPath", () => {
   const path: [number, number][] = [
@@ -54,5 +54,80 @@ describe("smoothPath", () => {
       [1, 1],
     ]);
     expect(smooth.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))).toBe(true);
+  });
+});
+
+describe("smoothLegs", () => {
+  it("un tableau de points par tronçon, que smoothPath relie par les points d'origine", () => {
+    const path: [number, number][] = [
+      [0, 0],
+      [4, 4],
+      [8, 0],
+    ];
+    const legs = smoothLegs(path, 1);
+    expect(legs).toHaveLength(2);
+    expect(smoothPath(path, 1)).toEqual([[0, 0], ...legs[0]!, [4, 4], ...legs[1]!, [8, 0]]);
+  });
+
+  it("deux points : un tronçon sans point intermédiaire", () => {
+    expect(
+      smoothLegs([
+        [0, 0],
+        [1, 1],
+      ]),
+    ).toEqual([[]]);
+  });
+});
+
+describe("legsOnLand", () => {
+  // Une « île » carrée de 2 à 4 en x, de -1 à 1 en y.
+  const island = (x: number, y: number) => x > 2 && x < 4 && y > -1 && y < 1;
+
+  it("signale le tronçon qui traverse la terre, en ligne droite et une fois lissé", () => {
+    const found = legsOnLand(
+      [
+        [0, 3],
+        [0, 0],
+        [6, 0],
+        [6, 3],
+      ],
+      island,
+      0.2,
+      0.5,
+    );
+    expect(found.map((f) => [f.leg, f.smoothed])).toEqual([
+      [1, false],
+      [1, true],
+    ]);
+    expect(island(...found[0]!.at)).toBe(true);
+  });
+
+  it("contourner l'île par un point en mer : plus rien", () => {
+    expect(
+      legsOnLand(
+        [
+          [0, 0],
+          [3, 2],
+          [6, 0],
+        ],
+        island,
+        0.2,
+        0.5,
+      ),
+    ).toEqual([]);
+  });
+
+  it("ignore la terre autour des escales (port au fond d'un estuaire)", () => {
+    const coast = (x: number) => x < 0.3;
+    expect(
+      legsOnLand(
+        [
+          [0, 0],
+          [3, 0],
+        ],
+        coast,
+        0.5,
+      ),
+    ).toEqual([]);
   });
 });
