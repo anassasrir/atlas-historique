@@ -18,9 +18,9 @@ export function yearStep(key: string, rtl: boolean): number | null {
   return steps[key] ?? null;
 }
 
-/** Ces éléments utilisent déjà les flèches. */
+/** Ces éléments utilisent déjà les flèches (`data-own-keys` : poignée de la légende déplaçable). */
 const OWN_KEYS =
-  'input, textarea, select, [contenteditable="true"], [role="slider"], [role="spinbutton"], [role="listbox"], [role="menu"], canvas';
+  'input, textarea, select, [contenteditable="true"], [role="slider"], [role="spinbutton"], [role="listbox"], [role="menu"], canvas, [data-own-keys]';
 
 /**
  * Une touche reçue par cet élément pilote-t-elle la frise ? Oui partout, sauf sur une commande
