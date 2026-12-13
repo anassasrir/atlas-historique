@@ -390,5 +390,15 @@
       "battles": "Bataille",
       "places": "Ville"
     }
+  },
+  "entityImage": {
+    "credit": "{author}, {license} (Wikimedia Commons)",
+    "unknownAuthor": "auteur inconnu",
+    "alt": {
+      "portrait": "Portrait : {name}",
+      "calligraphie": "Calligraphie : {name}",
+      "illustration": "Illustration : {name}",
+      "photo": "Photo : {name}"
+    }
   }
 }
