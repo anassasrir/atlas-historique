@@ -7,6 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 ### Corrections
 
 - **Saladin et les Ayyoubides (1169-1176)** : l'Égypte reste fatimide jusqu'en 1171, devient ayyoubide en 1172, et dès 1174 les Ayyoubides tiennent aussi Damas et le Yémen. Avant, la carte de 1175 montrait l'Égypte « zengide », aucun Ayyoubide, et les Fatimides encore au Hedjaz (AV-3-036).
+- **Maghreb de 740 à 800** : la carte ne passe plus des Omeyyades au vide puis aux Abbassides. Elle montre la révolte berbère (Maroc perdu par le califat dès 742), les Fihrides de Kairouan dès 745, les Berghouata dès 744, les Warfajuma sufrites à Kairouan (757-758), l'imamat ibadite d'Abu al-Khattab (Tripoli et Kairouan, 757-761), le retour abbasside en 761 et les Idrissides dès 789, à côté du royaume sufrite de Tlemcen, de Nekor, de Sijilmassa et des Rostémides déjà présents. Les zones approximatives portent maintenant le nom corrigé de la dynastie (AV-3-037).
 
 ### Nouveautés
 
