@@ -138,6 +138,8 @@ Détails techniques : [architecture.md](architecture.md).
 
 Première fois : `pnpm exec playwright install chromium` pour installer le navigateur des E2E.
 
+Les E2E tournent sur deux projets Playwright : `desktop` (Chrome de bureau, tous les fichiers sauf `mobile.spec.ts`) et `mobile` (Pixel 7 tactile, `tests/mobile.spec.ts` : appuis, feuille du bas, tiroir de légende, menu des calques). Un seul : `pnpm test:e2e --project=mobile`. Pour voir la disposition téléphone en local, ouvrir les outils de développement du navigateur en mode appareil (moins de 768 px de large).
+
 Ce que la CI vérifie et pourquoi : [quality.md](quality.md).
 
 ## 6. Lancer le pipeline de données

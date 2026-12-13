@@ -50,6 +50,21 @@
 - Contrôles : Bouton Lecture/Pause (avance automatique année par année), `-10 ans`, `-1 an`, `+1 an`, `+10 ans`, et champ de saisie directe d'une année.
 - Repères visuels des grandes ères historiques sur la barre de progression.
 
+### E. Disposition adaptative (téléphone et bureau)
+
+Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil : 768 px).
+
+- **Bureau** (≥ 768 px) : légende en haut à gauche, calques en haut à droite, fiche de la dynastie à droite sous les calques. La légende et la fiche se replient sur leur en-tête par un bouton chevron ; le repli de la légende est gardé dans le navigateur (`localStorage`, clé `atlas.legendFolded`).
+- **Téléphone** (< 768 px) :
+  - en-tête compact (étoile réduite, ligne des titres dans les autres langues masquée) ;
+  - légende dans un tiroir latéral, ouvert par le bouton « Légende » et fermé par × ou Échap ;
+  - calques derrière un seul bouton « Calques », qui ouvre un menu vertical (cibles de 44 px) ; ouvrir l'un ferme l'autre ;
+  - pas de survol : un appui épingle l'infobulle, posée en bas au-dessus de la frise (40 % de la hauteur au plus, défilante) ; un second appui sur le même territoire, ou « Voir la fiche complète », ouvre la fiche ; un appui dans le vide ferme ;
+  - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur. Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, vers le bas la réduit puis la ferme ;
+  - frise sur une ligne (lecture, année, curseur de 32 px de haut), noms d'ères masqués, marge basse des zones sûres iOS (`env(safe-area-inset-bottom)`) ;
+  - aucun défilement horizontal.
+- **Arabe** : propriétés logiques partout ; le tiroir s'ouvre depuis la droite.
+
 ## 3. Fiches (`/[locale]/musulman/{polity,figure,event,place}/[slug]`)
 
 Chaque page suit une mise en page éditoriale riche (cf. `docs/mockups/03-entity-detail-page.jpeg`) :
