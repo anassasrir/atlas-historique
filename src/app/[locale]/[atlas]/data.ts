@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ContextFeature, Monument, PolityIndex, TerritoryFeature } from "@/lib/dynasty-page";
-import type { FamousData, FigureRecord } from "@/lib/map-layers";
+import type { BattleRecord, CityRecord, FamousData, FigureRecord } from "@/lib/map-layers";
 import { centuryOf } from "@/lib/map-style";
 import type { PolityDetail } from "@/lib/polity-details";
 import type { PolityPanelData } from "@/lib/polity-panel";
@@ -28,9 +28,16 @@ export const details = (atlas: string, locale: string) =>
 export const panels = (atlas: string, locale: string) =>
   cached<Record<string, PolityPanelData>>(atlas, `panel.${locale}.json`);
 const layers = (atlas: string, locale: string) =>
-  cached<{ monuments: Monument[]; figures: FigureRecord[] }>(atlas, `layers.${locale}.json`);
+  cached<{
+    monuments: Monument[];
+    figures: FigureRecord[];
+    battles: BattleRecord[];
+    cities: CityRecord[];
+  }>(atlas, `layers.${locale}.json`);
 export const monuments = (atlas: string, locale: string) => layers(atlas, locale).monuments;
 export const figures = (atlas: string, locale: string) => layers(atlas, locale).figures;
+export const battles = (atlas: string, locale: string) => layers(atlas, locale).battles;
+export const cities = (atlas: string, locale: string) => layers(atlas, locale).cities;
 export const famous = (atlas: string, locale: string) =>
   cached<FamousData>(atlas, `famous.${locale}.json`);
 /** Voisins hors de l'atlas du siècle d'une année (fond de la mini-carte). */
