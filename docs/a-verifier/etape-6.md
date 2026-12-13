@@ -82,3 +82,26 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 - **Ce qui trancherait :** dates de 1956-1957 au mois près si la frise passe un jour au mois ; découpe du Sinaï de 1973-1982 (lignes de désengagement).
 - **Action :** relecture ; étape 6 pour les lignes de 1973-1982.
 - **Statut :** à vérifier
+
+### AV-6-009 — Nord de Chypre : couleur d'une zone contestée tenue par un État hors de l'atlas
+
+- **Entité :** zone nord de Chypre (depuis 1974)
+- **Constat :** la forme existe dans Natural Earth (`ne_10m_admin_0_disputed_areas`, « N. Cyprus », « Self admin.; Claimed by Cyprus »), avec la zone tampon de l'ONU à part. Mais la décision 0005 (« hachuré `conteste` depuis 1974 », nom « Zone non contrôlée par la République de Chypre », note sur la résolution 541 et la reconnaissance par la seule Turquie) ne dit pas dans quelle couleur la dessiner. Chypre est un voisin en gris, hors de l'atlas ; la Turquie est dans l'atlas. Deux lectures :
+  1. **gris hachuré** (voisin), nommé selon l'ONU, avec la note : rien n'est attribué à la Turquie ;
+  2. **couleur de la Turquie hachurée `occupe`**, comme le Golan pour la Syrie mais à l'inverse (puissance qui tient le territoire) : c'est le contrôle de fait, mais la carte l'attribuerait visuellement à la Turquie.
+- **Ce qui trancherait :** une mise à jour de la décision 0005 (règle : « un cas qui ne rentre pas dans le tableau est tranché par une mise à jour de cette décision, pas au fil du code »).
+- **Action :** rien de dessiné. Recommandation : lecture 1, qui reste au plus près de la terminologie de l'ONU et du nom prévu par la décision.
+- **Statut :** à vérifier
+
+### AV-6-010 — Cachemire et Haut-Karabagh : pas de forme sourcée disponible
+
+- **Entité :** Jammu-et-Cachemire (zones administrées par l'Inde, le Pakistan et la Chine) ; Haut-Karabagh (1991-2023)
+- **Constat :** la version actuelle de Natural Earth ne donne plus ces zones en formes séparées.
+  - **Cachemire :** seul le glacier de Siachen est une zone « indéterminée ». Le reste suit les frontières de fait des pays (ligne de contrôle) : le Pakistan (dans l'atlas) couvre déjà l'Azad Cachemire et le Gilgit-Baltistan dans sa couleur, l'Inde et la Chine sont des voisins en gris. Il manque la hachure `conteste` et la note prévues par la décision 0005.
+  - **Haut-Karabagh :** il a été retiré des zones contestées après 2023 ; la forme de 1991-2023 n'est plus dans les fichiers.
+  - Tracer à la main sans source contredirait la décision 0004.
+- **Ce qui trancherait :**
+  - Cachemire : les régions administratives (`ne_10m_admin_1_states_provinces` : Jammu-et-Cachemire et Ladakh, Azad Cachemire, Gilgit-Baltistan ; environ 40 Mo) ;
+  - Haut-Karabagh : une version datée de Natural Earth (avant 2023) ou la carte de l'oblast autonome de 1923, figée par empreinte dans `data/sources.lock.json`.
+- **Action :** non tracé ; source à choisir.
+- **Statut :** à vérifier
