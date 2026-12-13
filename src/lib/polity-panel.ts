@@ -12,8 +12,8 @@ export type Capital = [string, number | null, number | null];
 export type Battle = [string, number, number | null, number | null, string | null];
 
 /**
- * Personnage lié à la dynastie : [nom, naissance, mort, rôles, longitude, latitude]
- * (inconnus : `null`).
+ * Personnage lié à la dynastie : [nom, naissance, mort, rôles, longitude, latitude, slug du
+ * personnage célèbre] (inconnus : `null` ; slug seulement pour un personnage célèbre).
  */
 export type PanelFigure = [
   string,
@@ -22,6 +22,7 @@ export type PanelFigure = [
   string | null,
   number | null,
   number | null,
+  famous?: string,
 ];
 
 /** Illustration de la dynastie (Commons) : vignette, auteur, licence et page de description. */
