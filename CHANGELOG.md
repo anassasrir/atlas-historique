@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Nouveautés
+
+- **Pages des dynasties** (étape 4a) : chaque dynastie a sa page, `/fr/musulman/dynasties/almoravides` par exemple, sur le modèle de la maquette 03. On y trouve l'emblème, le nom arabe, la période en double calendrier, les capitales, la frise des souverains, les batailles principales, les figures liées, les monuments bâtis sous la dynastie, la mini-carte de l'étendue à l'apogée, les dynasties contemporaines et le bouton « Situer sur la carte interactive ». Une liste par siècle (`/fr/musulman/dynasties`) mène aux 251 pages, en français, anglais et arabe. La fiche de la carte a un lien « Fiche complète de la dynastie ».
+
 ## [0.3.0] — 2026-12-13 — Carte et frise
 
 ### En bref
