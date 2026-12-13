@@ -15,7 +15,9 @@ import {
   discoveryQuery,
   enrich,
   mainPlace,
+  mergeCurated,
   readCuratedFigures,
+  WORKS_MAX,
   ROLES_MAX,
 } from "./figures";
 import { slugByWikidata } from "./geo/mapping";
@@ -179,7 +181,15 @@ async function main() {
     sources,
     new Set(bySlug.keys()),
   );
-  const curated = new Map(curatedFigures.map((c) => [c.wikidataId, c]));
+  // Personnages célèbres (modèle Lumni) : domaine, biographie, œuvres et contemporain.
+  const famousFigures = readCuratedFigures(
+    readFileSync("data/curated/famous-figures.csv", "utf8"),
+    sources,
+    new Set(bySlug.keys()),
+    "famous-figures.csv",
+  );
+  const curated = mergeCurated(curatedFigures, famousFigures);
+  curatedFigures.push(...famousFigures);
   const figureIds = [
     ...new Set([...notability.keys(), ...curatedFigures.map((c) => c.wikidataId)]),
   ];
@@ -191,6 +201,11 @@ async function main() {
     refs(person, "P106")
       .slice(0, ROLES_MAX)
       .forEach((r) => linked.add(r));
+    // Œuvres majeures des personnages célèbres : leur nom.
+    if (curated.get(person.id)?.domain)
+      refs(person, "P800")
+        .slice(0, WORKS_MAX)
+        .forEach((w) => linked.add(w));
   }
   const figureEntities = new Map([...people, ...(await fetchEntities([...linked], options))]);
   const {
@@ -234,7 +249,7 @@ async function main() {
   );
   if (missingCurated.length > 0)
     console.warn(
-      `Personnages de figures.csv écartés : ${missingCurated.map((c) => c.wikidataId).join(", ")}`,
+      `Personnages de figures.csv ou famous-figures.csv écartés : ${missingCurated.map((c) => c.wikidataId).join(", ")}`,
     );
   const monumentCount = graph.entities.filter((e) => e.subtype === "monument").length;
   console.info(`${monumentCount} monuments sur ${monuments.length}.`);

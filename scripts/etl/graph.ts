@@ -9,6 +9,7 @@
  * - `participant`: dynastie → événement (P710 de l'événement) ;
  * - `located_in` : événement → lieu (P276).
  */
+import type { FamousDomain } from "../../src/lib/map-layers";
 import type { Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { searchText } from "../../src/lib/normalize";
@@ -52,6 +53,10 @@ export interface GraphEntity {
   notability?: number;
   /** Dynastie liée imposée par figures.csv (`null` : aucune). */
   polity?: string | null;
+  /** Personnage célèbre (famous-figures.csv) : domaine. */
+  famous?: FamousDomain;
+  /** Œuvres majeures (P800), noms par langue. */
+  works?: Localized[];
 }
 
 export interface GraphRelation {
