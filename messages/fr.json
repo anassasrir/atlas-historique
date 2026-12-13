@@ -92,10 +92,14 @@
       "protectorat": {
         "france": "protectorat français",
         "espagne": "protectorat espagnol",
-        "royaumeUni": "protectorat britannique"
+        "royaumeUni": "protectorat britannique",
+        "russie": "protectorat russe",
+        "italie": "protectorat italien"
       },
       "vassal": {
-        "ottomans": "vassal des Ottomans"
+        "ottomans": "vassal des Ottomans",
+        "russie": "vassal de la Russie",
+        "royaumeUni": "suzeraineté britannique"
       },
       "nominal": {
         "maroc": "suzeraineté nominale du Maroc"
