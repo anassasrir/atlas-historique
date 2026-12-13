@@ -321,7 +321,50 @@ dates:
     source: encyclopaedia-of-islam-2
     note: "Bataille de Tit et soumission à la France ; la fonction d'amenokal subsiste jusqu'en 1977 (AV-3-039)."
 
+  - wikidata_id: Q5261548
+    name: Imams zaydites (Rassides)
+    field: start_year
+    value: 897
+    source: bosworth-nid
+    note: "Yahya al-Hadi ila l-Haqq, premier imam zaydite du Yémen à Saada (284 H) (AV-3-040)."
+
 names:
+  - wikidata_id: Q118780154
+    name: Émirat de Sicile
+    fr: "Émirat de Sicile"
+    en: "Emirate of Sicily"
+    ar: "الإمارة الصقلية"
+    source: wikidata
+  - wikidata_id: Q123027565
+    name: Sultanat du Cachemire
+    fr: "Sultanat du Cachemire"
+    en: "Kashmir Sultanate"
+    ar: "سلطنة كشمير"
+    source: wikidata
+  - wikidata_id: Q1317579
+    name: Sultanat de Kedah
+    fr: "Sultanat de Kedah"
+    en: "Kedah Sultanate"
+    ar: "سلطنة قدح"
+    source: wikidata
+  - wikidata_id: Q5261548
+    name: Imams zaydites (Rassides)
+    fr: "Imams zaydites du Yémen (Rassides)"
+    en: "Zaydi imams of Yemen (Rassids)"
+    ar: "الأئمة الزيدية في اليمن (بنو الرسي)"
+    source: bosworth-nid
+  - wikidata_id: Q1679856
+    name: Sultanat de Jambi
+    fr: "Sultanat de Jambi"
+    en: "Jambi Sultanate"
+    ar: "سلطنة جمبي"
+    source: wikidata
+  - wikidata_id: Q2257830
+    name: Sultanat des Majeerteen
+    fr: "Sultanat des Majeerteen"
+    en: "Majeerteen Sultanate"
+    ar: "سلطنة مجرتين"
+    source: wikidata
   - wikidata_id: Q790108
     name: Banou Hilal
     fr: "Banou Hilal (tribus arabes)"
