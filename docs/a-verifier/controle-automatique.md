@@ -7,7 +7,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 
 - Manques bloquants (dynasties témoins) : aucun
 - Dynasties : 251, souverains : 1672, batailles et sièges : 2054, lieux : 1602
-- Dates disputées : 85
+- Dates disputées : 82
 - Dynasties aux formes prolongées après leur date de fin : 86
 - Sans résumé Wikipédia : 435 entités (FR 1833, EN 655, AR 1711)
 - Sans nom français : 142 souverains, 1008 batailles, 201 lieux
@@ -148,13 +148,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-sennar |  | 6 | **0** | oui | oui | oui |  |
 | sultanat-de-gowa |  | 1 | **0** | oui | oui | oui |  |
 | sultanat-de-bone |  | 2 | **0** | oui | oui | oui |  |
-| khanat-de-khiva |  | 19 | **0** | oui | oui | oui | 1873-1917 |
+| khanat-de-khiva |  | 20 | **0** | oui | oui | oui |  |
 | khanat-de-boukhara |  | 21 | **0** | oui | oui | oui |  |
 | sultanat-de-maguindanao |  | 2 | **0** | oui | oui | oui |  |
 | sultanat-de-banjar |  | 1 | **0** | **non** | oui | oui |  |
 | sultanat-de-banten |  | 5 | **0** | oui | oui | oui |  |
 | sultanat-de-perak |  | 4 | **0** | **non** | oui | oui |  |
-| sultanat-de-johor |  | 19 | **0** | **non** | oui | oui |  |
+| sultanat-de-johor |  | 20 | **0** | **non** | oui | oui | 1885-1913 |
 | sultanat-de-kedah |  | 12 | **0** | **non** | oui | oui | 1822-1841 |
 | sultanat-de-patani |  | 3 | **0** | oui | oui | oui |  |
 | sultanat-du-darfour |  | 4 | **0** | oui | oui | oui |  |
@@ -166,28 +166,28 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | beylicat-de-tunis |  | 4 | **0** | oui | oui | oui |  |
 | karamanli |  | 3 | **0** | oui | oui | oui |  |
 | hotaki |  | 6 | 2 | oui | oui | oui |  |
-| khanat-de-kokand |  | 11 | 1 | oui | oui | oui |  |
+| khanat-de-kokand |  | 12 | 1 | oui | oui | oui |  |
 | afcharides |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-du-bengale |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-d-awadh |  | 11 | **0** | **non** | oui | oui |  |
-| etat-d-hyderabad |  | 13 | **0** | oui | oui | oui | 1799-1946 |
+| etat-d-hyderabad |  | 14 | **0** | oui | oui | oui |  |
 | sultanat-d-oman |  | 18 | 1 | oui | oui | oui | 1900-1972 |
 | emirat-de-diriyah |  | 23 | 4 | oui | oui | oui |  |
 | sultanat-de-yogyakarta |  | 1 | **0** | oui | oui | oui |  |
 | empire-durrani |  | 17 | **0** | oui | oui | oui |  |
 | zand |  | 10 | **0** | oui | oui | oui |  |
 | emirat-du-koweit |  | 10 | 3 | oui | oui | oui | 1873-1898 |
-| emirat-de-boukhara |  | 9 | **0** | **non** | oui | oui | 1868-1917 |
+| emirat-de-boukhara |  | 10 | **0** | **non** | oui | oui |  |
 | qadjars |  | 27 | 8 | oui | oui | oui |  |
 | dynastie-de-mehemet-ali |  | 12 | **0** | oui | oui | oui |  |
 | imamat-du-yemen |  | 4 | **0** | oui | oui | oui |  |
 | empire-du-macina |  | 2 | **0** | oui | oui | oui |  |
 | emirat-du-nejd |  | 16 | **0** | oui | oui | oui |  |
 | emirat-de-hail |  | 12 | **0** | oui | oui | oui | 1828-1839, 1846-1865 |
-| emirat-d-afghanistan |  | 14 | **0** | oui | oui | oui |  |
+| emirat-d-afghanistan |  | 16 | **0** | oui | oui | oui |  |
 | imamat-du-caucase |  | 2 | **0** | oui | oui | oui |  |
-| sultanat-de-zanzibar |  | 1 | **0** | oui | oui | oui |  |
-| sultanat-majeerteen |  | 2 | **0** | **non** | oui | oui |  |
+| sultanat-de-zanzibar |  | 2 | **0** | oui | oui | oui |  |
+| sultanat-majeerteen |  | 4 | **0** | **non** | oui | oui |  |
 | sultanat-d-hobyo |  | 2 | 2 | oui | oui | oui |  |
 | etat-mahdiste |  | 3 | **0** | oui | oui | oui |  |
 | royaume-du-hedjaz |  | 7 | **0** | oui | oui | oui |  |
@@ -327,7 +327,6 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | sultanat-de-bone ([Q892292](https://www.wikidata.org/wiki/Q892292)) | start_year | 1330 (wikidata), 1512 (cliopatria) | Les formes de Cliopatria commencent en 1512. |
 | sultanat-de-bone ([Q892292](https://www.wikidata.org/wiki/Q892292)) | end_year | 1946 (wikidata), 1858 (cliopatria) | Les formes de Cliopatria finissent en 1858. |
 | sultanat-de-maguindanao ([Q248572](https://www.wikidata.org/wiki/Q248572)) | end_year | 1889 (wikidata), 1852 (cliopatria) | Les formes de Cliopatria finissent en 1852. |
-| sultanat-de-johor ([Q1150344](https://www.wikidata.org/wiki/Q1150344)) | end_year | 1946 (wikidata), 1884 (cliopatria) | Les formes de Cliopatria finissent en 1884. |
 | sultanat-de-patani ([Q584435](https://www.wikidata.org/wiki/Q584435)) | start_year | 1516 (wikidata), 1572 (cliopatria) | Les formes de Cliopatria commencent en 1572. |
 | sultanat-de-patani ([Q584435](https://www.wikidata.org/wiki/Q584435)) | end_year | 1902 (wikidata), 1690 (cliopatria) | Les formes de Cliopatria finissent en 1690. |
 | sultanat-du-darfour ([Q1474791](https://www.wikidata.org/wiki/Q1474791)) | start_year | 1603 (wikidata), 1898 (wikidata) |  |
@@ -343,8 +342,6 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | dynastie-de-mehemet-ali ([Q3057606](https://www.wikidata.org/wiki/Q3057606)) | end_year | 1953 (bosworth-nid), 1921 (cliopatria) | Proclamation de la République ; Wikidata ne donne pas de date (AV-6-002). Les formes de Cliopatria finissent en 1921. |
 | imamat-du-yemen ([Q85816686](https://www.wikidata.org/wiki/Q85816686)) | start_year | 1597 (wikidata), 1814 (cliopatria) | Les formes de Cliopatria commencent en 1814. |
 | emirat-d-afghanistan ([Q1335260](https://www.wikidata.org/wiki/Q1335260)) | start_year | 1823 (wikidata), 1900 (wikidata) |  |
-| sultanat-de-zanzibar ([Q157904](https://www.wikidata.org/wiki/Q157904)) | end_year | 1964 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
-| sultanat-majeerteen ([Q2257830](https://www.wikidata.org/wiki/Q2257830)) | end_year | 1927 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
 | sultanat-d-hobyo ([Q862404](https://www.wikidata.org/wiki/Q862404)) | end_year | 1925 (wikidata), 1894 (cliopatria) | Les formes de Cliopatria finissent en 1894. |
 | libye ([Q1016](https://www.wikidata.org/wiki/Q1016)) | start_year | 2011 (wikidata), 1951 (wikidata) | Chute de la Jamahiriya (entrée à part) ; Wikidata retient 1951 (AV-6-002). |
 | egypte ([Q79](https://www.wikidata.org/wiki/Q79)) | start_year | 1971 (wikidata), 1922 (wikidata) | Adoption du nom ; royaume, République d'Égypte et République arabe unie sont des entrées à part ; Wikidata retient 1922 (AV-6-002). |
