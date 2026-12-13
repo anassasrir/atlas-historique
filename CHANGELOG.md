@@ -4,6 +4,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Corrections
+
+- **Intérieur de l'Arabie de 1258 à 1800** : il n'est plus vide entre la chute des Abbassides et l'émirat de Diriyah. Sont désormais nommés :
+  - au Najd, les Banou Lam (Najd central et Qasim), les Al Fadl (émirs des Arabes, au nord) et les Shammar (Jabal Shammar) ;
+  - dans le Golfe, la province ottomane de Lahsa (1550-1639) et les Bani Yas (Liwa, Abou Dhabi) ;
+  - au sud, les sultanats kathiri (Hadramaout), de Mahra et de Lahej.
+
+  Le Rub al-Khali reste vide, car c'est un désert sans État (AV-3-041).
+
 ## [0.4.1] — 2026-12-13 — Correctif de la recherche
 
 ### En bref

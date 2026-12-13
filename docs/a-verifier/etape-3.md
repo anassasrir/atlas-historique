@@ -393,3 +393,26 @@ Format et statuts : voir [README.md](README.md).
   - un test vérifie que chaque dynastie a un nom dans les trois langues.
 - **Ce qui trancherait :** `qasimides` (Q5261548, « Rassid dynasty ») désigne en fait l'ensemble des imams zaydites du Yémen depuis Yahya al-Hadi (897, Bosworth), alors que `imamat-du-yemen` (Q85816686) porte le nom « Qasimides ». Faut-il renommer le slug, ou fusionner les deux entrées sur la période qasimide ?
 - **Statut :** à vérifier
+
+### AV-3-041 — Intérieur de l'Arabie de 1258 à 1800 : tribus, sultanats et province ottomane
+
+- **Entité :** ajoutés en repères nommés avec une zone approximative : banou-lam, al-fadl, shammar, sultanat-kathiri, sultanat-de-mahra, sultanat-de-lahej, bani-yas ; repère ottoman de Lahsa
+- **Constat (signalé par l'utilisateur) :** de la chute des Abbassides à l'émirat de Diriyah, l'intérieur de l'Arabie restait vide. Il s'agit du Najd, du Qasim, du Jabal Shammar, du nord de l'Arabie, du Hadramaout, de Mahra, de Lahej et de Liwa.
+- **Ajouts :**
+  - **Najd** :
+    - Banou Lam au Najd central et au Qasim (1258-1699, bornes de la carte) ;
+    - Al Fadl, émirs des Arabes reconnus par les Mamelouks, au nord (1260-1600) ;
+    - Shammar au Jabal Shammar (1600-1799) ;
+  - **Golfe** :
+    - province ottomane de Lahsa (1550-1639) avant les Banou Khalid ;
+    - Bani Yas à Liwa et à Abou Dhabi (1700-1819) ;
+  - **Sud** :
+    - sultanats kathiri (Say'oun) et de Mahra (Qishn), de 1525 à 1874 : entre les Tahirides et les protectorats britanniques, en dehors du passage des imams zaydites (1675-1700) ;
+    - Lahej (1740-1839).
+- **Laissé vide :** le Rub al-Khali, désert de sable sans État ni population sédentaire.
+- **Ce qui trancherait :**
+  - les bornes tribales, conventionnelles (aucune tribu n'a de date de début ou de fin) ;
+  - les lignages des bourgs du Najd, non tracés : Al Mu'ammar à 'Uyayna, Al Muqrin à Diriyah dès 1446, Al Dawwas à Riyad ;
+  - le recouvrement des zones kathiri et de Mahra avec les formes rassoulide et tahiride avant 1525.
+- **Action :** `polities.csv`, `polity-points.csv`, `overrides.yaml`.
+- **Statut :** à vérifier
