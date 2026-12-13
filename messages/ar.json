@@ -390,5 +390,15 @@
       "battles": "معركة",
       "places": "مدينة"
     }
+  },
+  "entityImage": {
+    "credit": "{author}، {license} (ويكيميديا كومنز)",
+    "unknownAuthor": "مؤلف غير معروف",
+    "alt": {
+      "portrait": "صورة: {name}",
+      "calligraphie": "خط: {name}",
+      "illustration": "رسم توضيحي: {name}",
+      "photo": "صورة فوتوغرافية: {name}"
+    }
   }
 }
