@@ -84,7 +84,16 @@
       "sinai": "Territoire égyptien occupé par Israël de 1967 à 1982, restitué à l’Égypte en application du traité de paix de 1979.",
       "sinai-1956": "Occupé par Israël pendant la crise de Suez, de novembre 1956 à mars 1957.",
       "golan": "Territoire syrien occupé par Israël depuis 1967. Annexion de 1981 déclarée nulle et non avenue par le Conseil de sécurité de l’ONU (résolution 497).",
-      "egypte-occupation": "Occupée par le Royaume-Uni depuis 1882 (« protectorat voilé ») ; la suzeraineté ottomane reste nominale jusqu’au protectorat britannique de 1914."
+      "egypte-occupation": "Occupée par le Royaume-Uni depuis 1882 (« protectorat voilé ») ; la suzeraineté ottomane reste nominale jusqu’au protectorat britannique de 1914.",
+      "chypre-nord": "Tenue depuis l’intervention militaire turque de 1974. La « République turque de Chypre du Nord », proclamée en 1983, a été déclarée juridiquement nulle par le Conseil de sécurité de l’ONU (résolution 541) ; seule la Turquie la reconnaît.",
+      "chypre-zone-tampon": "Ligne de cessez-le-feu de 1974, surveillée par la Force des Nations unies chargée du maintien de la paix à Chypre (UNFICYP).",
+      "cachemire-inde": "Partie de l’ancien État princier de Jammu-et-Cachemire, contesté depuis 1947. Administrée par l’Inde, revendiquée par le Pakistan. Ligne de cessez-le-feu de 1949, devenue ligne de contrôle en 1972 (accord de Simla) ; Groupe d’observateurs militaires des Nations unies (UNMOGIP).",
+      "cachemire-azad": "Partie de l’ancien État princier de Jammu-et-Cachemire, contesté depuis 1947. Administrée par le Pakistan, revendiquée par l’Inde. Ligne de cessez-le-feu de 1949, devenue ligne de contrôle en 1972 (accord de Simla).",
+      "cachemire-gilgit": "Partie de l’ancien État princier de Jammu-et-Cachemire, contesté depuis 1947. Administrée par le Pakistan, revendiquée par l’Inde.",
+      "aksai-chin": "Administré par la Chine depuis la guerre sino-indienne de 1962, revendiqué par l’Inde comme partie du Ladakh.",
+      "demchok": "Administré par l’Inde, revendiqué par la Chine.",
+      "siachen": "Zone indéterminée : la ligne de contrôle s’arrête au point NJ9842. Tenu par l’Inde depuis 1984, revendiqué par le Pakistan.",
+      "haut-karabagh": "Région de l’Azerbaïdjan tenue par une république autoproclamée qu’aucun État membre de l’ONU n’a reconnue. Étendue après le cessez-le-feu de novembre 2020 ; reprise par l’Azerbaïdjan en septembre 2023."
     },
     "dependency": {
       "protectorat": {
@@ -229,6 +238,18 @@
         "resistance": "Résistance"
       },
       "fullPage": "Fiche complète du personnage"
+    },
+    "contestedZone": "Zone contestée (terminologie de l’ONU)",
+    "contested": {
+      "chypre-nord": "Zone non contrôlée par la République de Chypre",
+      "chypre-zone-tampon": "Zone tampon des Nations unies à Chypre",
+      "cachemire-inde": "Jammu-et-Cachemire (administré par l’Inde)",
+      "cachemire-azad": "Azad Cachemire (administré par le Pakistan)",
+      "cachemire-gilgit": "Gilgit-Baltistan (administré par le Pakistan)",
+      "aksai-chin": "Aksai Chin (administré par la Chine)",
+      "demchok": "Demchok (administré par l’Inde)",
+      "siachen": "Glacier de Siachen",
+      "haut-karabagh": "Haut-Karabagh (territoire de l’Azerbaïdjan)"
     }
   },
   "timeline": {
