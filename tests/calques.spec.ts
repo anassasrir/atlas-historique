@@ -132,6 +132,22 @@ test.describe("calques de la carte (3.4)", () => {
     await expect(tooltip).toHaveCount(0);
   });
 
+  test("routes : Darb Zubayda en 900, ses principaux échanges dans l'infobulle", async ({
+    page,
+  }) => {
+    // Point de passage du tracé : la courbe lissée passe par chaque étape saisie.
+    await openMap(page, "annee=900&calques=routes&z=8&c=43.40,30.20");
+    const tooltip = page.getByTestId("layer-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toHaveAttribute("data-kind", "route", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip).toContainText("Darb Zubayda");
+    await expect(tooltip.getByTestId("route-goods")).toContainText(
+      "Principaux échanges : pèlerins · textiles · dattes · chevaux",
+    );
+  });
+
   test("sources : routes commerciales avec leurs dates et leurs ouvrages", async ({ page }) => {
     await page.goto("/fr/sources");
     const row = page.getByTestId("routes").locator('[data-route="route-de-la-soie"]');
