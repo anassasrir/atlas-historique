@@ -18,8 +18,11 @@ export interface LabelCandidate {
   radius: number;
   /** Plus grand d'abord en cas de chevauchement. */
   priority: number;
-  /** Repère nommé (`point`) : nom écrit sous le rond, sans territoire. */
-  kind: "polity" | "neighbour" | "point" | "sea";
+  /**
+   * Repère nommé (`point`) : nom écrit sous le rond, sans territoire ; personnage célèbre
+   * (`figure`) : nom sous son médaillon.
+   */
+  kind: "polity" | "neighbour" | "point" | "sea" | "figure";
 }
 
 export interface PlacedLabel extends LabelCandidate {
@@ -31,7 +34,14 @@ export const textWidth = (text: string, size: number) => text.length * size * 0.
 
 /** Taille de police selon le rayon du territoire : de 10 à 18 px. */
 export const labelSize = (radius: number, kind: LabelCandidate["kind"]) =>
-  kind === "sea" ? 12 : kind === "point" ? 11 : Math.round(Math.min(18, Math.max(10, radius / 4)));
+  kind === "sea"
+    ? 12
+    : kind === "point" || kind === "figure"
+      ? 11
+      : Math.round(Math.min(18, Math.max(10, radius / 4)));
+
+/** Zoom à partir duquel le nom des personnages célèbres est écrit sous leur médaillon. */
+export const FAMOUS_LABEL_ZOOM = 3;
 
 /** Plus petit rayon (px) pour écrire le nom d'un territoire. */
 export const MIN_RADIUS = 12;
@@ -57,7 +67,7 @@ export function placeLabels(
     const size = labelSize(c.radius, c.kind);
     const w = Math.max(...c.lines.map((l, i) => textWidth(l, i === 0 ? size : size * 0.75)));
     const h = size * 1.3 * c.lines.length;
-    const free = c.kind === "sea" || c.kind === "point";
+    const free = c.kind === "sea" || c.kind === "point" || c.kind === "figure";
     if (!free && (c.radius < MIN_RADIUS || w > c.radius * MAX_OVERFLOW)) continue;
     const box: Box = [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2];
     if (box[0] < 0 || box[1] < 0 || box[2] > width || box[3] > height) continue;

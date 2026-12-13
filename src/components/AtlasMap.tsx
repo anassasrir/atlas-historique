@@ -15,6 +15,10 @@ import {
 import type { Atlas } from "@/atlases/config";
 import { COMPACT_QUERY, useMediaQuery } from "@/lib/use-media-query";
 import { useStoredFlag } from "@/lib/use-stored-flag";
+import { isFamous, yearFor, type FamousFigure } from "@/lib/famous";
+import type { FamousData } from "@/lib/map-layers";
+import { FamousList } from "./FamousList";
+import { FigurePanel } from "./FigurePanel";
 import {
   BORDER_LAYERS,
   HATCH,
@@ -39,6 +43,7 @@ import {
   type TerritoryProps,
 } from "@/lib/map-style";
 import {
+  FAMOUS_LABEL_ZOOM,
   placeLabels,
   projectPoint,
   pxPerDegree,
@@ -187,6 +192,11 @@ export function AtlasMap({
   const [legendBox, setLegendBox] = useState<Box | null>(null);
   // Panneau latéral de la dynastie cliquée (3.6b), chargé au premier clic, et bataille située.
   const [selected, setSelected] = useState<string | null>(null);
+  // Fiche d'un personnage célèbre (slug) et liste des personnages célèbres : une seule fiche
+  // ouverte à la fois, à la place de celle de la dynastie.
+  const [figure, setFigure] = useState<string | null>(null);
+  const [famousOpen, setFamousOpen] = useState(false);
+  const [famousData, setFamousData] = useState<FamousData | null>(null);
   const [panels, setPanels] = useState<Record<string, PolityPanelData> | null>(null);
   const [focus, setFocus] = useState<{ name: string; at: [number, number] } | null>(null);
   const [panelBox, setPanelBox] = useState<Box | null>(null);
@@ -195,6 +205,11 @@ export function AtlasMap({
   // Calques de la maquette 02 (3.4) : actifs, données de la langue affichée, boutons.
   const [active, setActive] = useState<readonly LayerKey[]>(initialLayers);
   const [layerData, setLayerData] = useState<LayersData | null>(null);
+  // Personnages célèbres : identifiants lus par le gestionnaire de clic de la carte.
+  const famousIds = useRef<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    famousIds.current = new Set((layerData?.figures ?? []).filter(isFamous).map((f) => f.id));
+  }, [layerData]);
   const records = useMemo(() => {
     const index = <T extends { id: string }>(list: readonly T[] = []) =>
       new Map(list.map((r) => [r.id, r]));
@@ -421,7 +436,21 @@ export function AtlasMap({
         const again = target?.kind === "polity" && target.props.slug === pinnedSlug.current;
         if (target?.kind === "polity" && (!compactRef.current || again)) {
           setSelected(target.props.slug);
+          setFigure(null);
+          setFamousOpen(false);
           setFocus(null);
+        }
+        // Personnage célèbre (ordinateur) : sa fiche s'ouvre au clic ; au toucher, depuis
+        // l'infobulle épinglée.
+        if (
+          target?.kind === "layer" &&
+          target.layer === "figures" &&
+          famousIds.current.has(target.id) &&
+          !compactRef.current
+        ) {
+          setFigure(target.id);
+          setSelected(null);
+          setFamousOpen(false);
         }
         // Second appui (téléphone) : la fiche remplace l'infobulle.
         setPin(
@@ -571,6 +600,36 @@ export function AtlasMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantsPanels, locale]);
 
+  // Fiches des personnages célèbres : chargées à l'ouverture de la première.
+  const wantsFamous = figure !== null;
+  useEffect(() => {
+    if (!wantsFamous) return;
+    let current = true;
+    fetch(`${base}/famous.${locale}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<FamousData>) : {}))
+      .then((data) => current && setFamousData(data))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+    // base ne dépend que de l'atlas ; le fichier n'est demandé qu'une fois par langue.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsFamous, locale]);
+  const openFigure = (f: FamousFigure) => {
+    setFigure(f.id);
+    setSelected(null);
+    setFamousOpen(false);
+    setPin(null);
+  };
+  // Situe un personnage : année et vol vers son lieu, repère pulsant à son nom.
+  const locateFigure = (f: FamousFigure, at: number) => {
+    onYear?.(at);
+    setFocus({ name: f.n, at: f.at });
+    const instance = map.current;
+    instance?.flyTo({ center: f.at, zoom: Math.max(instance.getZoom(), 4.5) });
+  };
+  const shownFigure = figure ? records.figures.get(figure) : undefined;
+
   // Échap ferme l'infobulle épinglée et le panneau.
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -580,6 +639,8 @@ export function AtlasMap({
       setFocus(null);
       setLegendOpen(false);
       setLayersOpen(false);
+      setFigure(null);
+      setFamousOpen(false);
     };
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
@@ -712,6 +773,23 @@ export function AtlasMap({
     }
     for (const sea of SEAS)
       add(`s:${sea.key}`, [...sea.at], 0, [t(`seas.${sea.key}`)], "sea", 500_000);
+    // Personnages célèbres vivants l'année choisie : nom sous le médaillon, les plus connus
+    // d'abord ; jamais sur un médaillon.
+    if (active.includes("figures") && camera.zoom >= FAMOUS_LABEL_ZOOM)
+      for (const f of layerData?.figures ?? []) {
+        if (!f.f || f.from > year || year > f.to) continue;
+        const { x, y } = projectPoint(f.at, camera);
+        markers.push([x - 11, y - 11, x + 11, y + 11]);
+        candidates.push({
+          key: `f:${f.id}`,
+          x,
+          y: y + 12 + (11 * 1.3) / 2,
+          radius: 0,
+          lines: [f.n],
+          kind: "figure",
+          priority: 550_000 + f.r,
+        });
+      }
     // Bataille située depuis le panneau : son repère et son nom restent lisibles.
     const focusAt = focus && projectPoint(focus.at, camera);
     const focusBox: Box | null = focusAt && [
@@ -742,6 +820,8 @@ export function AtlasMap({
     focus,
     bottomInset,
     toolbarBox,
+    active,
+    layerData,
   ]);
 
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).
@@ -798,9 +878,11 @@ export function AtlasMap({
             className={`absolute text-center leading-tight whitespace-nowrap ${
               label.kind === "sea"
                 ? "font-body text-muted/80 italic"
-                : label.kind === "neighbour" || label.kind === "point"
-                  ? "font-body text-muted/75 font-semibold tracking-wide"
-                  : "font-body text-text font-bold tracking-wide"
+                : label.kind === "figure"
+                  ? "font-body font-semibold text-[#d9c2f0]"
+                  : label.kind === "neighbour" || label.kind === "point"
+                    ? "font-body text-muted/75 font-semibold tracking-wide"
+                    : "font-body text-text font-bold tracking-wide"
             }`}
             style={{
               left: label.x,
@@ -1031,6 +1113,10 @@ export function AtlasMap({
                 year={year}
                 pinned={pinned !== null}
                 nameOf={nameOf}
+                onOpenFigure={(f) => {
+                  openFigure(f);
+                  panelTitle.current?.focus();
+                }}
               />
             )
           ) : tip.kind === "point" ? (
@@ -1340,7 +1426,66 @@ export function AtlasMap({
             </button>
           );
         })}
+        <button
+          type="button"
+          data-testid="famous-toggle"
+          aria-pressed={famousOpen}
+          onClick={() => {
+            setFamousOpen(!famousOpen);
+            setSelected(null);
+            setFigure(null);
+            setLayersOpen(false);
+          }}
+          className={`border-line bg-surface/95 text-text flex items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold shadow-lg backdrop-blur ${
+            compact ? "min-h-11 text-sm" : "py-1"
+          } ${famousOpen ? "border-accent" : ""}`}
+        >
+          {/* Icône SVG du site, en data: : pas d'optimisation Next.js nécessaire. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={iconUrl("icon-figure")} alt="" aria-hidden="true" className="size-4" />
+          {t("famous.button")}
+        </button>
       </div>
+
+      {famousOpen && layerData && (
+        <FamousList
+          ref={panelRef}
+          titleRef={panelTitle}
+          sheet={compact}
+          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
+          bottomInset={bottomInset}
+          figures={layerData.figures}
+          year={year}
+          onClose={() => setFamousOpen(false)}
+          onOpen={(f) => {
+            openFigure(f);
+            locateFigure(f, yearFor(f, year));
+          }}
+        />
+      )}
+      {shownFigure && isFamous(shownFigure) && (
+        <FigurePanel
+          ref={panelRef}
+          titleRef={panelTitle}
+          sheet={compact}
+          topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
+          bottomInset={bottomInset}
+          figure={shownFigure}
+          famous={famousData?.[shownFigure.id] ?? (famousData ? {} : undefined)}
+          year={year}
+          nameOf={nameOf}
+          onClose={() => {
+            setFigure(null);
+            setFocus(null);
+          }}
+          onPolity={(slug) => {
+            setSelected(slug);
+            setFigure(null);
+            setFocus(null);
+          }}
+          onLocate={(at) => locateFigure(shownFigure, at)}
+        />
+      )}
 
       {selected && (
         <PolityPanel
@@ -1362,6 +1507,13 @@ export function AtlasMap({
             setFocus(null);
           }}
           onYear={onYear}
+          onFigure={(slug) => {
+            const f = records.figures.get(slug);
+            if (f && isFamous(f)) {
+              openFigure(f);
+              locateFigure(f, yearFor(f, year));
+            }
+          }}
           onLocate={({ name, year: at, at: position }) => {
             onYear?.(at);
             if (!position) return setFocus(null);

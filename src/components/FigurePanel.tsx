@@ -1,0 +1,148 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import type { Ref, RefObject } from "react";
+import { hijriLabel } from "@/lib/calendar";
+import { yearFor, type FamousFigure } from "@/lib/famous";
+import type { FamousRecord } from "@/lib/map-layers";
+import { PanelShell } from "./PanelShell";
+
+export interface FigurePanelProps {
+  figure: FamousFigure;
+  /** `undefined` : fichier des fiches en cours de chargement. */
+  famous?: FamousRecord;
+  year: number;
+  /** Nom d'une dynastie de l'atlas (slug). */
+  nameOf: (slug: string) => string;
+  onClose: () => void;
+  /** Ouvre la fiche de la dynastie liée. */
+  onPolity: (slug: string) => void;
+  /** Situe le personnage sur la carte, à l'année donnée. */
+  onLocate: (year: number) => void;
+  ref?: Ref<HTMLElement>;
+  titleRef?: RefObject<HTMLHeadingElement | null>;
+  sheet?: boolean;
+  topInset?: number;
+  bottomInset?: number;
+}
+
+/**
+ * Fiche d'un personnage célèbre (modèle de la page Lumni) : nom arabe et nom latin, domaine, vie
+ * en double calendrier, rôle, lieu et dynastie, contemporain mondial, biographie (introduction
+ * Wikipédia) et œuvres majeures. Aucune image (décision 0005).
+ */
+export function FigurePanel({ figure: f, famous, ref, titleRef, ...p }: FigurePanelProps) {
+  const t = useTranslations("map.famous");
+  const tl = useTranslations("map.layers");
+  const [born, died] = f.life;
+  const withHijri = (value: number | null) => {
+    if (value === null) return "?";
+    const hijri = hijriLabel(value);
+    return hijri ? tl("yearHijri", { year: value, hijri }) : String(value);
+  };
+  const at = yearFor(f, p.year);
+
+  return (
+    <PanelShell
+      ref={ref}
+      titleRef={titleRef}
+      testId="figure-panel"
+      data={{ "data-slug": f.id }}
+      label={t("label", { name: f.n })}
+      title={f.n}
+      onClose={p.onClose}
+      sheet={p.sheet}
+      topInset={p.topInset}
+      bottomInset={p.bottomInset}
+    >
+      <header className="space-y-1">
+        <p className="text-accent text-xs font-semibold tracking-wide uppercase">
+          {t(`domains.${f.f}`)}
+        </p>
+        {famous?.ar && (
+          <p lang="ar" dir="rtl" className="text-text font-heading text-lg">
+            {famous.ar}
+          </p>
+        )}
+        <p data-testid="figure-life" className="text-muted text-xs" dir="ltr">
+          {withHijri(born)} – {withHijri(died)}
+        </p>
+        {f.role && <p className="text-text/90 text-xs">{f.role}</p>}
+        {f.p && <p className="text-muted text-xs">{f.p}</p>}
+        <div className="flex flex-wrap gap-2 pt-1">
+          {f.d && (
+            <button
+              type="button"
+              data-testid="figure-polity"
+              onClick={() => p.onPolity(f.d!)}
+              className="border-line hover:border-accent text-text rounded border px-2 py-1 text-xs"
+            >
+              {t("dynasty", { name: p.nameOf(f.d) })}
+            </button>
+          )}
+          <button
+            type="button"
+            data-testid="figure-locate"
+            onClick={() => p.onLocate(at)}
+            className="border-line hover:border-accent text-text rounded border px-2 py-1 text-xs"
+          >
+            {t("locate", { year: at })}
+          </button>
+        </div>
+      </header>
+
+      {famous === undefined ? (
+        <p className="text-muted text-xs">{t("loading")}</p>
+      ) : (
+        <>
+          {famous.con && (
+            <p data-testid="figure-contemporary" className="text-text/90 text-xs">
+              <span className="text-muted">{t("contemporary")} </span>
+              <bdi>{famous.con[0]}</bdi>{" "}
+              <span dir="ltr">
+                ({famous.con[1]} – {famous.con[2]})
+              </span>
+            </p>
+          )}
+          {famous.bio && (
+            <section aria-labelledby="figure-bio-title" data-testid="figure-bio">
+              <h3 id="figure-bio-title" className="text-text mb-1 font-semibold">
+                {t("bio")}
+              </h3>
+              {famous.lang && <p className="text-muted mb-1 text-xs italic">{t("bioLang")}</p>}
+              <div lang={famous.lang} dir="auto" className="text-text/90 space-y-2 leading-relaxed">
+                {famous.bio.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+              {f.w && (
+                <a
+                  href={f.w}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-accent mt-1 inline-block text-xs hover:underline"
+                >
+                  {t("source")}
+                </a>
+              )}
+            </section>
+          )}
+          {famous.works && (
+            <section aria-labelledby="figure-works-title">
+              <h3 id="figure-works-title" className="text-text mb-1 font-semibold">
+                {t("works")}
+              </h3>
+              <ul data-testid="figure-works" className="text-text/90 list-disc space-y-0.5 ps-5">
+                {famous.works.map((w) => (
+                  <li key={w}>
+                    <bdi className="italic">{w}</bdi>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+    </PanelShell>
+  );
+}

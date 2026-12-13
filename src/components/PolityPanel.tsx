@@ -30,6 +30,8 @@ export interface PolityPanelProps {
   onClose: () => void;
   onYear?: (year: number) => void;
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
+  /** Ouvre la fiche d'un personnage célèbre (slug). */
+  onFigure?: (slug: string) => void;
   ref?: Ref<HTMLElement>;
   /** Titre de la fiche, focalisable (lien « Voir la fiche complète » de l'infobulle). */
   titleRef?: RefObject<HTMLHeadingElement | null>;
@@ -334,7 +336,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
           </h3>
           <ul data-testid="panel-people">
             {figuresNear(p.panel.figures, clamped, ITEMS_MAX).map((f) => {
-              const [name, born, died, role, lon, lat] = f;
+              const [name, born, died, role, lon, lat, famous] = f;
               const alive = lifeDistance(f, p.year) === 0;
               const life = `${born ?? "?"} – ${died ?? "?"}`;
               const goTo = born ?? died!;
@@ -345,12 +347,15 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
                     data-testid="panel-person"
                     aria-current={alive ? "true" : undefined}
                     aria-label={`${name} (${life}) · ${t("locate", { year: goTo })}`}
+                    data-famous={famous}
                     onClick={() =>
-                      p.onLocate({
-                        name,
-                        year: goTo,
-                        at: lon === null || lat === null ? null : [lon, lat],
-                      })
+                      famous && p.onFigure
+                        ? p.onFigure(famous)
+                        : p.onLocate({
+                            name,
+                            year: goTo,
+                            at: lon === null || lat === null ? null : [lon, lat],
+                          })
                     }
                     className="hover:bg-line/40 flex w-full items-start gap-2 rounded px-1 py-1 text-start"
                   >
