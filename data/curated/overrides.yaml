@@ -205,7 +205,86 @@ dates:
     source: abun-nasr-maghrib
     note: Défaite et mort d'Abu al-Khattab à Tawargha face à Muhammad ibn al-Ash'ath (144 H) (AV-3-037).
 
+  - wikidata_id: Q207017
+    name: Ziyadides
+    field: start_year
+    value: 819
+    source: bosworth-nid
+    note: Muhammad ibn Ziyad gouverneur abbasside de Zabid (203 H) (AV-3-038).
+  - wikidata_id: Q207017
+    name: Ziyadides
+    field: end_year
+    value: 1018
+    source: bosworth-nid
+    note: Fin de la dynastie (409 H) ; les esclaves affranchis najahides prennent Zabid (AV-3-038).
+  - wikidata_id: Q1752110
+    name: Ya'ariba
+    field: start_year
+    value: 1624
+    source: bosworth-nid
+    note: Élection de l'imam Nasir ibn Murshid (AV-3-038).
+  - wikidata_id: Q19569014
+    name: Talpurs
+    field: end_year
+    value: 1843
+    source: encyclopaedia-of-islam-2
+    note: Conquête britannique du Sind (bataille de Miani) (AV-3-038).
+  - wikidata_id: Q15953263
+    name: Khanat de Tourfan
+    field: start_year
+    value: 1519
+    source: cliopatria
+    note: Bornes de la forme Cliopatria (Moghulistan oriental), faute de date Wikidata (AV-3-038).
+  - wikidata_id: Q15953263
+    name: Khanat de Tourfan
+    field: end_year
+    value: 1686
+    source: cliopatria
+    note: Bornes de la forme Cliopatria, faute de date Wikidata (AV-3-038).
+  - wikidata_id: Q406684
+    name: Khanats du Caucase
+    field: start_year
+    value: 1747
+    source: wikipedia
+    note: Mort de Nader Chah, autonomie des khanats (AV-3-038).
+  - wikidata_id: Q406684
+    name: Khanats du Caucase
+    field: end_year
+    value: 1828
+    source: wikipedia
+    note: Traité de Turkmanchai, derniers khanats annexés par la Russie (AV-3-038).
+
 names:
+  - wikidata_id: Q4116181
+    name: Jabrides
+    fr: "Jabrides"
+    en: "Jabrids"
+    ar: "الدولة الجبرية"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q19569014
+    name: Talpurs
+    fr: "Talpurs (mirs du Sind)"
+    en: "Talpur dynasty"
+    ar: "سلالة تالبور"
+    source: encyclopaedia-of-islam-2
+  - wikidata_id: Q15953263
+    name: Khanat de Tourfan
+    fr: "Khanat de Tourfan"
+    en: "Turpan Khanate"
+    ar: "خانية تورفان"
+    source: cliopatria
+  - wikidata_id: Q631210
+    name: Horde nogaï
+    fr: "Horde nogaï"
+    en: "Nogai Horde"
+    ar: "خانية نوغاي"
+    source: wikipedia
+  - wikidata_id: Q48724193
+    name: Pahang
+    fr: "Sultanat de Pahang"
+    en: "Pahang Sultanate"
+    ar: "سلطنة باهانغ"
+    source: wikipedia
   - wikidata_id: Q97184913
     name: Warfajuma
     fr: "Warfajuma (sufrites de Kairouan)"
