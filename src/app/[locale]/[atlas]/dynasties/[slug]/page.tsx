@@ -8,11 +8,13 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
 import { apogee, contemporaries, locateQuery, miniMap, monumentsOf } from "@/lib/dynasty-page";
+import { figureIdOf } from "@/lib/figure-page";
 import { maxYear } from "@/atlases/config";
 import { hijriRange } from "@/lib/polity-details";
 import {
   ENTITY_ATLASES,
   details,
+  figures as allFigures,
   monuments,
   neighbours,
   panels,
@@ -312,9 +314,13 @@ export default async function DynastyPage({
                         : lon === null || lat === null
                           ? `annee=${year}`
                           : `annee=${year}&z=6&c=${lon},${lat}`;
+                    const figureId = figureIdOf(allFigures(atlasSlug, locale), person, born);
                     return (
                       <li key={person} className="border-line rounded-md border p-3">
-                        <Link href={mapHref(q)} className="hover:text-accent font-semibold">
+                        <Link
+                          href={figureId ? `/${atlas.slug}/figures/${figureId}` : mapHref(q)}
+                          className="hover:text-accent font-semibold"
+                        >
                           {person}
                         </Link>
                         <p className="text-muted text-sm">

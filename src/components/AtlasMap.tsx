@@ -1489,6 +1489,7 @@ export function AtlasMap({
           topInset={toolbarBox && !compact ? toolbarBox[3] + 8 : undefined}
           bottomInset={bottomInset}
           figure={shownFigure}
+          fullHref={`/${atlas.slug}/figures/${shownFigure.id}`}
           famous={famousData?.[shownFigure.id] ?? (famousData ? {} : undefined)}
           year={year}
           nameOf={nameOf}
