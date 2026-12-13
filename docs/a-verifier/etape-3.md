@@ -331,3 +331,27 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** le début des Rostémides (Abd al-Rahman ibn Rustam imam en 776-778), et les étendues : aucune n'est connue précisément (repères à rayon fixe, décision 0006). La révolte de 739-743 elle-même (Maysara al-Matghari, Khalid ibn Hamid az-Zanati) n'a pas d'État ni de repère : l'ouest du Maghreb reste gris en 742-743.
 - **Action :** formes dérivées et repères nommés ; identifiants Wikidata de la tribu ou de l'imam faute d'entité pour l'État, noms corrigés dans `overrides.yaml`, désormais repris aussi par les zones reconstituées (qui montraient le libellé Wikidata).
 - **Statut :** à vérifier
+
+### AV-3-038 — États musulmans dessinés en gris « hors de l'atlas »
+
+- **Entité :** ajoutés : ziyadides, nabhanides, usfurides, jarwanides, jabrides, yarubides, imamat-d-oman, nawabs-du-carnatic, talpurs, moghulistan, khanat-de-tourfan, khanat-de-yarkand, horde-nogai, khanats-du-caucase, sultanat-de-riau-lingga, pahang, sultanat-de-bulungan, republique-democratique-d-azerbaidjan ; formes rattachées : sultanat-du-bengale, ottomans, sultanat-d-oman, empire-durrani, horde-d-or
+- **Constat (relevé par l'audit des vides et la question de l'utilisateur sur l'Arabie en 1175) :** plusieurs États musulmans de Cliopatria n'étaient pas dans `polities.csv`. Ils étaient donc dessinés en gris comme voisins non musulmans (par exemple, à Qatif, les Usfurides, Jarwanides et Jabrides apparaissaient « hors de l'atlas »).
+- **Ajoutés avec leur forme Cliopatria :**
+  - Arabie et Golfe : Ziyadides (Zabid, 819-1018), Nabhanides (Oman), Usfurides, Jarwanides et Jabrides (al-Hasa et Bahreïn), Ya'ariba (Oman, dès 1624), imamat d'Oman (1913-1920) ;
+  - Inde : nawabs du Carnatic (Arcot), Talpurs du Sind (jusqu'en 1843) ;
+  - Asie centrale et steppes : Moghulistan, khanats de Tourfan et de Yarkand, Horde nogaï ;
+  - Caucase : khanats du Caucase (1747-1828), République démocratique d'Azerbaïdjan ;
+  - Insulinde : Riau-Lingga, Pahang, Bulungan.
+- **Formes rattachées à une dynastie existante :** Hussain Shahi (sultanat du Bengale), Tripolitaine ottomane (Ottomans), côte swahilie omanaise (sultanat d'Oman), Durrani de Hérat 1840-1845 (empire durrani), Horde blanche et Horde bleue 1363-1384 (Horde d'or, pendant la « grande discorde »).
+- **Dates corrigées (`overrides.yaml`) :**
+  - Ziyadides 819-1018 et début des Ya'ariba en 1624 (Bosworth) ;
+  - fin des Talpurs en 1843 (_Encyclopaedia of Islam_) ;
+  - khanats du Caucase 1747-1828 (Wikipédia) ;
+  - khanat de Tourfan aux bornes de Cliopatria (1519-1686), faute de date Wikidata.
+- **Ce qui trancherait :**
+  - les dates du khanat de Tourfan (fondation vers 1487 ou 1514 selon les auteurs) ;
+  - les noms arabes saisis à la main (Tourfan, Horde nogaï, Pahang) ;
+  - le rattachement des Hordes blanche et bleue à la Horde d'or ;
+  - les États restés hors de l'atlas parce que leur forme couvre d'autres entités (le « Delhi Sultanate » générique, remplacé par ses cinq dynasties, et « Taifas of Iberia »).
+- **Action :** `polities.csv`, `geo-mapping.csv`, `overrides.yaml`.
+- **Statut :** à vérifier
