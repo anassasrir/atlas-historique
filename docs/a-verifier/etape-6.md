@@ -90,8 +90,8 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
   1. **gris hachuré** (voisin), nommé selon l'ONU, avec la note : rien n'est attribué à la Turquie ;
   2. **couleur de la Turquie hachurée `occupe`**, comme le Golan pour la Syrie mais à l'inverse (puissance qui tient le territoire) : c'est le contrôle de fait, mais la carte l'attribuerait visuellement à la Turquie.
 - **Ce qui trancherait :** une mise à jour de la décision 0005 (règle : « un cas qui ne rentre pas dans le tableau est tranché par une mise à jour de cette décision, pas au fil du code »).
-- **Action :** rien de dessiné. Recommandation : lecture 1, qui reste au plus près de la terminologie de l'ONU et du nom prévu par la décision.
-- **Statut :** à vérifier
+- **Action :** tranché par l'utilisateur le 2026-12-13 : lecture 1, gris hachuré (décision 0005 mise à jour). Zone tampon de l'ONU dessinée à part.
+- **Statut :** résolu
 
 ### AV-6-010 — Cachemire et Haut-Karabagh : pas de forme sourcée disponible
 
@@ -103,5 +103,7 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 - **Ce qui trancherait :**
   - Cachemire : les régions administratives (`ne_10m_admin_1_states_provinces` : Jammu-et-Cachemire et Ladakh, Azad Cachemire, Gilgit-Baltistan ; environ 40 Mo) ;
   - Haut-Karabagh : une version datée de Natural Earth (avant 2023) ou la carte de l'oblast autonome de 1923, figée par empreinte dans `data/sources.lock.json`.
-- **Action :** non tracé ; source à choisir.
-- **Statut :** à vérifier
+- **Action (2026-12-13) :** la couche détaillée `ne_10m_admin_0_disputed_areas` (v5.1.2, figée) donne bien ces formes : Jammu-et-Cachemire, Azad Cachemire, Gilgit-Baltistan, Aksai Chin, Demchok, glacier de Siachen et Artsakh. Tracées hachurées avec leur note. Restent à vérifier :
+  - le tracé actuel de la ligne de contrôle est appliqué dès 1949 (ligne de cessez-le-feu, peu différente) ;
+  - Haut-Karabagh : seule l'étendue d'après le cessez-le-feu de novembre 2020 existe ; la période 1991-2020 (étendue plus grande, districts voisins) n'est pas dessinée, faute de forme sourcée.
+- **Statut :** à vérifier (période 1991-2020 du Haut-Karabagh)
