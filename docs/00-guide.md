@@ -255,6 +255,8 @@ Ajouter une entrée à `no_figurative_images` dans `data/curated/overrides.yaml`
 
 Les cas douteux ou incomplets repérés à chaque étape sont tenus dans `docs/a-verifier/` (format : `docs/a-verifier/README.md`). On les corrige de préférence à la source, sur Wikidata, puis on relance le pipeline.
 
+`pnpm etl:audit-gaps` (après `etl:export-map`) relève les **vides de la carte** : terres à moins de 4 degrés d'un territoire de l'atlas qu'aucune forme ne couvre, tous les 10 ans, sur une grille d'un degré. Le rapport `docs/a-verifier/vides-carte.md` les classe par étendue et durée, avec les formes qui les bordent et un lien vers la carte. Chaque vide est soit comblé (forme dérivée, repère nommé, voisin), soit justifié dans le journal AV (désert, steppe sans État). Règle demandée par l'utilisateur : tout voisin du monde musulman est nommé, même non musulman, et aucun pouvoir ne « disparaît » entre deux autres.
+
 ### Rattacher une forme Cliopatria à une dynastie
 
 Quand Cliopatria désigne une dynastie par un autre identifiant Wikidata que celui de `polities.csv` (la dynastie au lieu de l'État, par exemple), ajouter une ligne à `data/curated/geo-mapping.csv` : `wikidata_id` de la forme, `slug` de la dynastie, `note`. Puis `pnpm etl:build-geo && pnpm etl:seed`.

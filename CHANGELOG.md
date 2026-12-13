@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Outils
+
+- **Audit des vides de la carte** (`pnpm etl:audit-gaps`) : relève, tous les 10 ans, les terres proches de l'atlas qu'aucune dynastie, aucun voisin ni aucune zone ne couvre, et les classe dans `docs/a-verifier/vides-carte.md`, avec un lien vers la carte. Il sert de liste de travail pour nommer tous les voisins et combler les trous (Sahara, intérieur de l'Arabie, steppes, Inde du Nord-Ouest…).
+
 ### Corrections
 
 - **Saladin et les Ayyoubides (1169-1176)** : l'Égypte reste fatimide jusqu'en 1171, devient ayyoubide en 1172, et dès 1174 les Ayyoubides tiennent aussi Damas et le Yémen. Avant, la carte de 1175 montrait l'Égypte « zengide », aucun Ayyoubide, et les Fatimides encore au Hedjaz (AV-3-036).

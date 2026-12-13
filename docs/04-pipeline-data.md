@@ -50,7 +50,8 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
    - `export-map` écrit aussi `public/atlas/musulman/contested.json` : zones contestées contemporaines (décision 0005), formes de Natural Earth `ne_10m_admin_0_disputed_areas` (version figée dans `data/sources.lock.json`) datées par `data/curated/contested-zones.csv` (clé, nom Natural Earth, années, source). Noms et notes dans les messages (`map.contested.<clé>`, `map.notes.<clé>`).
    - `export-map` écrit aussi `public/atlas/musulman/images.json` : l'image des pages d'entités (`scripts/etl/map/images.ts`), pour les personnages, batailles, villes et monuments publiés. Une entrée par entité : `[vignette, auteur, licence, page Commons, type]`. Ordre de préférence : portrait puis calligraphie pour un personnage, illustration pour une bataille, photo pour un lieu. Vignettes aux largeurs standard de Wikimedia (500 px pour un portrait, 960 px pour un bandeau) : une largeur non standard comme 640 px renvoie une erreur 400.
 4. **`seed`** : insertion ou mise à jour Drizzle, idempotente sur `wikidata_id` (ou `slug` pour les entités manuelles).
-5. **`check`** : rapport de qualité.
+5. **`audit-gaps`** (après `export-map`, facultatif) : vides de la carte relevés sur les fichiers publiés → `docs/a-verifier/vides-carte.md` (voir le guide).
+6. **`check`** : rapport de qualité.
    - dynasties sans forme ou sans souverain ;
    - trous de la frise ;
    - langues manquantes ;
