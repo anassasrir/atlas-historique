@@ -496,3 +496,30 @@ Format et statuts : voir [README.md](README.md).
   - la route d'Ormuz avant 1300 (Ormuz ancien, sur le continent).
 - **Action :** `trade-routes.yaml`, `sources.yaml`, `GOODS`, test `routes maritimes : aucun tronçon ne coupe les terres`.
 - **Statut :** à vérifier
+
+### AV-3-044 — Nûl Lamta (Asrir), cité caravanière de l'oued Noun
+
+- **Entité :** `nul-lamta` (repère et zone, identifiant de la commune d'Asrir faute d'entité pour la cité médiévale) ; route `route-de-l-or-nul-lamta`
+- **Constat (demande de l'utilisateur) :** Asrir doit être bien identifié dans l'atlas. L'oued Noun était vide sur la carte avant 1056.
+- **Source principale :** _Nûl Lamta_, Grands sites archéologiques, ministère de la Culture (direction scientifique Jorge Onrubia Pintado, Youssef Bokbot). La page situe la cité « dans l'oasis d'Asrir, à 13 km au Sud-Est de la ville de Guelmim » et la dit occupée du VIIIe au XIIIe siècle. Elle mentionne :
+  - l'essor sous les Almoravides (XIe-XIIe siècles), après la conquête d'Abu Bakr ;
+  - des dinars frappés à Nûl Lamta (XIIe siècle) ;
+  - les boucliers de Lamta, en peau d'antilope, cités par al-Idrisi ;
+  - le commerce du sel, du cuivre et des tissus contre l'or, les esclaves et l'ivoire, vers Awdaghust et Koumbi Saleh.
+- **Sur la carte :**
+  - de 750 à 1055 : repère et zone « Nûl Lamta (Asrir) », avec sa propre couleur ;
+  - de 1056 à 1255 : le repère seul, dans le territoire almoravide puis almohade ;
+  - de 900 à 1200 : route de l'or Aghmat – Nûl Lamta – Awdaghust – Koumbi Saleh.
+- **Non retenu :**
+  - une date précise pour la conquête almoravide : la page dit seulement « XIe siècle ». 1056, début de la campagne d'Abu Bakr ibn Umar, est une borne conventionnelle, et aucun événement daté n'est ajouté ;
+  - la prise par les Almohades : la page précise qu'« aucun texte ne mentionne la prise de la ville de Nûl Lamta par les Almohades » ;
+  - l'étymologie d'Asrir et l'identification de la tribu, non sourcées ;
+  - un jeu vidéo (Knights of Honor), qui n'est pas une source.
+- **Ce qui trancherait :**
+  - les bornes 750 et 1255 (« VIIIe siècle », « XIIIe siècle ») ;
+  - le rayon de la zone (90 km, oued Noun) ;
+  - l'identification de la cité avec Asrir plutôt qu'avec Tagaost ;
+  - les publications de la mission maroco-espagnole, pour une référence imprimée ;
+  - la date de la route de l'or (900-1200).
+- **Action :** `polities.csv`, `polity-points.csv`, `overrides.yaml`, `sources.yaml`, `trade-routes.yaml`.
+- **Statut :** à vérifier
