@@ -272,7 +272,14 @@ describe("mapLayers", () => {
 
 describe("mapLayers : personnages", () => {
   const person = (patch: Partial<LayersInput["graph"]["entities"][number]>) =>
-    entity({ kind: "figure", subtype: "personnage", startYear: 1304, endYear: 1369, ...patch });
+    entity({
+      kind: "figure",
+      subtype: "personnage",
+      startYear: 1304,
+      endYear: 1369,
+      notability: 0,
+      ...patch,
+    });
   const figuresInput: LayersInput = {
     ...input,
     graph: {
@@ -292,12 +299,19 @@ describe("mapLayers : personnages", () => {
         person({ wikidataId: "F4", slug: "sans-nom", name: {} }),
         person({ wikidataId: "F5", slug: "sans-lieu", name: { fr: "X" }, location: null }),
         entity({ wikidataId: "F6", slug: "bataille-liee", name: { fr: "Y" } }),
+        person({ wikidataId: "F7", slug: "mahomet", name: { fr: "Mahomet" }, startYear: 571 }),
       ],
       relations: input.graph.relations,
     },
-    figureLinks: new Map(
-      ["F1", "F2", "F4", "F5", "F6"].map((id) => [id, { slug: "merinides", from: 1304, to: 1369 }]),
-    ),
+    figureLinks: new Map<string, { slug: string | null; from: number; to: number }>([
+      ...["F1", "F2", "F4", "F5", "F6"].map(
+        (id): [string, { slug: string; from: number; to: number }] => [
+          id,
+          { slug: "merinides", from: 1304, to: 1369 },
+        ],
+      ),
+      ["F7", { slug: null, from: 571, to: 632 }],
+    ]),
   };
 
   it("personnages situés : vie, dynastie, rôles, lieu et lien ; les plus connus d'abord", () => {
@@ -324,6 +338,16 @@ describe("mapLayers : personnages", () => {
         to: 1369,
         life: [1304, null],
         d: "merinides",
+        r: 0,
+      },
+      // Sans dynastie (le Prophète, avant tout État de l'atlas) : pas de `d`.
+      {
+        id: "mahomet",
+        at: [1.235, 2.346],
+        n: "Mahomet",
+        from: 571,
+        to: 632,
+        life: [571, 1369],
         r: 0,
       },
     ]);

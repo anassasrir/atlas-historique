@@ -18,6 +18,8 @@ export interface FigureLike {
   startYear: number | null;
   endYear: number | null;
   location: [number, number] | null;
+  /** Dynastie imposée par figures.csv (`null` : aucune). */
+  polity?: string | null;
 }
 
 export interface TerritoryLike {
@@ -26,8 +28,8 @@ export interface TerritoryLike {
 }
 
 export interface FigureLink {
-  /** Dynastie liée. */
-  slug: string;
+  /** Dynastie liée ; `null` : affiché sans dynastie (le Prophète, avant tout État de l'atlas). */
+  slug: string | null;
   /** Années d'affichage sur la carte : de la naissance à la mort. */
   from: number;
   to: number;
@@ -97,6 +99,10 @@ export function linkFigures(
     const span = lifeSpan(f);
     if (!span || !f.location) continue;
     const [from, to] = span;
+    if (f.polity !== undefined) {
+      links.set(f.wikidataId, { slug: f.polity, from, to: Math.min(to, maxYear) });
+      continue;
+    }
     const years = [Math.round((from + to) / 2), to, from + 20];
     for (const year of years) {
       const open = territories.filter(

@@ -5,6 +5,7 @@ import {
   ROLES_MAX,
   buildFigures,
   discoveryQuery,
+  enrich,
   mainPlace,
   readCuratedFigures,
   roleLabel,
@@ -163,15 +164,30 @@ describe("buildFigures", () => {
       person("Q4", "Lieu sans coordonnées", { P570: [time(900)], P19: [item("Q9")] }),
       person("Q5", "Ibn Battuta", { P570: [time(1400)], P20: [item("Q80985")] }),
       { id: "Q7", claims: { P569: [time(1000)], P19: [item("Q80985")] } },
+      person("Q8", "Saladin", { P569: [time(1137)], P570: [time(1193)], P19: [item("Q80985")] }),
+      person("Q10", "Ibn Rushd", { P569: [time(1126)], P570: [time(1198)], P19: [item("Q9")] }),
     ].map((e) => [e.id, e]),
   );
 
-  const { figures, dropped } = buildFigures({
-    ids: ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"],
+  const { figures, known, dropped } = buildFigures({
+    ids: ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q10"],
     notability: new Map([["Q1", 168]]),
     entities,
     known: new Set(["Q8"]),
-    taken: new Set(["deja-pris"]),
+    taken: new Set(["deja-pris", "saladin"]),
+    curated: new Map([
+      [
+        "Q10",
+        {
+          wikidataId: "Q10",
+          source: "ei2",
+          place: "Q80985",
+          polity: null,
+          name: { fr: "Ibn Rushd (Averroès)" },
+          role: { fr: "philosophe" },
+        },
+      ],
+    ]),
   });
 
   it("personnage : dates, lieu principal, rôles, notoriété", () => {
@@ -208,6 +224,23 @@ describe("buildFigures", () => {
     expect(figures[2]).toMatchObject({ wikidataId: "Q7", slug: "q7", endYear: null });
   });
 
+  it("corrections de figures.csv : lieu, dynastie, nom et rôle", () => {
+    expect(figures.at(-1)).toMatchObject({
+      wikidataId: "Q10",
+      slug: "ibn-rushd-averroes",
+      name: { fr: "Ibn Rushd (Averroès)", en: "Ibn Rushd" },
+      place: "Q80985",
+      location: [-5, 34],
+      polity: null,
+      roles: [{ fr: "philosophe" }],
+    });
+  });
+
+  it("souverain déjà dans le graphe : rendu à part, slug inchangé", () => {
+    expect(known).toHaveLength(1);
+    expect(known[0]).toMatchObject({ wikidataId: "Q8", slug: "saladin", location: [-5, 34] });
+  });
+
   it("écarte sans dates, sans lieu situé, introuvable ; ignore les souverains connus", () => {
     expect(dropped).toEqual([
       { id: "Q2", reason: "sans dates" },
@@ -215,7 +248,7 @@ describe("buildFigures", () => {
       { id: "Q4", reason: "sans lieu situé" },
       { id: "Q6", reason: "introuvable" },
     ]);
-    expect(figures.map((f) => f.wikidataId)).toEqual(["Q1", "Q5", "Q7"]);
+    expect(figures.map((f) => f.wikidataId)).toEqual(["Q1", "Q5", "Q7", "Q10"]);
   });
 
   it("sans slugs déjà pris", () => {
@@ -226,5 +259,79 @@ describe("buildFigures", () => {
       known: new Set(),
     });
     expect(figures[0]).toMatchObject({ slug: "ibn-battuta", notability: MIN_SITELINKS });
+  });
+});
+
+describe("readCuratedFigures : corrections", () => {
+  const head =
+    "wikidata_id,source,note,place,polity,name_fr,name_en,name_ar,role_fr,role_en,role_ar\n";
+  const sources = new Set(["ei2"]);
+  const slugs = new Set(["republique-du-rif"]);
+
+  it("lieu, dynastie (`-` : aucune), nom et rôle par langue", () => {
+    expect(
+      readCuratedFigures(
+        `${head}Q202650,ei2,n,Q412703,republique-du-rif,Abdelkrim,,,résistant,,\nQ9458,ei2,n,,-,,,,,prophet,\n`,
+        sources,
+        slugs,
+      ),
+    ).toEqual([
+      {
+        wikidataId: "Q202650",
+        source: "ei2",
+        place: "Q412703",
+        polity: "republique-du-rif",
+        name: { fr: "Abdelkrim" },
+        role: { fr: "résistant" },
+      },
+      { wikidataId: "Q9458", source: "ei2", polity: null, role: { en: "prophet" } },
+    ]);
+  });
+
+  it("refuse un lieu invalide et une dynastie inconnue", () => {
+    expect(() => readCuratedFigures(`${head}Q1,ei2,n,Ajdir,,,,,,,\n`, sources)).toThrow(
+      "lieu « Ajdir »",
+    );
+    expect(() => readCuratedFigures(`${head}Q1,ei2,n,,rif,,,,,,\n`, sources, slugs)).toThrow(
+      "dynastie « rif » inconnue",
+    );
+    // Sans liste de slugs : la dynastie n'est pas vérifiée.
+    expect(readCuratedFigures(`${head}Q1,ei2,n,,rif,,,,,,\n`, sources)[0]!.polity).toBe("rif");
+  });
+});
+
+describe("enrich", () => {
+  const figure = {
+    roles: [{ fr: "sultan" }],
+    place: "Q1",
+    notability: 120,
+    location: [1, 2] as [number, number],
+    wikipedia: { fr: "Saladin" },
+    polity: null,
+  } as unknown as Parameters<typeof enrich>[1];
+
+  it("complète rôles, lieu, notoriété ; position et liens seulement s'ils manquent", () => {
+    const ruler = { name: { fr: "Salah ad-Din" }, location: null } as unknown as Parameters<
+      typeof enrich
+    >[0];
+    enrich(ruler, figure, { wikidataId: "Q8", source: "ei2", name: { fr: "Saladin" } });
+    expect(ruler).toMatchObject({
+      name: { fr: "Saladin" },
+      roles: [{ fr: "sultan" }],
+      place: "Q1",
+      notability: 120,
+      location: [1, 2],
+      wikipedia: { fr: "Saladin" },
+      polity: null,
+    });
+
+    const placed = {
+      name: { fr: "X" },
+      location: [9, 9],
+      wikipedia: { en: "X" },
+    } as unknown as Parameters<typeof enrich>[0];
+    enrich(placed, { ...figure, polity: undefined } as typeof figure);
+    expect(placed).toMatchObject({ name: { fr: "X" }, location: [9, 9], wikipedia: { en: "X" } });
+    expect("polity" in placed).toBe(false);
   });
 });

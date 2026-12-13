@@ -5,7 +5,8 @@
  * - Wikidata : personnes (Q5) de religion musulmane (P140), nées entre 560 et 1960, avec un article
  *   dans au moins `MIN_SITELINKS` éditions de Wikipédia (critère de notoriété) ;
  * - `data/curated/figures.csv` : personnes que ce seuil manque, ou non musulmanes qui comptent dans
- *   l'histoire de l'atlas (Maïmonide), chacune avec sa source.
+ *   l'histoire de l'atlas (Maïmonide), chacune avec sa source. Une ligne peut aussi corriger un
+ *   personnage trouvé sur Wikidata : lieu principal, dynastie liée (`-` : aucune), nom ou rôle.
  *
  * Chaque personnage entre dans le graphe comme une figure de sous-type `personnage`, placée à son
  * lieu principal : lieu d'activité (P937), sinon de mort (P20), sinon de naissance (P19).
@@ -46,10 +47,35 @@ export function discoveryQuery(minSitelinks = MIN_SITELINKS): string {
 export interface CuratedFigure {
   wikidataId: string;
   source: string;
+  /** Lieu principal imposé (identifiant Wikidata). */
+  place?: string;
+  /** Dynastie liée imposée (slug) ; `null` : affiché sans dynastie. */
+  polity?: string | null;
+  /** Nom imposé, par langue (« Ibn Rushd (Averroès) »). */
+  name?: Localized;
+  /** Rôle imposé, par langue, à la place de ceux de Wikidata. */
+  role?: Localized;
 }
 
-/** Lit `figures.csv` ; vérifie identifiant, doublons, source et note. */
-export function readCuratedFigures(csv: string, sources: ReadonlySet<string>): CuratedFigure[] {
+/** Valeurs par langue des colonnes `<prefixe>_fr`, `_en`, `_ar` ; undefined si toutes vides. */
+function localized(row: Record<string, string | undefined>, prefix: string): Localized | undefined {
+  const out: Localized = {};
+  for (const lang of ["fr", "en", "ar"] as const) {
+    const value = row[`${prefix}_${lang}`]?.trim();
+    if (value) out[lang] = value;
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/**
+ * Lit `figures.csv` ; vérifie identifiant, doublons, source, note, lieu et dynastie (slug connu
+ * quand `slugs` est donné).
+ */
+export function readCuratedFigures(
+  csv: string,
+  sources: ReadonlySet<string>,
+  slugs?: ReadonlySet<string>,
+): CuratedFigure[] {
   const seen = new Set<string>();
   return parseCsv(csv).map((row, i) => {
     const where = `figures.csv, ligne ${i + 2}`;
@@ -60,7 +86,21 @@ export function readCuratedFigures(csv: string, sources: ReadonlySet<string>): C
     const source = row.source?.trim() ?? "";
     if (!sources.has(source)) throw new Error(`${where} : source « ${source} » inconnue`);
     if (!row.note?.trim()) throw new Error(`${where} : note manquante`);
-    return { wikidataId, source };
+    const place = row.place?.trim();
+    if (place && !/^Q\d+$/.test(place)) throw new Error(`${where} : lieu « ${place} »`);
+    const polity = row.polity?.trim();
+    if (polity && polity !== "-" && slugs && !slugs.has(polity))
+      throw new Error(`${where} : dynastie « ${polity} » inconnue`);
+    const name = localized(row, "name");
+    const role = localized(row, "role");
+    return {
+      wikidataId,
+      source,
+      ...(place ? { place } : {}),
+      ...(polity ? { polity: polity === "-" ? null : polity } : {}),
+      ...(name ? { name } : {}),
+      ...(role ? { role } : {}),
+    };
   });
 }
 
@@ -71,8 +111,12 @@ export function sitelinkCount(entity: WbEntity): number {
     .length;
 }
 
-/** Lieu principal : activité (P937), sinon mort (P20), sinon naissance (P19). */
-export function mainPlace(entity: WbEntity): string | null {
+/**
+ * Lieu principal : celui imposé par `figures.csv`, sinon activité (P937), sinon mort (P20), sinon
+ * naissance (P19).
+ */
+export function mainPlace(entity: WbEntity, curated?: CuratedFigure): string | null {
+  if (curated?.place) return curated.place;
   for (const property of ["P937", "P20", "P19"]) {
     const [place] = refs(entity, property);
     if (place) return place;
@@ -110,22 +154,29 @@ export interface FiguresInput {
   notability: ReadonlyMap<string, number>;
   /** Personnes, lieux et occupations. */
   entities: ReadonlyMap<string, WbEntity>;
-  /** Déjà dans le graphe (souverains) : non dupliqués. */
+  /** Déjà dans le graphe (souverains) : non dupliqués, complétés (voir `enrich`). */
   known: ReadonlySet<string>;
   /** Slugs déjà pris dans le graphe. */
   taken?: ReadonlySet<string>;
+  /** Corrections de `figures.csv` (lieu, dynastie, nom, rôle). */
+  curated?: ReadonlyMap<string, CuratedFigure>;
 }
 
-/** Personnages, et identifiants écartés avec la raison (sans dates, sans lieu situé). */
+/**
+ * Personnages, et identifiants écartés avec la raison (sans dates, sans lieu situé). Ceux déjà
+ * dans le graphe (souverains connus : Saladin, Abdelkrim) sont rendus à part, dans `known`, pour
+ * compléter l'entité existante sans la dupliquer.
+ */
 export function buildFigures(input: FiguresInput): {
   figures: FigureEntity[];
+  known: FigureEntity[];
   dropped: { id: string; reason: string }[];
 } {
   const figures: FigureEntity[] = [];
+  const known: FigureEntity[] = [];
   const dropped: { id: string; reason: string }[] = [];
   const slugs = new Set<string>(input.taken);
   for (const id of input.ids) {
-    if (input.known.has(id)) continue;
     const entity = input.entities.get(id);
     if (!entity) {
       dropped.push({ id, reason: "introuvable" });
@@ -137,26 +188,30 @@ export function buildFigures(input: FiguresInput): {
       dropped.push({ id, reason: "sans dates" });
       continue;
     }
-    const place = mainPlace(entity);
+    const fix = input.curated?.get(id);
+    const place = mainPlace(entity, fix);
     const placeEntity = place ? input.entities.get(place) : undefined;
     const location = placeEntity ? coordinates(placeEntity) : null;
     if (!place || !location) {
       dropped.push({ id, reason: "sans lieu situé" });
       continue;
     }
-    const name = labels(entity);
+    const name = { ...labels(entity), ...fix?.name };
     const alt = aliases(entity);
     const sex = refs(entity, "P21")[0];
-    const roles = refs(entity, "P106")
-      .map((r) => input.entities.get(r))
-      .filter((r): r is WbEntity => !!r)
-      .map((r) => roleLabel(r, sex))
-      .filter((l) => l.fr || l.en || l.ar)
-      .slice(0, ROLES_MAX);
+    const roles = fix?.role
+      ? [fix.role]
+      : refs(entity, "P106")
+          .map((r) => input.entities.get(r))
+          .filter((r): r is WbEntity => !!r)
+          .map((r) => roleLabel(r, sex))
+          .filter((l) => l.fr || l.en || l.ar)
+          .slice(0, ROLES_MAX);
+    const isKnown = input.known.has(id);
     const base = slugify(name.fr || name.en || "") || id.toLowerCase();
-    const slug = slugs.has(base) ? `${base}-${id.toLowerCase()}` : base;
-    slugs.add(slug);
-    figures.push({
+    const slug = isKnown || !slugs.has(base) ? base : `${base}-${id.toLowerCase()}`;
+    if (!isKnown) slugs.add(slug);
+    (isKnown ? known : figures).push({
       kind: "figure",
       subtype: "personnage",
       wikidataId: id,
@@ -173,9 +228,25 @@ export function buildFigures(input: FiguresInput): {
       wikipedia: wikipediaTitles(entity),
       roles,
       place,
+      ...(fix?.polity !== undefined ? { polity: fix.polity } : {}),
       // Ajout manuel : au moins le seuil, pour ne pas finir en bas des listes.
       notability: input.notability.get(id) ?? Math.max(sitelinkCount(entity), MIN_SITELINKS),
     });
   }
-  return { figures, dropped };
+  return { figures, known, dropped };
+}
+
+/**
+ * Complète une entité du graphe (souverain) avec ses données de personnage : rôles, lieu,
+ * notoriété, dynastie imposée ; position et liens Wikipédia seulement s'ils manquent ; nom
+ * seulement s'il est imposé par figures.csv.
+ */
+export function enrich(entity: GraphEntity, figure: FigureEntity, curated?: CuratedFigure): void {
+  entity.roles = figure.roles;
+  entity.place = figure.place;
+  entity.notability = figure.notability;
+  entity.location ??= figure.location;
+  entity.wikipedia ??= figure.wikipedia;
+  if (figure.polity !== undefined) entity.polity = figure.polity;
+  if (curated?.name) entity.name = { ...entity.name, ...curated.name };
 }

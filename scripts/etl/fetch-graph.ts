@@ -10,7 +10,14 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readCuratedEvents } from "./curated-events";
-import { buildFigures, discoveryQuery, mainPlace, readCuratedFigures, ROLES_MAX } from "./figures";
+import {
+  buildFigures,
+  discoveryQuery,
+  enrich,
+  mainPlace,
+  readCuratedFigures,
+  ROLES_MAX,
+} from "./figures";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
 import { createCache } from "./lib/cache";
@@ -170,28 +177,38 @@ async function main() {
   const curatedFigures = readCuratedFigures(
     readFileSync("data/curated/figures.csv", "utf8"),
     sources,
+    new Set(bySlug.keys()),
   );
+  const curated = new Map(curatedFigures.map((c) => [c.wikidataId, c]));
   const figureIds = [
     ...new Set([...notability.keys(), ...curatedFigures.map((c) => c.wikidataId)]),
   ];
   const people = await fetchEntities(figureIds, options);
   const linked = new Set<string>();
   for (const person of people.values()) {
-    const place = mainPlace(person);
+    const place = mainPlace(person, curated.get(person.id));
     if (place) linked.add(place);
     refs(person, "P106")
       .slice(0, ROLES_MAX)
       .forEach((r) => linked.add(r));
   }
   const figureEntities = new Map([...people, ...(await fetchEntities([...linked], options))]);
-  const { figures, dropped: droppedFigures } = buildFigures({
+  const {
+    figures,
+    known: knownFigures,
+    dropped: droppedFigures,
+  } = buildFigures({
     ids: figureIds,
     notability,
     entities: figureEntities,
     known: new Set(graph.entities.map((e) => e.wikidataId)),
     taken: new Set(graph.entities.map((e) => e.slug)),
+    curated,
   });
   graph.entities.push(...figures);
+  // Souverains connus : affichés aussi comme personnages, sans doublon.
+  const graphById = new Map(graph.entities.map((e) => [e.wikidataId, e]));
+  for (const f of knownFigures) enrich(graphById.get(f.wikidataId)!, f, curated.get(f.wikidataId));
 
   mkdirSync("data/build", { recursive: true });
   writeFileSync("data/build/graph.json", JSON.stringify(graph, null, 1));
@@ -210,10 +227,10 @@ async function main() {
   if (dropped.events.length > 0)
     console.warn(`${dropped.events.length} événements écartés (sans date ou avant ${MIN_YEAR}).`);
   console.info(
-    `${figures.length} personnages (${figureIds.length} candidats ; écartés : ${droppedFigures.length}).`,
+    `${figures.length} personnages et ${knownFigures.length} souverains connus (${figureIds.length} candidats ; écartés : ${droppedFigures.length}).`,
   );
   const missingCurated = curatedFigures.filter(
-    (c) => !figures.some((f) => f.wikidataId === c.wikidataId),
+    (c) => ![...figures, ...knownFigures].some((f) => f.wikidataId === c.wikidataId),
   );
   if (missingCurated.length > 0)
     console.warn(

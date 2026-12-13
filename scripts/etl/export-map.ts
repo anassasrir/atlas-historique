@@ -15,6 +15,7 @@ import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { linkFigures } from "./map/figures";
 import { mapLayers } from "./map/layers";
+import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
@@ -66,10 +67,12 @@ async function main() {
   write("public/atlas/musulman/polities.json", mapPolities(polities, media));
   // Infobulle : résumé court, lien Wikipédia et souverains, un fichier par langue (3.3).
   const graph = JSON.parse(readFileSync("data/build/graph.json", "utf8"));
+  // Batailles nommées seulement en anglais : nom français par règles fixes (« Siège de… »).
+  console.info(`noms français déduits de l'anglais : ${fillFrenchNames(graph.entities)}`);
   const maxYear = new Date().getUTCFullYear();
   // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
   const figureLinks = linkFigures(
-    graph.entities.filter((e: { subtype: string }) => e.subtype === "personnage"),
+    graph.entities.filter((e: { notability?: number }) => e.notability !== undefined),
     territories.features,
     maxYear,
   );

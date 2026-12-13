@@ -50,6 +50,8 @@ export interface GraphEntity {
   roles?: Localized[];
   place?: string;
   notability?: number;
+  /** Dynastie liée imposée par figures.csv (`null` : aucune). */
+  polity?: string | null;
 }
 
 export interface GraphRelation {

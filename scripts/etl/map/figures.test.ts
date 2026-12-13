@@ -109,6 +109,8 @@ describe("linkFigures", () => {
       figure("Q7", 1000, 1050, [10.1, 5]),
       figure("Q8", 1000, 1050, [12, 5]),
       figure("Q9", 2000, null, [5, 5]),
+      { ...figure("Q10", 571, 632, [39.6, 24.5]), polity: null },
+      { ...figure("Q11", 1882, 1963, [31, 30]), polity: "rif" },
     ],
     [...territories, territory("present", 2000, 2026, west)],
     2026,
@@ -129,6 +131,11 @@ describe("linkFigures", () => {
   it(`port hors de la côte simplifiée : forme à moins de ${COAST_KM} km`, () => {
     expect(links.get("Q7")?.slug).toBe("ancien");
     expect(links.has("Q8")).toBe(false);
+  });
+
+  it("dynastie imposée par figures.csv, ou aucune", () => {
+    expect(links.get("Q10")).toEqual({ slug: null, from: 571, to: 632 });
+    expect(links.get("Q11")).toEqual({ slug: "rif", from: 1882, to: 1963 });
   });
 
   it("années d'affichage bornées à la fin de l'atlas", () => {

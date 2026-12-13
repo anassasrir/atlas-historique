@@ -180,12 +180,14 @@ describe("mapPanel : personnages", () => {
     { ...person("E", 999, 1000), subtype: "souverain" },
   ];
   const graph = { entities: people, relations: [] };
-  const links = new Map(
+  const links = new Map<string, { slug: string | null; from: number; to: number }>(
     [...people.map((p) => p.wikidataId), "Z"].map((id) => [
       id,
       { slug: "merinides", from: 1300, to: 1400 },
     ]),
   );
+  // Sans dynastie (le Prophète) : dans aucune fiche.
+  links.set("P0", { slug: null, from: 1300, to: 1350 });
   const polities = [
     { wikidataId: "Q1", slug: "merinides" },
     { wikidataId: "Q2", slug: "vide" },
@@ -196,8 +198,8 @@ describe("mapPanel : personnages", () => {
     const figures = out.merinides!.figures!;
     expect(figures).toHaveLength(FIGURES_MAX);
     expect(figures[0]).toEqual(["Personne C", 1000, 1050, null, null, null]);
-    expect(figures[1]).toEqual(["Personne P0", 1300, 1350, "savant", -5, 34.05]);
-    expect(out.merinides!.figureCount).toBe(FIGURES_MAX + 2 + 3);
+    expect(figures[1]).toEqual(["Personne P1", 1301, 1351, "savant", -5, 34.05]);
+    expect(out.merinides!.figureCount).toBe(FIGURES_MAX + 1 + 3);
     expect(out.vide!.figures).toBeUndefined();
   });
 

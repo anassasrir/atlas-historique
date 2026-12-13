@@ -134,7 +134,7 @@ export function LayerTooltip({
           </p>
           {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
           {f.p && <p className="text-muted text-xs">{f.p}</p>}
-          <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>
+          {f.d && <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>}
           {link(f.w)}
         </div>
       );
