@@ -355,3 +355,28 @@ Format et statuts : voir [README.md](README.md).
   - les États restés hors de l'atlas parce que leur forme couvre d'autres entités (le « Delhi Sultanate » générique, remplacé par ses cinq dynasties, et « Taifas of Iberia »).
 - **Action :** `polities.csv`, `geo-mapping.csv`, `overrides.yaml`.
 - **Statut :** à vérifier
+
+### AV-3-039 — Vides du Sahara et du Najd : tribus et émirats musulmans nommés
+
+- **Entité :** ajoutés en repères nommés avec une zone approximative (décision 0006) : banou-hilal, banou-sulaym, banou-khattab, awlad-muhammad, sultanat-de-l-air, kel-ahaggar, ukhaydirides
+- **Constat (audit des vides, `docs/a-verifier/vides-carte.md`) :** plusieurs régions restaient vides, sans aucun pouvoir nommé, alors que des pouvoirs musulmans, tribaux ou princiers, y sont attestés :
+  - l'intérieur de l'Ifriqiya de 1070 à 1169, après l'invasion hilalienne ;
+  - la Cyrénaïque intérieure de 1075 à 1849 ;
+  - le Fezzan de 850 à 1849 ;
+  - l'Aïr et le Hoggar jusqu'à la colonisation ;
+  - le Najd dès 900.
+- **Ajouts :**
+  - **Banou Hilal** (1057-1160, intérieur de l'Ifriqiya) : de Haydaran et du sac de Kairouan jusqu'à la soumission aux Almohades (Abun-Nasr) ;
+  - **Banou Sulaym** (1075-1849, Cyrénaïque) : tribus de Barqa (Ibn Khaldoun). Une seule zone couvre huit siècles de pouvoir tribal, et 1849 n'est qu'une borne de la carte ;
+  - **Banou Khattab de Zawila** (918-1172) et **Awlad Muhammad** de Mourzouk (1550-1812), au Fezzan (_Encyclopaedia of Islam_) ;
+  - **sultanat de l'Aïr** (Agadez, 1449-1900, dates Wikidata) ;
+  - **Kel Ahaggar** (1750-1902, bataille de Tit) ;
+  - **Ukhaydirides** de la Yamama (867 jusque vers 1050).
+- **Ce qui trancherait :**
+  - les étendues, toutes approximatives (rayon fixe) ;
+  - la fin des Ukhaydirides ;
+  - la domination du Kanem sur le Fezzan (vers 1240-1350), non tracée ;
+  - le Fezzan de 1172 à 1550 et le Najd après 1050, encore vides : pouvoirs tribaux sans dynastie attestée (à justifier ou à nommer) ;
+  - les noms arabes, saisis à la main.
+- **Action :** `polities.csv`, `polity-points.csv`, `overrides.yaml` ; sous-types `tribu` et `confederation` ajoutés.
+- **Statut :** à vérifier

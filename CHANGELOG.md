@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Corrections
+
+- **Vides du Sahara et du Najd** : sept pouvoirs musulmans, tribaux ou princiers, sont nommés là où la carte restait vide. Ce sont les Banou Hilal dans l'intérieur de l'Ifriqiya (1057-1160), les Banou Sulaym en Cyrénaïque, les Banou Khattab de Zawila et les Awlad Muhammad de Mourzouk au Fezzan, le sultanat de l'Aïr (Agadez), les Kel Ahaggar du Hoggar et les Ukhaydirides de la Yamama. Chacun a un repère et une zone approximative (AV-3-039).
+
 ## [0.4.0] — 2026-12-13 — Fiches
 
 ### En bref
