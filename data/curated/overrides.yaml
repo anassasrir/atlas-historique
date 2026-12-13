@@ -76,6 +76,30 @@ dates:
     value: 977
     source: bosworth-nid
     note: Prise de Sijilmassa par les Maghraouas (366-367 H) ; à vérifier (AV-3-005).
+  - wikidata_id: Q3516517
+    name: Émirat d'Iligh
+    field: start_year
+    value: 1614
+    source: abun-nasr-maghrib
+    note: Abou Hassoun as-Semlali s'impose au Souss après la mort d'al-Mansour et la guerre civile saadienne ; Wikidata ne donne pas de dates (AV-3-029, à vérifier).
+  - wikidata_id: Q3516517
+    name: Émirat d'Iligh
+    field: end_year
+    value: 1670
+    source: abun-nasr-maghrib
+    note: Prise d'Iligh par Moulay Rachid (AV-3-029, à vérifier).
+  - wikidata_id: Q1225399
+    name: Zaouïa de Dila
+    field: start_year
+    value: 1637
+    source: abun-nasr-maghrib
+    note: Proclamation de Mohammed al-Hajj ad-Dila'i ; la zaouïa, fondée vers 1566, devient une puissance politique (AV-3-029, à vérifier).
+  - wikidata_id: Q1225399
+    name: Zaouïa de Dila
+    field: end_year
+    value: 1668
+    source: abun-nasr-maghrib
+    note: Destruction de Dila par Moulay Rachid (AV-3-029).
   - wikidata_id: Q851
     name: Arabie saoudite
     field: start_year
@@ -157,6 +181,18 @@ dates:
     note: Les beys husseinites règnent sous le protectorat français (1881-1956) jusqu'à la proclamation de la République (25 juillet 1957) ; Wikidata retient 1881, traité du Bardo (AV-3-026).
 
 names:
+  - wikidata_id: Q3516517
+    name: Émirat d'Iligh
+    fr: "Émirat d'Iligh (Tazeroualt)"
+    en: "Emirate of Iligh (Tazerwalt)"
+    ar: "إمارة إيليغ (تازروالت)"
+    source: abun-nasr-maghrib
+  - wikidata_id: Q1225399
+    name: Zaouïa de Dila
+    fr: "Zaouïa de Dila (Dilaïtes)"
+    en: "Zawiya of Dila (Dila'iyya)"
+    ar: "الزاوية الدلائية"
+    source: abun-nasr-maghrib
   - wikidata_id: Q1005
     name: Gambie
     fr: "République de Gambie"
