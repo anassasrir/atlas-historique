@@ -1,8 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState, type ReactNode, type Ref, type RefObject } from "react";
+import { useCallback, useRef, useState, type ReactNode, type Ref, type RefObject } from "react";
 import { sheetAfterDrag, type SheetSize } from "@/lib/use-media-query";
+import { DragHandle, ResetPlace } from "./DragHandle";
+import { useDraggable } from "./use-draggable";
+
+/** Position de la fiche déplacée (ordinateur), commune aux fiches de dynastie et de personnage. */
+const PANEL_OFFSET = "atlas.panelOffset";
 
 export interface PanelShellProps {
   testId: string;
@@ -25,7 +30,7 @@ export interface PanelShellProps {
 
 /**
  * Enveloppe des fiches posées sur la carte (dynastie, personnage) : à droite sur ordinateur,
- * repliable sur son en-tête ; en feuille du bas sur téléphone, avec une poignée. Un appui sur la
+ * repliable sur son en-tête et déplaçable par sa poignée (position gardée) ; en feuille du bas sur téléphone, avec une poignée. Un appui sur la
  * poignée bascule entre mi-hauteur et pleine hauteur ; la glisser vers le haut l'agrandit, vers le
  * bas la réduit puis la ferme.
  */
@@ -34,6 +39,28 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
   const [size, setSize] = useState<SheetSize>("half");
   const drag = useRef<number | null>(null);
   const [folded, setFolded] = useState(false);
+  const move = useDraggable(PANEL_OFFSET, !p.sheet);
+  const { ref: moveRef } = move;
+  // Référence de la carte (mesure de la fiche) et de la poignée (bornes du déplacement).
+  const setRef = useCallback(
+    (el: HTMLElement | null) => {
+      moveRef(el);
+      if (typeof ref === "function") {
+        const cleanup = ref(el);
+        return () => {
+          moveRef(null);
+          if (typeof cleanup === "function") cleanup();
+          else ref(null);
+        };
+      }
+      if (ref) ref.current = el;
+      return () => {
+        moveRef(null);
+        if (ref) ref.current = null;
+      };
+    },
+    [ref, moveRef],
+  );
   const inset = p.bottomInset ?? 0;
   const placement = p.sheet
     ? {
@@ -46,12 +73,14 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
     : {
         top: p.topInset,
         maxHeight: `calc(100% - ${(p.topInset ?? 12) + 12}px - ${inset}px)`,
+        ...move.style,
       };
 
   return (
     <aside
-      ref={ref}
+      ref={setRef}
       data-testid={p.testId}
+      data-moved={move.moved || undefined}
       {...p.data}
       aria-label={p.label}
       data-sheet={p.sheet ? size : undefined}
@@ -87,6 +116,9 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
       <header
         className={`border-line flex items-center gap-2 px-3 py-2 ${folded && !p.sheet ? "" : "border-b"}`}
       >
+        {!p.sheet && (
+          <DragHandle drag={move} label={t("move")} testId="panel-drag" className="-ms-1" />
+        )}
         <h2
           ref={titleRef}
           tabIndex={-1}
@@ -94,6 +126,7 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
         >
           {p.title}
         </h2>
+        {!p.sheet && <ResetPlace drag={move} label={t("reset")} testId="panel-reset" />}
         {!p.sheet && (
           <button
             type="button"
