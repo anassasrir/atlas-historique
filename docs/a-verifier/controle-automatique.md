@@ -6,10 +6,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 251, souverains : 1672, batailles et sièges : 2054, lieux : 1602
-- Dates disputées : 82
-- Dynasties aux formes prolongées après leur date de fin : 86
-- Sans résumé Wikipédia : 435 entités (FR 1833, EN 655, AR 1711)
+- Dynasties : 253, souverains : 1672, batailles et sièges : 2054, lieux : 1602
+- Dates disputées : 81
+- Dynasties aux formes prolongées après leur date de fin : 85
+- Sans résumé Wikipédia : 435 entités (FR 1834, EN 656, AR 1712)
 - Sans nom français : 142 souverains, 1008 batailles, 201 lieux
 - Sans nom arabe : 90 souverains, 1125 batailles, 364 lieux
 - Sans position : 149 batailles et lieux
@@ -20,15 +20,15 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | Dynastie | Témoin | Formes | Souverains | Résumé FR | EN | AR | Périodes sans forme |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | rashidun | oui | 9 | 5 | oui | oui | oui |  |
-| omeyyades | oui | 15 | 14 | oui | oui | oui |  |
+| omeyyades | oui | 17 | 14 | oui | oui | oui |  |
 | emirat-de-cordoue |  | 19 | 12 | oui | oui | oui |  |
 | califat-de-cordoue |  | 10 | 12 | oui | oui | oui |  |
-| abbassides | oui | 40 | 43 | oui | oui | oui | 970-1201 |
+| abbassides | oui | 41 | 43 | oui | oui | oui | 970-1201 |
 | aghlabides | oui | 9 | 11 | oui | oui | oui |  |
-| idrissides | oui | 5 | 13 | oui | oui | oui | 936-946 |
+| idrissides | oui | 6 | 13 | oui | oui | oui | 936-946 |
 | rostemides |  | 2 | 6 | oui | oui | oui |  |
 | toulounides |  | 3 | 3 | oui | oui | oui |  |
-| fatimides | oui | 21 | 14 | oui | oui | oui |  |
+| fatimides | oui | 20 | 14 | oui | oui | oui |  |
 | zirides |  | 3 | 6 | oui | oui | oui |  |
 | samanides |  | 12 | 11 | **non** | oui | oui |  |
 | bouyides |  | 8 | 17 | oui | oui | oui | 947-969 |
@@ -40,7 +40,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | seldjoukides | oui | 21 | 18 | oui | oui | oui |  |
 | khwarazmchahs |  | 12 | 7 | oui | oui | oui |  |
 | ghourides |  | 6 | 1 | oui | oui | oui |  |
-| ayyoubides | oui | 9 | 29 | oui | oui | oui |  |
+| ayyoubides | oui | 11 | 29 | oui | oui | oui |  |
 | mamelouks | oui | 18 | 28 | oui | oui | oui |  |
 | mamelouks-de-delhi |  | 8 | 11 | oui | oui | oui |  |
 | sultanat-de-delhi | oui | 32 | 4 | oui | oui | oui |  |
@@ -68,8 +68,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-brunei |  | 20 | 25 | oui | oui | oui |  |
 | sultanat-de-mataram |  | 6 | 8 | oui | oui | oui |  |
 | emirat-de-nekor |  | 5 | **0** | oui | oui | oui |  |
-| fihrides |  | 3 | **0** | oui | oui | oui |  |
-| berghouata |  | 4 | **0** | oui | oui | oui |  |
+| fihrides |  | 4 | **0** | oui | oui | oui |  |
+| berghouata |  | 5 | **0** | oui | oui | oui |  |
 | chirvanchahs |  | 16 | **0** | oui | oui | oui | 840-865, 1085-1125, 1236-1343, 1385-1414 |
 | emirat-de-crete |  | 1 | **0** | oui | oui | oui |  |
 | emirat-de-sicile |  | 10 | **0** | **non** | oui | oui | 911-959 |
@@ -98,7 +98,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | zurayides |  | 1 | **0** | oui | oui | oui |  |
 | sultanat-de-roum |  | 16 | **0** | oui | oui | oui | 1260-1304 |
 | danichmendides |  | 6 | **0** | oui | oui | oui |  |
-| zengides |  | 15 | **0** | oui | oui | oui |  |
+| zengides |  | 16 | **0** | oui | oui | oui |  |
 | mahdides |  | 1 | **0** | oui | oui | oui |  |
 | rassoulides |  | 2 | **0** | oui | oui | oui |  |
 | zianides |  | 7 | 22 | oui | oui | oui | 1344-1362 |
@@ -270,6 +270,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | pachalik-de-tombouctou |  | 2 | **0** | oui | oui | oui |  |
 | emirat-d-iligh |  | **0** | **0** | oui | oui | oui |  |
 | zaouia-de-dila |  | **0** | **0** | oui | oui | oui |  |
+| warfajuma |  | **0** | **0** | oui | **non** | **non** |  |
+| imamat-d-abu-l-khattab |  | 1 | **0** | **non** | oui | oui |  |
 
 ## Dates disputées
 
@@ -296,7 +298,6 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | saadiens ([Q1136188](https://www.wikidata.org/wiki/Q1136188)) | start_year | 1510 (bosworth-nid), 1549 (wikidata), 1556 (cliopatria) | Proclamation au Souss ; Wikidata retient 1549, prise de Fès (AV-2-003). Les formes de Cliopatria commencent en 1556. |
 | alaouites ([Q1129036](https://www.wikidata.org/wiki/Q1129036)) | start_year | 1631 (bosworth-nid), 1666 (wikidata), 1670 (cliopatria) | Pouvoir au Tafilalet ; sur tout le Maroc à partir de la prise de Fès (1666) et de Marrakech (1668), date retenue par Wikidata (AV-2-003). Les formes de Cliopatria commencent en 1670. |
 | emirat-de-nekor ([Q1709337](https://www.wikidata.org/wiki/Q1709337)) | start_year | 710 (wikidata), 750 (cliopatria) | Les formes de Cliopatria commencent en 750. |
-| berghouata ([Q808139](https://www.wikidata.org/wiki/Q808139)) | start_year | 744 (wikidata), 793 (cliopatria) | Les formes de Cliopatria commencent en 793. |
 | chirvanchahs ([Q638064](https://www.wikidata.org/wiki/Q638064)) | start_year | 400 (wikidata), 825 (cliopatria) | Les formes de Cliopatria commencent en 825. |
 | saffarides ([Q45310](https://www.wikidata.org/wiki/Q45310)) | end_year | 1003 (wikidata), 899 (cliopatria) | Les formes de Cliopatria finissent en 899. |
 | qarmates ([Q138803](https://www.wikidata.org/wiki/Q138803)) | start_year | 800 (wikidata), 899 (cliopatria) | Les formes de Cliopatria commencent en 899. |
@@ -387,7 +388,6 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | empire-du-ouaddai | 1909 | 1910 | 1 |
 | empire-durrani | 1826 | 1827 | 1 |
 | etats-de-la-treve | 1971 | 1972 | 1 |
-| fatimides | 1171 | 1176 | 1 |
 | federation-arabe | 1958 | 1959 | 1 |
 | germiyanides | 1429 | 1439 | 1 |
 | ghaznevides | 1187 | 1209 | 2 |
