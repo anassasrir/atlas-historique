@@ -91,6 +91,7 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | http://localhost:3000/fr/sources                                       | Sources et licences                                                                        |
 | http://localhost:3000/fr/musulman/dynasties                            | Dynasties par siècle de fondation                                                          |
 | http://localhost:3000/fr/musulman/dynasties/almoravides                | Page complète : souverains, batailles, mini-carte, contemporaines, « Situer sur la carte » |
+| http://localhost:3000/fr/musulman/figures/ibn-khaldoun                 | Page complète : biographie, œuvres, contemporain de Geoffrey Chaucer, dynastie mamelouke   |
 | http://localhost:3000/api/health                                       | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`             |
 
 Pour tester le build de production : `pnpm build && pnpm start`.
