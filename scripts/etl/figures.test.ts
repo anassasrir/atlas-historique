@@ -7,9 +7,12 @@ import {
   discoveryQuery,
   enrich,
   mainPlace,
+  majorWorks,
+  mergeCurated,
   readCuratedFigures,
   roleLabel,
   sitelinkCount,
+  WORKS_MAX,
 } from "./figures";
 import type { WbClaim, WbEntity } from "./wikidata/entities";
 
@@ -333,5 +336,102 @@ describe("enrich", () => {
     enrich(placed, { ...figure, polity: undefined } as typeof figure);
     expect(placed).toMatchObject({ name: { fr: "X" }, location: [9, 9], wikipedia: { en: "X" } });
     expect("polity" in placed).toBe(false);
+  });
+});
+
+describe("personnages célèbres", () => {
+  const sources = new Set(["ei2"]);
+  const head = "wikidata_id,domain,source,note,place,polity,name_fr,name_en,name_ar\n";
+
+  it("lit le domaine et refuse un domaine inconnu, avec le nom du fichier", () => {
+    const [ibnSina] = readCuratedFigures(
+      `${head}Q8011,medecine,ei2,liste Lumni,,,Ibn Sina (Avicenne),,\n`,
+      sources,
+      undefined,
+      "famous-figures.csv",
+    );
+    expect(ibnSina).toMatchObject({ domain: "medecine", name: { fr: "Ibn Sina (Avicenne)" } });
+    expect(() =>
+      readCuratedFigures(
+        `${head}Q1,cuisine,ei2,n,,,,,\n`,
+        sources,
+        undefined,
+        "famous-figures.csv",
+      ),
+    ).toThrow("famous-figures.csv, ligne 2 : domaine « cuisine » inconnu");
+  });
+
+  it("un personnage ne peut être dans les deux listes", () => {
+    const a = { wikidataId: "Q1", source: "ei2" };
+    const b = { wikidataId: "Q2", source: "ei2", domain: "arts" as const };
+    expect([...mergeCurated([a], [b]).keys()]).toEqual(["Q1", "Q2"]);
+    expect(() => mergeCurated([a], [{ ...a, domain: "arts" }])).toThrow(
+      "Q1 dans figures.csv et famous-figures.csv",
+    );
+  });
+
+  it("œuvres majeures : noms connus seulement, au plus WORKS_MAX", () => {
+    const works = ["W1", "W2", "W3", "W4", "W5"].map((id): WbEntity => ({
+      id,
+      labels: label(`Œuvre ${id}`),
+    }));
+    const entities = new Map<string, WbEntity>([
+      ...works.map((w) => [w.id, w] as const),
+      ["W0", { id: "W0", labels: {} }],
+    ]);
+    const author: WbEntity = {
+      id: "Q8011",
+      labels: label("Avicenne"),
+      claims: { P800: ["W0", "ABSENT", "W1", "W2", "W3", "W4", "W5"].map(item) },
+    };
+    const found = majorWorks(author, entities);
+    expect(found).toHaveLength(WORKS_MAX);
+    expect(found[0]).toEqual({ fr: "Œuvre W1", en: "Œuvre W1" });
+  });
+
+  it("buildFigures garde domaine et œuvres ; enrich les reporte sur un souverain", () => {
+    const fes: WbEntity = { id: "Q80985", labels: label("Fès"), claims: { P625: [point(-5, 34)] } };
+    const book: WbEntity = { id: "W1", labels: label("Muqaddima") };
+    const khaldun: WbEntity = {
+      id: "Q9294",
+      labels: label("Ibn Khaldoun"),
+      claims: {
+        P569: [time(1332)],
+        P570: [time(1406)],
+        P937: [item("Q80985")],
+        P800: [item("W1")],
+      },
+    };
+    const plain: WbEntity = {
+      id: "Q5",
+      labels: label("Sans œuvre"),
+      claims: { P569: [time(1332)], P937: [item("Q80985")] },
+    };
+    const { figures, known } = buildFigures({
+      ids: ["Q9294", "Q5", "Q8"],
+      notability: new Map(),
+      entities: new Map([
+        ["Q80985", fes],
+        ["W1", book],
+        ["Q9294", khaldun],
+        ["Q5", { ...plain }],
+        ["Q8", { ...plain, id: "Q8", labels: label("Saladin") }],
+      ]),
+      known: new Set(["Q8"]),
+      curated: new Map([
+        ["Q9294", { wikidataId: "Q9294", source: "ei2", domain: "histoire" as const }],
+        ["Q8", { wikidataId: "Q8", source: "ei2", domain: "politique" as const }],
+      ]),
+    });
+    expect(figures[0]).toMatchObject({ famous: "histoire", works: [{ fr: "Muqaddima" }] });
+    expect("famous" in figures[1]!).toBe(false);
+    // Personnage célèbre sans œuvre connue : pas de liste vide.
+    expect(known[0]).toMatchObject({ famous: "politique" });
+    expect("works" in known[0]!).toBe(false);
+    const ruler = { name: { fr: "Saladin" }, location: null } as unknown as Parameters<
+      typeof enrich
+    >[0];
+    enrich(ruler, { ...known[0]!, works: [{ fr: "Lettres" }] });
+    expect(ruler).toMatchObject({ famous: "politique", works: [{ fr: "Lettres" }] });
   });
 });

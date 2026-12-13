@@ -60,6 +60,43 @@ export interface RouteRecord {
  * Personnage (plan 2026-12-13) : placé à son lieu principal de sa naissance à sa mort, avec la
  * dynastie de ce lieu au milieu de sa vie.
  */
+/**
+ * Domaines des personnages célèbres (data/curated/famous-figures.csv), dans l'ordre de la liste
+ * « Personnages célèbres ».
+ */
+export const FAMOUS_DOMAINS = [
+  "sciences",
+  "medecine",
+  "philosophie",
+  "lettres",
+  "histoire",
+  "voyage",
+  "mystique",
+  "droit",
+  "arts",
+  "politique",
+  "resistance",
+] as const;
+export type FamousDomain = (typeof FAMOUS_DOMAINS)[number];
+
+/**
+ * Fiche d'un personnage célèbre (`famous.<langue>.json`, chargé à l'ouverture de la première
+ * fiche) : biographie (introduction Wikipédia), œuvres majeures et contemporain mondial.
+ */
+export interface FamousRecord {
+  /** Nom arabe (pages en français et en anglais), écrit sous le nom latin. */
+  ar?: string;
+  /** Paragraphes de l'introduction Wikipédia (CC BY-SA, crédit sur la page des sources). */
+  bio?: string[];
+  /** Langue de la biographie quand elle diffère de celle de la page (repli). */
+  lang?: "fr" | "en" | "ar";
+  /** Œuvres majeures (Wikidata P800). */
+  works?: string[];
+  /** Contemporain mondial : nom, naissance, mort. */
+  con?: [string, number, number];
+}
+export type FamousData = Record<string, FamousRecord>;
+
 export interface FigureRecord {
   id: string;
   at: [number, number];
@@ -78,6 +115,8 @@ export interface FigureRecord {
   /** Lieu principal (activité, sinon mort, sinon naissance). */
   p?: string;
   w?: string;
+  /** Personnage célèbre : son domaine (fiche détaillée dans `famous.<langue>.json`). */
+  f?: FamousDomain;
 }
 
 export interface LayersData {

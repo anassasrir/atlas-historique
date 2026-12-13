@@ -8,11 +8,16 @@
  *   l'histoire de l'atlas (Maïmonide), chacune avec sa source. Une ligne peut aussi corriger un
  *   personnage trouvé sur Wikidata : lieu principal, dynastie liée (`-` : aucune), nom ou rôle.
  *
+ * - `data/curated/famous-figures.csv` : personnages célèbres (modèle de la page Lumni), mêmes
+ *   colonnes plus leur domaine (`FAMOUS_DOMAINS`) ; fiche détaillée avec biographie, œuvres
+ *   majeures (P800) et contemporain européen.
+ *
  * Chaque personnage entre dans le graphe comme une figure de sous-type `personnage`, placée à son
  * lieu principal : lieu d'activité (P937), sinon de mort (P20), sinon de naissance (P19).
  */
 import { searchText } from "../../src/lib/normalize";
 import type { Localized } from "../../src/db/schema";
+import { FAMOUS_DOMAINS, type FamousDomain } from "../../src/lib/map-layers";
 import { coordinates, refs, type GraphEntity } from "./graph";
 import { parseCsv } from "./lib/csv";
 import { slugify } from "./lib/slug";
@@ -23,6 +28,8 @@ import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
 export const MIN_SITELINKS = 30;
 /** Rôles gardés par personnage (P106, dans l'ordre de Wikidata). */
 export const ROLES_MAX = 2;
+/** Œuvres majeures gardées par personnage célèbre (P800, dans l'ordre de Wikidata). */
+export const WORKS_MAX = 4;
 /** Islam et ses branches (P140). */
 export const ISLAM = [
   "Q432",
@@ -55,6 +62,8 @@ export interface CuratedFigure {
   name?: Localized;
   /** Rôle imposé, par langue, à la place de ceux de Wikidata. */
   role?: Localized;
+  /** Personnage célèbre : domaine (famous-figures.csv). */
+  domain?: FamousDomain;
 }
 
 /** Valeurs par langue des colonnes `<prefixe>_fr`, `_en`, `_ar` ; undefined si toutes vides. */
@@ -68,17 +77,18 @@ function localized(row: Record<string, string | undefined>, prefix: string): Loc
 }
 
 /**
- * Lit `figures.csv` ; vérifie identifiant, doublons, source, note, lieu et dynastie (slug connu
- * quand `slugs` est donné).
+ * Lit `figures.csv` ou `famous-figures.csv` ; vérifie identifiant, doublons, source, note, lieu,
+ * dynastie (slug connu quand `slugs` est donné) et domaine (colonne `domain`, si présente).
  */
 export function readCuratedFigures(
   csv: string,
   sources: ReadonlySet<string>,
   slugs?: ReadonlySet<string>,
+  file = "figures.csv",
 ): CuratedFigure[] {
   const seen = new Set<string>();
   return parseCsv(csv).map((row, i) => {
-    const where = `figures.csv, ligne ${i + 2}`;
+    const where = `${file}, ligne ${i + 2}`;
     const wikidataId = row.wikidata_id?.trim() ?? "";
     if (!/^Q\d+$/.test(wikidataId)) throw new Error(`${where} : identifiant « ${wikidataId} »`);
     if (seen.has(wikidataId)) throw new Error(`${where} : ${wikidataId} en double`);
@@ -93,6 +103,9 @@ export function readCuratedFigures(
       throw new Error(`${where} : dynastie « ${polity} » inconnue`);
     const name = localized(row, "name");
     const role = localized(row, "role");
+    const domain = row.domain?.trim();
+    if (domain !== undefined && !FAMOUS_DOMAINS.includes(domain as FamousDomain))
+      throw new Error(`${where} : domaine « ${domain} » inconnu`);
     return {
       wikidataId,
       source,
@@ -100,8 +113,24 @@ export function readCuratedFigures(
       ...(polity ? { polity: polity === "-" ? null : polity } : {}),
       ...(name ? { name } : {}),
       ...(role ? { role } : {}),
+      ...(domain ? { domain: domain as FamousDomain } : {}),
     };
   });
+}
+
+/**
+ * Réunit les deux listes manuelles ; un personnage ne peut être que dans l'une (les corrections
+ * d'un personnage célèbre vont dans famous-figures.csv).
+ */
+export function mergeCurated(...lists: readonly CuratedFigure[][]): Map<string, CuratedFigure> {
+  const out = new Map<string, CuratedFigure>();
+  for (const list of lists)
+    for (const c of list) {
+      if (out.has(c.wikidataId))
+        throw new Error(`${c.wikidataId} dans figures.csv et famous-figures.csv`);
+      out.set(c.wikidataId, c);
+    }
+  return out;
 }
 
 /** Nombre d'éditions de Wikipédia d'une entité (sitelinks `xxwiki`, hors projets frères). */
@@ -144,6 +173,16 @@ export function roleLabel(occupation: WbEntity, sex: string | undefined): Locali
   return out;
 }
 
+/** Œuvres majeures (P800) d'un personnage célèbre, noms par langue (sans nom : écartées). */
+export function majorWorks(entity: WbEntity, entities: ReadonlyMap<string, WbEntity>): Localized[] {
+  return refs(entity, "P800")
+    .map((id) => entities.get(id))
+    .filter((w): w is WbEntity => !!w)
+    .map((w) => labels(w))
+    .filter((l) => l.fr || l.en || l.ar)
+    .slice(0, WORKS_MAX);
+}
+
 /** Personnage du graphe : figure de sous-type `personnage`, avec rôles, lieu et notoriété. */
 export type FigureEntity = GraphEntity & { roles: Localized[]; place: string; notability: number };
 
@@ -167,6 +206,11 @@ export interface FiguresInput {
  * dans le graphe (souverains connus : Saladin, Abdelkrim) sont rendus à part, dans `known`, pour
  * compléter l'entité existante sans la dupliquer.
  */
+function worksOf(entity: WbEntity, entities: ReadonlyMap<string, WbEntity>) {
+  const works = majorWorks(entity, entities);
+  return works.length > 0 ? { works } : {};
+}
+
 export function buildFigures(input: FiguresInput): {
   figures: FigureEntity[];
   known: FigureEntity[];
@@ -229,6 +273,8 @@ export function buildFigures(input: FiguresInput): {
       roles,
       place,
       ...(fix?.polity !== undefined ? { polity: fix.polity } : {}),
+      ...(fix?.domain ? { famous: fix.domain } : {}),
+      ...(fix?.domain ? worksOf(entity, input.entities) : {}),
       // Ajout manuel : au moins le seuil, pour ne pas finir en bas des listes.
       notability: input.notability.get(id) ?? Math.max(sitelinkCount(entity), MIN_SITELINKS),
     });
@@ -248,5 +294,7 @@ export function enrich(entity: GraphEntity, figure: FigureEntity, curated?: Cura
   entity.location ??= figure.location;
   entity.wikipedia ??= figure.wikipedia;
   if (figure.polity !== undefined) entity.polity = figure.polity;
+  if (figure.famous) entity.famous = figure.famous;
+  if (figure.works) entity.works = figure.works;
   if (curated?.name) entity.name = { ...entity.name, ...curated.name };
 }
