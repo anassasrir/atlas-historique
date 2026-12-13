@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
+import type { Localized } from "../../src/db/schema";
 import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { linkFigures } from "./map/figures";
@@ -119,7 +120,11 @@ async function main() {
       mapFamous(graph.entities, intros, contemporaries, locale),
     );
   const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
-  write("public/atlas/musulman/points.json", mapPoints(points, sources));
+  // Nom corrigé de la dynastie sur son repère (AV-3-029).
+  const polityNames = new Map(
+    (polities as { slug: string; name: Localized }[]).map((p) => [p.slug, p.name]),
+  );
+  write("public/atlas/musulman/points.json", mapPoints(points, sources, polityNames));
   // Zones reconstituées autour des sièges des repères nommés (décision 0006).
   const zones = JSON.parse(readFileSync("data/build/zones.geojson", "utf8"));
   write(

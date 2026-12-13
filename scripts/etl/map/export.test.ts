@@ -316,6 +316,25 @@ describe("mapNeighbours", () => {
 });
 
 describe("mapPoints", () => {
+  it("nom corrigé de la dynastie ; siège omis quand il porte le nom de l'entité", () => {
+    const dila = {
+      slug: "zaouia-de-dila",
+      lon: -5.85,
+      lat: 32.75,
+      inAtlas: true,
+      start: 1637,
+      end: 1668,
+      from: 1637,
+      to: 1668,
+      name: { fr: "Zaouïa Dila'iya", en: "Zawiya Dila'iya", ar: "الزاوية الدلائية" },
+      place: { fr: "Zaouïa Dila'iya", en: "Zawiya Dila'iya", ar: "الزاوية الدلائية" },
+    };
+    const names = new Map([["zaouia-de-dila", { fr: "Zaouïa de Dila", en: "Zawiya of Dila" }]]);
+    const [feature] = mapPoints([dila], [], names).features;
+    expect(feature!.properties).toMatchObject({ fr: "Zaouïa de Dila", en: "Zawiya of Dila" });
+    expect("pfr" in feature!.properties).toBe(false);
+  });
+
   it("un point GeoJSON par repère, noms à plat", () => {
     expect(
       mapPoints([

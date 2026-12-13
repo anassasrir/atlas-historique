@@ -3,6 +3,7 @@
  * Voir docs/specs/2026-12-11-carte.md (GeoJSON statique plutôt que PMTiles).
  */
 import polylabel from "polylabel";
+import type { Localized } from "../../../src/db/schema";
 import { POLITY_PALETTE, type TerritoryProps } from "../../../src/lib/map-style";
 import { sourceLabel, type Source } from "../sources";
 
@@ -399,7 +400,16 @@ export interface BuiltPoint {
  * Repères nommés : un point par royaume sans forme connue (ou par siège attesté), mêmes propriétés
  * que les voisins, plus le siège (`pfr`, `pen`, `par`) et la source (`src`), à plat pour MapLibre.
  */
-export function mapPoints(points: readonly BuiltPoint[], sources: readonly Source[] = []) {
+/**
+ * Repères nommés en GeoJSON. `names` : nom de la dynastie de l'atlas (corrigé par overrides.yaml),
+ * à la place du libellé Wikidata de l'entité du repère (« Tazeroualt » → « Émirat d'Iligh
+ * (Tazeroualt) ») ; le siège n'est pas répété quand il porte le nom de l'entité (Dila).
+ */
+export function mapPoints(
+  points: readonly BuiltPoint[],
+  sources: readonly Source[] = [],
+  names: ReadonlyMap<string, Localized> = new Map(),
+) {
   const sourceOf = new Map(sources.map((s) => [s.slug, s]));
   return {
     type: "FeatureCollection" as const,
@@ -407,19 +417,21 @@ export function mapPoints(points: readonly BuiltPoint[], sources: readonly Sourc
       const source = p.source ? sourceOf.get(p.source) : undefined;
       if (p.source && !source)
         throw new Error(`Repère ${p.slug} : source inconnue « ${p.source} »`);
+      const name = { ...p.name, ...names.get(p.slug) };
+      const place = p.place && p.place.fr !== p.name.fr ? p.place : undefined;
       return {
         type: "Feature" as const,
         properties: {
           slug: p.slug,
           atlas: p.inAtlas,
-          fr: p.name.fr,
-          en: p.name.en,
-          ar: p.name.ar,
+          fr: name.fr,
+          en: name.en,
+          ar: name.ar,
           from: p.from,
           to: p.to,
           start: p.start,
           end: p.end,
-          ...(p.place ? { pfr: p.place.fr, pen: p.place.en, par: p.place.ar } : {}),
+          ...(place ? { pfr: place.fr, pen: place.en, par: place.ar } : {}),
           ...(source ? { src: sourceLabel(source, "fr") } : {}),
         },
         geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
