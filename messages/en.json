@@ -84,7 +84,16 @@
       "sinai": "Egyptian territory occupied by Israel from 1967 to 1982, returned to Egypt under the 1979 peace treaty.",
       "sinai-1956": "Occupied by Israel during the Suez Crisis, from November 1956 to March 1957.",
       "golan": "Syrian territory occupied by Israel since 1967. The 1981 annexation was declared null and void by the UN Security Council (Resolution 497).",
-      "egypte-occupation": "Occupied by the United Kingdom from 1882 (the “veiled protectorate”); Ottoman suzerainty remains nominal until the British protectorate of 1914."
+      "egypte-occupation": "Occupied by the United Kingdom from 1882 (the “veiled protectorate”); Ottoman suzerainty remains nominal until the British protectorate of 1914.",
+      "chypre-nord": "Held since the Turkish military intervention of 1974. The “Turkish Republic of Northern Cyprus”, proclaimed in 1983, was declared legally invalid by the UN Security Council (resolution 541); only Turkey recognises it.",
+      "chypre-zone-tampon": "1974 ceasefire line, monitored by the United Nations Peacekeeping Force in Cyprus (UNFICYP).",
+      "cachemire-inde": "Part of the former princely state of Jammu and Kashmir, disputed since 1947. Administered by India, claimed by Pakistan. 1949 ceasefire line, which became the Line of Control in 1972 (Simla Agreement); United Nations Military Observer Group (UNMOGIP).",
+      "cachemire-azad": "Part of the former princely state of Jammu and Kashmir, disputed since 1947. Administered by Pakistan, claimed by India. 1949 ceasefire line, which became the Line of Control in 1972 (Simla Agreement).",
+      "cachemire-gilgit": "Part of the former princely state of Jammu and Kashmir, disputed since 1947. Administered by Pakistan, claimed by India.",
+      "aksai-chin": "Administered by China since the Sino-Indian War of 1962, claimed by India as part of Ladakh.",
+      "demchok": "Administered by India, claimed by China.",
+      "siachen": "Undetermined area: the Line of Control ends at point NJ9842. Held by India since 1984, claimed by Pakistan.",
+      "haut-karabagh": "Region of Azerbaijan held by a self-proclaimed republic recognised by no UN member state. Extent after the November 2020 ceasefire; retaken by Azerbaijan in September 2023."
     },
     "dependency": {
       "protectorat": {
@@ -229,6 +238,18 @@
         "resistance": "Resistance"
       },
       "fullPage": "Full page of the figure"
+    },
+    "contestedZone": "Disputed area (UN terminology)",
+    "contested": {
+      "chypre-nord": "Area not under the effective control of the Republic of Cyprus",
+      "chypre-zone-tampon": "United Nations buffer zone in Cyprus",
+      "cachemire-inde": "Jammu and Kashmir (administered by India)",
+      "cachemire-azad": "Azad Kashmir (administered by Pakistan)",
+      "cachemire-gilgit": "Gilgit-Baltistan (administered by Pakistan)",
+      "aksai-chin": "Aksai Chin (administered by China)",
+      "demchok": "Demchok (administered by India)",
+      "siachen": "Siachen Glacier",
+      "haut-karabagh": "Nagorno-Karabakh (territory of Azerbaijan)"
     }
   },
   "timeline": {
