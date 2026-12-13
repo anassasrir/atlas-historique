@@ -357,5 +357,26 @@
     "noBio": "No detailed biography: see the Wikipedia article.",
     "famous": "Famous figure",
     "unknown": "?"
+  },
+  "placePage": {
+    "battlesTitle": "Battles and sieges",
+    "battlesIntro": "{count} battles, sieges and naval battles in the atlas, by century.",
+    "battles": "Battles",
+    "citiesTitle": "Cities and capitals",
+    "citiesIntro": "{count} cities in the atlas, each the capital of at least one dynasty.",
+    "cities": "Cities",
+    "year": "Year",
+    "kind": "Type",
+    "place": "Place",
+    "ruledBy": "Territory",
+    "ruledNone": "Outside the atlas states that year",
+    "battlesNear": "Other battles within 50 km",
+    "capitalOf": "Capital of",
+    "holders": "Succession of powers",
+    "holdersNote": "Based on the map borders (Cliopatria); states without a known border are not listed.",
+    "monuments": "Monuments",
+    "figures": "People who lived there",
+    "article": "Wikipedia article",
+    "battlesAround": "Battles within 50 km"
   }
 }
