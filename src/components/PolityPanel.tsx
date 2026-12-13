@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, type Ref, type RefObject } from "react";
+import { useRef, useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
 import {
@@ -11,6 +11,7 @@ import {
   yearPosition,
   type PolityPanelData,
 } from "@/lib/polity-panel";
+import { sheetAfterDrag, type SheetSize } from "@/lib/use-media-query";
 import { yearStep } from "@/lib/year-keys";
 
 type Emblem = { src: string; author: string; license: string };
@@ -36,6 +37,8 @@ export interface PolityPanelProps {
   bottomInset?: number;
   /** Haut de la fiche (px), sous les boutons des calques ; à défaut 0,75 rem. */
   topInset?: number;
+  /** Téléphone : feuille posée en bas (au-dessus de la frise), à poignée, mi-hauteur ou pleine. */
+  sheet?: boolean;
 }
 
 /** Épées croisées (batailles), au trait, couleur du texte courant. */
@@ -161,6 +164,25 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
   );
   const first = Math.max(0, Math.min(pivot - 1, rulers.length - ITEMS_MAX));
   const figures = rulers.slice(first, first + ITEMS_MAX);
+  // Feuille du bas (téléphone) : glisser la poignée vers le haut l'agrandit, vers le bas la réduit
+  // puis la ferme ; un simple appui bascule entre mi-hauteur et pleine hauteur.
+  const [size, setSize] = useState<SheetSize>("half");
+  const drag = useRef<number | null>(null);
+  // Bureau : fiche repliable sur son en-tête.
+  const [folded, setFolded] = useState(false);
+  const inset = p.bottomInset ?? 0;
+  const placement = p.sheet
+    ? {
+        bottom: inset,
+        height:
+          size === "full"
+            ? `calc(100% - ${inset}px - 0.5rem)`
+            : `min(50%, calc(100% - ${inset}px))`,
+      }
+    : {
+        top: p.topInset,
+        maxHeight: `calc(100% - ${(p.topInset ?? 12) + 12}px - ${inset}px)`,
+      };
 
   return (
     <aside
@@ -168,13 +190,39 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
       data-testid="polity-panel"
       data-slug={p.slug}
       aria-label={t("label", { name: p.name })}
-      style={{
-        top: p.topInset,
-        maxHeight: `calc(100% - ${(p.topInset ?? 12) + 12}px - ${p.bottomInset ?? 0}px)`,
-      }}
-      className="border-line bg-surface absolute end-3 top-3 z-20 flex w-[22rem] max-w-[calc(100%-1.5rem)] flex-col rounded-lg border text-sm shadow-2xl"
+      data-sheet={p.sheet ? size : undefined}
+      style={placement}
+      className={`border-line bg-surface absolute z-40 flex flex-col border text-sm shadow-2xl ${
+        p.sheet
+          ? "inset-x-0 rounded-t-xl"
+          : "end-3 top-3 w-[22rem] max-w-[calc(100%-1.5rem)] rounded-lg"
+      }`}
     >
-      <header className="border-line flex items-center gap-2 border-b px-3 py-2">
+      {p.sheet && (
+        <button
+          type="button"
+          data-testid="panel-handle"
+          aria-label={size === "full" ? t("shrink") : t("expand")}
+          onPointerDown={(event) => {
+            drag.current = event.clientY;
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerUp={(event) => {
+            if (drag.current === null) return;
+            const next = sheetAfterDrag(size, event.clientY - drag.current);
+            drag.current = null;
+            if (next === "closed") p.onClose();
+            else setSize(next);
+          }}
+          onPointerCancel={() => (drag.current = null)}
+          className="flex h-6 w-full shrink-0 touch-none items-center justify-center"
+        >
+          <span aria-hidden="true" className="bg-line h-1.5 w-12 rounded-full" />
+        </button>
+      )}
+      <header
+        className={`border-line flex items-center gap-2 px-3 py-2 ${folded && !p.sheet ? "" : "border-b"}`}
+      >
         <h2
           ref={titleRef}
           tabIndex={-1}
@@ -182,18 +230,43 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
         >
           {t("title", { name: p.name })}
         </h2>
+        {!p.sheet && (
+          <button
+            type="button"
+            data-testid="panel-fold"
+            aria-expanded={!folded}
+            onClick={() => setFolded(!folded)}
+            aria-label={folded ? t("unfold") : t("fold")}
+            title={folded ? t("unfold") : t("fold")}
+            className="text-muted hover:text-text leading-none"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className={`size-5 transition-transform ${folded ? "" : "rotate-180"}`}
+              fill="none"
+            >
+              <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+          </button>
+        )}
         <button
           type="button"
           data-testid="panel-close"
           onClick={p.onClose}
           aria-label={t("close")}
-          className="text-muted hover:text-text -me-1 text-xl leading-none"
+          className={`text-muted hover:text-text -me-1 leading-none ${
+            p.sheet ? "flex size-11 items-center justify-center text-2xl" : "text-xl"
+          }`}
         >
           ×
         </button>
       </header>
 
-      <div className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-x-hidden overflow-y-auto p-3">
+      <div
+        hidden={folded && !p.sheet}
+        className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-x-hidden overflow-y-auto p-3"
+      >
         <figure>
           <div className="border-accent/40 bg-bg/60 rounded-md border p-1 shadow-inner">
             {image ? (
