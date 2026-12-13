@@ -125,6 +125,19 @@ const replaceParams = (params: Record<string, string | null>) => {
  * navigateur. Les données sont chargées une fois ; changer d'année ne fait aucun appel réseau.
  * Le survol d'un territoire (ou d'une ligne de la légende) nomme la dynastie et la met en évidence.
  */
+/**
+ * Parmi les entités sous le pointeur, le territoire de l'atlas au plus petit rayon inscrit
+ * (`lr`) : une forme incluse dans une autre (Rif dans la zone espagnole) reste atteignable.
+ */
+function smallestTerritory<
+  F extends { layer: { id: string }; properties: Record<string, unknown> },
+>(features: readonly F[]): F | undefined {
+  const size = (f: F) => (typeof f.properties.lr === "number" ? f.properties.lr : Infinity);
+  return features
+    .filter((f) => f.layer.id === "territories-fill")
+    .reduce<F | undefined>((best, f) => (!best || size(f) < size(best) ? f : best), undefined);
+}
+
 /** Clé du repli de la légende (bureau), gardé dans le navigateur. */
 const LEGEND_FOLDED = "atlas.legendFolded";
 
@@ -392,8 +405,13 @@ export function AtlasMap({
               ],
               { layers: [...LAYER_HOVER] },
             )[0];
+        // Territoires superposés : le plus petit l'emporte, comme au dessin (fill-sort-key).
+        const under = marker
+          ? []
+          : instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS });
         const feature =
-          marker ?? instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS })[0];
+          marker ??
+          (under[0]?.layer.id === "territories-fill" ? smallestTerritory(under) : under[0]);
         instance.getCanvas().style.cursor = feature ? "pointer" : "";
         if (!feature) return null;
         const { clientWidth: width, clientHeight: height } = instance.getCanvas();
