@@ -1,7 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import type { Ref, RefObject } from "react";
 import { hijriLabel } from "@/lib/calendar";
 import { yearFor, type FamousFigure } from "@/lib/famous";
@@ -35,6 +34,7 @@ export interface FigurePanelProps {
  * Wikipédia) et œuvres majeures. Aucune image (décision 0005).
  */
 export function FigurePanel({ figure: f, famous, ref, titleRef, ...p }: FigurePanelProps) {
+  const locale = useLocale();
   const t = useTranslations("map.famous");
   const tl = useTranslations("map.layers");
   const [born, died] = f.life;
@@ -92,13 +92,13 @@ export function FigurePanel({ figure: f, famous, ref, titleRef, ...p }: FigurePa
             {t("locate", { year: at })}
           </button>
           {p.fullHref && (
-            <Link
-              href={p.fullHref}
+            <a
+              href={`/${locale}${p.fullHref}`}
               data-testid="figure-full-page"
               className="border-accent text-accent hover:bg-accent/10 rounded border px-2 py-1 text-xs font-semibold"
             >
               {t("fullPage")}
-            </Link>
+            </a>
           )}
         </div>
       </header>

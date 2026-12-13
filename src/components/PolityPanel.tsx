@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import type { PolityDetail } from "@/lib/polity-details";
@@ -12,7 +12,6 @@ import {
   type PolityPanelData,
 } from "@/lib/polity-panel";
 import { yearStep } from "@/lib/year-keys";
-import { Link } from "@/i18n/navigation";
 import { PanelShell } from "./PanelShell";
 
 type Emblem = { src: string; author: string; license: string };
@@ -145,6 +144,7 @@ const ITEMS_MAX = 3;
  * et ses voisins). Les années sont cliquables : la carte et la frise y vont.
  */
 export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
+  const locale = useLocale();
   const t = useTranslations("map.panel");
   const tm = useTranslations("map");
   const tl = useTranslations("timeline");
@@ -209,13 +209,13 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
         </p>
       )}
       {p.fullHref && (
-        <Link
-          href={p.fullHref}
+        <a
+          href={`/${locale}${p.fullHref}`}
           data-testid="panel-full-page"
           className="text-accent self-start text-[0.8rem] font-semibold underline-offset-4 hover:underline"
         >
           {t("fullPage")} <span className="rtl:inline-block rtl:rotate-180">→</span>
-        </Link>
+        </a>
       )}
 
       <section aria-labelledby="panel-reigns-title">
