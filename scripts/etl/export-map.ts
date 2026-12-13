@@ -16,10 +16,12 @@ import { byCentury, centuriesOf } from "./geo/neighbours";
 import { LOCALES, mapDetails } from "./map/details";
 import { linkFigures } from "./map/figures";
 import { mapFamous, readContemporaries } from "./map/famous";
+import { mapContested, readContestedZones } from "./map/contested";
 import { mapImages } from "./map/images";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
+import { downloadLocked, type LockedSource } from "./lib/download";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
 import {
@@ -138,6 +140,26 @@ async function main() {
   write(
     "public/atlas/musulman/zones.json",
     mapZones(zones.features, points, sources, territories.features),
+  );
+  // Zones contestées contemporaines (décision 0005) : Natural Earth figé, hachurées sur la carte.
+  const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as Record<
+    string,
+    LockedSource
+  >;
+  const disputed = JSON.parse(
+    new TextDecoder().decode(
+      await downloadLocked(lock.naturalEarthDisputed!, "data/raw/natural-earth"),
+    ),
+  );
+  write(
+    "public/atlas/musulman/contested.json",
+    mapContested(
+      disputed.features,
+      readContestedZones(
+        readFileSync("data/curated/contested-zones.csv", "utf8"),
+        new Set(sources.map((s) => s.slug)),
+      ),
+    ),
   );
   write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
   // Frontières actuelles, en repère sous les dynasties (3.6c).
