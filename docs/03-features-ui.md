@@ -72,7 +72,18 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
   - aucun défilement horizontal.
 - **Arabe** : propriétés logiques partout ; le tiroir s'ouvre depuis la droite.
 
-## 3. Fiches (`/[locale]/musulman/{polity,figure,event,place}/[slug]`)
+## 3. Fiches (`/[locale]/musulman/{dynasties,figures,battles,places}/[slug]`)
+
+**Étape 4a, fait : pages des dynasties.** `/[locale]/musulman/dynasties` (liste par siècle de fondation) et `/[locale]/musulman/dynasties/[slug]` (251 dynasties, 753 pages). Pages statiques générées au build à partir des fichiers publiés de la carte (`public/atlas/musulman/`), sans base de données (décision 0007 du dépôt `projects-docs`). Elles contiennent :
+
+- colonne d'identité : emblème, nom dans la langue de la page et nom arabe, période en double calendrier, capitales datées, nombre de souverains, mini-carte de l'étendue à l'apogée (forme la plus vaste, avec en gris les États et voisins de la même année) et bouton « Situer sur la carte interactive » (année de l'apogée, centre et zoom) ;
+- corps : titre et nom arabe, résumé Wikipédia, frise des souverains, batailles principales (lien vers la carte à l'année et au lieu), figures liées, monuments bâtis sous la dynastie dans ses frontières, sources ;
+- colonne droite : dynasties contemporaines (plus longue période commune) ;
+- la fiche de la carte a un lien « Fiche complète de la dynastie ».
+
+Reste pour les étapes 4b à 4d : pages des personnages, des batailles et des lieux, encadré « Débats historiographiques » (`disputes`), ouvrages d'historiens saisis à la main, identifiant Wikidata.
+
+Maquette de référence :
 
 Chaque page suit une mise en page éditoriale riche (cf. `docs/mockups/03-entity-detail-page.jpeg`) :
 
