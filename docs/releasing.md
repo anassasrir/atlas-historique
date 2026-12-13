@@ -2,6 +2,22 @@
 
 La version unique est le champ `version` de `package.json` (SemVer). Elle est affichée dans le pied de page de l'application et renvoyée par `/api/health`.
 
+## Mise en production
+
+La production (https://atlas-historique.vercel.app) est déployée par Vercel à chaque fusion sur `main`. Rien d'autre n'est à lancer pour la carte : ses données (`public/atlas/`) sont versionnées et servies telles quelles.
+
+La base de données (Neon) ne sert qu'à `/api/health` et aux futures fiches (étape 4). Quand `data/build/` a changé (nouvelles dynasties, personnages…), la mettre à jour depuis un poste qui a les données construites :
+
+```sh
+pnpm etl:all                               # ou les étapes concernées, voir docs/00-guide.md
+DATABASE_URL="<URL Neon de production>" pnpm db:migrate
+DATABASE_URL="<URL Neon de production>" pnpm etl:seed   # idempotent
+```
+
+L'URL de production se trouve dans les variables d'environnement du projet Vercel ; elle n'est jamais versionnée. Vérifier ensuite https://atlas-historique.vercel.app/api/health (version et nombre d'entités).
+
+PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionner dans l'ordre, et redonner `main` comme base à la suivante avant de la fusionner.
+
 ## Numéros de version
 
 | Étape                     | Version |
