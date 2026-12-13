@@ -139,7 +139,7 @@ async function main() {
   const zones = JSON.parse(readFileSync("data/build/zones.geojson", "utf8"));
   write(
     "public/atlas/musulman/zones.json",
-    mapZones(zones.features, points, sources, territories.features),
+    mapZones(zones.features, points, sources, territories.features, polityNames),
   );
   // Zones contestées contemporaines (décision 0005) : Natural Earth figé, hachurées sur la carte.
   const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as Record<
