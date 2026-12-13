@@ -334,6 +334,9 @@ export function mapStyle(
         type: "fill",
         source: "territories",
         filter,
+        // Formes superposées (république du Rif dans la zone espagnole du protectorat) : la plus
+        // petite (rayon inscrit lr) dessinée au-dessus.
+        layout: { "fill-sort-key": ["-", 0, ["coalesce", ["get", "lr"], 0]] },
         paint: {
           "fill-color": color,
           // Atténuée : sous suzeraineté, ou prolongée par la source après la fin de la dynastie.
