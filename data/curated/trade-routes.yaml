@@ -571,3 +571,23 @@
     - [98.8, 4.6]
     - [100.8, 2.9]
     - { at: [102.25, 2.19], fr: Malacca, en: Malacca, ar: ملقا }
+
+- slug: route-de-l-or-nul-lamta
+  kind: terrestre
+  from: 900
+  to: 1200
+  name:
+    fr: "Route de l'or : Aghmat – Nûl Lamta (Asrir) – Awdaghust – Koumbi Saleh"
+    en: "Gold road: Aghmat – Nul Lamta (Asrir) – Awdaghust – Koumbi Saleh"
+    ar: "طريق الذهب: أغمات – نول لمطة (أسرير) – أودغست – كومبي صالح"
+  sources: [culture-gouv-nul-lamta, levtzion-hopkins-corpus]
+  goods: [or, sel, cuivre, textiles, esclaves, ivoire, cuir]
+  path:
+    - { at: [-7.8, 31.42], fr: Aghmat, en: Aghmat, ar: أغمات }
+    - { at: [-9.99, 28.93], fr: Nûl Lamta (Asrir), en: Nul Lamta (Asrir), ar: نول لمطة (أسرير) }
+    - [-11.4, 27.4]
+    - [-12.9, 25.3]
+    - [-13.1, 22.5]
+    - [-12.6, 20.3]
+    - { at: [-10.41, 17.43], fr: Aoudaghost, en: Awdaghust, ar: أودغست }
+    - { at: [-7.99, 15.77], fr: Koumbi Saleh, en: Koumbi Saleh, ar: كومبي صالح }
