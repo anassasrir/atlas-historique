@@ -11,19 +11,19 @@ import { apogee, contemporaries, locateQuery, miniMap, monumentsOf } from "@/lib
 import { maxYear } from "@/atlases/config";
 import { hijriRange } from "@/lib/polity-details";
 import {
-  DYNASTY_ATLASES,
+  ENTITY_ATLASES,
   details,
   monuments,
   neighbours,
   panels,
   polities,
   territories,
-} from "../data";
+} from "../../data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return DYNASTY_ATLASES.flatMap((atlas) =>
+  return ENTITY_ATLASES.flatMap((atlas) =>
     Object.keys(polities(atlas)).map((slug) => ({ atlas, slug })),
   );
 }

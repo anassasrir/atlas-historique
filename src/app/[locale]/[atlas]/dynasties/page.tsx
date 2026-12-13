@@ -7,12 +7,12 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Link } from "@/i18n/navigation";
 import { byCentury } from "@/lib/dynasty-page";
 import { centuryValuesOf } from "@/lib/year-label";
-import { DYNASTY_ATLASES, polities } from "./data";
+import { ENTITY_ATLASES, polities } from "../data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return DYNASTY_ATLASES.map((atlas) => ({ atlas }));
+  return ENTITY_ATLASES.map((atlas) => ({ atlas }));
 }
 
 export async function generateMetadata({
