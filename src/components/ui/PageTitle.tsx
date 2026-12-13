@@ -5,12 +5,15 @@ import type { ReactNode } from "react";
  * et chapeau. `testId` garde les repères des tests de bout en bout.
  */
 export function PageTitle({
+  as: Tag = "h1",
   kicker,
   intro,
   testId,
   className = "",
   children,
 }: {
+  /** `p` : même rendu sans titre de document (exemple du catalogue `/design`). */
+  as?: "h1" | "p";
   kicker?: ReactNode;
   intro?: ReactNode;
   testId?: string;
@@ -22,9 +25,9 @@ export function PageTitle({
       {kicker && (
         <p className="text-accent text-xs font-semibold tracking-wide uppercase">{kicker}</p>
       )}
-      <h1 className="font-heading text-accent text-3xl" data-testid={testId}>
+      <Tag className="font-heading text-accent text-3xl" data-testid={testId}>
         {children}
-      </h1>
+      </Tag>
       {intro && <p className="text-muted mt-2">{intro}</p>}
     </div>
   );
