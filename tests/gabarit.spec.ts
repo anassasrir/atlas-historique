@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 const PAGES = [
   { path: "/fr", width: "wide" },
   { path: "/fr/sources", width: "text" },
+  { path: "/fr/design", width: "wide" },
   { path: "/fr/musulman/dynasties", width: "text", crumbs: true },
   { path: "/fr/musulman/figures", width: "text", crumbs: true },
   { path: "/fr/musulman/battles", width: "text", crumbs: true },
@@ -32,4 +33,13 @@ test.describe("Gabarit commun des pages", () => {
       await expect(p.getByTestId("app-version")).toBeVisible();
     });
   }
+
+  test("/design : catalogue vivant des composants, sommaire et ancres", async ({ page }) => {
+    await page.goto("/fr/design");
+    expect(await page.getByTestId("design-specimen").count()).toBeGreaterThanOrEqual(9);
+    for (const id of ["layout", "titles", "cards", "images", "atlasCard", "themes", "typography"])
+      await expect(page.locator(`section#${id}`)).toBeVisible();
+    await page.getByRole("link", { name: "Cartes et étiquettes" }).click();
+    await expect(page).toHaveURL(/#cards$/);
+  });
 });
