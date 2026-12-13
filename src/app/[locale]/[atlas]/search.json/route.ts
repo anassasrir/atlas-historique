@@ -32,7 +32,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/[locale]/[atlas
     sources.push({
       kind: "dynasties",
       id,
-      label: p.name[lang],
+      label: p.name[lang] ?? p.name.en ?? p.name.fr ?? id,
       detail: years(p.start, p.end),
       names: [p.name.fr, p.name.en, p.name.ar],
       weight: 1000,
