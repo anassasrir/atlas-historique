@@ -253,3 +253,20 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** Daniel Rivet, _Lyautey et l'institution du protectorat français au Maroc_ (El Herri) ; C. R. Pennell, _A Country with a Government and a Flag_ (Anoual).
 - **Action :** vérifier le rattachement d'El Herri, et les noms français des trois batailles.
 - **Statut :** à vérifier
+
+### AV-3-033 — États dépendants, lot 2 (Proche-Orient et Golfe)
+
+- **Entité :** `dependencies.csv` (7 lignes) ; messages `map.dependency.mandat.*`
+- **Constat :** même mécanisme que le lot 1 (AV-3-026) : l'État garde sa couleur, avec la mention jusqu'à son indépendance.
+  - **Koweït :** protectorat britannique de l'accord du 23 janvier 1899 à 1960 (indépendance le 19 juin 1961) ; forme de 1900 reprise pour 1899.
+  - **Bahreïn :** protectorat britannique de 1861 (traité perpétuel) à 1970 (indépendance le 15 août 1971). Le début est discutable : 1861, ou les accords exclusifs de 1880 et 1892.
+  - **États de la Trêve :** protectorat britannique de l'accord exclusif de 1892 à 1970 (Émirats arabes unis le 2 décembre 1971).
+  - **Qatar :** vassal des Ottomans de 1871 à 1915 (garnison de Doha), forme de 1913 reprise pour 1905-1912 ; protectorat britannique du traité de 1916 à 1970.
+  - **Défaut relevé (antérieur) :** les formes Cliopatria rattachées au Qatar de 1820 à 1904 couvrent la côte de la Trêve (Ras el-Khaïmah, Musandam, vers 56° E) et non la péninsule de Qatar ; la mention « vassal des Ottomans » s’y affiche donc au mauvais endroit entre 1871 et 1904. À corriger dans `geo-mapping.csv` (forme des Qawasim, sans doute).
+  - **Irak :** mandat britannique de 1921 (couronnement de Fayçal Ier ; début de la dynastie dans l'atlas) à 1931 ; forme du royaume de 1932.
+  - **Syrie :** mandat français de 1930 (constitution de la République syrienne, début de l'entrée dans l'atlas) à 1945 ; forme de 1946.
+- **Non traités :** le Liban et la Transjordanie (leurs entrées commencent à l'indépendance, en 1943 et 1946), le chérifat de La Mecque, Aden et Mascate et Oman (protectorat de fait, sans traité de protectorat). L'État de Syrie de 1920 à 1929 n'a pas d'entrée.
+- **Sources :** Hourani, _A History of the Arab Peoples_.
+- **Ce qui trancherait :** Rosemarie Said Zahlan, _The Making of the Modern Gulf States_ ; Peter Sluglett, _Britain in Iraq_ ; Philip Khoury, _Syria and the French Mandate_.
+- **Action :** vérifier les bornes (Bahreïn surtout) ; dire s'il faut ajouter des entrées pour le Grand Liban, la Transjordanie et l'État de Syrie.
+- **Statut :** à vérifier
