@@ -134,7 +134,11 @@
       "reigns": "Frise interactive des souverains",
       "figures": "Figures historiques liées",
       "imageAlt": "Illustration : {name}",
-      "people": "Personnages ({count})"
+      "people": "Personnages ({count})",
+      "fold": "Replier la fiche",
+      "unfold": "Déplier la fiche",
+      "expand": "Agrandir la fiche",
+      "shrink": "Réduire la fiche"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",
@@ -180,8 +184,12 @@
       "pinHint": "Cliquez pour épingler et ouvrir l’article.",
       "battleHint": "Batailles des dix dernières années.",
       "figures": "Personnages",
-      "figureOf": "Dynastie : {name}"
-    }
+      "figureOf": "Dynastie : {name}",
+      "toggle": "Calques"
+    },
+    "legendToggle": "Légende",
+    "legendFold": "Replier la légende",
+    "legendUnfold": "Déplier la légende"
   },
   "timeline": {
     "label": "Frise chronologique",

@@ -134,7 +134,11 @@
       "reigns": "الخط الزمني التفاعلي للحكام",
       "figures": "شخصيات تاريخية مرتبطة",
       "imageAlt": "صورة: {name}",
-      "people": "شخصيات ({count})"
+      "people": "شخصيات ({count})",
+      "fold": "طيّ البطاقة",
+      "unfold": "إظهار البطاقة",
+      "expand": "تكبير البطاقة",
+      "shrink": "تصغير البطاقة"
     },
     "currentRuler": "الحاكم في هذه السنة",
     "summaryTitle": "نبذة",
@@ -180,8 +184,12 @@
       "pinHint": "انقر للتثبيت وفتح المقالة.",
       "battleHint": "معارك السنوات العشر الأخيرة.",
       "figures": "شخصيات",
-      "figureOf": "الدولة: {name}"
-    }
+      "figureOf": "الدولة: {name}",
+      "toggle": "الطبقات"
+    },
+    "legendToggle": "مفتاح الخريطة",
+    "legendFold": "طيّ مفتاح الخريطة",
+    "legendUnfold": "إظهار مفتاح الخريطة"
   },
   "timeline": {
     "label": "الخط الزمني",
