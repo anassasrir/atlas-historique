@@ -99,6 +99,10 @@
       },
       "nominal": {
         "maroc": "nominal Moroccan suzerainty"
+      },
+      "mandat": {
+        "royaumeUni": "British mandate",
+        "france": "French mandate"
       }
     },
     "occupe": "Under military occupation (UN terminology)",
