@@ -18,7 +18,8 @@ export const KEY_STEP = 16;
 
 /**
  * Ramène un décalage dans le cadre : le panneau, placé à `home` (coin haut gauche, en pixels dans
- * le cadre) et de taille `size`, reste entièrement visible avec une marge.
+ * le cadre) et de taille `size`, reste entièrement visible avec une marge. Sur un axe où il ne
+ * tient pas avec ses marges (frise de toute la largeur), il reste collé au bord, sans marge.
  */
 export function clampOffset(
   offset: Offset,
@@ -27,11 +28,18 @@ export function clampOffset(
   frame: { width: number; height: number },
   margin = 8,
 ): Offset {
-  const clamp = (v: number, min: number, max: number) =>
-    max < min ? min : Math.min(Math.max(v, min), max);
+  const axis = (v: number, start: number, length: number, room: number) => {
+    let min = margin - start;
+    let max = room - margin - length - start;
+    if (max < min) {
+      min = -start;
+      max = Math.max(room - length - start, min);
+    }
+    return Math.round(Math.min(Math.max(v, min), max));
+  };
   return {
-    x: Math.round(clamp(offset.x, margin - home.x, frame.width - margin - size.width - home.x)),
-    y: Math.round(clamp(offset.y, margin - home.y, frame.height - margin - size.height - home.y)),
+    x: axis(offset.x, home.x, size.width, frame.width),
+    y: axis(offset.y, home.y, size.height, frame.height),
   };
 }
 
