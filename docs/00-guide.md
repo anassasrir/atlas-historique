@@ -92,6 +92,8 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | http://localhost:3000/fr/musulman/dynasties                            | Dynasties par siècle de fondation                                                          |
 | http://localhost:3000/fr/musulman/dynasties/almoravides                | Page complète : souverains, batailles, mini-carte, contemporaines, « Situer sur la carte » |
 | http://localhost:3000/fr/musulman/figures/ibn-khaldoun                 | Page complète : biographie, œuvres, contemporain de Geoffrey Chaucer, dynastie mamelouke   |
+| http://localhost:3000/fr/musulman/battles/bataille-de-sagrajas         | Bataille : 1086 / 478-479 H, belligérants, territoire, batailles proches                   |
+| http://localhost:3000/fr/musulman/places/marrakech                     | Ville : capitale des Almoravides et des Almohades, succession des pouvoirs, monuments      |
 | http://localhost:3000/api/health                                       | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`             |
 
 Pour tester le build de production : `pnpm build && pnpm start`.

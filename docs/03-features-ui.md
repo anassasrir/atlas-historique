@@ -83,7 +83,9 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 
 **Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, nom arabe, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). Aucune image (décision 0005). Liens depuis la fiche de personnage de la carte (« Fiche complète du personnage ») et depuis les figures liées des pages de dynastie.
 
-Reste pour les étapes 4c et 4d : pages des batailles et des lieux, encadré « Débats historiographiques » (`disputes`), ouvrages d'historiens saisis à la main, identifiant Wikidata.
+**Étape 4c, fait : pages des batailles et des villes.** `/[locale]/musulman/battles` (1 952 batailles par siècle) et `/[locale]/musulman/battles/[id]` : type, année en double calendrier, belligérants, lieu, État qui tenait le lieu cette année-là (calculé sur les formes), autres batailles à moins de 50 km, carte, Wikipédia. `/[locale]/musulman/places` (221 villes) et `/[locale]/musulman/places/[id]` : capitale de quelles dynasties, succession des pouvoirs qui ont tenu la ville (calculée sur les formes), monuments à moins de 30 km, personnages qui y ont vécu, batailles à moins de 50 km. Les pages de dynastie renvoient à ces pages (batailles, capitales). Points ouverts : `docs/a-verifier/etape-4.md`.
+
+Reste pour l'étape 4d : encadré « Débats historiographiques » (`disputes`), ouvrages d'historiens saisis à la main, identifiant Wikidata.
 
 Maquette de référence :
 
