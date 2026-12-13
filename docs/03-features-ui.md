@@ -50,7 +50,14 @@
 - Contrôles : Bouton Lecture/Pause (avance automatique année par année), `-10 ans`, `-1 an`, `+1 an`, `+10 ans`, et champ de saisie directe d'une année.
 - Repères visuels des grandes ères historiques sur la barre de progression.
 
-### E. Disposition adaptative (téléphone et bureau)
+### E. Personnages célèbres (modèle Lumni)
+
+- Médaillon plus grand, nom écrit sous le médaillon dès le zoom 3 (les plus connus d'abord, sans chevauchement).
+- Bouton « Personnages célèbres » dans la barre des calques : liste par domaine, par date de naissance, avec un filtre « Vivants en <année> ». Un clic ouvre la fiche et situe le personnage (à l'année choisie s'il vit alors, sinon au milieu de sa vie).
+- Fiche (`FigurePanel`, même place que la fiche de dynastie, feuille du bas sur téléphone) : domaine ; nom arabe sous le nom latin ; vie en double calendrier ; rôle et lieu ; bouton vers la dynastie liée ; « Contemporain de » ; biographie (introduction Wikipédia, lien vers l'article) ; œuvres majeures. Aucune image (décision 0005).
+- Ouverture : clic sur le médaillon (ordinateur), « Voir la fiche » dans l'infobulle épinglée (toucher), ou depuis la section « Personnages » d'une fiche de dynastie.
+
+### F. Disposition adaptative (téléphone et bureau)
 
 Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil : 768 px).
 

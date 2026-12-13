@@ -221,3 +221,20 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** les libellés français à ajouter sur Wikidata même (contribution communautaire).
 - **Action :** relever les noms faux ou maladroits ; les corriger de préférence sur Wikidata.
 - **Statut :** à vérifier
+
+### AV-3-031 — Personnages célèbres (modèle Lumni)
+
+- **Entité :** `data/curated/famous-figures.csv` (175 personnages, domaine et nom), `data/curated/world-contemporaries.csv` (42 repères mondiaux), `public/atlas/musulman/famous.<langue>.json`
+- **Constat :** à la demande de l'utilisateur, la page Lumni « Personnages célèbres » sert de modèle (et non de texte : son contenu est protégé). Les 13 personnages de Lumni sont repris, puis complétés jusqu'à 175, choisis par domaine et par région :
+  - **domaines :** sciences, médecine, philosophie, lettres, histoire, géographie et voyages, mystique, droit et théologie, arts et architecture, souverains et politique, résistance. Les femmes ne forment pas un domaine à part : elles sont classées dans le leur (Mariam al-Asturlabi en sciences, Wallada en lettres, Rabia al-Adawiyya en mystique, Shajar al-Durr et Razia en politique, Lalla Fatma N'Soumer et Cut Nyak Dhien en résistance, Fatima al-Fihriya en arts et architecture, comme fondatrice) ;
+  - **identifiants :** résolus par l'API de Wikipédia (titre anglais vers Wikidata), puis vérifiés un par un : être humain, dates, lieu. Aucun n'a été deviné ;
+  - **noms :** le nom arabe d'abord, le nom latin entre parenthèses quand l'Occident l'a connu ainsi : Ibn Sina (Avicenne), Ibn al-Haytham (Alhazen), Abu Bakr al-Razi (Rhazès), al-Zahrawi (Albucasis), al-Ghazali (Algazel)… ; libellés français peu usuels de Wikidata remplacés (« Abu Al-Qasim » → « al-Zahrawi (Albucasis) ») ;
+  - **lieux imposés :** Aurangzeb à Delhi et Babur à Agra (Wikidata donne l'Empire moghol, sans position), Mansa Moussa à Tombouctou (Wikidata donne l'Empire du Mali) ;
+  - **écarté :** Mohamed El Mokrani, sans entité Wikidata trouvée ;
+  - **Companions :** aucun Compagnon du Prophète n'est ajouté à cette liste (choix éditorial sensible, à trancher).
+- **Fiche :** biographie = introduction Wikipédia (3 paragraphes au plus, repli sur une autre langue signalé) ; œuvres majeures = Wikidata P800 (4 au plus) ; « contemporain de » = le repère mondial dont la vie recouvre le plus la sienne (au moins 10 ans), sans texte rédigé.
+- **Repères mondiaux :** 42 figures européennes et américaines, de Dagobert Ier à Charles de Gaulle, noms et dates tirés de Wikidata. Naissance du Cid (vers 1043) ajoutée à la main.
+- **Sources :** _Encyclopaedia of Islam_ (2e éd.) pour le choix ; Wikidata et Wikipédia pour les données.
+- **Ce qui trancherait :** les index de l'_Encyclopaedia of Islam_ et de Bosworth ; l'avis de l'utilisateur sur la liste.
+- **Action :** ajouter ou retirer des noms (une ligne dans `famous-figures.csv`) ; corriger un domaine ou un nom ; proposer d'autres repères mondiaux (Asie, Afrique).
+- **Statut :** à vérifier
