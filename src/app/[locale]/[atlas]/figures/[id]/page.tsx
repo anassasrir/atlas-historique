@@ -122,7 +122,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
                     <Link
                       href={`/${atlas.slug}/dynasties/${f.d}`}
                       data-testid="figure-page-dynasty"
-                      className="text-accent underline-offset-4 hover:underline"
+                      className="text-accent underline underline-offset-4"
                     >
                       {dynasty.name[lang]}
                     </Link>
