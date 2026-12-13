@@ -13,6 +13,8 @@ import { maxYear } from "@/atlases/config";
 import { hijriRange } from "@/lib/polity-details";
 import {
   ENTITY_ATLASES,
+  battles as allBattles,
+  cities as allCities,
   details,
   figures as allFigures,
   monuments,
@@ -93,6 +95,8 @@ export default async function DynastyPage({
   const battles = panel?.battles ?? [];
   const figures = panel?.figures ?? [];
   const capitals = panel?.capitals ?? [];
+  const battleIds = new Map(allBattles(atlasSlug, locale).map((b) => [`${b.n}|${b.y}`, b.id]));
+  const cityIds = new Map(allCities(atlasSlug, locale).map((c) => [c.n, c.id]));
 
   return (
     <div data-theme={atlas.theme} className="bg-bg text-text min-h-[calc(100vh-3.5rem)]">
@@ -149,13 +153,23 @@ export default async function DynastyPage({
                 <div>
                   <dt className="text-muted inline">{t("dynasty.capitals")} : </dt>
                   <dd className="inline">
-                    {capitals
-                      .map(([c, from, to]) =>
-                        from === null
-                          ? c
-                          : `${c} (${t("map.dates", { start: y(from), end: y(to ?? from) })})`,
-                      )
-                      .join(" · ")}
+                    {capitals.map(([c, from, to], i) => (
+                      <span key={`${c}-${from}`}>
+                        {i > 0 && " · "}
+                        {cityIds.has(c) ? (
+                          <Link
+                            href={`/${atlas.slug}/places/${cityIds.get(c)}`}
+                            className="underline underline-offset-4"
+                          >
+                            {c}
+                          </Link>
+                        ) : (
+                          c
+                        )}
+                        {from !== null &&
+                          ` (${t("map.dates", { start: y(from), end: y(to ?? from) })})`}
+                      </span>
+                    ))}
                   </dd>
                 </div>
               )}
@@ -266,11 +280,15 @@ export default async function DynastyPage({
                   {battles.map(([battle, year, lon, lat, sides]) => (
                     <li key={`${battle}-${year}`} className="border-line rounded-md border p-3">
                       <Link
-                        href={mapHref(
-                          lon === null || lat === null
-                            ? `annee=${year}`
-                            : `annee=${year}&z=7&c=${lon},${lat}`,
-                        )}
+                        href={
+                          battleIds.get(`${battle}|${year}`)
+                            ? `/${atlas.slug}/battles/${battleIds.get(`${battle}|${year}`)}`
+                            : mapHref(
+                                lon === null || lat === null
+                                  ? `annee=${year}`
+                                  : `annee=${year}&z=7&c=${lon},${lat}`,
+                              )
+                        }
                         className="hover:text-accent font-semibold"
                       >
                         {battle}{" "}
