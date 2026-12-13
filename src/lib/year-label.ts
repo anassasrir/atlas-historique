@@ -18,7 +18,7 @@ export interface YearLabel {
 
 type CenturyValues = { roman: string; first: "yes" | "no"; n: number };
 
-const centuryValuesOf = (n: number): CenturyValues => ({
+export const centuryValuesOf = (n: number): CenturyValues => ({
   roman: toRoman(Math.abs(n)),
   first: n === 1 ? "yes" : "no",
   n,
