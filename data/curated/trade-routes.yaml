@@ -4,6 +4,7 @@
 # kind : terrestre | maritime
 # from, to : années où la route est montrée sur la carte
 # sources : slugs de data/curated/sources.yaml
+# goods : principaux échanges, clés du vocabulaire GOODS (scripts/etl/trade-routes.ts)
 # path : étapes dans l'ordre ; une étape nommée { at: [lon, lat], fr, en, ar }, un point de passage
 #        sans nom (en mer, pour ne pas couper les terres) [lon, lat]
 
@@ -16,6 +17,7 @@
     en: Silk Road
     ar: طريق الحرير
   sources: [frankopan-silk-roads, abu-lughod-hegemony]
+  goods: [soie, porcelaine, papier, epices, chevaux, argent, textiles, verre]
   path:
     - { at: [108.94, 34.26], fr: Chang'an, en: Chang'an, ar: تشانغآن }
     - { at: [103.83, 36.06], fr: Lanzhou, en: Lanzhou, ar: لانتشو }
@@ -44,6 +46,7 @@
     en: "Trans-Saharan route: Sijilmasa – Ghana"
     ar: "الطريق عبر الصحراء: سجلماسة – غانة"
   sources: [levtzion-hopkins-corpus, bovill-golden-trade]
+  goods: [or, sel, esclaves, cuivre, textiles, dattes]
   path:
     - { at: [-4.27, 31.28], fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة }
     - { at: [-4.98, 23.6], fr: Teghazza, en: Taghaza, ar: تغازى }
@@ -59,6 +62,7 @@
     en: "Trans-Saharan route: Sijilmasa – Timbuktu"
     ar: "الطريق عبر الصحراء: سجلماسة – تمبكتو"
   sources: [levtzion-hopkins-corpus, ibn-battuta-rihla]
+  goods: [or, sel, esclaves, livres, textiles, cuivre]
   path:
     - { at: [-4.27, 31.28], fr: Sijilmassa, en: Sijilmasa, ar: سجلماسة }
     - { at: [-4.98, 23.6], fr: Teghazza, en: Taghaza, ar: تغازى }
@@ -74,6 +78,7 @@
     en: "Trans-Saharan route: Tripoli – Kanem"
     ar: "الطريق عبر الصحراء: طرابلس – كانم"
   sources: [bovill-golden-trade, levtzion-hopkins-corpus]
+  goods: [esclaves, ivoire, plumes-d-autruche, cuir, textiles, cuivre, chevaux]
   path:
     - { at: [13.18, 32.89], fr: Tripoli, en: Tripoli, ar: طرابلس }
     - { at: [15.12, 26.17], fr: Zouila, en: Zawila, ar: زويلة }
@@ -89,6 +94,7 @@
     en: Indian Ocean sea route
     ar: الطريق البحري في المحيط الهندي
   sources: [chaudhuri-indian-ocean, abu-lughod-hegemony]
+  goods: [epices, poivre, textiles, porcelaine, chevaux, perles, bois]
   path:
     - { at: [47.81, 30.51], fr: Bassora, en: Basra, ar: البصرة }
     - [48.9, 29.6]
@@ -122,6 +128,7 @@
     en: Red Sea route
     ar: طريق البحر الأحمر
   sources: [abu-lughod-hegemony, chaudhuri-indian-ocean]
+  goods: [epices, poivre, textiles, encens, porcelaine]
   path:
     - { at: [45.03, 12.79], fr: Aden, en: Aden, ar: عدن }
     - [43.4, 12.6]
@@ -143,6 +150,7 @@
     en: Swahili coast route
     ar: طريق الساحل السواحلي
   sources: [horton-middleton-swahili, ibn-battuta-rihla]
+  goods: [or, ivoire, esclaves, textiles, porcelaine, bois]
   path:
     - { at: [45.03, 12.79], fr: Aden, en: Aden, ar: عدن }
     - [48.0, 12.3]
@@ -168,9 +176,244 @@
     en: Volga trade route
     ar: طريق الفولغا
   sources: [ibn-fadlan-risala, frankopan-silk-roads]
+  goods: [fourrures, esclaves, cire, miel, argent, ambre, armes]
   path:
     - { at: [64.42, 39.77], fr: Boukhara, en: Bukhara, ar: بخارى }
     - { at: [59.15, 42.32], fr: Gourgandj, en: Gurganj, ar: الجرجانية }
     - [55.5, 45.5]
     - [51.5, 51.2]
     - { at: [49.06, 54.98], fr: Bolghar, en: Bolghar, ar: بلغار }
+
+- slug: darb-zubayda
+  kind: terrestre
+  from: 780
+  to: 1258
+  name:
+    fr: "Darb Zubayda : Koufa – La Mecque"
+    en: "Darb Zubayda: Kufa – Mecca"
+    ar: "درب زبيدة: الكوفة – مكة"
+  sources: [kennedy-caliphates, encyclopaedia-of-islam-2]
+  goods: [pelerins, textiles, dattes, chevaux]
+  path:
+    - { at: [44.4, 32.03], fr: Koufa, en: Kufa, ar: الكوفة }
+    - [43.4, 30.2]
+    - { at: [42.52, 27.13], fr: Fayd, en: Fayd, ar: فيد }
+    - [41.0, 24.2]
+    - { at: [39.83, 21.42], fr: La Mecque, en: Mecca, ar: مكة }
+
+- slug: route-du-hajj-egyptien
+  kind: terrestre
+  from: 1270
+  to: 1880
+  name:
+    fr: Route du pèlerinage égyptien
+    en: Egyptian Hajj route
+    ar: درب الحج المصري
+  sources: [encyclopaedia-of-islam-2, hourani-arab-peoples]
+  goods: [pelerins, textiles, epices, cafe]
+  path:
+    - { at: [31.24, 30.04], fr: Le Caire, en: Cairo, ar: القاهرة }
+    - { at: [32.55, 29.97], fr: Suez, en: Suez, ar: السويس }
+    - { at: [35.0, 29.53], fr: Aqaba, en: Aqaba, ar: العقبة }
+    - { at: [36.45, 26.23], fr: Al-Wajh, en: Al Wajh, ar: الوجه }
+    - { at: [38.06, 24.09], fr: Yanbu, en: Yanbu, ar: ينبع }
+    - { at: [39.83, 21.42], fr: La Mecque, en: Mecca, ar: مكة }
+
+- slug: route-du-hajj-syrien
+  kind: terrestre
+  from: 1517
+  to: 1908
+  name:
+    fr: Route du pèlerinage syrien
+    en: Syrian Hajj route
+    ar: درب الحج الشامي
+  sources: [encyclopaedia-of-islam-2, hourani-arab-peoples]
+  goods: [pelerins, textiles, cafe, chevaux]
+  path:
+    - { at: [36.29, 33.51], fr: Damas, en: Damascus, ar: دمشق }
+    - { at: [36.48, 32.52], fr: Bosra, en: Bosra, ar: بصرى }
+    - { at: [35.73, 30.19], fr: Ma'an, en: Ma'an, ar: معان }
+    - { at: [36.57, 28.38], fr: Tabouk, en: Tabuk, ar: تبوك }
+    - { at: [37.92, 26.62], fr: Al-Ula, en: Al-Ula, ar: العلا }
+    - { at: [39.61, 24.47], fr: Médine, en: Medina, ar: المدينة }
+    - { at: [39.83, 21.42], fr: La Mecque, en: Mecca, ar: مكة }
+
+- slug: route-tlemcen-touat-tombouctou
+  kind: terrestre
+  from: 1350
+  to: 1900
+  name:
+    fr: "Route transsaharienne : Tlemcen – Touat – Tombouctou"
+    en: "Trans-Saharan route: Tlemcen – Tuat – Timbuktu"
+    ar: "الطريق عبر الصحراء: تلمسان – توات – تمبكتو"
+  sources: [levtzion-hopkins-corpus, abun-nasr-maghrib]
+  goods: [or, sel, esclaves, textiles, livres, dattes]
+  path:
+    - { at: [-1.32, 34.88], fr: Tlemcen, en: Tlemcen, ar: تلمسان }
+    - [-1.0, 31.5]
+    - { at: [-0.25, 27.77], fr: Tamentit (Touat), en: Tamentit (Tuat), ar: تمنطيط (توات) }
+    - [-1.6, 23.0]
+    - { at: [-3.53, 18.9], fr: Araouane, en: Araouane, ar: أروان }
+    - { at: [-3.0, 16.77], fr: Tombouctou, en: Timbuktu, ar: تمبكتو }
+
+- slug: route-tripoli-ghadames-kano
+  kind: terrestre
+  from: 1450
+  to: 1900
+  name:
+    fr: "Route transsaharienne : Tripoli – Ghadamès – Kano"
+    en: "Trans-Saharan route: Tripoli – Ghadames – Kano"
+    ar: "الطريق عبر الصحراء: طرابلس – غدامس – كانو"
+  sources: [bovill-golden-trade, last-sokoto]
+  goods: [esclaves, cuir, textiles, plumes-d-autruche, ivoire, noix-de-cola, sel]
+  path:
+    - { at: [13.18, 32.89], fr: Tripoli, en: Tripoli, ar: طرابلس }
+    - { at: [9.5, 30.13], fr: Ghadamès, en: Ghadames, ar: غدامس }
+    - { at: [10.17, 24.96], fr: Ghat, en: Ghat, ar: غات }
+    - { at: [7.99, 16.97], fr: Agadez, en: Agadez, ar: أغاديس }
+    - { at: [8.52, 12.0], fr: Kano, en: Kano, ar: كانو }
+
+- slug: darb-al-arbain
+  kind: terrestre
+  from: 1400
+  to: 1880
+  name:
+    fr: "Darb al-Arba'in : Assiout – Darfour"
+    en: "Darb al-Arba'in: Asyut – Darfur"
+    ar: "درب الأربعين: أسيوط – دارفور"
+  sources: [encyclopaedia-of-islam-2, hourani-arab-peoples]
+  goods: [esclaves, ivoire, plumes-d-autruche, textiles]
+  path:
+    - { at: [31.18, 27.18], fr: Assiout, en: Asyut, ar: أسيوط }
+    - { at: [30.55, 25.44], fr: Kharga, en: Kharga, ar: الخارجة }
+    - { at: [29.31, 21.37], fr: Selima, en: Selima, ar: سليمة }
+    - [27.0, 16.5]
+    - { at: [25.35, 13.63], fr: El-Facher, en: El Fasher, ar: الفاشر }
+
+- slug: route-mediterraneenne-geniza
+  kind: maritime
+  from: 950
+  to: 1250
+  name:
+    fr: "Route méditerranéenne : Alexandrie – Mahdia – Palerme – Almería"
+    en: "Mediterranean route: Alexandria – Mahdia – Palermo – Almería"
+    ar: "الطريق المتوسطي: الإسكندرية – المهدية – باليرمو – المرية"
+  sources: [braudel-mediterranee, abu-lughod-hegemony]
+  goods: [textiles, soie, epices, huile-d-olive, papier, or]
+  path:
+    - { at: [29.92, 31.2], fr: Alexandrie, en: Alexandria, ar: الإسكندرية }
+    - [27.0, 32.3]
+    - [22.5, 33.6]
+    - [16.5, 33.9]
+    - [12.5, 34.6]
+    - { at: [11.06, 35.5], fr: Mahdia, en: Mahdia, ar: المهدية }
+    - [11.6, 36.6]
+    - [12.1, 37.7]
+    - [12.6, 38.3]
+    - { at: [13.36, 38.13], fr: Palerme, en: Palermo, ar: باليرمو }
+    - [11.0, 38.5]
+    - [8.5, 38.4]
+    - [4.0, 37.6]
+    - [0.0, 36.6]
+    - { at: [-2.46, 36.84], fr: Almería, en: Almería, ar: المرية }
+
+- slug: route-istanbul-alexandrie
+  kind: maritime
+  from: 1517
+  to: 1914
+  name:
+    fr: "Route maritime : Istanbul – Alexandrie"
+    en: "Sea route: Istanbul – Alexandria"
+    ar: "الطريق البحري: إسطنبول – الإسكندرية"
+  sources: [braudel-mediterranee, hourani-arab-peoples]
+  goods: [cereales, sucre, cafe, epices, textiles]
+  path:
+    - { at: [28.98, 41.01], fr: Istanbul, en: Istanbul, ar: إسطنبول }
+    - [27.4, 40.7]
+    - [26.4, 40.1]
+    - [25.6, 39.3]
+    - [25.1, 37.7]
+    - [26.6, 35.4]
+    - [28.6, 33.4]
+    - { at: [29.92, 31.2], fr: Alexandrie, en: Alexandria, ar: الإسكندرية }
+
+- slug: route-de-la-soie-tabriz-bursa
+  kind: terrestre
+  from: 1400
+  to: 1700
+  name:
+    fr: "Route de la soie persane : Tabriz – Bursa"
+    en: "Persian silk route: Tabriz – Bursa"
+    ar: "طريق الحرير الفارسي: تبريز – بورصة"
+  sources: [braudel-mediterranee, hodgson-venture]
+  goods: [soie, textiles, tapis, argent]
+  path:
+    - { at: [46.29, 38.08], fr: Tabriz, en: Tabriz, ar: تبريز }
+    - { at: [41.27, 39.9], fr: Erzurum, en: Erzurum, ar: أرضروم }
+    - { at: [36.55, 40.31], fr: Tokat, en: Tokat, ar: توقات }
+    - { at: [32.86, 39.93], fr: Ankara, en: Ankara, ar: أنقرة }
+    - { at: [29.06, 40.18], fr: Bursa, en: Bursa, ar: بورصة }
+
+- slug: route-ghazni-delhi
+  kind: terrestre
+  from: 1000
+  to: 1550
+  name:
+    fr: "Route de l'Inde : Ghazni – Lahore – Delhi"
+    en: "Route to India: Ghazni – Lahore – Delhi"
+    ar: "طريق الهند: غزنة – لاهور – دلهي"
+  sources: [hodgson-venture, kennedy-atlas]
+  goods: [chevaux, textiles, indigo, esclaves]
+  path:
+    - { at: [68.42, 33.55], fr: Ghazni, en: Ghazni, ar: غزنة }
+    - { at: [69.17, 34.53], fr: Kaboul, en: Kabul, ar: كابل }
+    - { at: [71.56, 34.01], fr: Peshawar, en: Peshawar, ar: بيشاور }
+    - { at: [74.34, 31.55], fr: Lahore, en: Lahore, ar: لاهور }
+    - { at: [77.21, 28.64], fr: Delhi, en: Delhi, ar: دلهي }
+
+- slug: route-mascate-zanzibar
+  kind: maritime
+  from: 1700
+  to: 1900
+  name:
+    fr: "Route omanaise : Mascate – Zanzibar"
+    en: "Omani route: Muscat – Zanzibar"
+    ar: "الطريق العماني: مسقط – زنجبار"
+  sources: [horton-middleton-swahili, chaudhuri-indian-ocean]
+  goods: [esclaves, ivoire, epices, dattes, textiles]
+  path:
+    - { at: [58.59, 23.61], fr: Mascate, en: Muscat, ar: مسقط }
+    - [60.3, 22.4]
+    - [58.0, 17.0]
+    - [53.0, 11.5]
+    - [51.6, 7.5]
+    - [49.0, 3.0]
+    - [44.5, -1.5]
+    - [40.8, -4.6]
+    - [39.3, -5.7]
+    - { at: [39.19, -6.16], fr: Zanzibar, en: Zanzibar, ar: زنجبار }
+
+- slug: route-des-epices-moluques
+  kind: maritime
+  from: 1400
+  to: 1650
+  name:
+    fr: "Route des épices : Malacca – Moluques"
+    en: "Spice route: Malacca – Moluccas"
+    ar: "طريق التوابل: ملقا – جزر الملوك"
+  sources: [chaudhuri-indian-ocean, hodgson-venture]
+  goods: [epices, poivre, porcelaine, textiles, bois]
+  path:
+    - { at: [102.25, 2.19], fr: Malacca, en: Malacca, ar: ملقا }
+    - [103.5, 1.15]
+    - [105.0, 0.0]
+    - [106.4, -3.2]
+    - [110.0, -5.3]
+    - [116.0, -6.3]
+    - [118.6, -5.6]
+    - { at: [119.41, -5.14], fr: Makassar, en: Makassar, ar: مكاسر }
+    - [120.0, -6.2]
+    - [124.0, -5.0]
+    - [125.8, -2.6]
+    - [126.9, 0.2]
+    - { at: [127.38, 0.79], fr: Ternate, en: Ternate, ar: ترناتي }
