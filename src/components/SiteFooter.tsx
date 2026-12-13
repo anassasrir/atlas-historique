@@ -6,7 +6,7 @@ export async function SiteFooter() {
   const t = await getTranslations("footer");
   return (
     <footer className="border-line bg-surface text-muted border-t py-4 text-sm">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 md:px-6">
         <span>
           Atlas historique ·{" "}
           <span data-testid="app-version">{t("version", { version: APP_VERSION })}</span>

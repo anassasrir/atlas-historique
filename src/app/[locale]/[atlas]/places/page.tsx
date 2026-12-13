@@ -4,7 +4,8 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { SiteHeader } from "@/components/SiteHeader";
+import { PageLayout } from "@/components/ui/PageLayout";
+import { PageTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { ENTITY_ATLASES, cities, polities } from "../data";
 
@@ -36,34 +37,31 @@ export default async function PlacesPage({ params }: PageProps<"/[locale]/[atlas
   const lang = locale as "fr" | "en" | "ar";
   const list = [...cities(atlas.slug, locale)].sort((a, b) => a.n.localeCompare(b.n, locale));
   return (
-    <div data-theme={atlas.theme} className="bg-bg text-text min-h-[calc(100vh-3.5rem)]">
-      <SiteHeader atlas={atlas.slug} />
-      <main className="mx-auto max-w-5xl px-6 py-10">
-        <Breadcrumb
-          items={[
-            { href: `/${atlas.slug}`, label: t(`atlases.${atlas.slug}.name`) },
-            { label: t("placePage.cities") },
-          ]}
-        />
-        <h1 className="font-heading text-accent mt-4 text-3xl">{t("placePage.citiesTitle")}</h1>
-        <p className="text-muted mt-2">{t("placePage.citiesIntro", { count: list.length })}</p>
-        <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="place-index">
-          {list.map((c) => (
-            <li key={c.id}>
-              <Link
-                href={`/${atlas.slug}/places/${c.id}`}
-                data-testid="place-link"
-                className="border-line bg-surface hover:border-accent flex h-full flex-col rounded-md border px-3 py-2"
-              >
-                <span>{c.n}</span>
-                <span className="text-muted text-xs">
-                  {[...new Set(c.c.map(([s]) => index[s]?.name[lang]).filter(Boolean))].join(" · ")}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </main>
-    </div>
+    <PageLayout atlas={atlas.slug} theme={atlas.theme} width="text">
+      <Breadcrumb
+        items={[
+          { href: `/${atlas.slug}`, label: t(`atlases.${atlas.slug}.name`) },
+          { label: t("placePage.cities") },
+        ]}
+      />
+      <PageTitle className="mt-4">{t("placePage.citiesTitle")}</PageTitle>
+      <p className="text-muted mt-2">{t("placePage.citiesIntro", { count: list.length })}</p>
+      <ul className="mt-8 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="place-index">
+        {list.map((c) => (
+          <li key={c.id}>
+            <Link
+              href={`/${atlas.slug}/places/${c.id}`}
+              data-testid="place-link"
+              className="border-line bg-surface hover:border-accent flex h-full flex-col rounded-md border px-3 py-2"
+            >
+              <span>{c.n}</span>
+              <span className="text-muted text-xs">
+                {[...new Set(c.c.map(([s]) => index[s]?.name[lang]).filter(Boolean))].join(" · ")}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </PageLayout>
   );
 }
