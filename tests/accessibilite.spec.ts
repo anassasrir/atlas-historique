@@ -12,6 +12,8 @@ const PAGES = [
   "/fr/musulman/dynasties",
   "/fr/musulman/dynasties/almoravides",
   "/ar/musulman/dynasties/abbassides",
+  "/fr/musulman/figures",
+  "/fr/musulman/figures/ibn-khaldoun",
 ];
 
 for (const path of PAGES) {
