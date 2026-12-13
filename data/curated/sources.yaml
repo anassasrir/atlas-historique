@@ -300,6 +300,13 @@
     en: The Lands of the Eastern Caliphate
   original_date: "1905"
   edition: Cambridge University Press, 1905
+- slug: culture-gouv-nul-lamta
+  kind: etude_moderne
+  author: Ministère de la Culture, Grands sites archéologiques (direction scientifique Jorge Onrubia Pintado, Youssef Bokbot)
+  title:
+    fr: Nûl Lamta
+  edition: Grands sites archéologiques, archeologie.culture.gouv.fr
+  url: https://archeologie.culture.gouv.fr/fr/nul-lamta
 
 # Encyclopédies
 - slug: encyclopaedia-of-islam-2
