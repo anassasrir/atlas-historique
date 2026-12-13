@@ -12,6 +12,18 @@ test.describe("Recherche instantanée et référencement (étape 5)", () => {
     await expect(page).toHaveURL(/\/fr\/musulman\/figures\/youssef-ibn-tachfine$/);
   });
 
+  test("saisie lettre à lettre « rabat » : aucune erreur, Rabat trouvée (v0.4.0)", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto("/fr/musulman");
+    const input = page.getByTestId("search-input");
+    await input.pressSequentially("rabat", { delay: 80 });
+    await expect(page.getByTestId("search-result").first()).toContainText("Rabat");
+    expect(errors).toEqual([]);
+  });
+
   test("clavier : flèches puis Entrée ; types affichés", async ({ page }) => {
     await page.goto("/fr/musulman/dynasties");
     const input = page.getByTestId("search-input");
