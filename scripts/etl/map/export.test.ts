@@ -490,6 +490,17 @@ describe("mapPolities", () => {
 describe.runIf(existsSync("public/atlas/musulman/territories.json"))("public/atlas", () => {
   const read = (path: string) => readFileSync(path, "utf8");
 
+  it("chaque dynastie a un nom en français, en anglais et en arabe (recherche, infobulle)", () => {
+    const polities = JSON.parse(read("public/atlas/musulman/polities.json")) as Record<
+      string,
+      { name: Record<string, string | undefined> }
+    >;
+    const missing = Object.entries(polities).flatMap(([slug, p]) =>
+      ["fr", "en", "ar"].filter((l) => !p.name[l]).map((l) => `${slug} (${l})`),
+    );
+    expect(missing).toEqual([]);
+  });
+
   it("territoires : moins de 450 Ko compressés, toutes les dynasties indexées", () => {
     const text = read("public/atlas/musulman/territories.json");
     expect(gzipSync(text).length).toBeLessThan(450 * 1024);
