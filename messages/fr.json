@@ -99,6 +99,10 @@
       },
       "nominal": {
         "maroc": "suzeraineté nominale du Maroc"
+      },
+      "mandat": {
+        "royaumeUni": "mandat britannique",
+        "france": "mandat français"
       }
     },
     "occupe": "Sous occupation militaire (terminologie de l’ONU)",
