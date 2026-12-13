@@ -288,3 +288,20 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** Seymour Becker, _Russia's Protectorates in Central Asia_ ; Barbara Ramusack, _The Indian Princes and their States_ ; Abdul Sheriff, _Slaves, Spices and Ivory in Zanzibar_.
 - **Action :** vérifier les bornes ; dire si « protectorat » convient pour l'Afghanistan et s'il faut garder la forme de 1947 pour Hyderabad.
 - **Statut :** à vérifier
+
+### AV-3-035 — États dépendants, lot 4 (vassalités anciennes)
+
+- **Entité :** `dependencies.csv` (6 lignes) ; suzerains `abbassides` et `moghols` ajoutés à `OVERLORDS` ; messages `map.dependency.nominal.abbassides` et `nominal.moghols`
+- **Constat :**
+  - **Khanat de Crimée :** vassal des Ottomans de 1478 (Mengli Giray) à 1773 ; indépendance au traité de Küçük Kaynarca (1774), annexion russe en 1783.
+  - **Aghlabides (800-909), Toulounides (868-905), Samanides (819-999) :** émirs héréditaires qui reconnaissent le calife abbasside (khutba, monnaie). « Suzeraineté nominale » et non « vassal » : le calife n'a ni armée ni impôt chez eux. Les Toulounides ont parfois refusé cette reconnaissance (rupture avec al-Muwaffaq, 882-883).
+  - **Nawabs du Bengale (1717-1757) et d'Awadh (1732-1818) :** gouverneurs devenus héréditaires, sous la suzeraineté nominale de l'empereur moghol ; fin à Plassey (1757) pour le Bengale, au titre royal de Ghazi al-Din Haydar (1819) pour Awadh. Après 1765 (Bengale) et 1801 (Awadh), la tutelle réelle est britannique : non indiquée.
+- **Non traités :**
+  - Zirides, vassaux des Fatimides de 972 à 1048 : pas de forme avant 1056 ;
+  - Valachie et Moldavie : hors de l'atlas ;
+  - Tahirides du Khorasan : pas d'entrée ;
+  - Hamdanides et Ghaznévides : reconnaissance abbasside à vérifier avant de l'ajouter.
+- **Sources :** Bosworth, _The New Islamic Dynasties_.
+- **Ce qui trancherait :** Hugh Kennedy, _The Prophet and the Age of the Caliphates_ ; Alan Fisher, _The Crimean Tatars_ ; Richard Barnett, _North India between Empires_.
+- **Action :** vérifier les bornes ; dire si la tutelle britannique des nawabs doit être ajoutée.
+- **Statut :** à vérifier
