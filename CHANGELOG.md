@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Corrections
+
+- **Saladin et les Ayyoubides (1169-1176)** : l'Égypte reste fatimide jusqu'en 1171, devient ayyoubide en 1172, et dès 1174 les Ayyoubides tiennent aussi Damas et le Yémen. Avant, la carte de 1175 montrait l'Égypte « zengide », aucun Ayyoubide, et les Fatimides encore au Hedjaz (AV-3-036).
+
 ### Nouveautés
 
 - **Zones contestées** (étape 6) : le nord de Chypre (gris hachuré, rien n'est attribué à la Turquie), la zone tampon de l'ONU, le Cachemire (zones administrées par l'Inde, le Pakistan et la Chine) et le Haut-Karabagh (2020-2023) sont hachurés, avec au survol leur nom selon l'ONU et une note sur les positions des parties. Points à vérifier : AV-6-010.

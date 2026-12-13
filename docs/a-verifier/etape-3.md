@@ -305,3 +305,14 @@ Format et statuts : voir [README.md](README.md).
 - **Ce qui trancherait :** Hugh Kennedy, _The Prophet and the Age of the Caliphates_ ; Alan Fisher, _The Crimean Tatars_ ; Richard Barnett, _North India between Empires_.
 - **Action :** vérifier les bornes ; dire si la tutelle britannique des nawabs doit être ajoutée.
 - **Statut :** à vérifier
+
+### AV-3-036 — Égypte, Syrie et Yémen de 1169 à 1176 : Fatimides, Saladin et Ayyoubides
+
+- **Entité :** fatimides, zengides, ayyoubides, mahdides, zurayides
+- **Constat :** Cliopatria n'a qu'une forme pour 1169-1176 : l'Égypte y est zengide dès 1169, le califat fatimide est prolongé au Hedjaz jusqu'en 1176, les Ayyoubides n'apparaissent qu'en 1177 et les Mahdides et Zurayides restent au Yémen jusqu'en 1176. En 1175, la carte montrait donc l'Égypte « zengide » et aucun Ayyoubide. Corrigé par `derived-shapes.csv` (Bosworth) :
+  - 1169-1171 : Égypte fatimide (forme de 1168), Saladin vizir ; Zengides réduits à la Syrie et à la Djézireh ;
+  - 1172-1173 : Égypte ayyoubide (même forme), Saladin gouvernant au nom de Nur ad-Din ;
+  - 1174-1176 : forme ayyoubide de 1177 (Égypte, Damas, Yémen conquis par Turan-Shah, Hedjaz) ; Zengides réduits à Alep, Mossoul et la Djézireh ; Fatimides, Mahdides et Zurayides retirés.
+- **Ce qui trancherait :** la suzeraineté de Nur ad-Din sur l'Égypte en 1172-1173 (vassalité ou simple prière en son nom) et le statut du Hedjaz (chérifs de La Mecque, prière pour les Abbassides) : à préciser avec Humphreys ou l'_Encyclopaedia of Islam_.
+- **Action :** formes dérivées ; une ligne sans forme retire désormais une dynastie prolongée à tort.
+- **Statut :** à vérifier
