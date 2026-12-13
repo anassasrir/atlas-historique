@@ -49,6 +49,7 @@ export function LayerTooltip({
 }) {
   const t = useTranslations("map.layers");
   const tf = useTranslations("map.famous");
+  const tg = useTranslations("map.goods");
   const withHijri = (value: number) => {
     const hijri = hijriLabel(value);
     return hijri ? t("yearHijri", { year: value, hijri }) : String(value);
@@ -170,6 +171,12 @@ export function LayerTooltip({
               {r.from} – {r.to}
             </span>
           </p>
+          {r.goods.length > 0 && (
+            <p className="text-text/90 mt-1 text-xs" data-testid="route-goods">
+              <span className="font-semibold">{t("goods")}</span>{" "}
+              {r.goods.map((g) => tg(g)).join(" · ")}
+            </p>
+          )}
           {r.stops.length > 0 && (
             <p className="text-text/90 mt-1 text-xs">
               <span className="font-semibold">{t("stops")}</span> {r.stops.join(" · ")}
