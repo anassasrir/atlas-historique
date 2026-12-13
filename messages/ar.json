@@ -148,7 +148,8 @@
       "fold": "طيّ البطاقة",
       "unfold": "إظهار البطاقة",
       "expand": "تكبير البطاقة",
-      "shrink": "تصغير البطاقة"
+      "shrink": "تصغير البطاقة",
+      "fullPage": "الصفحة الكاملة للسلالة"
     },
     "currentRuler": "الحاكم في هذه السنة",
     "summaryTitle": "نبذة",
@@ -313,5 +314,32 @@
       "colonial": "الإصلاح",
       "contemporary": "العصر الحديث"
     }
+  },
+  "dynasty": {
+    "indexTitle": "السلالات والدول",
+    "indexIntro": "{count} سلالة ودولة في الأطلس، حسب قرن التأسيس. تعرض كل صفحة الحكام والعواصم والمعارك والامتداد.",
+    "breadcrumb": "مسار التنقل",
+    "home": "الرئيسية",
+    "dynasties": "السلالات",
+    "period": "الفترة",
+    "capitals": "العواصم",
+    "rulersCount": "الحكام",
+    "rulers": "الحكام",
+    "noRulers": "لا يوجد حكام مسجلون في ويكي بيانات.",
+    "battles": "أهم المعارك",
+    "battlesMore": "{shown} معركة من أصل {count} معروفة.",
+    "figures": "شخصيات مرتبطة",
+    "monuments": "معالم بارزة",
+    "contemporaries": "سلالات معاصرة",
+    "sources": "المصادر والمراجع",
+    "wikipedia": "مقالة ويكيبيديا (النص بترخيص CC BY-SA)",
+    "cliopatria": "الحدود: Cliopatria (Seshat)، CC BY",
+    "allSources": "جميع المصادر والتراخيص",
+    "extent": "الامتداد في أوج القوة ({start} – {end})",
+    "extentAlt": "خريطة امتداد {name} بين {start} و{end}",
+    "locate": "عرض على الخريطة التفاعلية",
+    "emblemAlt": "الشعار: {name}",
+    "summaryFrom": "ملخص من ويكيبيديا",
+    "noShape": "لا حدود معروفة: تعرض الخريطة علامة أو منطقة تقريبية."
   }
 }

@@ -148,7 +148,8 @@
       "fold": "Replier la fiche",
       "unfold": "Déplier la fiche",
       "expand": "Agrandir la fiche",
-      "shrink": "Réduire la fiche"
+      "shrink": "Réduire la fiche",
+      "fullPage": "Fiche complète de la dynastie"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",
@@ -313,5 +314,32 @@
       "colonial": "Réformes",
       "contemporary": "Moderne"
     }
+  },
+  "dynasty": {
+    "indexTitle": "Dynasties et États",
+    "indexIntro": "{count} dynasties et États de l’atlas, par siècle de fondation. Chaque fiche donne ses souverains, ses capitales, ses batailles et son étendue.",
+    "breadcrumb": "Fil d’Ariane",
+    "home": "Accueil",
+    "dynasties": "Dynasties",
+    "period": "Période",
+    "capitals": "Capitales",
+    "rulersCount": "Souverains",
+    "rulers": "Souverains",
+    "noRulers": "Souverains non renseignés dans Wikidata.",
+    "battles": "Batailles principales",
+    "battlesMore": "{shown} batailles sur {count} connues.",
+    "figures": "Figures liées",
+    "monuments": "Monuments notables",
+    "contemporaries": "Dynasties contemporaines",
+    "sources": "Sources et références",
+    "wikipedia": "Article Wikipédia (texte sous licence CC BY-SA)",
+    "cliopatria": "Frontières : Cliopatria (Seshat), CC BY",
+    "allSources": "Toutes les sources et licences",
+    "extent": "Étendue à l’apogée ({start} – {end})",
+    "extentAlt": "Carte de l’étendue de {name} entre {start} et {end}",
+    "locate": "Situer sur la carte interactive",
+    "emblemAlt": "Emblème : {name}",
+    "summaryFrom": "Résumé tiré de Wikipédia",
+    "noShape": "Pas de frontière connue : la carte montre un repère ou une zone approchée."
   }
 }

@@ -148,7 +148,8 @@
       "fold": "Collapse the panel",
       "unfold": "Expand the panel",
       "expand": "Enlarge the panel",
-      "shrink": "Shrink the panel"
+      "shrink": "Shrink the panel",
+      "fullPage": "Full page of the dynasty"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",
@@ -313,5 +314,32 @@
       "colonial": "Reforms",
       "contemporary": "Modern"
     }
+  },
+  "dynasty": {
+    "indexTitle": "Dynasties and states",
+    "indexIntro": "{count} dynasties and states in the atlas, by century of foundation. Each page lists its rulers, capitals, battles and extent.",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "dynasties": "Dynasties",
+    "period": "Period",
+    "capitals": "Capitals",
+    "rulersCount": "Rulers",
+    "rulers": "Rulers",
+    "noRulers": "No rulers recorded in Wikidata.",
+    "battles": "Main battles",
+    "battlesMore": "{shown} of {count} known battles.",
+    "figures": "Related figures",
+    "monuments": "Notable monuments",
+    "contemporaries": "Contemporary dynasties",
+    "sources": "Sources and references",
+    "wikipedia": "Wikipedia article (text under CC BY-SA)",
+    "cliopatria": "Borders: Cliopatria (Seshat), CC BY",
+    "allSources": "All sources and licences",
+    "extent": "Extent at its height ({start} – {end})",
+    "extentAlt": "Map of the extent of {name} from {start} to {end}",
+    "locate": "Show on the interactive map",
+    "emblemAlt": "Emblem: {name}",
+    "summaryFrom": "Summary from Wikipedia",
+    "noShape": "No known border: the map shows a marker or an approximate zone."
   }
 }
