@@ -48,11 +48,20 @@ describe("clampOffset", () => {
     expect(clampOffset({ x: -5000, y: -5000 }, home, size, frame)).toEqual({ x: -4, y: -4 });
   });
 
-  it("panneau plus grand que le cadre : collé à la marge haute ou gauche", () => {
+  it("panneau plus grand que le cadre : collé au bord haut ou gauche, sans marge", () => {
     expect(clampOffset({ x: 50, y: 50 }, home, { width: 2000, height: 900 }, frame)).toEqual({
-      x: -4,
-      y: -4,
+      x: -12,
+      y: -12,
     });
+  });
+
+  it("frise de toute la largeur : aucun décalage horizontal, mais verticalement libre", () => {
+    const bar = { width: 1000, height: 80 };
+    expect(clampOffset({ x: 30, y: -300 }, { x: 0, y: 520 }, bar, frame)).toEqual({
+      x: 0,
+      y: -300,
+    });
+    expect(clampOffset({ x: 0, y: -900 }, { x: 0, y: 520 }, bar, frame)).toEqual({ x: 0, y: -512 });
   });
 });
 
