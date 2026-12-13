@@ -15,6 +15,8 @@ const PAGES = [
   "/fr/musulman/figures",
   "/fr/musulman/figures/ibn-khaldoun",
   "/fr/musulman/battles/bataille-de-sagrajas",
+  "/fr/musulman/battles/bataille-de-hattin",
+  "/fr/musulman/figures/mahomet",
   "/fr/musulman/places/marrakech",
   "/ar/musulman/places",
 ];
