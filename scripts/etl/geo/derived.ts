@@ -6,7 +6,9 @@
  * envoyés de Marrakech jusque vers 1618 (AV-3-027).
  *
  * `replace` : les formes de la dynastie sur la période sont retirées (coupées à ses bornes) ;
- * sinon la forme dérivée s'ajoute à elles.
+ * sinon la forme dérivée s'ajoute à elles. Sans forme (`shape` vide, `replace` obligatoire) : la
+ * ligne retire seulement les formes de la période, quand Cliopatria prolonge une dynastie dont le
+ * territoire est déjà tenu par une autre (califat fatimide au Hedjaz après 1171).
  */
 import { parseCsv } from "../lib/csv";
 import type { Territory } from "./cliopatria";
@@ -21,7 +23,8 @@ export interface DerivedShape {
   slug: string;
   from: number;
   to: number;
-  shape: ShapeRef;
+  /** `null` : retrait seul des formes de la période. */
+  shape: ShapeRef | null;
   minus: ShapeRef[];
   replace: boolean;
   source: string;
@@ -55,11 +58,14 @@ export function readDerivedShapes(
     const source = row.source?.trim() ?? "";
     if (!sources.has(source)) throw new Error(`${where} : source « ${source} » inconnue`);
     if (!row.note?.trim()) throw new Error(`${where} : note manquante`);
+    const empty = !row.shape?.trim();
+    if (empty && replace !== "oui")
+      throw new Error(`${where} : sans forme, replace doit valoir oui (retrait des formes)`);
     return {
       slug,
       from,
       to,
-      shape: readRef(row.shape ?? "", slugs, where),
+      shape: empty ? null : readRef(row.shape ?? "", slugs, where),
       minus: (row.minus ?? "")
         .split(";")
         .filter((s) => s.trim())
@@ -72,12 +78,13 @@ export function readDerivedShapes(
 
 /**
  * Applique une forme dérivée, géométrie déjà calculée : retire au besoin les formes de la dynastie
- * sur la période (en gardant leurs années hors période), puis ajoute la forme dérivée.
+ * sur la période (en gardant leurs années hors période), puis ajoute la forme dérivée (aucune pour
+ * un retrait seul, `geometry` nul).
  */
 export function applyDerived(
   territories: readonly Territory[],
   d: DerivedShape,
-  geometry: Territory["geometry"],
+  geometry: Territory["geometry"] | null,
 ): Territory[] {
   const kept = d.replace
     ? territories.flatMap((t) => {
@@ -89,6 +96,7 @@ export function applyDerived(
         return pieces;
       })
     : [...territories];
+  if (!d.shape || !geometry) return kept;
   const minus = d.minus.map((m) => `${m.slug}@${m.year}`).join(", ");
   return [
     ...kept,
