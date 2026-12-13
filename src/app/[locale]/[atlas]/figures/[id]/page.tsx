@@ -4,7 +4,10 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas } from "@/atlases/config";
 import { EntityImage } from "@/components/EntityImage";
-import { SiteHeader } from "@/components/SiteHeader";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { PageLayout } from "@/components/ui/PageLayout";
+import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
+import { card } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
@@ -39,8 +42,6 @@ export async function generateMetadata({
   };
 }
 
-const card = "border-line bg-surface rounded-lg border";
-
 /**
  * Page complète d'un personnage (étape 4b) : la fiche Lumni de la carte en pleine page, pour les
  * personnages célèbres ; vie, rôle, lieu et dynastie pour les autres. Aucune image (décision 0005).
@@ -66,190 +67,171 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
   };
 
   return (
-    <div data-theme={atlas.theme} className="bg-bg text-text min-h-[calc(100vh-3.5rem)]">
-      <SiteHeader atlas={atlas.slug} />
-      <main className="mx-auto max-w-7xl px-4 py-6 md:px-6">
-        <nav aria-label={t("dynasty.breadcrumb")} className="text-muted text-sm">
-          <Link href={`/${atlas.slug}`} className="hover:text-accent">
-            {t(`atlases.${atlas.slug}.name`)}
-          </Link>
-          <span aria-hidden className="mx-2">
-            ›
-          </span>
-          <Link href={`/${atlas.slug}/figures`} className="hover:text-accent">
-            {t("figurePage.figures")}
-          </Link>
-          <span aria-hidden className="mx-2">
-            ›
-          </span>
-          <span aria-current="page" className="text-text">
-            {f.n}
-          </span>
-        </nav>
+    <PageLayout atlas={atlas.slug} theme={atlas.theme} width="wide">
+      <Breadcrumb
+        items={[
+          { href: `/${atlas.slug}`, label: t(`atlases.${atlas.slug}.name`) },
+          { href: `/${atlas.slug}/figures`, label: t("figurePage.figures") },
+          { label: f.n },
+        ]}
+      />
 
-        <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)_15rem]">
-          <aside className="space-y-4" data-testid="figure-identity">
-            <EntityImage image={images(atlasSlug)[id]} name={f.n} variant="portrait" />
-            <dl className={`${card} space-y-2 p-4 text-sm`}>
-              {f.f && (
-                <div>
-                  <dt className="text-muted inline">{t("figurePage.domain")} : </dt>
-                  <dd className="text-accent inline font-semibold">
-                    {t(`map.famous.domains.${f.f}`)}
-                  </dd>
-                </div>
-              )}
+      <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)_15rem]">
+        <aside className="space-y-4" data-testid="figure-identity">
+          <EntityImage image={images(atlasSlug)[id]} name={f.n} variant="portrait" />
+          <dl className={`${card} space-y-2 p-4 text-sm`}>
+            {f.f && (
               <div>
-                <dt className="text-muted inline">{t("figurePage.life")} : </dt>
-                <dd className="inline" data-testid="figure-page-life">
-                  <bdi>{year(born)}</bdi> – <bdi>{year(died)}</bdi>
+                <dt className="text-muted inline">{t("figurePage.domain")} : </dt>
+                <dd className="text-accent inline font-semibold">
+                  {t(`map.famous.domains.${f.f}`)}
                 </dd>
               </div>
-              {f.role && (
-                <div>
-                  <dt className="text-muted inline">{t("figurePage.role")} : </dt>
-                  <dd className="inline">{f.role}</dd>
-                </div>
-              )}
-              {f.p && (
-                <div>
-                  <dt className="text-muted inline">{t("figurePage.place")} : </dt>
-                  <dd className="inline">{f.p}</dd>
-                </div>
-              )}
-              {f.d && dynasty && (
-                <div>
-                  <dt className="text-muted inline">{t("figurePage.dynasty")} : </dt>
-                  <dd className="inline">
-                    <Link
-                      href={`/${atlas.slug}/dynasties/${f.d}`}
-                      data-testid="figure-page-dynasty"
-                      className="text-accent underline underline-offset-4"
-                    >
-                      {dynasty.name[lang]}
-                    </Link>
-                  </dd>
-                </div>
-              )}
-            </dl>
-            <Link
-              href={`/${atlas.slug}?${figureQuery(f)}`}
-              data-testid="figure-page-locate"
-              className="bg-accent text-on-accent flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
-            >
-              {t("dynasty.locate")}
-            </Link>
-          </aside>
-
-          <article className={`${card} min-w-0 p-5 md:p-8`}>
-            {f.f && (
-              <p className="text-accent text-xs font-semibold tracking-wide uppercase">
-                {t("figurePage.famous")}
-              </p>
             )}
-            <h1 className="font-heading text-accent text-3xl" data-testid="figure-page-title">
-              {f.n}
-              {record?.ar && lang !== "ar" && (
-                <>
-                  {" "}
-                  <bdi lang="ar" className="text-text text-2xl">
-                    ({record.ar})
-                  </bdi>
-                </>
-              )}
-            </h1>
-            {record?.con && (
-              <p className="text-muted mt-2" data-testid="figure-page-contemporary">
-                {t("figurePage.worldContemporary", {
-                  name: record.con[0],
-                  born: String(record.con[1]),
-                  died: String(record.con[2]),
-                })}
-              </p>
+            <div>
+              <dt className="text-muted inline">{t("figurePage.life")} : </dt>
+              <dd className="inline" data-testid="figure-page-life">
+                <bdi>{year(born)}</bdi> – <bdi>{year(died)}</bdi>
+              </dd>
+            </div>
+            {f.role && (
+              <div>
+                <dt className="text-muted inline">{t("figurePage.role")} : </dt>
+                <dd className="inline">{f.role}</dd>
+              </div>
             )}
-
-            <section className="mt-6" aria-labelledby="biographie">
-              <h2 id="biographie" className="font-heading text-accent text-xl">
-                {t("map.famous.bio")}
-              </h2>
-              {record?.bio && record.bio.length > 0 ? (
-                <div
-                  className="mt-3 space-y-3 leading-relaxed"
-                  lang={record.lang}
-                  data-testid="figure-page-bio"
-                >
-                  {record.bio.map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                  ))}
-                  {record.lang && record.lang !== lang && (
-                    <p className="text-muted text-sm">{t("map.famous.bioLang")}</p>
-                  )}
-                </div>
-              ) : (
-                <p className="text-muted mt-2 text-sm">{t("figurePage.noBio")}</p>
-              )}
-            </section>
-
-            {record?.works && record.works.length > 0 && (
-              <section className="mt-8" aria-labelledby="oeuvres">
-                <h2 id="oeuvres" className="font-heading text-accent text-xl">
-                  {t("map.famous.works")}
-                </h2>
-                <ul className="mt-3 list-disc space-y-1 ps-6" data-testid="figure-page-works">
-                  {record.works.map((work) => (
-                    <li key={work}>
-                      <cite>{work}</cite>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {f.p && (
+              <div>
+                <dt className="text-muted inline">{t("figurePage.place")} : </dt>
+                <dd className="inline">{f.p}</dd>
+              </div>
             )}
-
-            <section className="mt-8" aria-labelledby="sources">
-              <h2 id="sources" className="font-heading text-accent text-xl">
-                {t("dynasty.sources")}
-              </h2>
-              <ul className="mt-3 list-disc space-y-1 ps-6 text-sm">
-                {f.w && (
-                  <li>
-                    <a href={f.w} target="_blank" rel="noopener noreferrer" className="underline">
-                      {t("dynasty.wikipedia")}
-                    </a>
-                  </li>
-                )}
-                <li>
-                  <Link href="/sources" className="underline">
-                    {t("dynasty.allSources")}
+            {f.d && dynasty && (
+              <div>
+                <dt className="text-muted inline">{t("figurePage.dynasty")} : </dt>
+                <dd className="inline">
+                  <Link
+                    href={`/${atlas.slug}/dynasties/${f.d}`}
+                    data-testid="figure-page-dynasty"
+                    className="text-accent underline underline-offset-4"
+                  >
+                    {dynasty.name[lang]}
                   </Link>
-                </li>
-              </ul>
-            </section>
-          </article>
+                </dd>
+              </div>
+            )}
+          </dl>
+          <Link
+            href={`/${atlas.slug}?${figureQuery(f)}`}
+            data-testid="figure-page-locate"
+            className="bg-accent text-on-accent flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
+          >
+            {t("dynasty.locate")}
+          </Link>
+        </aside>
 
-          {others.length > 0 && (
-            <aside aria-labelledby="contemporains" data-testid="figure-page-contemporaries">
-              <h2 id="contemporains" className="font-heading text-accent text-lg">
-                {t("figurePage.contemporaries")}
-              </h2>
-              <ul className="mt-3 space-y-2">
-                {others.map((other) => (
-                  <li key={other.id}>
-                    <Link
-                      href={`/${atlas.slug}/figures/${other.id}`}
-                      className={`${card} hover:border-accent block px-3 py-2`}
-                    >
-                      {other.n}
-                      <span className="text-muted block text-xs">
-                        {other.life[0] ?? "?"} – {other.life[1] ?? "?"}
-                      </span>
-                    </Link>
+        <article className={`${card} min-w-0 p-5 md:p-8`}>
+          {f.f && (
+            <p className="text-accent text-xs font-semibold tracking-wide uppercase">
+              {t("figurePage.famous")}
+            </p>
+          )}
+          <PageTitle testId="figure-page-title">
+            {f.n}
+            {record?.ar && lang !== "ar" && (
+              <>
+                {" "}
+                <bdi lang="ar" className="text-text text-2xl">
+                  ({record.ar})
+                </bdi>
+              </>
+            )}
+          </PageTitle>
+          {record?.con && (
+            <p className="text-muted mt-2" data-testid="figure-page-contemporary">
+              {t("figurePage.worldContemporary", {
+                name: record.con[0],
+                born: String(record.con[1]),
+                died: String(record.con[2]),
+              })}
+            </p>
+          )}
+
+          <section className="mt-6" aria-labelledby="biographie">
+            <SectionTitle id="biographie">{t("map.famous.bio")}</SectionTitle>
+            {record?.bio && record.bio.length > 0 ? (
+              <div
+                className="mt-3 space-y-3 leading-relaxed"
+                lang={record.lang}
+                data-testid="figure-page-bio"
+              >
+                {record.bio.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+                {record.lang && record.lang !== lang && (
+                  <p className="text-muted text-sm">{t("map.famous.bioLang")}</p>
+                )}
+              </div>
+            ) : (
+              <p className="text-muted mt-2 text-sm">{t("figurePage.noBio")}</p>
+            )}
+          </section>
+
+          {record?.works && record.works.length > 0 && (
+            <section className="mt-8" aria-labelledby="oeuvres">
+              <SectionTitle id="oeuvres">{t("map.famous.works")}</SectionTitle>
+              <ul className="mt-3 list-disc space-y-1 ps-6" data-testid="figure-page-works">
+                {record.works.map((work) => (
+                  <li key={work}>
+                    <cite>{work}</cite>
                   </li>
                 ))}
               </ul>
-            </aside>
+            </section>
           )}
-        </div>
-      </main>
-    </div>
+
+          <section className="mt-8" aria-labelledby="sources">
+            <SectionTitle id="sources">{t("dynasty.sources")}</SectionTitle>
+            <ul className="mt-3 list-disc space-y-1 ps-6 text-sm">
+              {f.w && (
+                <li>
+                  <a href={f.w} target="_blank" rel="noopener noreferrer" className="underline">
+                    {t("dynasty.wikipedia")}
+                  </a>
+                </li>
+              )}
+              <li>
+                <Link href="/sources" className="underline">
+                  {t("dynasty.allSources")}
+                </Link>
+              </li>
+            </ul>
+          </section>
+        </article>
+
+        {others.length > 0 && (
+          <aside aria-labelledby="contemporains" data-testid="figure-page-contemporaries">
+            <SectionTitle id="contemporains" size="sm">
+              {t("figurePage.contemporaries")}
+            </SectionTitle>
+            <ul className="mt-3 space-y-2">
+              {others.map((other) => (
+                <li key={other.id}>
+                  <Link
+                    href={`/${atlas.slug}/figures/${other.id}`}
+                    className={`${card} hover:border-accent block px-3 py-2`}
+                  >
+                    {other.n}
+                    <span className="text-muted block text-xs">
+                      {other.life[0] ?? "?"} – {other.life[1] ?? "?"}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    </PageLayout>
   );
 }
