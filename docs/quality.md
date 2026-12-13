@@ -24,7 +24,7 @@ Quand un E2E échoue en CI, le rapport Playwright est joint au run (artefact `pl
 
 - **Unitaires** (`src/**/*.test.ts`) : calendrier hégirien et siècles, libellé de la frise, configuration des atlas, contrastes AA de chaque thème (UI-02), parité des clés de traduction FR/EN/AR.
 - **Intégration de la base** (`src/db/schema.test.ts`) : migrations sur PGlite en mémoire avec PostGIS, puis point, territoire daté avec requête spatiale, souverain à une année, unicité, recherche floue sans accents.
-- **E2E** (`tests/*.spec.ts`) : portail, redirection de langue, droite à gauche en arabe, frise (double calendrier, ±10 ans, saisie, bornes), changement de langue qui garde l'année, atlas à venir, 404, sources, page de design non indexée, `/api/health` (dont la version de PostGIS, preuve que les migrations sont passées).
+- **E2E** (`tests/*.spec.ts`) : portail, redirection de langue, droite à gauche en arabe, frise (double calendrier, ±10 ans, saisie, bornes), changement de langue qui garde l'année, atlas à venir, 404, sources, page de design non indexée, `/api/health` (dont la version de PostGIS, preuve que les migrations sont passées) ; carte, calques, personnages, États dépendants, parcours sur téléphone (projet `mobile`, Pixel 7) et accessibilité (`accessibilite.spec.ts` : axe-core, aucune violation WCAG 2 A ou AA grave ou critique).
 
 ## Seuils de couverture
 
