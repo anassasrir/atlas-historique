@@ -94,6 +94,8 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | http://localhost:3000/fr/musulman/figures/ibn-khaldoun                 | Page complète : biographie, œuvres, contemporain de Geoffrey Chaucer, dynastie mamelouke   |
 | http://localhost:3000/fr/musulman/battles/bataille-de-sagrajas         | Bataille : 1086 / 478-479 H, belligérants, territoire, batailles proches                   |
 | http://localhost:3000/fr/musulman/places/marrakech                     | Ville : capitale des Almoravides et des Almohades, succession des pouvoirs, monuments      |
+| http://localhost:3000/fr (champ de recherche)                          | « يوسف بن تاشفين » ou « youssef » : Youssef ibn Tachfine ; Entrée ouvre sa page            |
+| http://localhost:3000/sitemap.xml                                      | Plan du site, une entrée par page avec ses versions `hreflang`                             |
 | http://localhost:3000/api/health                                       | `{"status":"ok","version":"0.1.0","database":{"status":"ok","postgis":"3.x"}}`             |
 
 Pour tester le build de production : `pnpm build && pnpm start`.

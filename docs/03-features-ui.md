@@ -105,6 +105,15 @@ Chaque page suit une mise en page éditoriale riche (cf. `docs/mockups/03-entity
 
 - Recherche instantanée sur tous les types d'entités, insensible aux accents et à la vocalisation arabe (« يوسف » et « Youssef » mènent à la même fiche).
 
+**Étape 5, fait :**
+
+- **Champ de l'en-tête**, sur toutes les pages. Sur téléphone, une loupe ouvre le champ en haut de l'écran.
+- **Index statique** par langue, `/<langue>/musulman/search.json` (3 330 entités, 101 Ko compressés). Il est généré au build et chargé au premier focus du champ. Chaque entrée garde les noms des trois langues et le nom arabe, normalisés par `normalizeForSearch` (accents, tashkil, alef, ya et ta marbuta).
+- **Classement** : tous les mots de la requête doivent être présents. Passent d'abord les noms qui commencent par la requête, puis ceux dont un mot commence par elle, puis le reste ; à rang égal, la notoriété l'emporte (dynasties, villes, personnages célèbres, puis nombre d'éditions de Wikipédia).
+- **Accessibilité** : combobox ARIA (flèches, Entrée, Échap), types affichés (Dynastie, Personnage, Bataille, Ville).
+- **Référencement** : `sitemap.xml` (une entrée par page avec ses versions `hreflang`), `robots.txt`, `metadataBase` et Open Graph. Adresse publique : `NEXT_PUBLIC_SITE_URL`, à défaut https://atlas-historique.vercel.app.
+- La recherche floue en base (`pg_trgm`, colonne `search_text`) reste prête pour une API, si l'index statique devient trop gros.
+
 ## 5. Page « Sources et licences »
 
 - Attributions de Cliopatria (CC BY 4.0), CShapes 2.0 (CC BY-NC-SA 4.0), Natural Earth, Wikipédia (CC BY-SA) et des images Wikimedia Commons.
