@@ -215,3 +215,32 @@ test.describe("zones reconstituées (décision 0006)", () => {
     await expect(tooltip.getByTestId("map-point-source")).toContainText("Encyclopédie berbère");
   });
 });
+
+test.describe("Nûl Lamta (Asrir), oued Noun (AV-3-044)", () => {
+  test("zone en 1000, repère seul sous les Almoravides en 1100, absent en 1300", async ({
+    page,
+  }) => {
+    // À l'ouest d'Asrir, loin du rond : seule la zone est sous le pointeur.
+    await openMap(page, "annee=1000&calques=&z=7&c=-10.60,28.80");
+    const tooltip = page.getByTestId("map-tooltip");
+    await expect(async () => {
+      await hoverCenter(page);
+      await expect(tooltip).toContainText("Nûl Lamta (Asrir)", { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await expect(tooltip.getByTestId("map-extent")).toContainText("approximative");
+
+    const legend = page.getByTestId("map-legend");
+    await expect(legend.locator('[data-slug="nul-lamta"]')).toHaveCount(1);
+    await openMap(page, "annee=1100");
+    await expect(legend.locator('[data-slug="nul-lamta"]')).toHaveCount(1);
+    await expect(page.getByTestId("map-labels")).toContainText("Nûl Lamta");
+    await openMap(page, "annee=1300");
+    await expect(legend.locator('[data-slug="nul-lamta"]')).toHaveCount(0);
+  });
+
+  test("recherche « asrir » : la fiche de Nûl Lamta", async ({ page }) => {
+    await page.goto("/fr/musulman");
+    await page.getByTestId("search-input").fill("asrir");
+    await expect(page.getByTestId("search-result").first()).toContainText("Nûl Lamta (Asrir)");
+  });
+});
