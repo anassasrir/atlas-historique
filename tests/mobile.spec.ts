@@ -118,4 +118,14 @@ test.describe("téléphone", () => {
     const legend = (await page.getByTestId("legend-panel").boundingBox())!;
     expect(legend.x + legend.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1);
   });
+
+  test("recherche : la loupe ouvre le champ en haut de l'écran", async ({ page }) => {
+    await page.goto("/fr");
+    await page.getByTestId("search-open").click();
+    const input = page.getByTestId("search-input");
+    await expect(input).toBeFocused();
+    await input.fill("ibn khaldoun");
+    await page.getByTestId("search-result").first().click();
+    await expect(page).toHaveURL(/\/fr\/musulman\/figures\/ibn-khaldoun$/);
+  });
 });
