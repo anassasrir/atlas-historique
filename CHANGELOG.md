@@ -4,6 +4,26 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.3.0] — 2026-12-13 — Carte et frise
+
+### En bref
+
+L'atlas du monde musulman devient une carte : les territoires de 610 à aujourd'hui défilent sur une frise en double calendrier. Au survol, on voit la dynastie, son emblème et son suzerain ; au clic, sa fiche. Des calques ajoutent villes, monuments, routes commerciales, batailles et personnages, dont 175 personnages célèbres avec leur fiche. Les États vassaux et protectorats sont nommés comme tels. La carte s'utilise aussi sur téléphone, en français, en anglais et en arabe.
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr/musulman : lancer la lecture, survoler et cliquer les territoires, ouvrir « Personnages célèbres ».
+- Adresses d'exemple : `?annee=1099` (croisades), `?annee=1340` (Ibn Khaldoun, Ibn Battuta), `?annee=1925&c=-4,34&z=6` (Rif et protectorats au Maroc), `?annee=1900&c=64.4,39.8&z=6` (Boukhara, protectorat russe).
+- Sur téléphone, ou avec la vue mobile du navigateur : légende en tiroir, fiche en feuille, un appui pour l'infobulle, un second pour la fiche.
+- En local : `pnpm build && pnpm test:e2e` (75 tests, ordinateur et téléphone) ; le rapport s'ouvre avec `pnpm exec playwright show-report`.
+
+### Limites connues
+
+- 25 entrées du journal des données de l'étape 3 restent à vérifier ; voir le bilan dans `docs/a-verifier/bilan-etape-3.md`.
+- Les étendues reconstituées (repères et zones) sont approximatives, comme les formes reprises d'une autre année pour certains États dépendants (Boukhara, Khiva, Hyderabad).
+- La carte n'a pas encore d'alternative textuelle complète pour les lecteurs d'écran : elle viendra avec les pages de l'étape 4.
+- Les fiches complètes (dynastie, personnage, bataille, lieu) et la recherche arrivent aux versions 0.4.0 et 0.5.0.
+
 ### Nouveautés
 
 - **États dépendants, lot 4** : khanat de Crimée « (vassal des Ottomans) » de 1478 à 1773 ; Aghlabides, Toulounides et Samanides « (suzeraineté nominale des Abbassides) » ; nawabs du Bengale et d’Awadh « (suzeraineté nominale des Moghols) ». Au survol, le suzerain présent dans l’atlas est nommé.
@@ -65,6 +85,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 - Petits États voisins aux dates exactes après 1900 (au lieu d'une forme par décennie) : la forme d'Israël avec le Sinaï ne déborde plus de 1983 à 1989.
 - Les États-Unis ne sont plus dessinés en voisin : Cliopatria y range l'Irak occupé (2003-2011), qui restait affiché jusqu'en 2019. Les zones contestées encore non tracées (Gaza, nord de Chypre…) attendent la décision 0005.
 - Les Berghouata portaient l'identifiant Wikidata de Casablanca (erreur reprise de Cliopatria) : corrigé (AV-3-007).
+
+- Accessibilité : test axe-core (WCAG 2 A et AA) sur la carte en français et en arabe, le portail et les sources ; les cartes « Bientôt » du portail ne sont plus grisées en bloc (contraste AA du sous-titre).
+- Bilan de l’étape 3.5 (journal des données, performance, accessibilité) : `docs/a-verifier/bilan-etape-3.md`.
+- PR de l’étape : #25 à #51 ; données à vérifier : AV-3-001 à AV-3-035.
 
 ## [0.2.0] — 2026-12-11 — Pipeline de données
 
@@ -178,7 +202,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.2.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.3.0
 [0.2.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.2.0
 [0.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.1.0
 [0.0.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.0.1
