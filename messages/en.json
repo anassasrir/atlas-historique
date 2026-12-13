@@ -314,11 +314,38 @@
   },
   "design": {
     "title": "Design system",
-    "intro": "Palette of each theme, computed contrast ratios (WCAG AA: 4.5 minimum) and typography.",
+    "intro": "The components shared by every page, rendered as is, then each theme’s palette, computed contrasts (WCAG AA: 4.5 minimum) and typography. Every new page is built from these components.",
     "contrast": "Contrast",
-    "typography": "Typography",
     "headingSample": "Caliphates, sultanates and dynasties",
-    "bodySample": "The Almoravids unified the western Maghreb and al-Andalus in the 11th century."
+    "bodySample": "The Almoravids unified the western Maghreb and al-Andalus in the 11th century.",
+    "home": "Home",
+    "kicker": "Component catalogue",
+    "toc": "Contents",
+    "sections": {
+      "layout": "Layout",
+      "titles": "Titles",
+      "cards": "Cards and chips",
+      "images": "Images",
+      "atlasCard": "Atlas card",
+      "themes": "Themes and contrasts",
+      "typography": "Typography"
+    },
+    "layoutText": "Every page goes through PageLayout: theme, header, breadcrumb and content column, with the same margins everywhere. Only two widths.",
+    "widths": {
+      "text": "lists and sources (1,024 px)",
+      "wide": "entity pages and portal (1,280 px)"
+    },
+    "imagesText": "An entity’s illustration with its Commons credit; without an image, an ornamented banner (decision 0005: no depiction of the Prophet or the Companions).",
+    "sample": {
+      "crumb": "Dynasties",
+      "current": "Almoravids",
+      "kicker": "Dynasty",
+      "intro": "Page lead: one or two sentences.",
+      "section": "Section title",
+      "sectionSmall": "Side column title",
+      "card": "Box: facts, lists, legends.",
+      "cardLink": "Clickable box: the border takes the accent colour on hover."
+    }
   },
   "notFound": {
     "title": "Page not found",
