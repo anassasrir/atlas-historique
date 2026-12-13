@@ -314,11 +314,38 @@
   },
   "design": {
     "title": "Système de design",
-    "intro": "Palette de chaque thème, contrastes calculés (WCAG AA : 4,5 minimum) et typographie.",
+    "intro": "Les composants communs à toutes les pages, rendus tels quels, puis la palette de chaque thème, les contrastes calculés (WCAG AA : 4,5 minimum) et la typographie. Toute nouvelle page se construit avec ces composants.",
     "contrast": "Contraste",
-    "typography": "Typographie",
     "headingSample": "Califats, sultanats et dynasties",
-    "bodySample": "Les Almoravides unifient le Maghreb occidental et al-Andalus au XIe siècle."
+    "bodySample": "Les Almoravides unifient le Maghreb occidental et al-Andalus au XIe siècle.",
+    "home": "Accueil",
+    "kicker": "Catalogue des composants",
+    "toc": "Sommaire",
+    "sections": {
+      "layout": "Gabarit",
+      "titles": "Titres",
+      "cards": "Cartes et étiquettes",
+      "images": "Images",
+      "atlasCard": "Carte d’atlas",
+      "themes": "Thèmes et contrastes",
+      "typography": "Typographie"
+    },
+    "layoutText": "Chaque page passe par PageLayout : thème, en-tête, fil d’Ariane et colonne de contenu, aux mêmes marges partout. Deux largeurs seulement.",
+    "widths": {
+      "text": "listes et sources (1 024 px)",
+      "wide": "fiches et portail (1 280 px)"
+    },
+    "imagesText": "Illustration d’une entité, avec son crédit Commons ; sans image, un bandeau orné (décision 0005 : aucun portrait du Prophète ni des Compagnons).",
+    "sample": {
+      "crumb": "Dynasties",
+      "current": "Almoravides",
+      "kicker": "Dynastie",
+      "intro": "Chapeau de la page : une ou deux phrases.",
+      "section": "Titre de section",
+      "sectionSmall": "Titre de colonne latérale",
+      "card": "Encadré : informations, listes, légendes.",
+      "cardLink": "Encadré cliquable : la bordure prend la couleur d’accent au survol."
+    }
   },
   "notFound": {
     "title": "Page introuvable",
