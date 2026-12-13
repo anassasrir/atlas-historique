@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 
 /** Événement émis dans l'onglet courant (l'événement `storage` ne vient que des autres onglets). */
-const LOCAL_EVENT = "atlas:stored-flag";
+export const LOCAL_EVENT = "atlas:stored-flag";
 
 /** Abonnement aux changements de drapeaux (autres onglets et onglet courant). */
 export function subscribeFlags(onChange: () => void) {
