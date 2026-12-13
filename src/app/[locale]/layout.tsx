@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/SiteFooter";
 import { direction, routing } from "@/i18n/routing";
+import { SITE_URL } from "@/lib/site";
 import { themeCss } from "@/theme/themes";
 import "../globals.css";
 
@@ -31,8 +32,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: `%s · ${t("title")}` },
     description: t("description"),
+    openGraph: { siteName: t("title"), locale, type: "website" },
   };
 }
 
