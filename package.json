@@ -32,6 +32,7 @@
     "etl:fetch-wikipedia": "tsx scripts/etl/fetch-wikipedia.ts",
     "etl:build-geo": "node --max-old-space-size=4096 --import tsx scripts/etl/build-geo.ts",
     "etl:check": "tsx scripts/etl/run-check.ts",
+    "etl:audit-gaps": "tsx scripts/etl/audit-gaps.ts",
     "etl:seed": "tsx scripts/etl/seed.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",

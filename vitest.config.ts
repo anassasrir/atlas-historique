@@ -30,6 +30,7 @@ export default defineConfig({
         "scripts/etl/fetch-graph.ts",
         "scripts/etl/fetch-wikipedia.ts",
         "scripts/etl/run-check.ts",
+        "scripts/etl/audit-gaps.ts",
         "scripts/etl/seed.ts",
         "src/i18n/request.ts",
         "src/i18n/navigation.ts",
