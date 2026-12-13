@@ -4,7 +4,7 @@
  */
 export const SEAS = [
   { key: "atlantique", at: [-24, 31] },
-  { key: "mediterranee", at: [18, 34.2] },
+  { key: "mediterranee", at: [17.5, 35.4] },
   { key: "noire", at: [34, 43.3] },
   { key: "caspienne", at: [50.6, 41.8] },
   { key: "rouge", at: [38.6, 20.6] },
