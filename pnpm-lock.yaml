@@ -79,8 +79,8 @@ importers:
         specifier: ^0.8.4
         version: 0.8.4
       mapshaper:
-        specifier: ^0.8.21
-        version: 0.8.21(@types/geojson@7946.0.16)(@types/node@24.19.5)
+        specifier: ^0.8.22
+        version: 0.8.22(@types/geojson@7946.0.16)(@types/node@24.19.5)
       polylabel:
         specifier: 2.1.0
         version: 2.1.0
@@ -2653,8 +2653,8 @@ packages:
   geojson-stream@0.1.0:
     resolution: {integrity: sha512-svSg5fFXPaTiqzEBGXScA+nISaeC9rLvku2PH+wM5LToATUw2bLIrvls43ymnT9Xnp51nBPVyK9m4Af40KpJ7w==}
 
-  geotiff-geokeys-to-proj4@2026.11.15:
-    resolution: {integrity: sha512-uY5svBxyjLu/jGKs1jZejsqv1ItFtDBk0LVQGcBNeFZ1RN4Xhr9AQPhC5++ohwrQKYW+V+AOk1kJHELSCydj3g==}
+  geotiff-geokeys-to-proj4@2026.12.12:
+    resolution: {integrity: sha512-i8ulRcYpQAUjap5T60K7VjyUYAa9lfiI/n7cZwzpaKPw3vCZRd3xXSYaBzNMWfeddQwqSVwaVmzY2HSuR2F+uw==}
 
   geotiff@3.0.5:
     resolution: {integrity: sha512-OWcL9S9+yDZ6iAlXMt32T1iwUApJM8UiD47xbm6ZP1h33d10fqkPs14EG/ttT5EnefpZSx3G15iDFC5FxUNUwA==}
@@ -2754,8 +2754,8 @@ packages:
   hyparquet@1.25.6:
     resolution: {integrity: sha512-Q9W5IjkVch3ZMnYd4qFv2q8suu5Jc36yt7J+zUNM9grwnP1S189icp0jdEQKM5HJvQkTVy8NMiQ8n/dM5QAt1A==}
 
-  hyparquet@1.35.0:
-    resolution: {integrity: sha512-q3OnNzTk/o4zMeMA4O0UE0+nTOwRBV+o82tV5e+/R75SSQH5+Ty4JsXktygoiC9xiUqd1FPY6qItNABb5oA0Lg==}
+  hyparquet@1.35.1:
+    resolution: {integrity: sha512-dFXyV240qENWh0KIcfBoZLvVJlV5cHIn7s+YugA4s/qceJdS/MzOQenNrM74gaM+8MCCJZm2ZasbJpHDGT8/0A==}
 
   hysnappy@1.1.1:
     resolution: {integrity: sha512-/V9XcN2NtRyWjR4LYMfvnvasVVF8jbT/ej0eofBQjZel91E3D813FQ3mQC6gDSMMTCq/FJh28XHeyqr3I/oBRw==}
@@ -3137,8 +3137,8 @@ packages:
     resolution: {integrity: sha512-lJvy2ribYNUFdCkhbQd2O4vxIFXMidCwvmGb9t8YVoghX9OEjjr4aerE55heC0QbjkQ7Ajby2U7zjBj4jcxCNg==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
-  mapshaper@0.8.21:
-    resolution: {integrity: sha512-aZCjshXXkuN3Ev4UUU/hsb/ae9VYV1nDiKtYOaRJ4eTWBnllkJ8Jf6/1oPVF1px0eHNzMW9ic5XGvkaAynmN5Q==}
+  mapshaper@0.8.22:
+    resolution: {integrity: sha512-EFyp53yzKjHwSypeYEcNKim5589UmZqSpUEW8iMVIH0Ipn8GRxtHYlA+V3jlJMq8Z7Y9ufs3GdePfVIFRyCmoQ==}
     engines: {node: '>=20.11.0'}
     hasBin: true
 
@@ -3424,6 +3424,10 @@ packages:
 
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+    engines: {node: ^10 || ^12 || >=14}
+
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   potpack@2.1.0:
@@ -6529,7 +6533,7 @@ snapshots:
 
   geojson-rbush@3.2.0:
     dependencies:
-      '@turf/bbox': 6.3.0
+      '@turf/bbox': 6.5.0
       '@turf/helpers': 6.5.0
       '@turf/meta': 6.5.0
       '@types/geojson': 7946.0.8
@@ -6540,7 +6544,7 @@ snapshots:
       JSONStream: 1.3.5
       through: 2.3.8
 
-  geotiff-geokeys-to-proj4@2026.11.15: {}
+  geotiff-geokeys-to-proj4@2026.12.12: {}
 
   geotiff@3.0.5:
     dependencies:
@@ -6658,7 +6662,7 @@ snapshots:
 
   hyparquet@1.25.6: {}
 
-  hyparquet@1.35.0: {}
+  hyparquet@1.35.1: {}
 
   hysnappy@1.1.1: {}
 
@@ -7026,7 +7030,7 @@ snapshots:
       - react
       - use-sync-external-store
 
-  mapshaper@0.8.21(@types/geojson@7946.0.16)(@types/node@24.19.5):
+  mapshaper@0.8.22(@types/geojson@7946.0.16)(@types/node@24.19.5):
     dependencies:
       '@bokuweb/zstd-wasm': 0.0.27
       '@ngageoint/geopackage': 4.2.10(@types/node@24.19.5)
@@ -7047,8 +7051,8 @@ snapshots:
       fontkit: 2.0.4
       geographiclib-geodesic: 2.2.0
       geotiff: 3.0.5
-      geotiff-geokeys-to-proj4: 2026.11.15
-      hyparquet: 1.35.0
+      geotiff-geokeys-to-proj4: 2026.12.12
+      hyparquet: 1.35.1
       hyparquet-compressors: 1.1.5
       hyparquet-writer: 0.14.0
       iconv-lite: 0.6.3
@@ -7374,6 +7378,12 @@ snapshots:
       source-map-js: 1.3.0
 
   postcss@8.5.34:
+    dependencies:
+      nanoid: 3.3.20
+      picocolors: 1.1.1
+      source-map-js: 1.3.0
+
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -8003,7 +8013,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
