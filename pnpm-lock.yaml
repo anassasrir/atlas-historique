@@ -79,8 +79,8 @@ importers:
         specifier: ^0.8.4
         version: 0.8.4
       mapshaper:
-        specifier: ^0.8.22
-        version: 0.8.22(@types/geojson@7946.0.16)(@types/node@24.19.5)
+        specifier: ^0.8.23
+        version: 0.8.23(@types/geojson@7946.0.16)(@types/node@24.19.5)
       polylabel:
         specifier: 2.1.0
         version: 2.1.0
@@ -1359,8 +1359,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@rollup/rollup-linux-x64-gnu@4.70.2':
-    resolution: {integrity: sha512-CSinGpzV571qR8QVGzfWCcI2HTuy6iIA/xyJslHbaG10Cv4nD7aGklxLwJNozEmE6kxe2zPsKp1MC2HTW73meA==}
+  '@rollup/rollup-linux-x64-gnu@4.71.0':
+    resolution: {integrity: sha512-Y3yEqIAo53y1Qgg/r94kBSVxIfbBwS/sGbnJ+sOS0yk75td9nLxASu0b78zUnhCrB3QlnjWOci+DqtMj/MbGYQ==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -2592,8 +2592,8 @@ packages:
   flatbuffers@25.9.23:
     resolution: {integrity: sha512-MI1qs7Lo4Syw0EOzUl0xjs2lsoeqFku44KpngfIduHBYvzm8h2+7K8YMQh1JtVVVrUvhLpNwqVi4DERegUJhPQ==}
 
-  flatbush@4.9.0:
-    resolution: {integrity: sha512-rEnIhaT0LPOgg7RdrHWy6wE4D4bZuUwJ92lz0r3/eAgRzRBEyFftFUg+9CtTmnRVQ7Q3Ub93vUdNj8/9n9b5fA==}
+  flatbush@4.10.0:
+    resolution: {integrity: sha512-YO9i4RB4mkB+zVtuywtfFtfN192bgllytr0ioHk0b9CrFvBzCF8lA6+VeqtSHnNwNRqq+7Fzi4sCheLVHKeMsQ==}
 
   flatgeobuf@4.7.0:
     resolution: {integrity: sha512-Dy8RpnO0cnFoz4HWFsGCbDYoMG3K588kJr6/Btw35d2BtDD8/sbk5eu0ti0AB3tVB2gV7omamzf+5vDgSLjvqg==}
@@ -3137,8 +3137,8 @@ packages:
     resolution: {integrity: sha512-lJvy2ribYNUFdCkhbQd2O4vxIFXMidCwvmGb9t8YVoghX9OEjjr4aerE55heC0QbjkQ7Ajby2U7zjBj4jcxCNg==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
-  mapshaper@0.8.22:
-    resolution: {integrity: sha512-EFyp53yzKjHwSypeYEcNKim5589UmZqSpUEW8iMVIH0Ipn8GRxtHYlA+V3jlJMq8Z7Y9ufs3GdePfVIFRyCmoQ==}
+  mapshaper@0.8.23:
+    resolution: {integrity: sha512-xj1BfNwWg+8Zrx51dT+UYJzU6xNFyo3FquZrAn3C4MooXk41tFe7mpjvmRXC7Vw4S9lg+D0O2REaYfWTSbZUKA==}
     engines: {node: '>=20.11.0'}
     hasBin: true
 
@@ -5116,7 +5116,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@rollup/rollup-linux-x64-gnu@4.70.2':
+  '@rollup/rollup-linux-x64-gnu@4.71.0':
     optional: true
 
   '@rtsao/scc@1.1.0': {}
@@ -6468,7 +6468,7 @@ snapshots:
 
   flatbuffers@25.9.23: {}
 
-  flatbush@4.9.0: {}
+  flatbush@4.10.0: {}
 
   flatgeobuf@4.7.0:
     dependencies:
@@ -7030,7 +7030,7 @@ snapshots:
       - react
       - use-sync-external-store
 
-  mapshaper@0.8.22(@types/geojson@7946.0.16)(@types/node@24.19.5):
+  mapshaper@0.8.23(@types/geojson@7946.0.16)(@types/node@24.19.5):
     dependencies:
       '@bokuweb/zstd-wasm': 0.0.27
       '@ngageoint/geopackage': 4.2.10(@types/node@24.19.5)
@@ -7046,7 +7046,7 @@ snapshots:
       d3-scale-chromatic: 3.0.0
       delaunator: 5.1.0
       fflate: 0.8.3
-      flatbush: 4.9.0
+      flatbush: 4.10.0
       flatgeobuf: 4.7.0
       fontkit: 2.0.4
       geographiclib-geodesic: 2.2.0
@@ -7066,7 +7066,7 @@ snapshots:
       rw: 1.3.3
       tinyqueue: 2.0.3
     optionalDependencies:
-      '@rollup/rollup-linux-x64-gnu': 4.70.2
+      '@rollup/rollup-linux-x64-gnu': 4.71.0
       better-sqlite3: 12.11.1
     transitivePeerDependencies:
       - '@types/geojson'
