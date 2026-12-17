@@ -68,7 +68,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
     "fflate": "^0.8.4",
-    "mapshaper": "^0.8.22",
+    "mapshaper": "^0.8.23",
     "polylabel": "2.1.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
