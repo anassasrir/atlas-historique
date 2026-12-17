@@ -56,7 +56,7 @@ jobs:
       # Cache des téléchargements (data/raw/) : les relances ne refont que les appels manquants.
       - name: Cache des sources
         if: ${{ !inputs.refresh && inputs.build_tag == '' }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: data/raw
           key: etl-raw-${{ hashFiles('data/curated/**', 'data/sources.lock.json') }}
