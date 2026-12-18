@@ -1,0 +1,51 @@
+# Vides de la carte (audit automatique)
+
+Généré par `pnpm etl:audit-gaps` : ne pas modifier à la main.
+
+Terres à moins de 4 degrés d'un territoire de l'atlas qu'aucune forme (dynastie, voisin, zone reconstituée) ne couvre, relevées tous les 10 ans sur une grille d'un degré. Une case vaut environ 10 000 km². Les vides les plus étendus et les plus durables d'abord ; un vide n'est pas toujours une erreur (désert, steppe sans État), mais chacun doit être justifié ou comblé : voir le journal AV.
+
+41 vides relevés ; 41 affichés.
+
+| Années    | Cases (max) | Centre      | Bordé par                                                                                                                         | Voir                                             |
+| --------- | ----------: | ----------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| 476-886   |         454 | 37.6, 55.6  | Abodrites, Ancienne Grande Bulgarie, Bavariens, Califat omeyyade, Carantanie, Dabwaïhides (voisin)                                | [carte](/fr/europeen?annee=476&z=5&c=37.6,55.6)  |
+| 876-1236  |         455 | 39.9, 54.0  | Abodrites, Chirvan, Empire byzantin, Empire mongol, Empire seldjoukide, Francie médiane                                           | [carte](/fr/europeen?annee=876&z=5&c=39.9,54.0)  |
+| 1056-1446 |         328 | 41.5, 58.0  | Chevaliers Porte-Glaive, Duché de Sandomierz, Empire mongol, Empire timouride, Horde d'or, Khanat bulgare de la Volga             | [carte](/fr/europeen?annee=1056&z=5&c=41.5,58.0) |
+| 486-1306  |          79 | 17.3, 65.0  | Empire anglo-scandinave, Jämtland, Lombards, Normands (scandinaves), Norvège, Vikings                                             | [carte](/fr/europeen?annee=486&z=5&c=17.3,65.0)  |
+| 1406-1786 |         113 | 41.4, 49.7  | Chirvan, Cosaques du Don, Empire afcharide, Empire ottoman, Empire russe, Empire timouride                                        | [carte](/fr/europeen?annee=1406&z=5&c=41.4,49.7) |
+| 496-646   |         256 | 35.7, 52.1  | Albanie du Caucase, Ancienne Grande Bulgarie, Basine de Thuringe, Bavariens, Empire byzantin, Empire de Samo                      | [carte](/fr/europeen?annee=496&z=5&c=35.7,52.1)  |
+| 1316-1586 |         141 | 26.8, 66.2  | Norvège, Royaume de Suède (1523-1611), République de Novgorod, Union de Kalmar, grande-principauté de Moscou, maison d'Oldenbourg | [carte](/fr/europeen?annee=1316&z=5&c=26.8,66.2) |
+| 566-626   |         267 | 33.4, 52.2  | Bavariens, Gépides, Göktürks, Khaganat avar, Khaganat turc, Landgraviat de Thuringe                                               | [carte](/fr/europeen?annee=566&z=5&c=33.4,52.2)  |
+| 476-496   |         325 | 21.8, 50.8  | Albanie du Caucase, Alémanie, Basine de Thuringe, Empire byzantin, Francs rhénans, Lombards                                       | [carte](/fr/europeen?annee=476&z=5&c=21.8,50.8)  |
+| 636-846   |          42 | 20.9, 43.3  | Carantanie, Empire byzantin, Empire de Samo, Khaganat avar, Premier Empire bulgare, Principauté de Dalmatie                       | [carte](/fr/europeen?annee=636&z=5&c=20.9,43.3)  |
+| 476-1176  |          10 | -7.4, 53.5  | Royaume de Man et des Îles, Vikings                                                                                               | [carte](/fr/europeen?annee=476&z=5&c=-7.4,53.5)  |
+| 1516-1756 |          27 | 56.4, 40.2  | Empire afcharide, Empire russe, Horde nogaï, Khanat de Khiva (voisin), Khanat kazakh (voisin), Séfévides                          | [carte](/fr/europeen?annee=1516&z=5&c=56.4,40.2) |
+| 1446-1546 |          55 | 54.0, 57.0  | Horde d'or, Horde nogaï, Khanat de Kazan, Khanat de Sibir (voisin), Khanat kazakh (voisin), République de Novgorod                | [carte](/fr/europeen?annee=1446&z=5&c=54.0,57.0) |
+| 476-676   |          27 | 2.4, 35.0   | Empire byzantin, Royaume de l'Aurès, Royaume vandale                                                                              | [carte](/fr/europeen?annee=476&z=5&c=2.4,35.0)   |
+| 476-746   |           9 | -4.3, 57.5  | Bretons insulaires, Dál Riata                                                                                                     | [carte](/fr/europeen?annee=476&z=5&c=-4.3,57.5)  |
+| 996-1166  |          13 | 14.0, 53.5  | Empire anglo-scandinave, Saint-Empire romain germanique, Vikings, duché de Mazovie, duché de Poméranie, duché de Silésie          | [carte](/fr/europeen?annee=996&z=5&c=14.0,53.5)  |
+| 1346-1556 |          10 | -7.7, 53.4  | comte de Desmond, royaume d'Angleterre, royaume d'Écosse                                                                          | [carte](/fr/europeen?annee=1346&z=5&c=-7.7,53.4) |
+| 1636-1666 |          41 | 38.1, 50.2  | Cosaques du Don, Empire ottoman, Horde nogaï, cosaques zaporogues, khanat de Crimée, principauté de Moldavie                      | [carte](/fr/europeen?annee=1636&z=5&c=38.1,50.2) |
+| 746-776   |          26 | 5.3, 35.7   | Fihrides (voisin), Royaume sufrite de Tlemcen, califat abbasside                                                                  | [carte](/fr/europeen?annee=746&z=5&c=5.3,35.7)   |
+| 1076-1146 |          11 | 2.5, 35.2   | Almoravides, Banou Hilal (tribus arabes), Hammadides (voisin), califat almohade                                                   | [carte](/fr/europeen?annee=1076&z=5&c=2.5,35.2)  |
+| 876-926   |          13 | -18.1, 65.0 | Vikings                                                                                                                           | [carte](/fr/europeen?annee=876&z=5&c=-18.1,65.0) |
+| 556       |          64 | 54.0, 51.7  | Khaganat turc                                                                                                                     | [carte](/fr/europeen?annee=556&z=5&c=54.0,51.7)  |
+| 916       |          48 | 56.1, 39.0  | Oguz Khan, califat abbasside, empire samanide (voisin)                                                                            | [carte](/fr/europeen?annee=916&z=5&c=56.1,39.0)  |
+| 1476-1506 |           9 | 32.1, 47.7  | Empire ottoman, Maison Jagellon, khanat de Crimée, principauté de Moldavie                                                        | [carte](/fr/europeen?annee=1476&z=5&c=32.1,47.7) |
+| 1446-1486 |           6 | 45.7, 56.8  | Horde d'or, Khanat de Kazan, grande-principauté de Moscou                                                                         | [carte](/fr/europeen?annee=1446&z=5&c=45.7,56.8) |
+| 1526      |          28 | 55.1, 44.6  | Horde nogaï, Khanat de Khiva (voisin), Khanat kazakh (voisin)                                                                     | [carte](/fr/europeen?annee=1526&z=5&c=55.1,44.6) |
+| 686       |          27 | 40.5, 35.4  | Califat omeyyade, Empire byzantin                                                                                                 | [carte](/fr/europeen?annee=686&z=5&c=40.5,35.4)  |
+| 1056      |          21 | 26.6, 46.0  | Empire byzantin, Principauté de Volhynie, principauté de Przemyśl, royaume de Hongrie                                             | [carte](/fr/europeen?annee=1056&z=5&c=26.6,46.0) |
+| 1576      |          19 | 54.0, 49.7  | Horde nogaï, Khanat kazakh (voisin), tsarat de Moscou                                                                             | [carte](/fr/europeen?annee=1576&z=5&c=54.0,49.7) |
+| 926-936   |           9 | -3.4, 34.7  | Califat fatimide (voisin), califat de Cordoue, émirat de Cordoue                                                                  | [carte](/fr/europeen?annee=926&z=5&c=-3.4,34.7)  |
+| 1296-1306 |           9 | 25.3, 44.9  | Horde d'or, Second Empire bulgare, royaume de Hongrie, royaume de Serbie                                                          | [carte](/fr/europeen?annee=1296&z=5&c=25.3,44.9) |
+| 1346      |          16 | 1.9, 35.4   | Hafsides (voisin), Mérinides (voisin)                                                                                             | [carte](/fr/europeen?annee=1346&z=5&c=1.9,35.4)  |
+| 1796      |          16 | 55.0, 40.8  | Khanat de Khiva (voisin), Khanat kazakh (voisin), dynastie qadjar                                                                 | [carte](/fr/europeen?annee=1796&z=5&c=55.0,40.8) |
+| 1166      |          15 | 7.4, 35.4   | califat almohade, royaume d'Afrique (voisin)                                                                                      | [carte](/fr/europeen?annee=1166&z=5&c=7.4,35.4)  |
+| 1756      |          14 | 57.4, 35.3  | Empire afcharide, Khanat de Khiva (voisin)                                                                                        | [carte](/fr/europeen?annee=1756&z=5&c=57.4,35.3) |
+| 1356      |          13 | 8.1, 35.9   | Mérinides (voisin)                                                                                                                | [carte](/fr/europeen?annee=1356&z=5&c=8.1,35.9)  |
+| 966-976   |           6 | 16.5, 54.0  | Saint-Empire romain germanique, royaume de Pologne                                                                                | [carte](/fr/europeen?annee=966&z=5&c=16.5,54.0)  |
+| 1276      |          11 | 38.0, 35.2  | Empire mongol, Royaume arménien de Cilicie                                                                                        | [carte](/fr/europeen?annee=1276&z=5&c=38.0,35.2) |
+| 1646      |           9 | -4.4, 56.9  | Commonwealth d'Angleterre, royaume d'Angleterre                                                                                   | [carte](/fr/europeen?annee=1646&z=5&c=-4.4,56.9) |
+| 1836      |           9 | 37.3, 35.6  | Empire ottoman                                                                                                                    | [carte](/fr/europeen?annee=1836&z=5&c=37.3,35.6) |
+| 966       |           6 | 18.3, 43.7  | Premier Empire bulgare, État croate médiéval                                                                                      | [carte](/fr/europeen?annee=966&z=5&c=18.3,43.7)  |
