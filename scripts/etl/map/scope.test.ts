@@ -8,7 +8,12 @@ const data = {
     { slug: "ottomans", wikidataId: "Q1", spheres: ["muslim", "european"] },
     { slug: "abbassides", wikidataId: "Q2", spheres: ["muslim"] },
   ],
-  territories: [{ properties: { slug: "ottomans" } }, { properties: { slug: "abbassides" } }],
+  territories: [
+    { properties: { slug: "ottomans", from: 1299, to: 1922 } },
+    { properties: { slug: "abbassides", from: 750, to: 1258 } },
+    { properties: { slug: "ottomans", from: 287, to: 400 } },
+    { properties: { slug: "ottomans", from: 287, to: 509 } },
+  ],
   graph: {
     entities: [
       { wikidataId: "Q10", spheres: ["european", "muslim"] },
@@ -32,7 +37,7 @@ describe("scopeAtlas", () => {
   it("garde les dynasties, territoires et entités de l'atlas", () => {
     const s = scopeAtlas(atlas, data);
     expect(s.polities.map((p) => p.slug)).toEqual(["ottomans"]);
-    expect(s.territories.map((t) => t.properties.slug)).toEqual(["ottomans"]);
+    expect(s.territories.map((t) => t.properties.slug)).toEqual(["ottomans", "ottomans"]);
     expect(s.graph.entities.map((e) => e.wikidataId)).toEqual(["Q10"]);
   });
 
@@ -62,6 +67,10 @@ describe("scopeAtlas", () => {
       "Q11",
       "Q12",
     ]);
+  });
+
+  it("territoires : dates ramenées au début de l'atlas, formes antérieures écartées", () => {
+    expect(scopeAtlas(atlas, data).territories.map((t) => t.properties.from)).toEqual([1299, 476]);
   });
 
   it("repères : dates ramenées au début de l'atlas", () => {
