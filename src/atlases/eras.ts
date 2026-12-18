@@ -36,6 +36,17 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "wars", from: 1914, to: 1990 },
     { id: "contemporary", from: 1991, to: null },
   ],
+  // Chronologie mésoaméricaine et andine usuelle (classique, postclassique), puis césures de
+  // 1492, 1572 (chute de Vilcabamba), 1776, 1826 et 1914 (AV-A-1-003).
+  ameriques: [
+    { id: "classic", from: 250, to: 899 },
+    { id: "postclassic", from: 900, to: 1491 },
+    { id: "conquest", from: 1492, to: 1571 },
+    { id: "colonial", from: 1572, to: 1775 },
+    { id: "independence", from: 1776, to: 1825 },
+    { id: "nations", from: 1826, to: 1913 },
+    { id: "contemporary", from: 1914, to: null },
+  ],
 };
 
 /** Ère contenant l'année, ou `undefined`. */

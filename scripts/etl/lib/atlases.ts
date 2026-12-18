@@ -38,6 +38,13 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapArea: [-25, 34, 60, 72],
     gapsReport: "docs/a-verifier/vides-carte-europeen.md",
   },
+  ameriques: {
+    clip: [-170, -60, -25, 84],
+    clipTerritories: true,
+    // De l'Alaska méridional à la Terre de Feu.
+    gapArea: [-130, -56, -34, 60],
+    gapsReport: "docs/a-verifier/vides-carte-ameriques.md",
+  },
 };
 
 /** Atlas construits, dans l'ordre de la configuration. */

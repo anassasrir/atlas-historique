@@ -50,8 +50,8 @@
     },
     "ameriques": {
       "name": "Atlas des Amériques",
-      "tagline": "Civilisations précolombiennes et Nouveau Monde",
-      "description": "Des empires maya, aztèque et inca aux nations contemporaines."
+      "tagline": "250 – aujourd’hui · Civilisations précolombiennes et Nouveau Monde",
+      "description": "Des cités mayas, de Teotihuacan et des empires aztèque et inca aux nations contemporaines, de l’Alaska à la Terre de Feu."
     }
   },
   "atlas": {
@@ -139,7 +139,13 @@
       "baltique": "Mer Baltique",
       "norvege": "Mer de Norvège",
       "adriatique": "Mer Adriatique",
-      "egee": "Mer Égée"
+      "egee": "Mer Égée",
+      "pacifique": "Océan Pacifique",
+      "atlantique-ouest": "Océan Atlantique",
+      "atlantique-sud": "Atlantique Sud",
+      "caraibes": "Mer des Caraïbes",
+      "golfe-du-mexique": "Golfe du Mexique",
+      "hudson": "Baie d’Hudson"
     },
     "panel": {
       "label": "Fiche de la dynastie : {name}",
@@ -356,6 +362,15 @@
       "revolutions": "Révolutions et nations",
       "wars": "Guerres mondiales et guerre froide",
       "contemporary": "Europe contemporaine"
+    },
+    "ameriques": {
+      "classic": "Période classique",
+      "postclassic": "Période postclassique",
+      "conquest": "Contact et conquêtes",
+      "colonial": "Empires coloniaux",
+      "independence": "Révolutions et indépendances",
+      "nations": "Jeunes nations et expansion",
+      "contemporary": "Amériques contemporaines"
     }
   },
   "footer": {
@@ -451,6 +466,15 @@
       "absolutism": "Lumières",
       "revolutions": "Révolutions",
       "wars": "XXe siècle",
+      "contemporary": "Aujourd’hui"
+    },
+    "ameriques": {
+      "classic": "Classique",
+      "postclassic": "Postclassique",
+      "conquest": "Conquêtes",
+      "colonial": "Colonies",
+      "independence": "Indépendances",
+      "nations": "XIXe siècle",
       "contemporary": "Aujourd’hui"
     }
   },

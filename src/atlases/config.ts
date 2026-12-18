@@ -85,7 +85,7 @@ export const ATLASES: readonly Atlas[] = [
   },
   {
     slug: "ameriques",
-    status: "coming_soon",
+    status: "active",
     theme: "americas",
     spheres: ["americas"],
     minYear: 250,

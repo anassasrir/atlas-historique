@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 const MAP_READY = 15_000;
 
 test.describe("portail", () => {
-  test("affiche 6 atlas dont 1 actif, le mondial en premier", async ({ page }) => {
+  test("affiche 6 atlas dont 3 actifs, le mondial en premier", async ({ page }) => {
     await page.goto("/fr");
     await expect(page.locator("html")).toHaveAttribute("lang", "fr");
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
@@ -13,9 +13,10 @@ test.describe("portail", () => {
     await expect(cards).toHaveCount(6);
     await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
     await expect(page.getByTestId("atlas-card-africain")).toContainText("Atlas du monde africain");
-    await expect(page.locator("[data-status=active]")).toHaveCount(2);
+    await expect(page.locator("[data-status=active]")).toHaveCount(3);
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-europeen")).toContainText("Explorer l’atlas");
+    await expect(page.getByTestId("atlas-card-ameriques")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Bientôt disponible");
   });
 
