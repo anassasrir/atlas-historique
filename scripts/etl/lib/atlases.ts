@@ -1,0 +1,54 @@
+/**
+ * Atlas construits par le pipeline : ceux de `src/atlases/config.ts` qui ne sont pas « bientôt
+ * disponibles ». Une seule base (registre `polities.csv`, graphe, territoires) ; chaque atlas en
+ * publie sa part dans `public/atlas/<slug>/`, choisie par les sphères (plan 2026-12-18).
+ */
+import { ATLASES, type Atlas, type Sphere } from "../../../src/atlases/config";
+
+type Box = readonly [number, number, number, number];
+
+export interface EtlAtlas {
+  atlas: Atlas;
+  /** Découpe des voisins (ouest, sud, est, nord) : les empires coloniaux y sont coupés. */
+  clip: Box;
+  /** Zone de l'audit des vides (ouest, sud, est, nord). */
+  gapArea: Box;
+  /** Rapport de l'audit des vides. */
+  gapsReport: string;
+}
+
+/** Réglages du pipeline propres à chaque atlas construit. */
+const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
+  musulman: {
+    clip: [-30, -40, 150, 65],
+    // Du Sénégal à l'Indonésie, du Sahel aux steppes.
+    gapArea: [-20, -12, 130, 56],
+    gapsReport: "docs/a-verifier/vides-carte.md",
+  },
+};
+
+/** Atlas construits, dans l'ordre de la configuration. */
+export function etlAtlases(atlases: readonly Atlas[] = ATLASES): EtlAtlas[] {
+  return atlases
+    .filter((atlas) => atlas.status !== "coming_soon")
+    .map((atlas) => {
+      const settings = SETTINGS[atlas.slug];
+      if (!settings) throw new Error(`Atlas « ${atlas.slug} » sans réglages du pipeline`);
+      return { atlas, ...settings };
+    });
+}
+
+/** Première année du pipeline : la plus ancienne des atlas construits. */
+export function pipelineMinYear(atlases: readonly EtlAtlas[] = etlAtlases()): number {
+  if (atlases.length === 0) throw new Error("Aucun atlas construit");
+  return Math.min(...atlases.map((a) => a.atlas.minYear));
+}
+
+/**
+ * Une entité est dans l'atlas si l'une de ses sphères en est. Sans sphère (événements et lieux
+ * saisis à la main sans dynastie liée, faits pour l'atlas musulman) : sphère `muslim`.
+ */
+export function inAtlas(spheres: readonly string[] | undefined, atlas: Atlas): boolean {
+  const own = spheres && spheres.length > 0 ? spheres : ["muslim"];
+  return atlas.spheres.length === 0 || own.some((s) => atlas.spheres.includes(s as Sphere));
+}
