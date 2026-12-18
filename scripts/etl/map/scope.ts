@@ -17,7 +17,7 @@ interface GraphLike<E, R> {
 
 export function scopeAtlas<
   P extends Scoped & { wikidataId?: string },
-  T extends { properties: { slug: string } },
+  T extends { properties: { slug: string; from: number; to: number } },
   E extends { wikidataId: string; spheres?: readonly string[] },
   R extends { subject: string; object: string },
   Pt extends { slug: string; inAtlas: boolean; from: number; to: number },
@@ -42,8 +42,14 @@ export function scopeAtlas<
   return {
     polities,
     // Suzerain d'un autre atlas : la mention garderait un slug sans nom ici, elle est retirée.
+    // Dates ramenées au début de l'atlas : une forme de l'Ibérie caucasienne commence en 287.
     territories: data.territories
-      .filter((t) => slugs.has(t.properties.slug))
+      .filter((t) => slugs.has(t.properties.slug) && t.properties.to >= atlas.minYear)
+      .map((t) =>
+        t.properties.from >= atlas.minYear
+          ? t
+          : { ...t, properties: { ...t.properties, from: atlas.minYear } },
+      )
       .map((t) => {
         const overlord = (t.properties as { overlord?: string | null }).overlord;
         return overlord && !slugs.has(overlord)
