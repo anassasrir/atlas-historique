@@ -6,6 +6,7 @@
  *                         #   actuelles) → public/atlas/
  *                         #   (territoires, dynasties, détails, panneau et calques par langue,
  *                         #   voisins) ; + data/curated/{trade-routes,sources}.yaml (3.4)
+ *                         #   Un dossier par atlas construit : public/atlas/<slug>/ (plan 2026-12-18).
  *
  * Même entrée que le seed : la carte et la base décrivent les mêmes territoires.
  */
@@ -21,7 +22,9 @@ import { mapImages } from "./map/images";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
+import { etlAtlases } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
+import { scopeAtlas } from "./map/scope";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
 import {
@@ -36,8 +39,6 @@ import {
 
 /** Introductions Wikipédia des personnages célèbres (etl:fetch-wikipedia). */
 const FAMOUS_INTROS = "data/build/famous-intros.json";
-/** Début de l'atlas du monde musulman. */
-const MIN_YEAR = 610;
 const NATURAL_EARTH =
   "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson";
 
@@ -63,84 +64,28 @@ function write(path: string, data: unknown) {
 }
 
 async function main() {
-  const territories = JSON.parse(readFileSync("data/build/territories.geojson", "utf8"));
-  mkdirSync("public/atlas/musulman", { recursive: true });
-  write("public/atlas/musulman/territories.json", mapTerritories(territories.features));
-  const polities = JSON.parse(readFileSync("data/build/polities.json", "utf8"));
-  // Emblèmes (armoiries ou drapeau Commons) affichés dans l'infobulle.
+  const built = {
+    territories: JSON.parse(readFileSync("data/build/territories.geojson", "utf8")).features,
+    polities: JSON.parse(readFileSync("data/build/polities.json", "utf8")),
+    graph: JSON.parse(readFileSync("data/build/graph.json", "utf8")),
+    points: JSON.parse(readFileSync("data/build/polity-points.json", "utf8")),
+  };
+  // Emblèmes (armoiries ou drapeau Commons) et textes Wikipédia de toutes les entités.
   const { media, texts, participants } = JSON.parse(
     readFileSync("data/build/wikipedia.json", "utf8"),
   );
-  write("public/atlas/musulman/polities.json", mapPolities(polities, media));
-  // Infobulle : résumé court, lien Wikipédia et souverains, un fichier par langue (3.3).
-  const graph = JSON.parse(readFileSync("data/build/graph.json", "utf8"));
   // Batailles nommées seulement en anglais : nom français par règles fixes (« Siège de… »).
-  console.info(`noms français déduits de l'anglais : ${fillFrenchNames(graph.entities)}`);
-  const maxYear = new Date().getUTCFullYear();
-  // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
-  const figureLinks = linkFigures(
-    graph.entities.filter((e: { notability?: number }) => e.notability !== undefined),
-    territories.features,
-    maxYear,
-  );
-  console.info(`personnages situés : ${figureLinks.size}`);
-  for (const locale of LOCALES)
-    write(
-      `public/atlas/musulman/details.${locale}.json`,
-      mapDetails(polities, texts, graph, locale),
-    );
-  // Panneau latéral : introduction, capitales et batailles, chargé au premier clic (3.6b).
-  for (const locale of LOCALES)
-    write(
-      `public/atlas/musulman/panel.${locale}.json`,
-      mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
-    );
-  // Calques : batailles, capitales, monuments et routes commerciales (3.4).
+  console.info(`noms français déduits de l'anglais : ${fillFrenchNames(built.graph.entities)}`);
   const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
   const routes = readTradeRoutes(
     readFileSync("data/curated/trade-routes.yaml", "utf8"),
     new Set(sources.map((s) => s.slug)),
   );
-  const layers = {
-    graph,
-    polities,
-    participants,
-    routes,
-    sources,
-    maxYear,
-    figureLinks,
-  };
-  const published = new Set<string>();
-  for (const locale of LOCALES) {
-    const data = mapLayers(layers, locale);
-    for (const list of [data.figures, data.battles, data.cities, data.monuments])
-      for (const item of list) published.add(item.id);
-    write(`public/atlas/musulman/layers.${locale}.json`, data);
-  }
-  // Illustrations des pages d'entités : portrait, illustration de bataille, photo de lieu.
-  write("public/atlas/musulman/images.json", mapImages(graph.entities, media, published));
-  // Personnages célèbres : biographie, œuvres et contemporain, chargés à la première fiche.
   const intros = existsSync(FAMOUS_INTROS) ? JSON.parse(readFileSync(FAMOUS_INTROS, "utf8")) : {};
   const contemporaries = readContemporaries(
     readFileSync("data/curated/world-contemporaries.csv", "utf8"),
   );
-  for (const locale of LOCALES)
-    write(
-      `public/atlas/musulman/famous.${locale}.json`,
-      mapFamous(graph.entities, intros, contemporaries, locale),
-    );
-  const points = JSON.parse(readFileSync("data/build/polity-points.json", "utf8"));
-  // Nom corrigé de la dynastie sur son repère (AV-3-029).
-  const polityNames = new Map(
-    (polities as { slug: string; name: Localized }[]).map((p) => [p.slug, p.name]),
-  );
-  write("public/atlas/musulman/points.json", mapPoints(points, sources, polityNames));
-  // Zones reconstituées autour des sièges des repères nommés (décision 0006).
   const zones = JSON.parse(readFileSync("data/build/zones.geojson", "utf8"));
-  write(
-    "public/atlas/musulman/zones.json",
-    mapZones(zones.features, points, sources, territories.features, polityNames),
-  );
   // Zones contestées contemporaines (décision 0005) : Natural Earth figé, hachurées sur la carte.
   const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as Record<
     string,
@@ -151,31 +96,85 @@ async function main() {
       await downloadLocked(lock.naturalEarthDisputed!, "data/raw/natural-earth"),
     ),
   );
-  write(
-    "public/atlas/musulman/contested.json",
-    mapContested(
-      disputed.features,
-      readContestedZones(
-        readFileSync("data/curated/contested-zones.csv", "utf8"),
-        new Set(sources.map((s) => s.slug)),
-      ),
+  const contested = mapContested(
+    disputed.features,
+    readContestedZones(
+      readFileSync("data/curated/contested-zones.csv", "utf8"),
+      new Set(sources.map((s) => s.slug)),
     ),
   );
+  const maxYear = new Date().getUTCFullYear();
+
+  for (const { atlas } of etlAtlases()) {
+    const base = `public/atlas/${atlas.slug}`;
+    // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
+    const { polities, territories, graph, points } = scopeAtlas(atlas, built) as typeof built;
+    mkdirSync(base, { recursive: true });
+    write(`${base}/territories.json`, mapTerritories(territories));
+    write(`${base}/polities.json`, mapPolities(polities, media));
+    // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
+    const figureLinks = linkFigures(
+      graph.entities.filter((e: { notability?: number }) => e.notability !== undefined),
+      territories,
+      maxYear,
+    );
+    console.info(`${atlas.slug} : personnages situés : ${figureLinks.size}`);
+    // Infobulle : résumé court, lien Wikipédia et souverains, un fichier par langue (3.3).
+    for (const locale of LOCALES)
+      write(`${base}/details.${locale}.json`, mapDetails(polities, texts, graph, locale));
+    // Panneau latéral : introduction, capitales et batailles, chargé au premier clic (3.6b).
+    for (const locale of LOCALES)
+      write(
+        `${base}/panel.${locale}.json`,
+        mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
+      );
+    // Calques : batailles, capitales, monuments et routes commerciales (3.4).
+    const layers = { graph, polities, participants, routes, sources, maxYear, figureLinks };
+    const published = new Set<string>();
+    for (const locale of LOCALES) {
+      const data = mapLayers(layers, locale);
+      for (const list of [data.figures, data.battles, data.cities, data.monuments])
+        for (const item of list) published.add(item.id);
+      write(`${base}/layers.${locale}.json`, data);
+    }
+    // Illustrations des pages d'entités : portrait, illustration de bataille, photo de lieu.
+    write(`${base}/images.json`, mapImages(graph.entities, media, published));
+    // Personnages célèbres : biographie, œuvres et contemporain, chargés à la première fiche.
+    for (const locale of LOCALES)
+      write(
+        `${base}/famous.${locale}.json`,
+        mapFamous(graph.entities, intros, contemporaries, locale),
+      );
+    // Nom corrigé de la dynastie sur son repère (AV-3-029).
+    const polityNames = new Map(
+      (built.polities as { slug: string; name: Localized }[]).map((p) => [p.slug, p.name]),
+    );
+    write(`${base}/points.json`, mapPoints(points, sources, polityNames));
+    // Zones reconstituées autour des sièges des repères nommés (décision 0006).
+    write(
+      `${base}/zones.json`,
+      mapZones(zones.features, points, sources, territories, polityNames),
+    );
+    write(`${base}/contested.json`, contested);
+
+    // Voisins en gris : un fichier par siècle, chargé à la demande par la carte.
+    const neighbours = JSON.parse(
+      readFileSync(`data/build/neighbours.${atlas.slug}.geojson`, "utf8"),
+    );
+    const chunks = byCentury(neighbours.features as Parameters<typeof mapNeighbours>[0]);
+    const dir = `${base}/neighbours`;
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    for (const c of centuriesOf(atlas.minYear, maxYear))
+      write(`${dir}/${c}.json`, mapNeighbours(chunks.get(c) ?? []));
+  }
+
   write("public/atlas/land.json", mapLand(await naturalEarth("ne_50m_land")));
   // Frontières actuelles, en repère sous les dynasties (3.6c).
   write(
     "public/atlas/borders.json",
     mapBorders(await naturalEarth("ne_50m_admin_0_boundary_lines_land")),
   );
-
-  // Voisins en gris : un fichier par siècle, chargé à la demande par la carte.
-  const neighbours = JSON.parse(readFileSync("data/build/neighbours.geojson", "utf8"));
-  const chunks = byCentury(neighbours.features as Parameters<typeof mapNeighbours>[0]);
-  const dir = "public/atlas/musulman/neighbours";
-  rmSync(dir, { recursive: true, force: true });
-  mkdirSync(dir, { recursive: true });
-  for (const c of centuriesOf(MIN_YEAR, new Date().getUTCFullYear()))
-    write(`${dir}/${c}.json`, mapNeighbours(chunks.get(c) ?? []));
 }
 
 main().catch((error) => {

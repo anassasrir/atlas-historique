@@ -1,0 +1,56 @@
+/**
+ * Part d'un atlas dans les données construites (plan 2026-12-18) : dynasties, territoires et
+ * entités du graphe dont une sphère est celle de l'atlas. Les repères des dynasties d'un autre
+ * atlas restent sur la carte, en voisins (gris).
+ */
+import type { Atlas } from "../../../src/atlases/config";
+import { inAtlas } from "../lib/atlases";
+
+interface Scoped {
+  slug: string;
+  spheres?: readonly string[];
+}
+interface GraphLike<E, R> {
+  entities: readonly E[];
+  relations: readonly R[];
+}
+
+export function scopeAtlas<
+  P extends Scoped & { wikidataId?: string },
+  T extends { properties: { slug: string } },
+  E extends { wikidataId: string; spheres?: readonly string[] },
+  R extends { subject: string; object: string },
+  Pt extends { slug: string; inAtlas: boolean },
+>(
+  atlas: Atlas,
+  data: {
+    polities: readonly P[];
+    territories: readonly T[];
+    graph: GraphLike<E, R>;
+    points: readonly Pt[];
+  },
+) {
+  const polities = data.polities.filter((p) => inAtlas(p.spheres, atlas));
+  const slugs = new Set(polities.map((p) => p.slug));
+  const registry = new Set(data.polities.map((p) => p.slug));
+  const allPolityIds = new Set(data.polities.flatMap((p) => (p.wikidataId ? [p.wikidataId] : [])));
+  const entities = data.graph.entities.filter((e) => inAtlas(e.spheres, atlas));
+  const kept = new Set(entities.map((e) => e.wikidataId));
+  // Relation gardée si ses deux bouts sont connus : entité de l'atlas ou dynastie (de tout atlas,
+  // pour nommer les belligérants d'une bataille).
+  const known = (id: string) => kept.has(id) || allPolityIds.has(id);
+  return {
+    polities,
+    territories: data.territories.filter((t) => slugs.has(t.properties.slug)),
+    graph: {
+      ...data.graph,
+      entities,
+      relations: data.graph.relations.filter((r) => known(r.subject) && known(r.object)),
+    },
+    // Repère hors du registre (Maghraouas, Banou Ifren…) : sans sphère, comme une entité.
+    points: data.points.map((p) => ({
+      ...p,
+      inAtlas: p.inAtlas && (slugs.has(p.slug) || (!registry.has(p.slug) && inAtlas([], atlas))),
+    })),
+  };
+}

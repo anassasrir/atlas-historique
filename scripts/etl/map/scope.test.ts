@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import type { Atlas } from "../../../src/atlases/config";
+import { scopeAtlas } from "./scope";
+
+const atlas = { slug: "europeen", spheres: ["european"] } as unknown as Atlas;
+const data = {
+  polities: [
+    { slug: "ottomans", wikidataId: "Q1", spheres: ["muslim", "european"] },
+    { slug: "abbassides", wikidataId: "Q2", spheres: ["muslim"] },
+  ],
+  territories: [{ properties: { slug: "ottomans" } }, { properties: { slug: "abbassides" } }],
+  graph: {
+    entities: [
+      { wikidataId: "Q10", spheres: ["european", "muslim"] },
+      { wikidataId: "Q11", spheres: ["muslim"] },
+      { wikidataId: "Q12", spheres: [] },
+    ],
+    relations: [
+      { subject: "Q10", object: "Q2" },
+      { subject: "Q11", object: "Q1" },
+    ],
+  },
+  points: [
+    { slug: "ottomans", inAtlas: true },
+    { slug: "abbassides", inAtlas: true },
+    { slug: "aures", inAtlas: false },
+    { slug: "maghraouas", inAtlas: true },
+  ],
+};
+
+describe("scopeAtlas", () => {
+  it("garde les dynasties, territoires et entités de l'atlas", () => {
+    const s = scopeAtlas(atlas, data);
+    expect(s.polities.map((p) => p.slug)).toEqual(["ottomans"]);
+    expect(s.territories.map((t) => t.properties.slug)).toEqual(["ottomans"]);
+    expect(s.graph.entities.map((e) => e.wikidataId)).toEqual(["Q10"]);
+  });
+
+  it("relations : bouts connus seulement, dynasties de tout atlas comprises", () => {
+    expect(scopeAtlas(atlas, data).graph.relations).toEqual([{ subject: "Q10", object: "Q2" }]);
+  });
+
+  it("repères d'une dynastie d'un autre atlas : en voisins", () => {
+    expect(scopeAtlas(atlas, data).points.map((p) => p.inAtlas)).toEqual([
+      true,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it("entité sans sphère, repère hors du registre : atlas musulman seulement", () => {
+    const muslim = { slug: "musulman", spheres: ["muslim"] } as unknown as Atlas;
+    expect(scopeAtlas(muslim, data).points.map((p) => p.inAtlas)).toEqual([
+      true,
+      true,
+      false,
+      true,
+    ]);
+    expect(scopeAtlas(muslim, data).graph.entities.map((e) => e.wikidataId)).toEqual([
+      "Q10",
+      "Q11",
+      "Q12",
+    ]);
+  });
+});
