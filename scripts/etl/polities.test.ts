@@ -30,12 +30,14 @@ describe("polities.csv", () => {
       "empire-byzantin",
       "royaume-de-france",
       "saint-empire-romain-germanique",
+      "empire-inca",
+      "empire-azteque",
+      "cites-etats-mayas",
     ])
       expect(slugs).toContain(slug);
-    // Chaque dynastie appartient à un atlas construit (musulman ou européen).
-    expect(
-      curated.every((p) => p.spheres.includes("muslim") || p.spheres.includes("european")),
-    ).toBe(true);
+    // Chaque dynastie appartient à un atlas construit (musulman, européen ou des Amériques).
+    const built = ["muslim", "european", "americas"];
+    expect(curated.every((p) => p.spheres.some((s) => built.includes(s)))).toBe(true);
   });
 
   it("rejette identifiants, slugs et sphères invalides ou en double", () => {

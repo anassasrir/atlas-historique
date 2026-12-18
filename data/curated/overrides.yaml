@@ -907,3 +907,106 @@ names:
     en: "Duchy of Bytom"
     ar: "دوقية بيتوم"
     source: cliopatria
+  # Atlas des Amériques : éléments Wikidata d'histoire ou d'événement, libellés vieillis ou sans nom arabe (AV-A-1-002).
+  - wikidata_id: Q1109279
+    name: "Première République fédérale mexicaine"
+    fr: "Première République fédérale mexicaine"
+    en: "First Mexican Republic"
+    ar: "الجمهورية المكسيكية الأولى"
+    source: cliopatria
+  - wikidata_id: Q5334383
+    name: "Junte de Guayaquil"
+    fr: "Junte de Guayaquil"
+    en: "Guayaquil Junta"
+    ar: "مجلس غواياكيل"
+    source: cliopatria
+  - wikidata_id: Q1516409
+    name: "Colonie de Guyane"
+    fr: "Colonie de Guyane"
+    en: "Colony of French Guiana"
+    ar: "مستعمرة غويانا الفرنسية"
+    source: cliopatria
+  - wikidata_id: Q21808755
+    name: "Haïti (régime des Duvalier)"
+    fr: "Haïti (régime des Duvalier)"
+    en: "Haiti (Duvalier regime)"
+    ar: "هايتي (حكم آل دوفالييه)"
+    source: cliopatria
+  - wikidata_id: Q617219
+    name: "Empire colonial anglais"
+    fr: "Empire colonial anglais"
+    en: "English colonial empire"
+    ar: "الإمبراطورية الاستعمارية الإنجليزية"
+    source: cliopatria
+  - wikidata_id: Q46395
+    name: "Territoires britanniques d'outre-mer"
+    fr: "Territoires britanniques d'outre-mer"
+    en: "British Overseas Territories"
+    ar: "أقاليم ما وراء البحار البريطانية"
+    source: cliopatria
+  - wikidata_id: Q68518
+    name: "Confédération iroquoise (Haudenosaunee)"
+    fr: "Confédération iroquoise (Haudenosaunee)"
+    en: "Iroquois Confederacy (Haudenosaunee)"
+    ar: "الكونفدرالية الإيروكوية (هودينوسوني)"
+    source: cliopatria
+  - wikidata_id: Q478805
+    name: "Pueblos ancestraux"
+    fr: "Pueblos ancestraux"
+    en: "Ancestral Puebloans"
+    ar: "شعوب بويبلو القديمة"
+    source: cliopatria
+  - wikidata_id: Q582948
+    name: "Groenland norrois"
+    fr: "Groenland norrois"
+    en: "Norse Greenland"
+    ar: "غرينلاند النوردية"
+    source: cliopatria
+  - wikidata_id: Q28567
+    name: "Cités-États mayas"
+    fr: "Cités-États mayas"
+    en: "Maya city-states"
+    ar: "دول المدن المايا"
+    source: cliopatria
+  - wikidata_id: Q162192
+    name: "République riograndense"
+    fr: "République riograndense"
+    en: "Riograndense Republic"
+    ar: "جمهورية ريوغراندي"
+    source: cliopatria
+  - wikidata_id: Q6553448
+    name: "État de Buenos Aires"
+    fr: "État de Buenos Aires"
+    en: "State of Buenos Aires"
+    ar: "دولة بوينس آيرس"
+    source: cliopatria
+  - wikidata_id: Q581741
+    name: "Chimor (royaume chimú)"
+    fr: "Chimor (royaume chimú)"
+    en: "Chimor (Chimú kingdom)"
+    ar: "مملكة تشيمور"
+    source: cliopatria
+  - wikidata_id: Q97704156
+    name: "République d'Haïti (1807-1820)"
+    fr: "République d'Haïti (1807-1820)"
+    en: "Republic of Haiti (1807–1820)"
+    ar: "جمهورية هايتي (1807-1820)"
+    source: cliopatria
+  - wikidata_id: Q2379418
+    name: "Culture classique de Veracruz"
+    fr: "Culture classique de Veracruz"
+    en: "Classic Veracruz culture"
+    ar: "ثقافة فيراكروز الكلاسيكية"
+    source: cliopatria
+  - wikidata_id: Q2314963
+    name: "Royaume de Cuzco"
+    fr: "Royaume de Cuzco"
+    en: "Kingdom of Cusco"
+    ar: "مملكة كوسكو"
+    source: cliopatria
+  - wikidata_id: Q1165546
+    name: "Royaume mosquito"
+    fr: "Royaume mosquito"
+    en: "Mosquito Kingdom"
+    ar: "مملكة الموسكيتو"
+    source: cliopatria
