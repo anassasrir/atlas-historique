@@ -9,33 +9,53 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createPglite } from "../../src/db/pglite";
-import { etlAtlases } from "./lib/atlases";
-import { computeZones, type Area, type DatedShape, type ZoneSeat } from "./geo/zones";
+import { etlAtlases, inAtlas } from "./lib/atlases";
+import { computeZones, type Area, type DatedShape, type Zone, type ZoneSeat } from "./geo/zones";
 import type { PolityPoint } from "./points";
 
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
 const points = read("data/build/polity-points.json") as PolityPoint[];
-const seats: ZoneSeat[] = points.flatMap((p) =>
-  p.radiusKm
-    ? [{ slug: p.slug, lon: p.lon, lat: p.lat, from: p.from, to: p.to, radiusKm: p.radiusKm }]
-    : [],
+const spheres = new Map(
+  (read("data/build/polities.json") as { slug: string; spheres: string[] }[]).map((p) => [
+    p.slug,
+    p.spheres,
+  ]),
 );
-// Voisins de tous les atlas construits : une zone ne couvre aucune forme connue.
-const shapes: DatedShape[] = [
-  "data/build/territories.geojson",
-  ...etlAtlases().map(({ atlas }) => `data/build/neighbours.${atlas.slug}.geojson`),
-]
-  .flatMap(
-    (path) => read(path).features as { properties: { from: number; to: number }; geometry: Area }[],
-  )
-  .map((f) => ({ from: f.properties.from, to: f.properties.to, geometry: f.geometry }));
+type Feature = { properties: { slug: string; from: number; to: number }; geometry: Area };
+const territories = read("data/build/territories.geojson").features as Feature[];
+const toShape = (f: Feature): DatedShape => ({
+  from: f.properties.from,
+  to: f.properties.to,
+  geometry: f.geometry,
+});
 const landPath = "data/raw/natural-earth/ne_50m_land.geojson";
 if (!existsSync(landPath)) throw new Error(`${landPath} absent : lancer d'abord etl:export-map`);
 const land = (read(landPath).features as { geometry: Area }[]).map((f) => f.geometry);
 
+/**
+ * Chaque siège est calculé dans le premier atlas construit qui le contient, contre les formes de
+ * cet atlas : ses territoires et ses voisins (déjà simplifiés et découpés). Les formes d'un autre
+ * atlas, comme les empires coloniaux du monde entier à pleine résolution, n'y entrent pas : une
+ * zone ne couvre aucune forme connue de la carte où elle est dessinée.
+ */
+const done = new Set<string>();
+const zones: Zone[] = [];
 const db = await createPglite();
-const zones = await computeZones(db, seats, shapes, land);
+for (const { atlas } of etlAtlases()) {
+  const seats: ZoneSeat[] = points.flatMap((p) =>
+    p.radiusKm && !done.has(p.slug) && inAtlas(spheres.get(p.slug), atlas)
+      ? [{ slug: p.slug, lon: p.lon, lat: p.lat, from: p.from, to: p.to, radiusKm: p.radiusKm }]
+      : [],
+  );
+  if (seats.length === 0) continue;
+  for (const seat of seats) done.add(seat.slug);
+  const shapes = [
+    ...territories.filter((t) => inAtlas(spheres.get(t.properties.slug), atlas)),
+    ...(read(`data/build/neighbours.${atlas.slug}.geojson`).features as Feature[]),
+  ].map(toShape);
+  zones.push(...(await computeZones(db, seats, shapes, land)));
+}
 await db.close();
 
 writeFileSync(
@@ -50,5 +70,5 @@ writeFileSync(
   }),
 );
 console.info(
-  `${zones.length} zones reconstituées pour ${new Set(zones.map((z) => z.slug)).size} dynasties (${seats.length} sièges) → data/build/zones.geojson.`,
+  `${zones.length} zones reconstituées pour ${new Set(zones.map((z) => z.slug)).size} dynasties (${done.size} sièges) → data/build/zones.geojson.`,
 );
