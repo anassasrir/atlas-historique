@@ -24,7 +24,7 @@ import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
 import { etlAtlases } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
-import { scopeAtlas } from "./map/scope";
+import { clampYears, scopeAtlas } from "./map/scope";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
 import {
@@ -153,7 +153,16 @@ async function main() {
     // Zones reconstituées autour des sièges des repères nommés (décision 0006).
     write(
       `${base}/zones.json`,
-      mapZones(zones.features, points, sources, territories, polityNames),
+      mapZones(
+        // Dates ramenées au début de l'atlas, comme celles des repères.
+        zones.features.flatMap((f: { properties: { from: number; to: number } }) =>
+          clampYears([f.properties], atlas.minYear).map((properties) => ({ ...f, properties })),
+        ),
+        points,
+        sources,
+        territories,
+        polityNames,
+      ),
     );
     write(`${base}/contested.json`, contested);
 

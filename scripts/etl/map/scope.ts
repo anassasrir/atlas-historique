@@ -20,7 +20,7 @@ export function scopeAtlas<
   T extends { properties: { slug: string } },
   E extends { wikidataId: string; spheres?: readonly string[] },
   R extends { subject: string; object: string },
-  Pt extends { slug: string; inAtlas: boolean },
+  Pt extends { slug: string; inAtlas: boolean; from: number; to: number },
 >(
   atlas: Atlas,
   data: {
@@ -41,16 +41,37 @@ export function scopeAtlas<
   const known = (id: string) => kept.has(id) || allPolityIds.has(id);
   return {
     polities,
-    territories: data.territories.filter((t) => slugs.has(t.properties.slug)),
+    // Suzerain d'un autre atlas : la mention garderait un slug sans nom ici, elle est retirée.
+    territories: data.territories
+      .filter((t) => slugs.has(t.properties.slug))
+      .map((t) => {
+        const overlord = (t.properties as { overlord?: string | null }).overlord;
+        return overlord && !slugs.has(overlord)
+          ? { ...t, properties: { ...t.properties, overlord: null } }
+          : t;
+      }),
     graph: {
       ...data.graph,
       entities,
       relations: data.graph.relations.filter((r) => known(r.subject) && known(r.object)),
     },
     // Repère hors du registre (Maghraouas, Banou Ifren…) : sans sphère, comme une entité.
-    points: data.points.map((p) => ({
+    points: clampYears(data.points, atlas.minYear).map((p) => ({
       ...p,
       inAtlas: p.inAtlas && (slugs.has(p.slug) || (!registry.has(p.slug) && inAtlas([], atlas))),
     })),
   };
+}
+
+/**
+ * Dates ramenées au début de l'atlas : le pipeline commence à l'atlas le plus ancien (476), un
+ * repère du royaume de l'Aurès (484) ne s'affiche qu'à partir de 610 dans l'atlas musulman.
+ */
+export function clampYears<T extends { from: number; to: number }>(
+  items: readonly T[],
+  minYear: number,
+): T[] {
+  return items
+    .filter((i) => i.to >= minYear)
+    .map((i) => (i.from >= minYear ? i : { ...i, from: minYear }));
 }
