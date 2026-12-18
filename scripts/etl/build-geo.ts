@@ -24,12 +24,13 @@ import {
 import { slugByWikidata } from "./geo/mapping";
 import { readGeoOverrides } from "./geo/overrides";
 import { simplifyTerritories } from "./geo/simplify";
+import { pipelineMinYear } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { readCuratedPolities, type Polity } from "./polities";
 import { readSources } from "./sources";
 
-/** Début de la période des atlas actifs (Atlas du monde musulman : 610). */
-const MIN_YEAR = 610;
+/** Début de la période des atlas construits (le plus ancien). */
+const MIN_YEAR = pipelineMinYear();
 
 async function main() {
   const lock = JSON.parse(readFileSync("data/sources.lock.json", "utf8")) as {

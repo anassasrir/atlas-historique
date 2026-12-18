@@ -22,6 +22,7 @@ import {
 } from "./figures";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
+import { pipelineMinYear } from "./lib/atlases";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import { addMonuments, readMonuments } from "./monuments";
@@ -32,7 +33,8 @@ import { fetchEntities } from "./wikidata/entities";
 import { refs } from "./graph";
 import { qid, runSparql, values } from "./wikidata/sparql";
 
-const MIN_YEAR = 610;
+/** Début de la période des atlas construits (le plus ancien). */
+const MIN_YEAR = pipelineMinYear();
 const BATTLE = "Q178561";
 const SIEGE = "Q188055";
 
