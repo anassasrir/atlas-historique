@@ -9,6 +9,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createPglite } from "../../src/db/pglite";
+import { etlAtlases } from "./lib/atlases";
 import { computeZones, type Area, type DatedShape, type ZoneSeat } from "./geo/zones";
 import type { PolityPoint } from "./points";
 
@@ -20,7 +21,11 @@ const seats: ZoneSeat[] = points.flatMap((p) =>
     ? [{ slug: p.slug, lon: p.lon, lat: p.lat, from: p.from, to: p.to, radiusKm: p.radiusKm }]
     : [],
 );
-const shapes: DatedShape[] = ["data/build/territories.geojson", "data/build/neighbours.geojson"]
+// Voisins de tous les atlas construits : une zone ne couvre aucune forme connue.
+const shapes: DatedShape[] = [
+  "data/build/territories.geojson",
+  ...etlAtlases().map(({ atlas }) => `data/build/neighbours.${atlas.slug}.geojson`),
+]
   .flatMap(
     (path) => read(path).features as { properties: { from: number; to: number }; geometry: Area }[],
   )
