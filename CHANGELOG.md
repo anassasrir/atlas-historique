@@ -4,6 +4,39 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.6.0] — 2026-12-18 — Atlas européen
+
+### En bref
+
+Deuxième atlas ouvert : l'Europe de 476 à aujourd'hui, de l'Atlantique à l'Oural. Il compte 520 États et partage 29 dynasties avec l'atlas musulman. Les deux atlas chargent maintenant leurs territoires siècle par siècle.
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr : deux atlas actifs, musulman et européen.
+- `/fr/europeen?annee=1000` :
+  - Empire byzantin, Saint-Empire, royaume de France ;
+  - la frise affiche « Moyen Âge central et croisades ».
+- `/fr/europeen?annee=1150&z=6&c=32.5,37.9` : le sultanat de Roum au survol, dynastie partagée avec l'atlas musulman.
+- `/fr/europeen?annee=1900` : l'Empire britannique et l'Empire russe s'arrêtent au cadre de la carte.
+- `/fr/musulman?annee=1099` : la carte est inchangée. En faisant glisser la frise, un seul fichier est chargé par siècle (onglet Réseau, `territories/1000.json`).
+- En local : `pnpm build && pnpm start`, puis http://localhost:3000/fr/europeen. Tests : `pnpm test:coverage` et `pnpm exec playwright test` (rapport dans `playwright-report/`).
+
+### Limites connues
+
+- **Contenu à venir** :
+  - les calques européens (batailles, villes, personnages) arrivent en v0.7 ;
+  - les vassalités européennes arrivent en v0.9.
+- **Ères** : les césures sont centrées sur l'Europe occidentale (AV-E-1-003).
+- **Registre** :
+  - le type des États est déduit de leur nom ;
+  - les noms arabes des petits États sont translittérés à la main (AV-E-1-001, AV-E-1-002).
+- **Vides** : 41 vides sont relevés pour l'Europe, dans `docs/a-verifier/vides-carte-europeen.md`.
+
+### Détails
+
+- PR [#75](https://github.com/anassasrir/atlas-historique/pull/75) (Nûl Lamta), [#82](https://github.com/anassasrir/atlas-historique/pull/82) (pipeline multi-atlas), [#83](https://github.com/anassasrir/atlas-historique/pull/83) (atlas européen).
+- Plan `plans/2026-12-18-atlas-europeen.md` (dépôt de documentation), journal `docs/a-verifier/europe-1.md`.
+
 ### Nouveautés
 
 - **Atlas européen** (`/fr/europeen`) : l'Europe de 476 à aujourd'hui, de l'Atlantique à l'Oural, Anatolie et Caucase compris.
@@ -17,7 +50,6 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Territoires chargés par siècle** : la carte ne télécharge que le siècle affiché et ses voisins (de 10 à 80 Ko compressés par siècle pour l'atlas musulman) au lieu de tous les territoires d'un coup.
 - **Atlas régional découpé à son cadre** : dans l'atlas européen, les empires coloniaux s'arrêtent au cadre de la carte.
-
 - **Pipeline multi-atlas** (préparation de l'atlas européen) : une seule base de données pour tous les atlas ; chaque atlas publie sa part dans `public/atlas/<atlas>/`, avec ses propres voisins et son propre rapport des vides. L'atlas musulman est inchangé.
 
 - **Nûl Lamta (Asrir)** : la cité caravanière de l'oasis d'Asrir, dans l'oued Noun (13 km au sud-est de Guelmim), est sur la carte.
@@ -320,7 +352,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.5.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.6.0
 [0.5.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.5.0
 [0.4.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.1
 [0.4.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.0
