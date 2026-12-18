@@ -980,6 +980,7 @@ export function AtlasMap({
     return { start, end };
   };
   const hijriOf = (slug: string) => {
+    if (!atlas.calendars.includes("hijri")) return null;
     const p = polities[slug];
     const range = p?.start == null ? null : hijriRange(p.start, p.end);
     if (!range) return null;
@@ -1247,6 +1248,7 @@ export function AtlasMap({
           ) : tip.kind === "layer" ? (
             layerTarget && (
               <LayerTooltip
+                hijri={atlas.calendars.includes("hijri")}
                 target={layerTarget}
                 year={year}
                 pinned={pinned !== null}
@@ -1633,6 +1635,7 @@ export function AtlasMap({
       )}
       {shownFigure && isFamous(shownFigure) && (
         <FigurePanel
+          hijri={atlas.calendars.includes("hijri")}
           ref={panelRef}
           titleRef={panelTitle}
           sheet={compact}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { findAtlas } from "@/atlases/config";
+import { findAtlas, usesHijri } from "@/atlases/config";
 import { MonumentChip } from "@/components/MonumentChip";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageLayout } from "@/components/ui/PageLayout";
@@ -87,7 +87,7 @@ export default async function DynastyPage({
       : p.end === null
         ? t("map.since", { start: y(p.start) })
         : t("map.dates", { start: y(p.start), end: y(p.end) });
-  const hijri = p.start === null ? null : hijriRange(p.start, p.end);
+  const hijri = p.start === null || !usesHijri(atlasSlug) ? null : hijriRange(p.start, p.end);
   const hijriPeriod = !hijri
     ? null
     : hijri.end === null
@@ -281,7 +281,7 @@ export default async function DynastyPage({
                       {battle}{" "}
                       <span className="text-muted font-normal">
                         ({y(year)}
-                        {hijriLabel(year) && ` / ${hijriLabel(year)} H`})
+                        {usesHijri(atlasSlug) && hijriLabel(year) && ` / ${hijriLabel(year)} H`})
                       </span>
                     </Link>
                     {sides && <p className="text-muted mt-1 text-sm">{sides}</p>}

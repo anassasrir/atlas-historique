@@ -9,6 +9,8 @@ import { PanelShell } from "./PanelShell";
 
 export interface FigurePanelProps {
   figure: FamousFigure;
+  /** Années aussi en hégire (atlas musulman). */
+  hijri?: boolean;
   /** `undefined` : fichier des fiches en cours de chargement. */
   famous?: FamousRecord;
   year: number;
@@ -33,14 +35,21 @@ export interface FigurePanelProps {
  * en double calendrier, rôle, lieu et dynastie, contemporain mondial, biographie (introduction
  * Wikipédia) et œuvres majeures. Aucune image (décision 0005).
  */
-export function FigurePanel({ figure: f, famous, ref, titleRef, ...p }: FigurePanelProps) {
+export function FigurePanel({
+  figure: f,
+  famous,
+  ref,
+  titleRef,
+  hijri: withCalendar = true,
+  ...p
+}: FigurePanelProps) {
   const locale = useLocale();
   const t = useTranslations("map.famous");
   const tl = useTranslations("map.layers");
   const [born, died] = f.life;
   const withHijri = (value: number | null) => {
     if (value === null) return "?";
-    const hijri = hijriLabel(value);
+    const hijri = withCalendar ? hijriLabel(value) : null;
     return hijri ? tl("yearHijri", { year: value, hijri }) : String(value);
   };
   const at = yearFor(f, p.year);

@@ -103,6 +103,11 @@ export function findAtlas(slug: string): Atlas | undefined {
   return ATLASES.find((atlas) => atlas.slug === slug);
 }
 
+/** L'atlas date-t-il aussi en années de l'hégire (atlas mondial et musulman) ? */
+export function usesHijri(slug: string): boolean {
+  return findAtlas(slug)?.calendars.includes("hijri") ?? false;
+}
+
 /** Dernière année de la frise : l'année en cours. */
 export function maxYear(now: Date = new Date()): number {
   return now.getUTCFullYear();
