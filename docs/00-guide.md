@@ -79,13 +79,14 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | URL                                                                    | Ce qu'on doit voir                                                                         |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | http://localhost:3000                                                  | Redirection vers `/fr` (ou la langue du navigateur)                                        |
-| http://localhost:3000/fr                                               | Portail : 6 atlas illustrés, mondial en premier, musulman et européen actifs               |
+| http://localhost:3000/fr                                               | Portail : 6 atlas illustrés, mondial en premier, musulman, européen et Amériques actifs    |
 | http://localhost:3000/ar                                               | Même portail en arabe, de droite à gauche                                                  |
 | http://localhost:3000/fr/musulman?annee=1099                           | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10               |
 | http://localhost:3000/fr/musulman?annee=615                            | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours        |
 | http://localhost:3000/fr/musulman?annee=1099&z=7&c=35.22,31.78         | Calques : médaillon du siège de Jérusalem au centre, infobulle au survol, article au clic  |
 | http://localhost:3000/fr/musulman?annee=1187&calques=batailles,navales | Seules les batailles des dix dernières années ; les autres boutons de calques sont éteints |
 | http://localhost:3000/fr/europeen?annee=1000                           | Atlas européen : Empire byzantin, Saint-Empire, royaume de France ; ères européennes       |
+| http://localhost:3000/fr/ameriques?annee=1500                          | Atlas des Amériques : Empire aztèque, Empire inca ; ères américaines                       |
 | http://localhost:3000/ar/africain                                      | Atlas africain « Bientôt disponible », en arabe                                            |
 | http://localhost:3000/fr/design                                        | Palettes des 7 thèmes et contrastes calculés                                               |
 | http://localhost:3000/fr/sources                                       | Sources et licences                                                                        |

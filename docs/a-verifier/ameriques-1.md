@@ -1,0 +1,93 @@
+# Données à vérifier — atlas des Amériques, étape 1 (registre et territoires)
+
+Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-atlas-ameriques.md` (dépôt docs).
+
+### AV-A-1-001 — Registre des Amériques tiré de Cliopatria (103 États)
+
+- **Entité :** `data/curated/polities.csv`, lignes « ajout atlas des Amériques ».
+- **Méthode :**
+  - sont retenues les formes Cliopatria de type POLITY, de 250 à aujourd'hui, qui couvrent au moins une case d'un degré de terres à l'ouest de 30° O (centre de la case), Groenland compris ;
+  - une forme de moins de 12 000 km² compte aussi si le centre de son emprise est dans le cadre (petites Antilles).
+- **Identifiants et noms :** identifiant Wikidata donné par Cliopatria ; noms FR/EN/AR tirés de Wikidata ; slug tiré du nom français.
+- **Type** (`subtype`) : déduit du nom anglais (empire, royaume, confédération, civilisation, colonie). Il n'est pas affiché.
+- **Exclus :**
+  - insurgés, qui restent en voisins gris :
+    - insurgés mexicains de 1811-1819 ;
+    - nationalistes cubains de 1895-1899 ;
+  - royaume et république d'Hawaï : ils relèvent de l'Océanie et sont laissés au futur atlas mondial.
+- **Avant 1500 :** Cliopatria ne donne qu'une quinzaine d'entités :
+  - Cités-États mayas, Zapotèques, Teotihuacan, Veracruz classique ;
+  - Toltèques, Chimor, Pueblos ancestraux, Groenland norrois ;
+  - Tezcoco, Tenochtitlan, Empire aztèque ;
+  - royaume tarasque, Cuzco, Empire inca, Confédération iroquoise.
+  - Les grands absents (Tiwanaku, Wari, Moche, Mississippiens, Muiscas, Taïnos) font l'objet de l'étape 2 (v0.8).
+- **Ce qui trancherait :**
+  - une relecture des petits États des indépendances : Cundinamarca, Los Altos, Rio Grande, Basse-Californie ;
+  - le choix d'une seule entité par pays ou d'une par régime : Haïti a six éléments Wikidata.
+- **Statut :** à vérifier
+
+### AV-A-1-002 — Noms corrigés à la main (17 entrées)
+
+- **Entité :** `data/curated/overrides.yaml`, section `names`, entrées « Atlas des Amériques ».
+- **Constat :**
+  - Cliopatria renvoie pour certains États à un élément Wikidata d'histoire ou d'événement : « histoire de la Guyane », « guerre d'indépendance de l'Équateur », « dynastie des Duvalier » ;
+  - d'autres ont un libellé générique ou vieilli : « Anasazis », « Iroquois », « possession anglaise d'outre-mer », « civilisation maya » pour les seules cités-États ;
+  - certains n'ont pas de nom arabe : Chimor, Cuzco, Veracruz classique, république riograndense, État de Buenos Aires.
+- **Action :** nom donné en français, en anglais et en arabe, d'après le nom Cliopatria :
+  - « Pueblos ancestraux » ;
+  - « Confédération iroquoise (Haudenosaunee) » ;
+  - « Cités-États mayas » ;
+  - « Haïti (régime des Duvalier) ».
+- **Ce qui trancherait :** une relecture des noms arabes, translittérés à la main.
+- **Statut :** à vérifier
+
+### AV-A-1-003 — Ères de la frise américaine
+
+- **Entité :** `src/atlases/eras.ts` (`ameriques`), messages `eras.ameriques` et `erasShort.ameriques`.
+- **Découpage :**
+  - de 250 à 899, période classique ;
+  - de 900 à 1491, période postclassique ;
+  - de 1492 à 1571, contact et conquêtes, jusqu'à la chute de Vilcabamba ;
+  - de 1572 à 1775, empires coloniaux ;
+  - de 1776 à 1825, révolutions et indépendances ;
+  - de 1826 à 1913, jeunes nations et expansion ;
+  - depuis 1914, Amériques contemporaines.
+- **Ce qui trancherait :** les périodes classique et postclassique sont mésoaméricaines. Les Andes suivent une autre chronologie (Horizon moyen, Intermédiaire récent, Horizon récent), l'Amérique du Nord une autre encore.
+- **Statut :** à vérifier
+
+### AV-A-1-004 — États européens partagés avec l'atlas des Amériques
+
+- **Entité :** sphère `americas` ajoutée à 23 États déjà au registre, qui tiennent au moins trois cases des Amériques :
+  - Empire britannique, États-Unis, Empire russe (Alaska) ;
+  - Danemark et Groenland ;
+  - Espagne : couronne de Castille, Restauration, Première République ;
+  - France : royaume, Restauration, Deuxième, Troisième, Quatrième et Cinquième Républiques, Second Empire, régime de Vichy (Antilles et Guyane) ;
+  - Pays-Bas : Provinces-Unies, République batave, Indes orientales néerlandaises (Suriname) ;
+  - Norvège, Suède et établissements vikings (Groenland et Vinland).
+- **Ce qui trancherait :** le seuil de trois cases. La France y entre par ses Antilles et sa Guyane.
+- **Statut :** à vérifier
+
+### AV-A-1-005 — Siège de Mombasa (1696) et bataille de Surate (1704) : imamat ya'rubide d'Oman
+
+- **Entité :** `data/curated/events.csv`, Q17070460 et Q118904192.
+- **Constat :**
+  - Wikidata donne comme belligérants l'Empire portugais (Q200464) et l'« Empire omanais » (Q22684779).
+  - Q22684779 est rattaché au sultanat d'Oman à partir de 1814 seulement.
+  - Depuis l'entrée de l'Empire portugais au registre (atlas des Amériques), les deux batailles ne relevaient plus que de cet atlas, alors qu'elles ont eu lieu au Kenya et en Inde.
+- **Action :**
+  - les deux batailles sont rattachées à l'imamat ya'rubide (Ya'ariba, 1624-1742), qui régnait sur Oman à ces dates ;
+  - en règle générale, une bataille liée à une dynastie ne figure plus que dans les atlas dont le cadre contient son lieu ;
+  - l'atlas européen perd ainsi les 1 217 batailles hors de son cadre (Inde, Corée, Nubie…), dont les pages publiées en v0.6.0 disparaissent.
+- **Ce qui trancherait :** confirmer dans une histoire d'Oman (Wilkinson, _The Imamate Tradition of Oman_) le rôle des Ya'ariba dans les deux combats.
+- **Statut :** à vérifier
+
+### AV-A-1-006 — Colonie et métropole superposées (Nouvelle-France et royaume de France)
+
+- **Entité :** `nouvelle-france` et `royaume-de-france` dans l'atlas des Amériques.
+- **Constat :**
+  - Cliopatria donne une forme « New France » autour de Québec, et une forme du royaume de France qui couvre aussi ce territoire ; au survol, c'est le royaume qui l'emporte.
+  - La forme de la Nouvelle-France est très petite : Montréal et les Grands Lacs n'y sont pas.
+- **Ce qui trancherait :**
+  - une carte de l'étendue de la Nouvelle-France (Trudel, _Atlas de la Nouvelle-France_) ;
+  - le traitement des colonies comme dépendances de leur métropole, à l'étape des vassalités.
+- **Statut :** à vérifier
