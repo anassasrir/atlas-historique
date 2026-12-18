@@ -1,9 +1,9 @@
 wikidata_id,slug,subtype,spheres,note
-Q12490507,rashidun,califat,muslim,
-Q8575586,omeyyades,califat,muslim,
+Q12490507,rashidun,califat,muslim;european,
+Q8575586,omeyyades,califat,muslim;european,
 Q1337854,emirat-de-cordoue,emirat,muslim;european,
 Q171740,califat-de-cordoue,califat,muslim;european,
-Q12536,abbassides,califat,muslim,
+Q12536,abbassides,califat,muslim;european,
 Q207600,aghlabides,emirat,muslim;african,
 Q431575,idrissides,emirat,muslim;african,
 Q940123,rostemides,imamat,muslim;african,
@@ -11,16 +11,16 @@ Q726798,toulounides,emirat,muslim;african,
 Q160307,fatimides,califat,muslim;african,
 Q205718,zirides,emirat,muslim;african,
 Q12150341,samanides,emirat,muslim;asian,
-Q273874,bouyides,emirat,muslim,
-Q837187,hamdanides,emirat,muslim,
+Q273874,bouyides,emirat,muslim;european,
+Q837187,hamdanides,emirat,muslim;european,
 Q249578,ghaznevides,sultanat,muslim;asian,
 Q494354,qarakhanides,khanat,muslim;asian,
 Q75613,almoravides,emirat,muslim;african;european,
 Q199688,almohades,califat,muslim;african;european,
-Q3708094,seldjoukides,sultanat,muslim,Cliopatria cite aussi la dynastie Q3708255 (990-1039) : rattachée par geo-mapping.csv
-Q486918,khwarazmchahs,sultanat,muslim;asian,Cliopatria cite aussi l'empire Q63134381 (1202-1235) : rattaché par geo-mapping.csv
+Q3708094,seldjoukides,sultanat,muslim;european,Cliopatria cite aussi la dynastie Q3708255 (990-1039) : rattachée par geo-mapping.csv
+Q486918,khwarazmchahs,sultanat,muslim;asian;european,Cliopatria cite aussi l'empire Q63134381 (1202-1235) : rattaché par geo-mapping.csv
 Q199443,ghourides,sultanat,muslim;asian,
-Q180114,ayyoubides,sultanat,muslim;african,
+Q180114,ayyoubides,sultanat,muslim;african;european,
 Q282428,mamelouks,sultanat,muslim;african,
 Q847420,mamelouks-de-delhi,sultanat,muslim;asian,
 Q229411,sultanat-de-delhi,sultanat,muslim;asian,
@@ -28,11 +28,11 @@ Q752662,hafsides,sultanat,muslim;african,
 Q582861,merinides,sultanat,muslim;african,
 Q970799,wattassides,sultanat,muslim;african,
 Q238445,nasrides,emirat,muslim;european,
-Q178084,ilkhanat,khanat,muslim;asian,
+Q178084,ilkhanat,khanat,muslim;asian;european,
 Q79965,horde-d-or,khanat,muslim;asian;european,
 Q12560,ottomans,empire,muslim;european;african,
-Q484195,timourides,empire,muslim;asian,
-Q161205,safavides,empire,muslim;asian,
+Q484195,timourides,empire,muslim;asian;european,
+Q161205,safavides,empire,muslim;asian;european,
 Q33296,moghols,empire,muslim;asian,
 Q374521,bahmanides,sultanat,muslim;asian,
 Q4083686,sultanat-du-bengale,sultanat,muslim;asian,
@@ -50,13 +50,13 @@ Q402145,sultanat-de-mataram,sultanat,muslim;asian,
 Q1709337,emirat-de-nekor,emirat,muslim;african,ajout étape 3 (forme Cliopatria)
 Q5448100,fihrides,dynastie,muslim;african,ajout étape 3 (forme Cliopatria)
 Q808139,berghouata,emirat,muslim;african,ajout étape 3 ; forme Cliopatria « Barghawata Conference » (Q7903 par erreur) via geo-mapping.csv
-Q638064,chirvanchahs,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q638064,chirvanchahs,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q603771,emirat-de-crete,emirat,muslim;european,ajout étape 3 (forme Cliopatria)
 Q118780154,emirat-de-sicile,emirat,muslim;european,ajout étape 3 (forme Cliopatria)
 Q45310,saffarides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q5636647,habbarides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1990528,alides-du-tabaristan,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q3432153,sajides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q3432153,sajides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q138803,qarmates,etat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q207044,ziyarides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q205708,taifa-de-grenade,taifa,muslim;european,ajout étape 3 (forme Cliopatria)
@@ -69,16 +69,16 @@ Q252323,taifa-de-denia,taifa,muslim;european,ajout étape 3 (forme Cliopatria)
 Q2580032,taifa-d-almeria,taifa,muslim;european,ajout étape 3 (forme Cliopatria)
 Q2285679,taifa-de-cordoue,taifa,muslim;european,ajout étape 3 (forme Cliopatria)
 Q921067,taifa-de-murcie,taifa,muslim;european,ajout étape 3 (forme Cliopatria)
-Q1760404,uqaylides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q1760404,uqaylides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q588672,hammadides,dynastie,muslim;african,ajout étape 3 (forme Cliopatria)
 Q2272880,tekrour,royaume,muslim;african,ajout étape 3 (forme Cliopatria)
 Q2364248,sulayhides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1411866,najahides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q12229205,uyunides,emirat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q230385,zurayides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q975405,sultanat-de-roum,sultanat,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q846670,danichmendides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q189545,zengides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q975405,sultanat-de-roum,sultanat,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q846670,danichmendides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q189545,zengides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q1884830,mahdides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q2132267,rassoulides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q307697,zianides,dynastie,muslim;african,ajout étape 3 (forme Cliopatria)
@@ -87,25 +87,25 @@ Q157727,sultanat-d-ifat,sultanat,muslim;african,ajout étape 3 (forme Cliopatria
 Q487829,khanat-de-djaghatai,khanat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q717112,aydinides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q941887,karasides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q2410637,hamidides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q2096678,isfendiyarides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q1324889,germiyanides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q2410637,hamidides,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q2096678,isfendiyarides,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q1324889,germiyanides,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q1400572,mentechides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q1469100,karamanides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q1968654,saroukhanides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q373988,tekkeogullari,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q1469100,karamanides,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q1968654,saroukhanides,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q373988,tekkeogullari,beylik,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q1264808,dulkadirides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q2261321,ramazanides,beylik,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1931074,sarbedariens,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q123027565,sultanat-du-cachemire,sultanat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1067513,indjouides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q1089675,tchoupanides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q1089675,tchoupanides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q27260,sammas,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q866716,djalayirides,sultanat,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q866716,djalayirides,sultanat,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q877670,muzaffarides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1734616,kartides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q324470,qara-qoyunlu,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q555994,aq-qoyunlu,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q324470,qara-qoyunlu,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
+Q555994,aq-qoyunlu,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q167134,sultanat-de-jaunpur,sultanat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q190513,khanat-de-sibir,khanat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q186537,khanat-de-kazan,khanat,muslim;european,ajout étape 3 (forme Cliopatria)
@@ -147,7 +147,7 @@ Q4899891,beylicat-de-tunis,beylik,muslim;african,ajout étape 3 (forme Cliopatri
 Q1929987,karamanli,dynastie,muslim;african,ajout étape 3 (forme Cliopatria)
 Q627449,hotaki,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q696241,khanat-de-kokand,khanat,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q63149558,afcharides,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q63149558,afcharides,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q4083684,nawabs-du-bengale,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q2614237,nawabs-d-awadh,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q1240096,etat-d-hyderabad,etat,muslim;asian,ajout étape 3 (forme Cliopatria)
@@ -158,7 +158,7 @@ Q467627,empire-durrani,empire,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q146597,zand,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q3480281,emirat-du-koweit,emirat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q746558,emirat-de-boukhara,emirat,muslim;asian,ajout étape 3 (forme Cliopatria)
-Q189326,qadjars,dynastie,muslim;asian,ajout étape 3 (forme Cliopatria)
+Q189326,qadjars,dynastie,muslim;asian;european,ajout étape 3 (forme Cliopatria)
 Q3057606,dynastie-de-mehemet-ali,dynastie,muslim;african,ajout étape 3 (forme Cliopatria)
 Q85816686,imamat-du-yemen,imamat,muslim;asian,ajout étape 3 (forme Cliopatria)
 Q635394,empire-du-macina,empire,muslim;african,ajout étape 3 (forme Cliopatria)
@@ -285,3 +285,523 @@ Q1885093,sultanat-de-mahra,sultanat,muslim;asian,"ajout : sultanat de Mahra (Qis
 Q404774,sultanat-de-lahej,sultanat,muslim;asian,"ajout : sultanat de Lahej, repère et zone approximative (AV-3-041)"
 Q2732874,bani-yas,tribu,muslim;asian,"ajout : confédération des Bani Yas (Liwa, Abou Dhabi), repère et zone approximative (AV-3-041)"
 Q20421126,nul-lamta,tribu,muslim;african,"ajout : Nûl Lamta, cité caravanière des Lamta dans l'oasis d'Asrir (oued Noun) ; identifiant de la commune d'Asrir faute d'entité pour la cité médiévale (AV-3-044)"
+Q15180,union-sovietique,etat,european,"ajout atlas européen : forme Cliopatria « Union of Soviet Socialist Republics » (1922-1991)"
+Q34266,empire-russe,empire,european,"ajout atlas européen : forme Cliopatria « Russian Empire » (1721-1916)"
+Q139319,republique-russe,etat,european,"ajout atlas européen : forme Cliopatria « Russian Republic » (1917-1919)"
+Q236036,republiques-sovietiques,etat,european,"ajout atlas européen : forme Cliopatria « Republics of the Soviet Union » (1920-1921)"
+Q12557,empire-mongol,empire,european,"ajout atlas européen : forme Cliopatria « Mongol Empire » (1227-1293)"
+Q186096,tsarat-de-moscou,royaume,european,"ajout atlas européen : forme Cliopatria « Tsardom of Russia » (1547-1720)"
+Q159,russie,etat,european,"ajout atlas européen : forme Cliopatria « Russian Federation » (1992-2024)"
+Q7318,troisieme-reich,etat,european,"ajout atlas européen : forme Cliopatria « Nazi Germany » (1936-1944)"
+Q4398229,etat-russe,etat,european,"ajout atlas européen : forme Cliopatria « Russian State » (1918-1919)"
+Q170770,grande-principaute-de-moscou,principaute,european,"ajout atlas européen : forme Cliopatria « Grand Principality of Moscow » (1294-1546)"
+Q151536,republique-de-novgorod,etat,european,"ajout atlas européen : forme Cliopatria « Novgorod Republic » (1139-1481)"
+Q62623,union-de-kalmar,dynastie,european,"ajout atlas européen : forme Cliopatria « Kalmar Union » (1402-1525)"
+Q155594,maison-d-oldenbourg,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Oldenburg » (1450-1458)"
+Q43287,empire-allemand,empire,european,"ajout atlas européen : forme Cliopatria « German Empire » (1871-1919)"
+Q1108445,rus-de-kiev,etat,european,"ajout atlas européen : forme Cliopatria « Kievan Rus' » (882-1240)"
+Q215443,empire-suedois,empire,european,"ajout atlas européen : forme Cliopatria « Swedish Empire » (1612-1720)"
+Q12544,empire-byzantin,empire,european,"ajout atlas européen : forme Cliopatria « Eastern Roman Empire » (476-1452)"
+Q146246,royaume-des-francs,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Franks » (476-849)"
+Q2477776,khanat-kimek,etat,european,"ajout atlas européen : forme Cliopatria « Kimek-Kipchak confederation » (750-1235)"
+Q2267264,suede-ere-de-la-liberte,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sweden » (1721-1771)"
+Q46370,francie-occidentale,peuple,european,"ajout atlas européen : forme Cliopatria « West Franks » (850-989)"
+Q3300409,suede-periode-gustavienne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sweden » (1772-1814)"
+Q62589,suede-norvege,royaume,european,"ajout atlas européen : forme Cliopatria « United Kingdoms of Sweden and Norway » (1815-1904)"
+Q194355,maison-jagellon,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Jagiellon » (1450-1571)"
+Q71084,premier-empire-francais,empire,european,"ajout atlas européen : forme Cliopatria « First French Empire » (1805-1814)"
+Q172107,republique-des-deux-nations,etat,european,"ajout atlas européen : forme Cliopatria « Polish-Lithuanian Commonwealth » (1572-1793)"
+Q3290518,suede-1523-1611,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sweden » (1502-1611)"
+Q28411,khaganat-avar,khanat,european,"ajout atlas européen : forme Cliopatria « Avar Khaganate » (561-805)"
+Q28513,autriche-hongrie,etat,european,"ajout atlas européen : forme Cliopatria « Austria-Hungary » (1868-1918)"
+Q12548,saint-empire-romain-germanique,empire,european,"ajout atlas européen : forme Cliopatria « Holy Roman Empire » (962-1806)"
+Q62651,royaume-de-danemark-et-de-norvege,etat,european,"ajout atlas européen : forme Cliopatria « Denmark-Norway » (1526-1813)"
+Q29,espagne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Spain » (1516-2024)"
+Q49683,grand-duche-de-lituanie,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Lithuania » (1220-1449)"
+Q131964,empire-d-autriche,empire,european,"ajout atlas européen : forme Cliopatria « Austrian Empire » (1806-1867)"
+Q173282,khazars,etat,european,"ajout atlas européen : forme Cliopatria « Khazaria » (630-979)"
+Q153136,monarchie-de-habsbourg,dynastie,european,"ajout atlas européen : forme Cliopatria « Habsburg Monarchy » (1556-1805)"
+Q175211,royaume-de-germanie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Germany » (911-961)"
+Q153080,francie-orientale,peuple,european,"ajout atlas européen : forme Cliopatria « East Franks » (850-910)"
+Q20,norvege,royaume,european,"ajout atlas européen : forme Cliopatria « Old Kingdom of Norway » (866-2024)"
+Q377350,union-iberique,dynastie,european,"ajout atlas européen : forme Cliopatria « Iberian Union » (1582-1639)"
+Q33,finlande,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Finland » (1918-2024)"
+Q219817,directoire,etat,european,"ajout atlas européen : forme Cliopatria « French Directory » (1796-1799)"
+Q34,suede,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sweden » (1905-2024)"
+Q126936,royaume-des-wisigoths,royaume,european,"ajout atlas européen : forme Cliopatria « Visigothic Kingdom » (476-723)"
+Q877619,consulat,etat,european,"ajout atlas européen : forme Cliopatria « French Consulate » (1800-1804)"
+Q1179,aquitaine,etat,european,"ajout atlas européen : forme Cliopatria « Aquitaine » (629-895)"
+Q69829,quatrieme-republique,etat,european,"ajout atlas européen : forme Cliopatria « French Fourth Republic » (1945-1957)"
+Q58296,premiere-republique-francaise,etat,european,"ajout atlas européen : forme Cliopatria « French First Republic » (1792-1795)"
+Q212,ukraine,etat,european,"ajout atlas européen : forme Cliopatria « Ukraine » (1992-2024)"
+Q3281269,empire-anglo-scandinave,empire,european,"ajout atlas européen : forme Cliopatria « North Sea Empire » (1018-1039)"
+Q70972,royaume-de-france,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of France » (990-1791)"
+Q70802,troisieme-republique-francaise,etat,european,"ajout atlas européen : forme Cliopatria « French Third Republic » (1871-1939)"
+Q583038,royaume-des-ostrogoths,royaume,european,"ajout atlas européen : forme Cliopatria « Ostrogothic Kingdom » (500-560)"
+Q213649,age-des-vikings,royaume,european,"ajout atlas européen : forme Cliopatria « Scandinavian minor kingdoms » (800-1002)"
+Q200686,cinquieme-republique-francaise,etat,european,"ajout atlas européen : forme Cliopatria « French Fifth Republic » (1958-2024)"
+Q71092,second-empire,empire,european,"ajout atlas européen : forme Cliopatria « Second French Empire » (1853-1870)"
+Q1275225,age-de-vendel,royaume,european,"ajout atlas européen : forme Cliopatria « Scandinavian minor kingdoms » (500-799)"
+Q207162,restauration,royaume,european,"ajout atlas européen : forme Cliopatria « Bourbon Kingdom of France » (1815-1847)"
+Q58326,deuxieme-republique,etat,european,"ajout atlas européen : forme Cliopatria « French Second Republic » (1848-1852)"
+Q65968,maison-de-habsbourg,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Habsburg » (1260-1515)"
+Q680472,principaute-de-volhynie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Volhynia » (1056-1201)"
+Q83891,empire-sassanide,empire,european,"ajout atlas européen : forme Cliopatria « Sasanian Empire » (476-643)"
+Q1508143,hetmanat,etat,european,"ajout atlas européen : forme Cliopatria « Ukrainian People's Republic » (1919-1919)"
+Q41304,republique-de-weimar,etat,european,"ajout atlas européen : forme Cliopatria « Weimar Republic » (1920-1935)"
+Q12567,vikings,peuple,european,"ajout atlas européen : forme Cliopatria « Viking settlements » (793-1332)"
+Q150981,confederation-de-l-allemagne-du-nord,etat,european,"ajout atlas européen : forme Cliopatria « North German Confederation » (1868-1870)"
+Q151624,confederation-germanique,etat,european,"ajout atlas européen : forme Cliopatria « German Confederation » (1815-1867)"
+Q2460755,royaume-de-suede,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sweden » (980-1401)"
+Q16056854,royaume-de-hongrie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Hungary » (1305-1546)"
+Q8890160,royaume-de-pologne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Poland » (962-1449)"
+Q1044536,restauration-bourbonienne-en-espagne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Spain » (1877-1931)"
+Q497777,premiere-republique-espagnole,etat,european,"ajout atlas européen : forme Cliopatria « First Spanish Republic » (1873-1876)"
+Q13474305,espagne-franquiste,etat,european,"ajout atlas européen : forme Cliopatria « Francoist Spain » (1939-1975)"
+Q178038,seconde-republique-espagnole,etat,european,"ajout atlas européen : forme Cliopatria « Second Spanish Republic » (1932-1938)"
+Q1709185,royaume-d-espagne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Spain » (1809-1814)"
+Q171150,royaume-de-hongrie-1000,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Hungary » (1000-1943)"
+Q203817,premier-empire-bulgare,empire,european,"ajout atlas européen : forme Cliopatria « First Bulgarian Empire » (682-1017)"
+Q538677,empire-plantagenet,empire,european,"ajout atlas européen : forme Cliopatria « Angevin Empire » (1147-1209)"
+Q172579,royaume-d-italie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Italy » (1861-1945)"
+Q207272,deuxieme-republique-de-pologne,etat,european,"ajout atlas européen : forme Cliopatria « Second Polish Republic » (1919-1939)"
+Q2899771,grande-principaute-de-hongrie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Hungary » (896-999)"
+Q6673921,lotharingie,etat,european,"ajout atlas européen : forme Cliopatria « Lotharingia » (850-899)"
+Q103122,ostrogoths,peuple,european,"ajout atlas européen : forme Cliopatria « Ostrogoths » (476-499)"
+Q133032,magyars,peuple,european,"ajout atlas européen : forme Cliopatria « Magyars » (840-895)"
+Q239502,principaute-de-galicie-volhynie,etat,european,"ajout atlas européen : forme Cliopatria « Halych-Volhynia occupation » (1192-1351)"
+Q27306,royaume-de-prusse,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Prussia » (1702-1863)"
+Q183,allemagne,etat,european,"ajout atlas européen : forme Cliopatria « Federated Republic of Germany » (1991-2024)"
+Q161885,royaume-de-grande-bretagne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Great Britain » (1709-1802)"
+Q15146034,khaganat-turc,khanat,european,"ajout atlas européen : forme Cliopatria « Göktürk Khaganate » (561-586)"
+Q179876,royaume-d-angleterre,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of England » (936-1708)"
+Q330362,commonwealth-d-angleterre,etat,european,"ajout atlas européen : forme Cliopatria « Commonwealth of England » (1645-1661)"
+Q174193,royaume-uni-de-grande-bretagne-et-d-irlande,royaume,european,"ajout atlas européen : forme Cliopatria « United Kingdom » (1803-1927)"
+Q83546,principaute-de-vladimir-souzdal,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Rostov-Suzdal » (1056-1394)"
+Q36,pologne,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Poland » (1953-2024)"
+Q217196,couronne-de-castille,royaume,european,"ajout atlas européen : forme Cliopatria « Crown of Castile » (1236-1515)"
+Q191484,ancienne-grande-bulgarie,etat,european,"ajout atlas européen : forme Cliopatria « Old Great Bulgaria » (633-681)"
+Q205466,gokturks,peuple,european,"ajout atlas européen : forme Cliopatria « Western Göktürks » (627-629)"
+Q30,etats-unis,etat,european,"ajout atlas européen : forme Cliopatria « United States of America » (1919-1949)"
+Q1322662,principaute-de-tchernigov,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Chernigov » (1056-1240)"
+Q154741,confederation-du-rhin,etat,european,"ajout atlas européen : forme Cliopatria « Confederation of the Rhine » (1809-1814)"
+Q420759,second-empire-bulgare,empire,european,"ajout atlas européen : forme Cliopatria « Second Bulgarian Empire » (1188-1394)"
+Q203493,royaume-de-roumanie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Romania » (1880-1947)"
+Q193152,grande-moravie,etat,european,"ajout atlas européen : forme Cliopatria « Great Moravia » (814-910)"
+Q939852,francs-saliens,peuple,european,"ajout atlas européen : forme Cliopatria « Salian Franks » (476-509)"
+Q145,royaume-uni,royaume,european,"ajout atlas européen : forme Cliopatria « United Kingdom » (1928-2024)"
+Q38,italie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Italy » (1946-2024)"
+Q33242,royaume-de-provence,etat,european,"ajout atlas européen : forme Cliopatria « Lower Burgundy » (860-935)"
+Q191077,royaume-de-yougoslavie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Yugoslavia » (1919-1945)"
+Q69808,regime-de-vichy,etat,european,"ajout atlas européen : forme Cliopatria « Vichy France » (1940-1942)"
+Q10957559,principaute-de-moldavie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Moldavia » (1363-1858)"
+Q83286,republique-federative-socialiste-de-yougoslavie,etat,european,"ajout atlas européen : forme Cliopatria « Socialist Federal Republic of Yugoslavia » (1946-1991)"
+Q184,bielorussie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Belarus » (1992-2024)"
+Q35,danemark,etat,european,"ajout atlas européen : forme Cliopatria « Denmark » (1814-2024)"
+Q713750,allemagne-de-l-ouest,etat,european,"ajout atlas européen : forme Cliopatria « Federal Republic of Germany » (1950-1990)"
+Q111953993,danemark-angleterre,etat,european,"ajout atlas européen : forme Cliopatria « Denmark-England » (1040-1045)"
+Q48189,ordre-teutonique,ordre,european,"ajout atlas européen : forme Cliopatria « Teutonic Order » (1236-1525)"
+Q179293,royaume-de-castille,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Castile » (961-1235)"
+Q204920,couronne-d-aragon,royaume,european,"ajout atlas européen : forme Cliopatria « Crown of Aragon » (1169-1515)"
+Q33235,royaume-de-haute-bourgogne,etat,european,"ajout atlas européen : forme Cliopatria « Upper Burgundy » (887-935)"
+Q181254,empire-de-nicee,empire,european,"ajout atlas européen : forme Cliopatria « Nicaean Empire » (1206-1278)"
+Q842794,republique-socialiste-de-roumanie,etat,european,"ajout atlas européen : forme Cliopatria « Socialist Republic of Romania » (1948-1989)"
+Q218,roumanie,etat,european,"ajout atlas européen : forme Cliopatria « Romania » (1990-2024)"
+Q854415,royaume-lombard,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Lombards » (587-774)"
+Q149427,empire-de-samo,empire,european,"ajout atlas européen : forme Cliopatria « Samo's Empire » (623-660)"
+Q130900,lombards,peuple,european,"ajout atlas européen : forme Cliopatria « Lombards » (480-586)"
+Q756617,royaume-de-danemark,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Denmark » (936-1406)"
+Q1483495,principaute-de-smolensk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Smolensk » (1056-1406)"
+Q175276,royaume-de-leon,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of León » (911-1235)"
+Q468902,francie-mediane,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdoms of the Lombards » (887-969)"
+Q2361927,duche-de-mazovie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Masovia » (1139-1351)"
+Q154667,royaume-de-georgie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Georgia » (1010-1467)"
+Q16933165,duche-de-sandomierz,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Sandomierz » (1139-1304)"
+Q209065,royaume-de-grece,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Greece » (1834-1966)"
+Q1406298,empire-serbe,empire,european,"ajout atlas européen : forme Cliopatria « Serbian Empire » (1352-1374)"
+Q4210248,khanat-kalmouk,khanat,european,"ajout atlas européen : forme Cliopatria « Kalmyk Khanate » (1632-1771)"
+Q42585,royaume-de-boheme,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Bohemia » (1202-1528)"
+Q2577303,royaume-de-sardaigne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sardinia » (1721-1860)"
+Q3271735,royaume-d-arles,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Arles » (936-1384)"
+Q8680,empire-britannique,empire,european,"ajout atlas européen : forme Cliopatria « British Colonial Empire » (1706-1999)"
+Q1297894,comte-de-ribagorce,comte,european,"ajout atlas européen : forme Cliopatria « County of Ribagorza » (866-1084)"
+Q147909,royaume-de-bulgarie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Bulgaria » (1908-1944)"
+Q517333,principaute-de-polotsk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Polotsky » (1056-1249)"
+Q157367,brandebourg-prusse,etat,european,"ajout atlas européen : forme Cliopatria « Brandenburg-Prussia » (1619-1701)"
+Q33698,live,etat,european,"ajout atlas européen : forme Cliopatria « Livonian Conference » (1422-1563)"
+Q62389,etat-libre-islandais,etat,european,"ajout atlas européen : forme Cliopatria « Icelandic Commonwealth » (936-1271)"
+Q62567,royaume-d-islande,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Iceland » (1918-1939)"
+Q189,islande,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Iceland » (1946-2024)"
+Q849967,bretons-insulaires,peuple,european,"ajout atlas européen : forme Cliopatria « Brythons » (476-1235)"
+Q1247508,domaine-gallo-romain,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Soissons » (476-489)"
+Q201706,gepides,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Gepids » (510-566)"
+Q1483430,principaute-de-kiev,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Kiev » (1056-1240)"
+Q37024,serbie-et-montenegro,etat,european,"ajout atlas européen : forme Cliopatria « Serbia-Montenegro » (1992-2005)"
+Q152115,duche-de-varsovie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Warsaw » (1809-1813)"
+Q625380,royaume-de-hongrie-orientale,royaume,european,"ajout atlas européen : forme Cliopatria « Eastern Hungarian Kingdom » (1529-1571)"
+Q1057292,cosaques-du-don,peuple,european,"ajout atlas européen : forme Cliopatria « Don Cossacks » (1552-1641)"
+Q1515009,duche-de-grande-pologne,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Greater Poland » (1139-1304)"
+Q7703611,duche-d-aquitaine,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Aquitaine » (990-1439)"
+Q106577,neustrie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Neustria » (724-731)"
+Q16957,republique-democratique-allemande,etat,european,"ajout atlas européen : forme Cliopatria « German Democratic Republic » (1949-1990)"
+Q33946,tchecoslovaquie,etat,european,"ajout atlas européen : forme Cliopatria « Czechoslovakia » (1919-1968)"
+Q208404,royaume-d-armenie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Armenia » (476-646)"
+Q568638,duche-de-silesie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Silesia » (1139-1304)"
+Q231392,royaume-des-asturies,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Asturias » (724-925)"
+Q2162698,duche-de-boheme,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Bohemia » (896-1002)"
+Q13048507,bavariens,peuple,european,"ajout atlas européen : forme Cliopatria « Bavarians » (540-787)"
+Q1076173,cosaques-zaporogues,peuple,european,"ajout atlas européen : forme Cliopatria « Zaporozhian Cossacks » (1662-1774)"
+Q4712,duche-de-bourgogne,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Burgundy » (1003-1481)"
+Q2829270,duche-de-spolete,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Spoleto » (577-898)"
+Q2662372,principaute-de-minsk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Minsk » (1111-1313)"
+Q13590051,royaume-des-burgondes,royaume,european,"ajout atlas européen : forme Cliopatria « Burgundian Kingdom » (476-533)"
+Q2208978,alemanie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Alamannia » (476-731)"
+Q3403551,principaute-de-galicie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Halych » (1147-1201)"
+Q230791,royaume-d-ecosse,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Scotland » (1294-1608)"
+Q958291,principautes-unies-de-moldavie-et-de-valachie,principaute,european,"ajout atlas européen : forme Cliopatria « United Principalities of Moldavia and Wallachia » (1859-1879)"
+Q699964,archiduche-d-autriche,dynastie,european,"ajout atlas européen : forme Cliopatria « Habsburg Monarchy » (1487-1555)"
+Q655621,principaute-de-transylvanie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Transylvania » (1572-1695)"
+Q187684,despotat-d-epire,principaute,european,"ajout atlas européen : forme Cliopatria « Despotate of Epirus » (1206-1481)"
+Q2415003,royaume-de-serbie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Serbia » (1220-1351)"
+Q47261,duche-de-baviere,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Bavaria » (1260-1805)"
+Q187830,autriche,etat,european,"ajout atlas européen : forme Cliopatria « Second Republic of Austria » (1946-2024)"
+Q154816,royaume-des-kartvels,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Iberians » (814-1009)"
+Q121932,republique-populaire-de-bulgarie,etat,european,"ajout atlas européen : forme Cliopatria « People's Republic of Bulgaria » (1947-1990)"
+Q219,bulgarie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Bulgaria » (1991-2024)"
+Q815731,principaute-de-bulgarie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Bulgaria » (1880-1907)"
+Q598570,ukraine-slobodienne,etat,european,"ajout atlas européen : forme Cliopatria « Sloboda Ukraine » (1670-1768)"
+Q1261908,principaute-de-pereiaslavl,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Pereyaslavl » (1056-1240)"
+Q661980,duche-d-opole,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Opole » (1177-1304)"
+Q858841,etat-croate-medieval,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Croatia » (926-1098)"
+Q241748,royaume-de-serbie-1880,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Serbia » (1880-1918)"
+Q518101,premiere-republique-autriche,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Austria » (1919-1937)"
+Q1991742,alba,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Alba » (900-1293)"
+Q148499,marche-de-brandebourg,marche,european,"ajout atlas européen : forme Cliopatria « Margraviate of Brandenburg » (1260-1618)"
+Q1211290,normands-scandinaves,etat,european,"ajout atlas européen : forme Cliopatria « Norse » (476-499)"
+Q211,lettonie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Latvia » (1920-2024)"
+Q824489,estado-novo,etat,european,"ajout atlas européen : forme Cliopatria « Estado Novo » (1926-1975)"
+Q167360,premiere-republique-portugaise,etat,european,"ajout atlas européen : forme Cliopatria « Portuguese Republic » (1911-1925)"
+Q45670,royaume-de-portugal,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Portugal » (1147-1910)"
+Q504081,dictature-des-colonels,etat,european,"ajout atlas européen : forme Cliopatria « Greek junta » (1967-1975)"
+Q17765809,troisieme-republique-hellenique,etat,european,"ajout atlas européen : forme Cliopatria « Third Hellenic Republic » (1976-2024)"
+Q265824,deuxieme-republique-hellenique,etat,european,"ajout atlas européen : forme Cliopatria « Second Hellenic Republic » (1924-1935)"
+Q1358836,regime-du-4-aout,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Greece » (1936-1940)"
+Q249428,grand-duche-de-berg,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Berg » (1806-1827)"
+Q45,portugal,etat,european,"ajout atlas européen : forme Cliopatria « Portugal » (1976-2024)"
+Q28,hongrie,etat,european,"ajout atlas européen : forme Cliopatria « Hungary » (1947-2024)"
+Q16410,republique-populaire-de-hongrie,etat,european,"ajout atlas européen : forme Cliopatria « Hungarian People's Republic » (1950-1989)"
+Q107299,northumbrie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Northumbria » (612-935)"
+Q223936,royaume-d-italie-1805,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Italy (Napoleonic) » (1805-1813)"
+Q403,serbie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Serbia » (2006-2024)"
+Q157605,chevaliers-porte-glaive,ordre,european,"ajout atlas européen : forme Cliopatria « Livonian Brothers of the Sword » (1202-1240)"
+Q199442,royaume-d-aragon,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Aragon » (1015-1168)"
+Q105313,wessex,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Wessex » (534-935)"
+Q105092,mercie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Mercia » (534-925)"
+Q153128,etat-independant-de-croatie,etat,european,"ajout atlas européen : forme Cliopatria « Independent State of Croatia » (1941-1944)"
+Q1048918,royaume-sueve,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Suebi » (476-586)"
+Q154195,royaume-de-baviere,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Bavaria » (1806-1870)"
+Q303421,royaume-de-galice,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Galicia » (911-1125)"
+Q784963,angleterre-anglo-saxonne,etat,european,"ajout atlas européen : forme Cliopatria « Anglo-Saxon England » (476-533)"
+Q2622868,royaume-bagratide-d-armenie,etat,european,"ajout atlas européen : forme Cliopatria « Bagratid Armenia » (886-1045)"
+Q173065,royaume-de-naples,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Naples » (1285-1805)"
+Q188586,royaume-de-sicile,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sicily » (1139-1384)"
+Q180393,royaume-des-deux-siciles,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Two Sicilies » (1815-1860)"
+Q48779892,royaume-de-naples-1806,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Naples (Napoleonic) » (1806-1814)"
+Q213,tchequie,etat,european,"ajout atlas européen : forme Cliopatria « Czech Republic » (1992-2024)"
+Q2273304,principaute-de-serbie,etat,european,"ajout atlas européen : forme Cliopatria « Moravian Serbia » (1375-1401)"
+Q878319,despotat-de-serbie,principaute,european,"ajout atlas européen : forme Cliopatria « Serbian Despots » (1402-1458)"
+Q58389,maison-de-bourbon,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Bourbon » (1333-1594)"
+Q230,georgie,etat,european,"ajout atlas européen : forme Cliopatria « Georgia » (567-2024)"
+Q2658979,principaute-albanaise,principaute,european,"ajout atlas européen : forme Cliopatria « Albanian Principalities » (1375-1421)"
+Q1716871,maison-de-valois-anjou,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Valois-Anjou » (1363-1486)"
+Q111471,dal-riata,etat,european,"ajout atlas européen : forme Cliopatria « Dál Riata » (540-899)"
+Q10416611,royaume-vandale,royaume,european,"ajout atlas européen : forme Cliopatria « Vandal Kingdom » (476-533)"
+Q3715874,duche-d-apulie-et-de-calabre,etat,european,"ajout atlas européen : forme Cliopatria « Norman Italy » (1034-1138)"
+Q177076,albanie-du-caucase,etat,european,"ajout atlas européen : forme Cliopatria « Caucasian Albania » (476-509)"
+Q5306909,eire,etat,european,"ajout atlas européen : forme Cliopatria « Éire » (1938-2024)"
+Q31747,etat-libre-d-irlande,etat,european,"ajout atlas européen : forme Cliopatria « Irish Free State » (1922-1937)"
+Q3633213,balasagan,etat,european,"ajout atlas européen : forme Cliopatria « Balasagan » (638-646)"
+Q671362,principaute-de-tourov-et-pinsk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Turov and Pinsk » (1188-1325)"
+Q37,lituanie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Lithuania » (1990-2024)"
+Q8272919,republique-de-lituanie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Lithuania » (1919-1939)"
+Q4350658,principaute-de-przemysl,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Peremyshl » (1056-1146)"
+Q939200,maison-capetienne-d-anjou-sicile,dynastie,european,"ajout atlas européen : forme Cliopatria « Capetian House of Anjou » (1250-1384)"
+Q339271,danelaw,etat,european,"ajout atlas européen : forme Cliopatria « Danelaw » (878-959)"
+Q130875,maison-de-hohenstaufen,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Hohenstaufen » (1260-1271)"
+Q39,suisse,etat,european,"ajout atlas européen : forme Cliopatria « Swiss Confederation » (1459-2024)"
+Q178897,empire-latin-de-constantinople,empire,european,"ajout atlas européen : forme Cliopatria « Latin Empire » (1206-1278)"
+Q55,pays-bas,peuple,european,"ajout atlas européen : forme Cliopatria « Netherlands » (1815-2024)"
+Q7245120,principaute-de-haute-hongrie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Upper Hungary » (1683-1686)"
+Q269109,principaute-de-riazan,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Ryazan » (1094-1520)"
+Q13107370,principaute-de-serbie-768,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Serbia » (768-961)"
+Q680530,principaute-de-terebovlia,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Terebovlia » (1085-1146)"
+Q2984183,testament-de-boleslas-iii-bouche-torse,duche,european,"ajout atlas européen : forme Cliopatria « Duchies of Poland » (1279-1304)"
+Q282475,royaume-de-kartl-kakhetie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Kartli-Kakheti » (1762-1802)"
+Q2980623,royaume-de-bosnie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Bosnia » (1385-1481)"
+Q224,croatie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Croatia » (1992-2024)"
+Q3627069,banat-de-bosnie,principaute,european,"ajout atlas européen : forme Cliopatria « Banate of Bosnia » (1188-1384)"
+Q191,estonie,etat,european,"ajout atlas européen : forme Cliopatria « Estonia » (1919-2024)"
+Q706018,electorat-de-brunswick-lunebourg,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Hanover » (1709-1802)"
+Q684030,principaute-de-serbie-1805,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Serbia » (1805-1879)"
+Q206696,republique-helvetique,etat,european,"ajout atlas européen : forme Cliopatria « Helvetic Republic » (1799-1814)"
+Q389004,principaute-de-valachie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Wallachia » (1314-1858)"
+Q200229,maison-de-savoie,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Savoy » (1564-1720)"
+Q4948,republique-de-venise,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Venice » (705-1796)"
+Q1334322,comte-de-toulouse,comte,european,"ajout atlas européen : forme Cliopatria « County of Toulouse » (990-1249)"
+Q1311990,rascie,principaute,european,"ajout atlas européen : forme Cliopatria « Grand Principality of Serbia » (1094-1219)"
+Q1252942,dioclee,principaute,european,"ajout atlas européen : forme Cliopatria « Great Principality of Duklja » (1056-1138)"
+Q771193,royaume-de-bretagne,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Brittany » (825-921)"
+Q842091,duche-de-normandie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Normandy » (922-1071)"
+Q153091,duche-de-prusse,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Prussia » (1526-1618)"
+Q2621010,principaute-de-vitebsk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Vitebsk » (1111-1187)"
+Q188553,republique-batave,etat,european,"ajout atlas européen : forme Cliopatria « Batavian Republic » (1796-1810)"
+Q2295939,duche-de-vasconie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Gascony » (768-1065)"
+Q225,bosnie-herzegovine,etat,european,"ajout atlas européen : forme Cliopatria « Bosnia and Herzegovina » (1992-2024)"
+Q214,slovaquie,etat,european,"ajout atlas européen : forme Cliopatria « Slovakia » (1992-2024)"
+Q1139807,comte-de-portugal,comte,european,"ajout atlas européen : forme Cliopatria « County of Portugal » (1139-1146)"
+Q723118,republique-italienne,etat,european,"ajout atlas européen : forme Cliopatria « Italian Republic (Napoleonic) » (1803-1804)"
+Q185488,khanat-bulgare-de-la-volga,etat,european,"ajout atlas européen : forme Cliopatria « Volga Bulgaria » (674-1235)"
+Q153943,royaume-de-westphalie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Westphalia » (1809-1813)"
+Q153529,duche-de-milan,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Milan » (1402-1539)"
+Q2029317,atabegat-de-samtskhe,etat,european,"ajout atlas européen : forme Cliopatria « Samtskhe-Saatabago » (1468-1506)"
+Q174994,bessarabie,etat,european,"ajout atlas européen : forme Cliopatria « Bessarabia » (1812-1813)"
+Q213353,republique-cisalpine,etat,european,"ajout atlas européen : forme Cliopatria « Cisalpine Republic » (1797-1799)"
+Q170174,etats-pontificaux,etat,european,"ajout atlas européen : forme Cliopatria « Papal States » (755-1870)"
+Q268562,basine-de-thuringe,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Thuringia » (476-533)"
+Q5311389,landgraviat-de-thuringe,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Thuringia » (567-723)"
+Q19336869,comte-de-blois,comte,european,"ajout atlas européen : forme Cliopatria « County of Blôis » (990-1401)"
+Q426025,duche-de-savoie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Savoy » (1402-1539)"
+Q168352,maison-d-ascanie,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Ascania » (1260-1486)"
+Q156038,duche-de-courlande,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Courland » (1734-1793)"
+Q1365493,republique-de-pise,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Pisa » (1010-1401)"
+Q223,groenland,etat,european,"ajout atlas européen : forme Cliopatria « Greenland » (1936-1940)"
+Q170072,provinces-unies,etat,european,"ajout atlas européen : forme Cliopatria « Dutch Republic » (1582-1795)"
+Q335088,royaume-armenien-de-cilicie,royaume,european,"ajout atlas européen : forme Cliopatria « Armenian Kingdom of Cilicia » (1099-1374)"
+Q267816,duche-de-benevent,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Benevento » (577-1084)"
+Q31,belgique,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Belgium » (1830-2024)"
+Q501754,carantanie,etat,european,"ajout atlas européen : forme Cliopatria « Carantania » (661-749)"
+Q1481436,comte-de-foix,comte,european,"ajout atlas européen : forme Cliopatria « County of Foix » (1236-1555)"
+Q316860,francs-rhenans,peuple,european,"ajout atlas européen : forme Cliopatria « Ripuarian Franks » (476-509)"
+Q5228183,royaume-de-vaspurakan,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Vaspurakan » (911-1027)"
+Q139670,republique-democratique-d-armenie,etat,european,"ajout atlas européen : forme Cliopatria « Armenia » (1918-1919)"
+Q164079,royaume-de-hanovre,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Hanover » (1803-1865)"
+Q71747,duche-de-bretagne,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Brittany » (947-1491)"
+Q157070,comte-de-flandre,comte,european,"ajout atlas européen : forme Cliopatria « County of Flanders » (990-1384)"
+Q774783,pays-bas-unis,principaute,european,"ajout atlas européen : forme Cliopatria « Sovereign Principality of the United Netherlands » (1814-1814)"
+Q19083,royaume-d-iberie,etat,european,"ajout atlas européen : forme Cliopatria « Caucasian Iberia » (476-533)"
+Q156199,electorat-de-saxe,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Saxony » (1363-1805)"
+Q199389,principaute-d-iberie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Iberia » (682-740)"
+Q153015,royaume-de-saxe,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Saxony » (1806-1870)"
+Q195972,royaume-de-karthli,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Kartli » (1468-1761)"
+Q175881,republique-romaine,etat,european,"ajout atlas européen : forme Cliopatria « Revolutionary Roman Republic » (1799-1799)"
+Q174306,republique-de-genes,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Genoa » (1010-1795)"
+Q217,moldavie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Moldova » (1992-2024)"
+Q688918,grand-duche-de-cracovie,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Kraków » (1279-1293)"
+Q211661,jamtland,etat,european,"ajout atlas européen : forme Cliopatria « Jaemtland » (947-1187)"
+Q1232887,comte-de-savoie,comte,european,"ajout atlas européen : forme Cliopatria « County of Savoy » (1260-1401)"
+Q159856,duche-de-brabant,comte,european,"ajout atlas européen : forme Cliopatria « County of Brabant » (1260-1430)"
+Q317078,republique-de-pskov,etat,european,"ajout atlas européen : forme Cliopatria « Pskov Republic » (1285-1511)"
+Q927154,tsarat-de-vidin,principaute,european,"ajout atlas européen : forme Cliopatria « Despotate of Vidin » (1363-1401)"
+Q188161,indes-orientales-neerlandaises,peuple,european,"ajout atlas européen : forme Cliopatria « Dutch East Indies » (1895-1897)"
+Q528546,premiere-republique-hellenique,etat,european,"ajout atlas européen : forme Cliopatria « First Hellenic Republic » (1822-1833)"
+Q399,armenie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Armenia » (1992-2024)"
+Q232806,comte-d-edesse,comte,european,"ajout atlas européen : forme Cliopatria « County of Edessa » (1099-1151)"
+Q216165,union-d-utrecht,dynastie,european,"ajout atlas européen : forme Cliopatria « Union of Utrecht » (1579-1581)"
+Q325461,royaume-de-thessalonique,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Thessalonica » (1206-1226)"
+Q178913,empire-de-trebizonde,empire,european,"ajout atlas européen : forme Cliopatria « Empire of Trebizond » (1206-1462)"
+Q696640,duche-de-pomeranie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Pomerania » (1139-1187)"
+Q590016,rouergue,comte,european,"ajout atlas européen : forme Cliopatria « County of Rouergue » (990-1065)"
+Q546266,comte-de-champagne,comte,european,"ajout atlas européen : forme Cliopatria « County of Champagne » (990-1284)"
+Q837326,principaute-de-nitra,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Nitra » (814-910)"
+Q1241847,judicat-d-arboree,etat,european,"ajout atlas européen : forme Cliopatria « Giudicato of Arborea » (866-1421)"
+Q221,macedoine-du-nord,etat,european,"ajout atlas européen : forme Cliopatria « Former Yugoslav Republic of Macedonia » (1992-2024)"
+Q154849,grand-duche-de-toscane,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Tuscany » (1572-1848)"
+Q136884,royaume-de-lazique,etat,european,"ajout atlas européen : forme Cliopatria « Lazica » (476-777)"
+Q309197,bretons,royaume,european,"ajout atlas européen : forme Cliopatria « Breton Kingdoms » (587-824)"
+Q6412664,royaume-de-stefan-dragutin,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Syrmia » (1285-1325)"
+Q2991374,comte-de-poitiers,comte,european,"ajout atlas européen : forme Cliopatria « County of Poitou » (1206-1249)"
+Q1209822,royaume-de-kakhetie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Kakheti » (1468-1761)"
+Q1411349,comte-d-armagnac,comte,european,"ajout atlas européen : forme Cliopatria « County of Armagnac » (1206-1496)"
+Q1687929,principaute-de-jersika,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Jersika » (1111-1215)"
+Q223793,royaume-d-etrurie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Etruria » (1803-1806)"
+Q642314,comte-de-bourgogne,comte,european,"ajout atlas européen : forme Cliopatria « Free County of Burgundy » (1333-1384)"
+Q623151,empire-de-thessalonique,empire,european,"ajout atlas européen : forme Cliopatria « Empire of Thessalonica » (1236-1249)"
+Q20135,grand-duche-de-hesse,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Hesse » (1806-1870)"
+Q2991012,comte-de-desmond,comte,european,"ajout atlas européen : forme Cliopatria « Earldom of Desmond » (1333-1458)"
+Q148540,republique-florentine,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Florence » (1260-1571)"
+Q506008,deira,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Deira » (534-633)"
+Q131621,maison-de-wittelsbach,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Wittelsbach » (1260-1332)"
+Q186320,grand-duche-de-bade,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Baden » (1806-1870)"
+Q155019,duche-de-lorraine,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Lorraine » (1431-1768)"
+Q1054580,duche-de-toscane,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Tuscia » (577-586)"
+Q1794352,electorat-de-treves,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Trier » (1333-1618)"
+Q872644,rugiland,etat,european,"ajout atlas européen : forme Cliopatria « Rugiland » (476-489)"
+Q435583,ancienne-confederation-suisse,etat,european,"ajout atlas européen : forme Cliopatria « Swiss Confederation » (1294-1458)"
+Q633573,rheged,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Rheged » (592-646)"
+Q225890,royaume-de-strathclyde,etat,european,"ajout atlas européen : forme Cliopatria « Strathclyde » (644-1033)"
+Q746443,republique-ambrosienne,etat,european,"ajout atlas européen : forme Cliopatria « Ambrosian Republic » (1450-1452)"
+Q2991084,comte-d-anjou,comte,european,"ajout atlas européen : forme Cliopatria « County of Anjou » (990-1332)"
+Q836484,angevins,peuple,european,"ajout atlas européen : forme Cliopatria « Angevins » (1126-1146)"
+Q816814,royaume-de-gwynedd,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Gwynedd » (540-1284)"
+Q2670751,margraviat-de-moravie,marche,european,"ajout atlas européen : forme Cliopatria « Margraviate of Moravia » (1385-1414)"
+Q200262,royaume-de-navarre,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Pamplona » (825-1428)"
+Q542165,despotat-de-dobroudja,principaute,european,"ajout atlas européen : forme Cliopatria « Despotate of Dobruja » (1363-1394)"
+Q2576305,principaute-de-dalmatie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Croatia » (741-925)"
+Q3136880,comte-d-auvergne,comte,european,"ajout atlas européen : forme Cliopatria « County of Auvergne » (1206-1501)"
+Q704288,duche-de-holstein,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Holstein » (1848-1852)"
+Q2596884,principaute-de-droutsk,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Drutsk » (1111-1249)"
+Q26385,vermandois,comte,european,"ajout atlas européen : forme Cliopatria « County of Vermandois » (990-1215)"
+Q1233672,comte-de-barcelone,comte,european,"ajout atlas européen : forme Cliopatria « County of Barcelona » (898-1168)"
+Q1947408,comte-de-perigord,comte,european,"ajout atlas européen : forme Cliopatria « County of Périgord » (1206-1481)"
+Q1065299,principaute-de-salerne,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Salerno » (840-1084)"
+Q159631,royaume-du-wurtemberg,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Württemberg » (1806-1870)"
+Q836680,duche-de-nassau,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Nassau » (1806-1865)"
+Q684501,duche-de-glogau,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Głogów » (1250-1313)"
+Q156108,abodrites,peuple,european,"ajout atlas européen : forme Cliopatria « Obotrites » (793-946)"
+Q459188,royaume-de-man-et-des-iles,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of the Isles » (1085-1271)"
+Q2070440,comte-de-nevers,comte,european,"ajout atlas européen : forme Cliopatria « County of Nevers » (1010-1520)"
+Q529605,electorat-de-hesse,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Hesse » (1814-1867)"
+Q236,montenegro,etat,european,"ajout atlas européen : forme Cliopatria « Montenegro » (2006-2024)"
+Q836676,royaume-de-majorque,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Majorca » (1279-1343)"
+Q325725,duche-de-vratislavie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Wrocław » (1169-1201)"
+Q837998,royaume-d-est-anglie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of East Anglia » (534-869)"
+Q100594799,electorat-de-hesse-1803,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Hesse » (1803-1805)"
+Q2751106,duche-de-mecklembourg-strelitz,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Mecklenburg » (1806-1870)"
+Q2297073,judicat-de-cagliari,etat,european,"ajout atlas européen : forme Cliopatria « Giudicato of Cagliari » (866-1187)"
+Q1967380,principaute-de-beloozero,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Beloozero » (1294-1343)"
+Q2172530,electorat-de-wurtemberg,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Württemberg » (1803-1805)"
+Q2060937,taifa-d-albarracin,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Albarracín » (1015-1110)"
+Q2118293,oguz-khan,peuple,european,"ajout atlas européen : forme Cliopatria « Oghuz Turks » (750-1055)"
+Q87791,royaume-de-frise,etat,european,"ajout atlas européen : forme Cliopatria « Magna Frisia » (602-771)"
+Q332005,principaute-d-achaie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Achaea » (1206-1439)"
+Q215,slovenie,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Slovenia » (1992-2024)"
+Q837136,royaume-de-deheubarth,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Deheubarth » (947-959)"
+Q386496,royaume-du-montenegro,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Montenegro » (1911-1915)"
+Q580447,duche-de-styrie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Styria » (1260-1501)"
+Q1514510,comte-d-urgell,comte,european,"ajout atlas européen : forme Cliopatria « County of Urgell » (870-1414)"
+Q166919,thessalie,etat,european,"ajout atlas européen : forme Cliopatria « Thessaly » (1272-1332)"
+Q313136,domnonee,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Dumnonia » (602-946)"
+Q732738,maine,comte,european,"ajout atlas européen : forme Cliopatria « County of Maine » (990-1481)"
+Q2907860,principaute-de-mingrelie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Mingrelia » (1468-1810)"
+Q1386189,esrefogullar,peuple,european,"ajout atlas européen : forme Cliopatria « Eshrefids » (1305-1325)"
+Q1069959,royaume-d-imerethie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Imereti » (1468-1810)"
+Q2668584,taifa-de-carmona,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Carmona » (1015-1151)"
+Q2331954,despotat-d-arta,principaute,european,"ajout atlas européen : forme Cliopatria « Despotate of Arta » (1375-1421)"
+Q71234,republique-corse,etat,european,"ajout atlas européen : forme Cliopatria « Corsican Republic » (1757-1768)"
+Q623751,bernicie,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Bernicia » (555-633)"
+Q1760473,principaute-d-abkhazie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Abkhazia » (1468-1829)"
+Q2719360,duche-de-luxembourg,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Luxembourg » (1429-1449)"
+Q605051,touraine,comte,european,"ajout atlas européen : forme Cliopatria « County of Touraine » (1206-1491)"
+Q605930,taifa-de-tortosa,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Tortosa » (1010-1110)"
+Q122293,maison-de-luxembourg,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Luxembourg » (1260-1414)"
+Q1501196,compagnie-catalane,etat,european,"ajout atlas européen : forme Cliopatria « Catalan Company » (1314-1362)"
+Q698089,grand-duche-de-wurtzbourg,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Würzburg » (1806-1814)"
+Q19955992,dauphine-de-viennois,etat,european,"ajout atlas européen : forme Cliopatria « Dauphiné » (1260-1351)"
+Q836894,patriarcat-d-aquilee,etat,european,"ajout atlas européen : forme Cliopatria « Patriarchate of Aquileia » (1260-1449)"
+Q2456191,seisyllwg,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Seisyllwg » (878-921)"
+Q779011,principaute-du-montenegro,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Montenegro » (1853-1910)"
+Q15487,berga,comte,european,"ajout atlas européen : forme Cliopatria « County of Berga » (898-1235)"
+Q106416,frisons,peuple,european,"ajout atlas européen : forme Cliopatria « Frisians » (793-799)"
+Q1761381,judicat-de-logudoro,etat,european,"ajout atlas européen : forme Cliopatria « Giudicato of Logudoro » (866-1259)"
+Q778266,comte-d-artois,comte,european,"ajout atlas européen : forme Cliopatria « County of Artois » (1241-1332)"
+Q637238,electorat-de-bade,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Baden » (1803-1805)"
+Q165040,duche-de-parme-et-plaisance,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Parma and Piacenza » (1815-1859)"
+Q252580,duche-de-modene-et-reggio,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Modena and Reggio » (1815-1859)"
+Q163268,principaute-de-tver,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Tver » (1294-1486)"
+Q463289,republique-cispadane,etat,european,"ajout atlas européen : forme Cliopatria « Cispadane Republic » (1800-1802)"
+Q1994569,taifa-de-silves,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Silves » (1040-1151)"
+Q7245121,principaute-de-valona,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Valona » (1333-1421)"
+Q769782,royaume-de-powys,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Powys » (540-1168)"
+Q891,nijni-novgorod,etat,european,"ajout atlas européen : forme Cliopatria « Nizhny Novgorod » (1294-1394)"
+Q2390604,taifa-d-arcos,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Arcos » (1015-1071)"
+Q954585,brycheiniog,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Brycheiniog » (540-1084)"
+Q13522657,comte-de-roussillon,comte,european,"ajout atlas européen : forme Cliopatria « County of Rosellón » (896-1176)"
+Q733799,hwicce,etat,european,"ajout atlas européen : forme Cliopatria « Hwicce » (577-627)"
+Q2195101,principaute-de-gourie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Guria » (1468-1829)"
+Q2723760,judicat-de-gallura,etat,european,"ajout atlas européen : forme Cliopatria « Giudicato of Gallura » (866-1209)"
+Q400290,ahilik,etat,european,"ajout atlas européen : forme Cliopatria « Ahi Republic » (1305-1362)"
+Q2081763,taifa-de-saltes-et-de-huelva,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Saltés and Huelva » (1015-1055)"
+Q110888,royaume-d-essex,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Essex » (534-665)"
+Q3462133,duche-de-saxe-cobourg-et-gotha,etat,european,"ajout atlas européen : forme Cliopatria « Saxe-Coburg and Gotha » (1820-1870)"
+Q886986,royaume-de-lindsey,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Lindsey » (534-625)"
+Q3572492,royaume-de-sobrarbe,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sobrarbe » (825-829)"
+Q1235737,comte-d-aragon,comte,european,"ajout atlas européen : forme Cliopatria « County of Aragon » (830-921)"
+Q659312,republique-ligurienne,etat,european,"ajout atlas européen : forme Cliopatria « Ligurian Republic » (1797-1814)"
+Q639100,principaute-de-reuss-branche-cadette,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Reuss-Gera » (1806-1870)"
+Q2670639,powys-wenwynwyn,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Powys Wenwynwyn » (1169-1209)"
+Q13131807,royaume-de-glamorgan,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Morgannwg » (540-1055)"
+Q19872858,comte-d-ulster,comte,european,"ajout atlas européen : forme Cliopatria « Earldom of Ulster » (1326-1332)"
+Q165763,principaute-de-waldeck-pyrmont,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Waldeck and Pyrmont » (1806-1870)"
+Q228,andorre,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Andorra » (1415-2024)"
+Q213638,royaume-de-chypre,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Cyprus » (1192-1491)"
+Q762943,comte-de-hollande,comte,european,"ajout atlas européen : forme Cliopatria « County of Holland » (1260-1362)"
+Q646390,electorat-de-salzbourg,electorat,european,"ajout atlas européen : forme Cliopatria « Electorate of Salzburg » (1803-1805)"
+Q334714,duche-d-athenes,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Athens » (1206-1313)"
+Q1183407,taifa-d-algesiras,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Algeciras » (1028-1065)"
+Q11750543,duche-de-cujavie,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Kuyavia » (1188-1205)"
+Q1541642,comte-de-besalu,comte,european,"ajout atlas européen : forme Cliopatria « County of Besalú » (898-989)"
+Q701969,principaute-de-ratisbonne,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Regensberg » (1806-1813)"
+Q676184,royaume-de-sussex,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Sussex » (490-771)"
+Q72785,crete-autonome,etat,european,"ajout atlas européen : forme Cliopatria « Cretan State » (1898-1907)"
+Q570740,duche-de-liegnitz,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Legnica » (1279-1313)"
+Q697084,duche-d-oldenbourg,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Oldenburg » (1806-1870)"
+Q326029,duche-de-brunswick,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Brunswick » (1814-1870)"
+Q1541787,comte-de-pallars,comte,european,"ajout atlas européen : forme Cliopatria « County of Pallars » (875-1014)"
+Q216173,ville-libre-de-dantzig,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Danzig » (1919-1939)"
+Q328818,royaume-de-kent,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Kent » (490-762)"
+Q155570,grand-duche-de-saxe-weimar-eisenach,grand-duche,european,"ajout atlas européen : forme Cliopatria « Grand Duchy of Saxe-Weimar-Eisenach » (1806-1870)"
+Q1476089,vexin,comte,european,"ajout atlas européen : forme Cliopatria « County of Vexin » (990-1084)"
+Q213763,bearn,comte,european,"ajout atlas européen : forme Cliopatria « County of Béarn » (1385-1452)"
+Q561204,duche-de-schweidnitz-jauer,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Jawor » (1279-1313)"
+Q700117,duche-de-ratibor,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Racibórz » (1285-1304)"
+Q158151,duche-de-saxe-altenbourg,etat,european,"ajout atlas européen : forme Cliopatria « Saxe-Altenburg » (1806-1870)"
+Q12719,pallars-sobira,comte,european,"ajout atlas européen : forme Cliopatria « County of Pallars Sobirà » (1040-1201)"
+Q1077630,republique-des-sept-iles,etat,european,"ajout atlas européen : forme Cliopatria « Septinsular Republic » (1800-1819)"
+Q950240,ville-libre-et-hanseatique-de-lubeck,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Lübeck » (1806-1870)"
+Q16570037,duche-de-kalisz,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Kalisz » (1210-1219)"
+Q2670895,taifa-d-alpuente,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Alpuente » (1010-1110)"
+Q2919545,principaute-de-svanetie,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Svaneti » (1721-1833)"
+Q106311455,duche-de-saint-sava,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Saint Sava » (1453-1474)"
+Q1122980,comtat-venaissin,comte,european,"ajout atlas européen : forme Cliopatria « Comtat Venaissin » (1272-1790)"
+Q1541779,comte-d-ausona,comte,european,"ajout atlas européen : forme Cliopatria « County of Osona » (990-1110)"
+Q32,luxembourg,etat,european,"ajout atlas européen : forme Cliopatria « Luxembourg » (1890-2024)"
+Q149846,comte-palatin-de-cephalonie-et-zante,dynastie,european,"ajout atlas européen : forme Cliopatria « House of Tocco » (1363-1414)"
+Q2502248,principaute-de-koknese,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Koknese » (1111-1209)"
+Q428634,seigneurs-terciers-d-eubee,etat,european,"ajout atlas européen : forme Cliopatria « Negroponte » (1206-1209)"
+Q2077765,taifa-de-sainte-marie-d-algarve,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Santa Maria do Algarve » (1018-1055)"
+Q2522604,taifa-de-tejada,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Tejada » (1147-1151)"
+Q682001,duche-de-bytom,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Bytom » (1285-1304)"
+Q43048,rhodes,peuple,european,"ajout atlas européen : forme Cliopatria « Domain of Rhodes » (1206-1249)"
+Q16550783,duche-d-anhalt,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Anhalt » (1806-1870)"
+Q501303,ville-libre-de-cracovie,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Krakow » (1815-1845)"
+Q12723,pallars-jussa,comte,european,"ajout atlas européen : forme Cliopatria « County of Pallars Jussà » (1040-1191)"
+Q2668600,taifa-de-niebla,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Niebla » (1015-1249)"
+Q1055,hambourg,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Hamburg » (1814-1870)"
+Q2594661,royaume-de-gwent,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Gwent » (540-1055)"
+Q2264840,dunoding,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Dunoting » (592-625)"
+Q208169,republique-de-raguse,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Ragusa » (1375-1808)"
+Q2564694,powys-fadog,royaume,european,"ajout atlas européen : forme Cliopatria « Kingdom of Powys Fadog » (1169-1215)"
+Q2666791,taifa-de-moron,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Morón » (1015-1065)"
+Q1280122,principaute-de-capoue,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Capua » (840-1065)"
+Q874954,principaute-de-theodoros,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Theodoro » (1333-1474)"
+Q777981,duche-de-naxos,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of the Archipelago » (1210-1313)"
+Q695316,principaute-de-schwarzbourg-rudolstadt,etat,european,"ajout atlas européen : forme Cliopatria « Schwarzburg-Rudolstadt » (1820-1870)"
+Q2524715,taifa-de-ronda,taifa,european,"ajout atlas européen : forme Cliopatria « Taifa of Ronda » (1040-1065)"
+Q157013,principaute-de-hohenzollern-sigmaringen,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Hohenzollern-Sigmaringen » (1806-1852)"
+Q901974,republique-de-dantzig,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Danzig » (1809-1811)"
+Q1051600,duche-de-naples,duche,european,"ajout atlas européen : forme Cliopatria « Duchy of Naples » (763-1138)"
+Q9676,ile-de-man,etat,european,"ajout atlas européen : forme Cliopatria « Isle of Man » (1344-1401)"
+Q14551680,principaute-de-lippe,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Lippe » (1806-1870)"
+Q1541699,comte-d-empuries,comte,european,"ajout atlas européen : forme Cliopatria « County of Ampuria » (1000-1414)"
+Q1431527,comte-de-boulogne,comte,european,"ajout atlas européen : forme Cliopatria « County of Boulogne » (1188-1259)"
+Q474779,ville-libre-de-breme,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Bremen » (1806-1870)"
+Q3568009,wihtware,etat,european,"ajout atlas européen : forme Cliopatria « Wihtgar » (523-691)"
+Q233,malte,etat,european,"ajout atlas européen : forme Cliopatria « Malta » (1967-2024)"
+Q1122052,coumanie,etat,european,"ajout atlas européen : forme Cliopatria « Cuman-Kipchak Confederation » (1056-1065)"
+Q235,monaco,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Monaco » (1642-2024)"
+Q2281221,principaute-d-orange,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Orange » (1260-1571)"
+Q547629,principaute-de-lichtenberg,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Lichtenberg » (1820-1827)"
+Q704300,ville-libre-de-francfort,cite,european,"ajout atlas européen : forme Cliopatria « Free City of Frankfurt » (1820-1865)"
+Q347,liechtenstein,principaute,european,"ajout atlas européen : forme Cliopatria « Principality of Liechtenstein » (1721-1814)"
+Q686312,duche-d-amalfi,etat,european,"ajout atlas européen : forme Cliopatria « Republic of Amalfi » (960-1033)"
+Q238,saint-marin,etat,european,"ajout atlas européen : forme Cliopatria « Republic of San Marino » (1797-1799)"
