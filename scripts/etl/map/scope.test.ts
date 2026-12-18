@@ -80,6 +80,79 @@ describe("scopeAtlas", () => {
   });
 });
 
+describe("scopeAtlas : période de l'atlas", () => {
+  it("écarte événements et personnages finis avant le début de l'atlas, garde les lieux", () => {
+    const graph = {
+      entities: [
+        { wikidataId: "Q1", spheres: ["european"], kind: "event", startYear: 256 },
+        { wikidataId: "Q2", spheres: ["european"], kind: "event", startYear: 530 },
+        { wikidataId: "Q3", spheres: ["european"], kind: "figure", startYear: 440, endYear: 480 },
+        { wikidataId: "Q4", spheres: ["european"], kind: "figure", startYear: 300, endYear: 360 },
+        { wikidataId: "Q5", spheres: ["european"], kind: "place", startYear: 100 },
+        { wikidataId: "Q6", spheres: ["european"], kind: "event", startYear: null },
+      ],
+      relations: [],
+    };
+    expect(scopeAtlas(atlas, { ...data, graph }).graph.entities.map((e) => e.wikidataId)).toEqual([
+      "Q2",
+      "Q3",
+      "Q5",
+      "Q6",
+    ]);
+  });
+});
+
+describe("scopeAtlas : bataille placée par sa sphère et le cadre de l'atlas", () => {
+  const regions: Record<string, [number, number, number, number]> = {
+    musulman: [-30, -40, 150, 65],
+    ameriques: [-170, -60, -25, 84],
+  };
+  const graph = {
+    entities: [
+      // Bataille de l'Empire portugais (Amériques) au Kenya.
+      {
+        wikidataId: "Q1",
+        spheres: ["americas"],
+        kind: "event",
+        startYear: 1696,
+        location: [39.7, -4],
+      },
+      // Bataille au Brésil, même empire.
+      {
+        wikidataId: "Q2",
+        spheres: ["americas"],
+        kind: "event",
+        startYear: 1630,
+        location: [-35, -8],
+      },
+      // Bataille ottomane : sphère musulmane, dans le cadre.
+      {
+        wikidataId: "Q3",
+        spheres: ["muslim"],
+        kind: "event",
+        startYear: 1529,
+        location: [16.4, 48.2],
+      },
+    ],
+    relations: [],
+  };
+  const ids = (slug: string) =>
+    scopeAtlas(
+      {
+        slug,
+        spheres: slug === "musulman" ? ["muslim"] : ["americas"],
+        minYear: 250,
+      } as unknown as Atlas,
+      { ...data, graph },
+      regions[slug],
+    ).graph.entities.map((e) => e.wikidataId);
+
+  it("une bataille hors du cadre d'un atlas n'y figure pas, même avec sa sphère", () => {
+    expect(ids("musulman")).toEqual(["Q3"]);
+    expect(ids("ameriques")).toEqual(["Q2"]);
+  });
+});
+
 describe("clampYears", () => {
   it("écarte ce qui finit avant et ramène le début", () => {
     const items = [

@@ -18,7 +18,14 @@ interface GraphLike<E, R> {
 export function scopeAtlas<
   P extends Scoped & { wikidataId?: string },
   T extends { properties: { slug: string; from: number; to: number } },
-  E extends { wikidataId: string; spheres?: readonly string[] },
+  E extends {
+    wikidataId: string;
+    spheres?: readonly string[];
+    kind?: string;
+    startYear?: number | null;
+    endYear?: number | null;
+    location?: readonly number[] | null;
+  },
   R extends { subject: string; object: string },
   Pt extends { slug: string; inAtlas: boolean; from: number; to: number },
 >(
@@ -29,12 +36,29 @@ export function scopeAtlas<
     graph: GraphLike<E, R>;
     points: readonly Pt[];
   },
+  /**
+   * Cadre de l'atlas (réglage `clip`) : une bataille liée à une dynastie n'y figure que si elle
+   * a eu lieu dans ce cadre. Sans cadre : sphères seules.
+   */
+  region?: readonly [number, number, number, number],
 ) {
   const polities = data.polities.filter((p) => inAtlas(p.spheres, atlas));
   const slugs = new Set(polities.map((p) => p.slug));
   const registry = new Set(data.polities.map((p) => p.slug));
   const allPolityIds = new Set(data.polities.flatMap((p) => (p.wikidataId ? [p.wikidataId] : [])));
-  const entities = data.graph.entities.filter((e) => inAtlas(e.spheres, atlas));
+  // Événements et personnages finis avant le début de l'atlas écartés : le pipeline commence à
+  // l'atlas le plus ancien (250), une bataille de 256 n'a pas sa place dans l'atlas européen.
+  const inPeriod = (e: E) =>
+    e.kind === "place" ||
+    ((e.kind === "event" ? e.startYear : e.endYear) ?? atlas.minYear) >= atlas.minYear;
+  const inRegion = ([x, y]: readonly number[], [west, south, east, north] = region!) =>
+    x! >= west && x! <= east && y! >= south && y! <= north;
+  // Bataille : sphère de l'atlas et lieu dans son cadre. L'Empire britannique est dans l'atlas
+  // européen, ses batailles en Inde n'y sont pas.
+  const placed = (e: E) =>
+    inAtlas(e.spheres, atlas) &&
+    (e.kind !== "event" || !region || !e.location || !e.spheres?.length || inRegion(e.location));
+  const entities = data.graph.entities.filter((e) => placed(e) && inPeriod(e));
   const kept = new Set(entities.map((e) => e.wikidataId));
   // Relation gardée si ses deux bouts sont connus : entité de l'atlas ou dynastie (de tout atlas,
   // pour nommer les belligérants d'une bataille).
