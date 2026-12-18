@@ -25,6 +25,7 @@ import { mapPanel } from "./map/panel";
 import { etlAtlases } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { clampYears, scopeAtlas } from "./map/scope";
+import { clipToBox } from "./map/clip";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
 import {
@@ -105,10 +106,14 @@ async function main() {
   );
   const maxYear = new Date().getUTCFullYear();
 
-  for (const { atlas } of etlAtlases()) {
+  for (const { atlas, clip, clipTerritories } of etlAtlases()) {
     const base = `public/atlas/${atlas.slug}`;
     // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
-    const { polities, territories, graph, points } = scopeAtlas(atlas, built) as typeof built;
+    const scoped = scopeAtlas(atlas, built) as typeof built;
+    const { polities, graph, points } = scoped;
+    const territories = clipTerritories
+      ? clipToBox(scoped.territories as Parameters<typeof clipToBox>[0], clip)
+      : scoped.territories;
     mkdirSync(base, { recursive: true });
     // Fichier entier pour les fiches (serveur), un fichier par siècle pour la carte.
     const mapped = mapTerritories(territories);
