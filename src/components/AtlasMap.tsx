@@ -395,18 +395,31 @@ export function AtlasMap({
     setPin(null);
   };
   const base = `/atlas/${atlas.slug}`;
-  // Voisins chargés, par siècle : un fichier statique par siècle, gardé une fois lu.
-  const neighbourChunks = useRef(new Map<number, Promise<Collection>>());
-  const loadNeighbours = (century: number) => {
-    const chunks = neighbourChunks.current;
-    if (!chunks.has(century))
-      chunks.set(
-        century,
-        fetch(`${base}/neighbours/${century}.json`)
+  // Territoires et voisins chargés par siècle : un fichier statique par siècle, gardé une fois lu.
+  const chunks = useRef(new Map<string, Promise<Collection>>());
+  const loadChunk = (kind: "territories" | "neighbours", century: number) => {
+    const key = `${kind}/${century}`;
+    if (!chunks.current.has(key))
+      chunks.current.set(
+        key,
+        fetch(`${base}/${key}.json`)
           .then((r) => (r.ok ? (r.json() as Promise<Collection>) : EMPTY))
           .catch(() => EMPTY),
       );
-    return chunks.get(century)!;
+    return chunks.current.get(key)!;
+  };
+  const loadNeighbours = (century: number) => loadChunk("neighbours", century);
+  const loadTerritories = (century: number) =>
+    loadChunk("territories", century) as Promise<Territories>;
+  // Couleur de chaque dynastie, gardée d'un siècle à l'autre (fiche d'une dynastie choisie avant).
+  const [colors, setColors] = useState<ReadonlyMap<string, number>>(new Map());
+  const showTerritories = (data: Territories) => {
+    setColors((previous) => {
+      const next = new Map(previous);
+      for (const { properties: p } of data.features) next.set(p.slug, p.color);
+      return next;
+    });
+    setTerritories(data);
   };
 
   // Création de la carte, une seule fois.
@@ -416,7 +429,7 @@ export function AtlasMap({
       const [{ Map, getVersion, setWorkerUrl }, data, index, marks, zones, icons] =
         await Promise.all([
           import("maplibre-gl"),
-          fetch(`${base}/territories.json`).then((r) => r.json() as Promise<Territories>),
+          loadTerritories(centuryOf(year)),
           fetch(`${base}/polities.json`).then((r) => r.json() as Promise<PolityIndex>),
           // Repères nommés : facultatifs (un atlas peut ne pas en avoir).
           fetch(`${base}/points.json`)
@@ -435,7 +448,7 @@ export function AtlasMap({
         ]);
       if (cancelled || !container.current) return;
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
-      setTerritories(data);
+      showTerritories(data);
       setPolities(index);
       setPoints(marks);
       setZones(zones);
@@ -631,6 +644,24 @@ export function AtlasMap({
   const highlightedNeighbour = tip?.kind === "neighbour" ? tip.props.en : null;
   const century = centuryOf(year);
 
+  // Territoires du siècle courant, préchargement des siècles voisins (lecture, boutons ±10).
+  useEffect(() => {
+    if (!ready) return;
+    let current = true;
+    void loadTerritories(century).then((data) => {
+      if (!current) return;
+      (map.current?.getSource("territories") as GeoJSONSource | undefined)?.setData(data as never);
+      showTerritories(data);
+    });
+    void loadTerritories(century + 100);
+    void loadTerritories(century - 100);
+    return () => {
+      current = false;
+    };
+    // loadTerritories ne dépend que de l'atlas.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [century, ready]);
+
   // Voisins du siècle courant (et préchargement du suivant pour la lecture automatique).
   useEffect(() => {
     if (!ready) return;
@@ -792,8 +823,7 @@ export function AtlasMap({
     () => (points ? visiblePoints(points.features, year) : []),
     [points, year],
   );
-  const colorOf = (slug: string) =>
-    territories?.features.find((f) => f.properties.slug === slug)?.properties.color ?? 0;
+  const colorOf = (slug: string) => colors.get(slug) ?? 0;
   // Libellés Wikidata souvent en minuscule (« califat abbasside ») : majuscule initiale à l'affichage.
   const capitalize = (name: string) => name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
   const nameOf = (slug: string) =>
