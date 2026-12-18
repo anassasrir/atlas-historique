@@ -3,8 +3,11 @@ import { THEMES } from "@/theme/themes";
 import { ATLASES, findAtlas, maxYear } from "./config";
 
 describe("atlas", () => {
-  it("V1 : seul l'atlas du monde musulman est actif", () => {
-    expect(ATLASES.filter((a) => a.status === "active").map((a) => a.slug)).toEqual(["musulman"]);
+  it("atlas actifs : monde musulman et Europe (plan 2026-12-18)", () => {
+    expect(ATLASES.filter((a) => a.status === "active").map((a) => a.slug)).toEqual([
+      "musulman",
+      "europeen",
+    ]);
   });
 
   it("slugs uniques, en minuscules sans accent (segments d'URL)", () => {

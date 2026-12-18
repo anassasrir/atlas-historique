@@ -31,6 +31,13 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapArea: [-20, -12, 130, 56],
     gapsReport: "docs/a-verifier/vides-carte.md",
   },
+  europeen: {
+    clip: [-35, 20, 75, 78],
+    clipTerritories: true,
+    // De l'Atlantique à l'Oural, Anatolie et Caucase compris.
+    gapArea: [-25, 34, 60, 72],
+    gapsReport: "docs/a-verifier/vides-carte-europeen.md",
+  },
 };
 
 /** Atlas construits, dans l'ordre de la configuration. */

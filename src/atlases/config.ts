@@ -62,10 +62,11 @@ export const ATLASES: readonly Atlas[] = [
   },
   {
     slug: "europeen",
-    status: "coming_soon",
+    status: "active",
     theme: "european",
     spheres: ["european"],
-    minYear: -800,
+    // Fin de l'Empire romain d'Occident (plan 2026-12-18).
+    minYear: 476,
     defaultYear: 1000,
     view: { center: [12, 48], zoom: 3.5 },
     frame: [-25, 34, 45, 71],
