@@ -4,7 +4,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Nouveautés
+
+- **Atlas européen** (`/fr/europeen`) : l'Europe de 476 à aujourd'hui, de l'Atlantique à l'Oural, Anatolie et Caucase compris.
+  - 520 États viennent s'ajouter au registre, tirés de Cliopatria et nommés d'après Wikidata.
+  - 29 dynasties musulmanes y figurent aussi : califats, Seldjoukides, beyliks d'Anatolie, Safavides…
+  - La frise compte neuf ères, de l'Antiquité tardive à l'Europe contemporaine, et la carte nomme cinq mers de plus.
+  - Les fiches et la recherche couvrent les entités européennes.
+  - Les points à vérifier sont dans [docs/a-verifier/europe-1.md](docs/a-verifier/europe-1.md).
+
 ### Améliorations
+
+- **Territoires chargés par siècle** : la carte ne télécharge que le siècle affiché et ses voisins (de 10 à 80 Ko compressés par siècle pour l'atlas musulman) au lieu de tous les territoires d'un coup.
+- **Atlas régional découpé à son cadre** : dans l'atlas européen, les empires coloniaux s'arrêtent au cadre de la carte.
 
 - **Pipeline multi-atlas** (préparation de l'atlas européen) : une seule base de données pour tous les atlas ; chaque atlas publie sa part dans `public/atlas/<atlas>/`, avec ses propres voisins et son propre rapport des vides. L'atlas musulman est inchangé.
 
