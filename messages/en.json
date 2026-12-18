@@ -50,8 +50,8 @@
     },
     "ameriques": {
       "name": "Atlas of the Americas",
-      "tagline": "Pre-Columbian civilizations and the New World",
-      "description": "From the Maya, Aztec and Inca empires to today's nations."
+      "tagline": "250 – today · Pre-Columbian civilisations and the New World",
+      "description": "From the Maya cities, Teotihuacan and the Aztec and Inca empires to today’s nations, from Alaska to Tierra del Fuego."
     }
   },
   "atlas": {
@@ -139,7 +139,13 @@
       "baltique": "Baltic Sea",
       "norvege": "Norwegian Sea",
       "adriatique": "Adriatic Sea",
-      "egee": "Aegean Sea"
+      "egee": "Aegean Sea",
+      "pacifique": "Pacific Ocean",
+      "atlantique-ouest": "Atlantic Ocean",
+      "atlantique-sud": "South Atlantic",
+      "caraibes": "Caribbean Sea",
+      "golfe-du-mexique": "Gulf of Mexico",
+      "hudson": "Hudson Bay"
     },
     "panel": {
       "label": "Dynasty profile: {name}",
@@ -356,6 +362,15 @@
       "revolutions": "Revolutions and nations",
       "wars": "World wars and Cold War",
       "contemporary": "Contemporary Europe"
+    },
+    "ameriques": {
+      "classic": "Classic period",
+      "postclassic": "Postclassic period",
+      "conquest": "Contact and conquest",
+      "colonial": "Colonial empires",
+      "independence": "Revolutions and independence",
+      "nations": "Young nations and expansion",
+      "contemporary": "Contemporary Americas"
     }
   },
   "footer": {
@@ -451,6 +466,15 @@
       "absolutism": "Enlightenment",
       "revolutions": "Revolutions",
       "wars": "20th century",
+      "contemporary": "Today"
+    },
+    "ameriques": {
+      "classic": "Classic",
+      "postclassic": "Postclassic",
+      "conquest": "Conquest",
+      "colonial": "Colonies",
+      "independence": "Independence",
+      "nations": "19th century",
       "contemporary": "Today"
     }
   },

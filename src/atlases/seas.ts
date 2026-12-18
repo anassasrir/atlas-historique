@@ -17,4 +17,11 @@ export const SEAS = [
   { key: "norvege", at: [3, 67] },
   { key: "adriatique", at: [15.3, 43] },
   { key: "egee", at: [25, 38.8] },
+  // Atlas des Amériques (plan 2026-12-18).
+  { key: "pacifique", at: [-112, 8] },
+  { key: "atlantique-ouest", at: [-52, 24] },
+  { key: "atlantique-sud", at: [-28, -28] },
+  { key: "caraibes", at: [-76, 15] },
+  { key: "golfe-du-mexique", at: [-91, 25] },
+  { key: "hudson", at: [-86, 59] },
 ] as const satisfies readonly { key: string; at: readonly [number, number] }[];
