@@ -22,6 +22,7 @@ import {
 } from "./figures";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
+import { readSlugLock } from "./lib/slug";
 import { pipelineMinYear } from "./lib/atlases";
 import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
@@ -154,6 +155,7 @@ async function main() {
     entities,
     minYear: MIN_YEAR,
     aliases,
+    lockedSlugs: readSlugLock(readFileSync("data/curated/entity-slugs.csv", "utf8")),
   });
   const monuments = readMonuments(readFileSync("data/curated/monuments.csv", "utf8"));
   const monumentEntities = await fetchEntities(
