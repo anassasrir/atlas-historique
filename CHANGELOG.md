@@ -4,6 +4,30 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.7.0] — 2026-12-18 — Atlas des Amériques
+
+### En bref
+
+Troisième atlas ouvert : les Amériques de 250 à aujourd'hui, de l'Alaska à la Terre de Feu, avec 103 États et 23 États européens partagés. Les adresses des pages publiées sont désormais figées, et chaque atlas n'affiche que les batailles de sa période et de son cadre.
+
+### Comment tester
+
+- https://atlas-historique.vercel.app/fr : trois atlas actifs.
+- `/fr/ameriques?annee=600&z=6&c=-89.6,17.2` : « Cités-États mayas » au survol ; la frise affiche « Classique ».
+- `/fr/ameriques?annee=1500&z=6&c=-72,-13.5` : « Empire inca » au survol.
+- `/fr/ameriques?annee=1650&z=8&c=-74,40.7` : « Nouvelle-Néerlande » au survol.
+- `/fr/ameriques?annee=1700&z=6&c=-76,43` : « Confédération iroquoise », sans date de l'hégire.
+- `/fr/europeen?annee=1700` : les batailles d'Inde et de Corée ne s'affichent plus.
+
+### Limites connues
+
+- **Avant 1500** : une quinzaine d'entités seulement. Tiwanaku, Wari, Moche, les Mississippiens, les Muiscas et les Taïnos arrivent en v0.8.
+- **Vides** : 26 vides sont relevés, dont les Grandes Plaines, l'Amazonie et le Gran Chaco (`docs/a-verifier/vides-carte-ameriques.md`). Les nations autochtones arrivent en v0.9.
+- **Calques** : l'atlas n'a encore ni personnages ni routes commerciales.
+- **Superpositions** : le royaume de France recouvre la Nouvelle-France (AV-A-1-006).
+
+### Détails
+
 ### Nouveautés
 
 - **Atlas des Amériques** (`/fr/ameriques`) : de 250 à aujourd'hui, de l'Alaska à la Terre de Feu.
@@ -17,6 +41,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 - **Adresses des pages stables** : les adresses déjà publiées des batailles, personnages et villes sont figées (`data/curated/entity-slugs.csv`). Une entité ajoutée plus tard ne prend plus l'adresse d'une page existante : la bataille de Ctésiphon de 1915 garde `bataille-de-ctesiphon` malgré l'arrivée de celle de 363.
 - **Calques bornés à la période de l'atlas** : un atlas n'affiche plus les batailles et les personnages antérieurs à sa première année.
+- **Calques bornés au cadre de l'atlas** : une bataille liée à une dynastie n'apparaît que si elle a eu lieu dans le cadre de la carte. De même, une route commerciale n'apparaît que si elle passe par ce cadre.
+
+### Corrections
+
+- **Dates de l'hégire** : elles ne s'affichent plus que dans les atlas qui les utilisent (musulman et mondial).
+- **Mombasa (1696) et Surate (1704)** : ces deux sièges sont rattachés aux Ya'ariba (AV-A-1-005).
 
 ## [0.6.0] — 2026-12-18 — Atlas européen
 
@@ -366,7 +396,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.6.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.0
 [0.6.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.6.0
 [0.5.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.5.0
 [0.4.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.4.1
