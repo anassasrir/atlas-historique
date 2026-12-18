@@ -38,7 +38,10 @@ export function LayerTooltip({
   pinned,
   nameOf,
   onOpenFigure,
+  hijri: withCalendar = true,
 }: {
+  /** Années aussi en hégire (atlas musulman) ; non par défaut ailleurs. */
+  hijri?: boolean;
   target: LayerTarget;
   year: number;
   pinned: boolean;
@@ -51,7 +54,7 @@ export function LayerTooltip({
   const tf = useTranslations("map.famous");
   const tg = useTranslations("map.goods");
   const withHijri = (value: number) => {
-    const hijri = hijriLabel(value);
+    const hijri = withCalendar ? hijriLabel(value) : null;
     return hijri ? t("yearHijri", { year: value, hijri }) : String(value);
   };
   const title = (name: string, icon: MapIcon | "route") => (

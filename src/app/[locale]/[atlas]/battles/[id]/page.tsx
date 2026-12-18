@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { findAtlas } from "@/atlases/config";
+import { findAtlas, usesHijri } from "@/atlases/config";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EntityImage } from "@/components/EntityImage";
 import { PageLayout } from "@/components/ui/PageLayout";
@@ -55,7 +55,7 @@ export default async function BattlePage({ params }: PageProps<"/[locale]/[atlas
   const near = nearby(all, b.at, 50)
     .filter((x) => x.id !== b.id)
     .slice(0, 10);
-  const hijri = hijriLabel(b.y);
+  const hijri = usesHijri(atlasSlug) ? hijriLabel(b.y) : null;
 
   return (
     <PageLayout atlas={atlas.slug} theme={atlas.theme} width="wide">

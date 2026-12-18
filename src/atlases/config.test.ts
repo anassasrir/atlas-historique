@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { THEMES } from "@/theme/themes";
-import { ATLASES, findAtlas, maxYear } from "./config";
+import { ATLASES, findAtlas, maxYear, usesHijri } from "./config";
 
 describe("atlas", () => {
   it("atlas actifs : monde musulman, Europe et Amériques (plans 2026-12-18)", () => {
@@ -9,6 +9,15 @@ describe("atlas", () => {
       "europeen",
       "ameriques",
     ]);
+  });
+
+  it("hégire : atlas mondial et musulman seulement", () => {
+    expect(usesHijri("musulman")).toBe(true);
+    expect(usesHijri("mondial")).toBe(true);
+    expect(usesHijri("africain")).toBe(false);
+    expect(usesHijri("europeen")).toBe(false);
+    expect(usesHijri("ameriques")).toBe(false);
+    expect(usesHijri("inconnu")).toBe(false);
   });
 
   it("slugs uniques, en minuscules sans accent (segments d'URL)", () => {

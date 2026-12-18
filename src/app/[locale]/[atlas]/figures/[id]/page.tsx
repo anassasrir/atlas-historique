@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { findAtlas } from "@/atlases/config";
+import { findAtlas, usesHijri } from "@/atlases/config";
 import { EntityImage } from "@/components/EntityImage";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageLayout } from "@/components/ui/PageLayout";
@@ -62,7 +62,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
   const [born, died] = f.life;
   const year = (value: number | null) => {
     if (value === null) return t("figurePage.unknown");
-    const hijri = hijriLabel(value);
+    const hijri = usesHijri(atlasSlug) ? hijriLabel(value) : null;
     return hijri ? t("map.layers.yearHijri", { year: String(value), hijri }) : String(value);
   };
 
