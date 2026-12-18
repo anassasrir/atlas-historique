@@ -264,6 +264,8 @@ export interface GraphInput {
    * dynastie s'il tombe dans ses dates.
    */
   aliases?: ReadonlyMap<string, string>;
+  /** Slugs déjà publiés, par type (data/curated/entity-slugs.csv) : jamais changés. */
+  lockedSlugs?: ReadonlyMap<string, ReadonlyMap<string, string>>;
 }
 
 /** Assemble entités et relations, attribue les slugs et les sphères (celles des dynasties liées). */
@@ -435,6 +437,8 @@ export function buildGraph(input: GraphInput): {
         name: labels(d.entity),
         year: d.start?.year ?? null,
       })),
+      [],
+      input.lockedSlugs?.get(kind),
     );
     for (const d of ofKind) {
       const name = labels(d.entity);

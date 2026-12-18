@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   buildGraph,
   capitals,
@@ -10,7 +11,7 @@ import {
   type PolityRef,
 } from "./graph";
 import type { Cache } from "./lib/cache";
-import { assignSlugs, slugify } from "./lib/slug";
+import { assignSlugs, readSlugLock, slugify } from "./lib/slug";
 import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
 import type { WbClaim, WbEntity, WbSnak } from "./wikidata/entities";
 import { qid, runSparql, sparqlUrl, values } from "./wikidata/sparql";
@@ -100,6 +101,38 @@ describe("slugs", () => {
     expect(slugs.get("Q40")).toBe("battle-of-talas");
     expect(slugs.get("Q50")).toBe("q50");
     expect(slugs.get("Q60")).toBe("talas-q60");
+  });
+
+  it("assignSlugs : un slug publié ne change pas quand une entité plus ancienne arrive", () => {
+    const items = [
+      { wikidataId: "Q5", name: { fr: "Bataille de Ctésiphon" }, year: 363 },
+      { wikidataId: "Q9", name: { fr: "Bataille de Ctésiphon" }, year: 1915 },
+    ];
+    const slugs = assignSlugs(items, [], new Map([["Q9", "bataille-de-ctesiphon"]]));
+    expect(slugs.get("Q9")).toBe("bataille-de-ctesiphon");
+    expect(slugs.get("Q5")).toBe("bataille-de-ctesiphon-363");
+    // Slug publié réservé même si son entité n'est plus là.
+    expect(assignSlugs([items[0]!], [], new Map([["Q9", "bataille-de-ctesiphon"]])).get("Q5")).toBe(
+      "bataille-de-ctesiphon-363",
+    );
+  });
+
+  it("readSlugLock : slugs publiés par type, entrées invalides refusées", () => {
+    const header = "kind,wikidata_id,slug\n";
+    const lock = readSlugLock(
+      `${header}event,Q9,bataille-de-ctesiphon\nplace,Q8810,grenade-q8810\n`,
+    );
+    expect(lock.get("event")?.get("Q9")).toBe("bataille-de-ctesiphon");
+    expect(lock.get("place")?.get("Q8810")).toBe("grenade-q8810");
+    expect(() => readSlugLock(`${header}battle,Q1,a\n`)).toThrow("type");
+    expect(() => readSlugLock(`${header}event,X1,a\n`)).toThrow("identifiant");
+    expect(() => readSlugLock(`${header}event,Q1,A b\n`)).toThrow("slug");
+    expect(() => readSlugLock(`${header}event,Q1,a\nevent,Q2,a\n`)).toThrow("double");
+  });
+
+  it("le fichier versionné des slugs publiés est valide", () => {
+    const lock = readSlugLock(readFileSync("data/curated/entity-slugs.csv", "utf8"));
+    expect(lock.get("event")?.size).toBeGreaterThan(5000);
   });
 });
 
