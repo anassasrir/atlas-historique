@@ -110,7 +110,18 @@ async function main() {
     // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
     const { polities, territories, graph, points } = scopeAtlas(atlas, built) as typeof built;
     mkdirSync(base, { recursive: true });
-    write(`${base}/territories.json`, mapTerritories(territories));
+    // Fichier entier pour les fiches (serveur), un fichier par siècle pour la carte.
+    const mapped = mapTerritories(territories);
+    write(`${base}/territories.json`, mapped);
+    const territoryChunks = byCentury(mapped.features);
+    const territoryDir = `${base}/territories`;
+    rmSync(territoryDir, { recursive: true, force: true });
+    mkdirSync(territoryDir, { recursive: true });
+    for (const c of centuriesOf(atlas.minYear, maxYear))
+      write(`${territoryDir}/${c}.json`, {
+        type: "FeatureCollection",
+        features: territoryChunks.get(c) ?? [],
+      });
     write(`${base}/polities.json`, mapPolities(polities, media));
     // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
     const figureLinks = linkFigures(

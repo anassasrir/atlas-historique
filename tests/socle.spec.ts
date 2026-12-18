@@ -84,7 +84,11 @@ test.describe("atlas du monde musulman", () => {
     await page.getByTestId("year-slider").press("PageUp");
     await expect(page.getByRole("heading", { name: "Territoires en 1109" })).toBeVisible();
     await expect(legend.locator('[data-slug="almoravides"]')).toBeVisible();
-    expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(1);
+    // Un fichier par siècle, lu une seule fois : 1000 (et 1100 préchargé), jamais le fichier entier.
+    expect(
+      requests.filter((u) => u.includes("/atlas/musulman/territories/1000.json")),
+    ).toHaveLength(1);
+    expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(0);
   });
 
   test("survol : l'infobulle nomme la dynastie (Égypte en 1099 : Fatimides)", async ({ page }) => {
