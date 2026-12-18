@@ -23,6 +23,19 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "colonial", from: 1800, to: 1923 },
     { id: "contemporary", from: 1924, to: null },
   ],
+  // Périodisation usuelle de l'histoire européenne (Le Goff, Braudel) : césures de 476, 751,
+  // 987, 1300, 1492, 1648, 1789, 1914 et 1991, repères plutôt que frontières (AV-E-1-003).
+  europeen: [
+    { id: "lateAntiquity", from: 476, to: 750 },
+    { id: "carolingian", from: 751, to: 986 },
+    { id: "central", from: 987, to: 1299 },
+    { id: "late", from: 1300, to: 1491 },
+    { id: "renaissance", from: 1492, to: 1647 },
+    { id: "absolutism", from: 1648, to: 1788 },
+    { id: "revolutions", from: 1789, to: 1913 },
+    { id: "wars", from: 1914, to: 1990 },
+    { id: "contemporary", from: 1991, to: null },
+  ],
 };
 
 /** Ère contenant l'année, ou `undefined`. */

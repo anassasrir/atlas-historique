@@ -40,8 +40,8 @@
     },
     "europeen": {
       "name": "Atlas européen",
-      "tagline": "Antiquité – époque contemporaine",
-      "description": "Des cités-États grecques et de l’Empire romain jusqu’aux révolutions modernes."
+      "tagline": "476 – aujourd’hui · Royaumes, empires et nations",
+      "description": "Des royaumes barbares et de Byzance aux nations contemporaines, de l’Atlantique à l’Oural, Anatolie et Caucase compris."
     },
     "asiatique": {
       "name": "Atlas asiatique",
@@ -134,7 +134,12 @@
       "rouge": "Mer Rouge",
       "golfe-persique": "Golfe Persique",
       "arabie": "Mer d’Arabie",
-      "indien": "Océan Indien"
+      "indien": "Océan Indien",
+      "nord": "Mer du Nord",
+      "baltique": "Mer Baltique",
+      "norvege": "Mer de Norvège",
+      "adriatique": "Mer Adriatique",
+      "egee": "Mer Égée"
     },
     "panel": {
       "label": "Fiche de la dynastie : {name}",
@@ -340,6 +345,17 @@
       "empires": "Empires ottoman, safavide et moghol",
       "colonial": "Réformes et colonisation",
       "contemporary": "États contemporains"
+    },
+    "europeen": {
+      "lateAntiquity": "Antiquité tardive et royaumes barbares",
+      "carolingian": "Carolingiens et invasions",
+      "central": "Moyen Âge central et croisades",
+      "late": "Bas Moyen Âge",
+      "renaissance": "Renaissance et Réformes",
+      "absolutism": "Absolutismes et Lumières",
+      "revolutions": "Révolutions et nations",
+      "wars": "Guerres mondiales et guerre froide",
+      "contemporary": "Europe contemporaine"
     }
   },
   "footer": {
@@ -425,6 +441,17 @@
       "empires": "Grands empires",
       "colonial": "Réformes",
       "contemporary": "Moderne"
+    },
+    "europeen": {
+      "lateAntiquity": "Royaumes barbares",
+      "carolingian": "Carolingiens",
+      "central": "Moyen Âge central",
+      "late": "Bas Moyen Âge",
+      "renaissance": "Renaissance",
+      "absolutism": "Lumières",
+      "revolutions": "Révolutions",
+      "wars": "XXe siècle",
+      "contemporary": "Aujourd’hui"
     }
   },
   "dynasty": {

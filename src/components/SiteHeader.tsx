@@ -6,9 +6,12 @@ import { routing } from "@/i18n/routing";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SearchBox } from "./SearchBox";
 import { StarMark } from "./StarMark";
+import { ENTITY_ATLASES } from "@/app/[locale]/[atlas]/data";
 
-/** Atlas cherché depuis le portail et les pages communes : le seul ouvert en V1. */
+/** Atlas cherché depuis le portail et les pages communes : hors de tout atlas. */
 const DEFAULT_SEARCH_ATLAS = "musulman";
+/** Atlas qui ont leur index de recherche : la recherche porte sur l'atlas ouvert. */
+const SEARCH_ATLASES: ReadonlySet<string> = new Set(ENTITY_ATLASES);
 
 /**
  * En-tête commun, d'après la maquette 02 : emblème, titre en capitales dorées et, dessous, le
@@ -56,7 +59,7 @@ export async function SiteHeader({ atlas }: { atlas?: string }) {
           <Suspense>
             <LanguageSwitcher />
           </Suspense>
-          <SearchBox atlas={DEFAULT_SEARCH_ATLAS} />
+          <SearchBox atlas={atlas && SEARCH_ATLASES.has(atlas) ? atlas : DEFAULT_SEARCH_ATLAS} />
         </div>
       </div>
     </header>

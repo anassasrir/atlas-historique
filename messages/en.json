@@ -40,8 +40,8 @@
     },
     "europeen": {
       "name": "European Atlas",
-      "tagline": "Antiquity – modern era",
-      "description": "From the Greek city-states and the Roman Empire to the modern revolutions."
+      "tagline": "476 – today · Kingdoms, empires and nations",
+      "description": "From the barbarian kingdoms and Byzantium to today’s nations, from the Atlantic to the Urals, Anatolia and the Caucasus included."
     },
     "asiatique": {
       "name": "Asian Atlas",
@@ -134,7 +134,12 @@
       "rouge": "Red Sea",
       "golfe-persique": "Persian Gulf",
       "arabie": "Arabian Sea",
-      "indien": "Indian Ocean"
+      "indien": "Indian Ocean",
+      "nord": "North Sea",
+      "baltique": "Baltic Sea",
+      "norvege": "Norwegian Sea",
+      "adriatique": "Adriatic Sea",
+      "egee": "Aegean Sea"
     },
     "panel": {
       "label": "Dynasty profile: {name}",
@@ -340,6 +345,17 @@
       "empires": "Ottoman, Safavid and Mughal empires",
       "colonial": "Reform and colonisation",
       "contemporary": "Modern states"
+    },
+    "europeen": {
+      "lateAntiquity": "Late Antiquity and barbarian kingdoms",
+      "carolingian": "Carolingians and invasions",
+      "central": "High Middle Ages and Crusades",
+      "late": "Late Middle Ages",
+      "renaissance": "Renaissance and Reformations",
+      "absolutism": "Absolutism and Enlightenment",
+      "revolutions": "Revolutions and nations",
+      "wars": "World wars and Cold War",
+      "contemporary": "Contemporary Europe"
     }
   },
   "footer": {
@@ -425,6 +441,17 @@
       "empires": "Great empires",
       "colonial": "Reforms",
       "contemporary": "Modern"
+    },
+    "europeen": {
+      "lateAntiquity": "Barbarian kingdoms",
+      "carolingian": "Carolingians",
+      "central": "High Middle Ages",
+      "late": "Late Middle Ages",
+      "renaissance": "Renaissance",
+      "absolutism": "Enlightenment",
+      "revolutions": "Revolutions",
+      "wars": "20th century",
+      "contemporary": "Today"
     }
   },
   "dynasty": {

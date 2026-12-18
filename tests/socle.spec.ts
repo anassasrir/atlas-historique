@@ -13,9 +13,10 @@ test.describe("portail", () => {
     await expect(cards).toHaveCount(6);
     await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
     await expect(page.getByTestId("atlas-card-africain")).toContainText("Atlas du monde africain");
-    await expect(page.locator("[data-status=active]")).toHaveCount(1);
+    await expect(page.locator("[data-status=active]")).toHaveCount(2);
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
-    await expect(page.getByTestId("atlas-card-europeen")).toContainText("Bientôt disponible");
+    await expect(page.getByTestId("atlas-card-europeen")).toContainText("Explorer l’atlas");
+    await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Bientôt disponible");
   });
 
   test("la racine redirige vers une langue préfixée", async ({ page }) => {
@@ -570,8 +571,8 @@ test.describe("atlas du monde musulman", () => {
 });
 
 test.describe("atlas à venir et pages annexes", () => {
-  test("/fr/europeen : bientôt disponible", async ({ page }) => {
-    await page.goto("/fr/europeen");
+  test("/fr/asiatique : bientôt disponible", async ({ page }) => {
+    await page.goto("/fr/asiatique");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bientôt disponible");
   });
 
