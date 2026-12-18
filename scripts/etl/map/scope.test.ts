@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Atlas } from "../../../src/atlases/config";
-import { scopeAtlas } from "./scope";
+import { clampYears, scopeAtlas } from "./scope";
 
-const atlas = { slug: "europeen", spheres: ["european"] } as unknown as Atlas;
+const atlas = { slug: "europeen", spheres: ["european"], minYear: 476 } as unknown as Atlas;
 const data = {
   polities: [
     { slug: "ottomans", wikidataId: "Q1", spheres: ["muslim", "european"] },
@@ -21,10 +21,10 @@ const data = {
     ],
   },
   points: [
-    { slug: "ottomans", inAtlas: true },
-    { slug: "abbassides", inAtlas: true },
-    { slug: "aures", inAtlas: false },
-    { slug: "maghraouas", inAtlas: true },
+    { slug: "ottomans", inAtlas: true, from: 1299, to: 1922 },
+    { slug: "abbassides", inAtlas: true, from: 750, to: 1258 },
+    { slug: "aures", inAtlas: false, from: 484, to: 703 },
+    { slug: "maghraouas", inAtlas: true, from: 610, to: 1070 },
   ],
 };
 
@@ -50,7 +50,7 @@ describe("scopeAtlas", () => {
   });
 
   it("entité sans sphère, repère hors du registre : atlas musulman seulement", () => {
-    const muslim = { slug: "musulman", spheres: ["muslim"] } as unknown as Atlas;
+    const muslim = { slug: "musulman", spheres: ["muslim"], minYear: 610 } as unknown as Atlas;
     expect(scopeAtlas(muslim, data).points.map((p) => p.inAtlas)).toEqual([
       true,
       true,
@@ -61,6 +61,26 @@ describe("scopeAtlas", () => {
       "Q10",
       "Q11",
       "Q12",
+    ]);
+  });
+
+  it("repères : dates ramenées au début de l'atlas", () => {
+    const muslim = { slug: "musulman", spheres: ["muslim"], minYear: 610 } as unknown as Atlas;
+    expect(scopeAtlas(muslim, data).points.find((p) => p.slug === "aures")?.from).toBe(610);
+    expect(scopeAtlas(atlas, data).points.find((p) => p.slug === "aures")?.from).toBe(484);
+  });
+});
+
+describe("clampYears", () => {
+  it("écarte ce qui finit avant et ramène le début", () => {
+    const items = [
+      { from: 400, to: 500 },
+      { from: 500, to: 700 },
+      { from: 650, to: 700 },
+    ];
+    expect(clampYears(items, 610)).toEqual([
+      { from: 610, to: 700 },
+      { from: 650, to: 700 },
     ]);
   });
 });
