@@ -50,7 +50,16 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
    - `export-map` écrit aussi `public/atlas/musulman/contested.json` : zones contestées contemporaines (décision 0005), formes de Natural Earth `ne_10m_admin_0_disputed_areas` (version figée dans `data/sources.lock.json`) datées par `data/curated/contested-zones.csv` (clé, nom Natural Earth, années, source). Noms et notes dans les messages (`map.contested.<clé>`, `map.notes.<clé>`).
    - `export-map` écrit aussi `public/atlas/musulman/images.json` : l'image des pages d'entités (`scripts/etl/map/images.ts`), pour les personnages, batailles, villes et monuments publiés. Une entrée par entité : `[vignette, auteur, licence, page Commons, type]`. Ordre de préférence : portrait puis calligraphie pour un personnage, illustration pour une bataille, photo pour un lieu. Vignettes aux largeurs standard de Wikimedia (500 px pour un portrait, 960 px pour un bandeau) : une largeur non standard comme 640 px renvoie une erreur 400.
 4. **`seed`** : insertion ou mise à jour Drizzle, idempotente sur `wikidata_id` (ou `slug` pour les entités manuelles).
-5. **`audit-gaps`** (après `export-map`, facultatif) : vides de la carte relevés sur les fichiers publiés → `docs/a-verifier/vides-carte.md` (voir le guide).
+5. **`audit-gaps`** (après `export-map`, facultatif) : vides de la carte relevés sur les fichiers publiés, un rapport par atlas (`docs/a-verifier/vides-carte.md` pour l'atlas musulman ; voir le guide).
+
+**Plusieurs atlas (plan 2026-12-18).** Le pipeline construit une seule base pour tous les atlas qui ne sont pas « bientôt disponibles » dans `src/atlases/config.ts` (`scripts/etl/lib/atlases.ts`) :
+
+- sa première année est la plus ancienne de ces atlas ;
+- `build-neighbours` calcule les voisins de chaque atlas (`data/build/neighbours.<atlas>.geojson`) : une dynastie d'un autre atlas y reste un voisin gris ;
+- `export-map` publie la part de chaque atlas dans `public/atlas/<atlas>/` (`scripts/etl/map/scope.ts`), choisie par les sphères des dynasties et des entités ;
+- une entité sans sphère (événement ou lieu saisi à la main sans dynastie liée) et un repère hors du registre comptent pour l'atlas musulman ;
+- les réglages propres à chaque atlas (découpe des voisins, zone et rapport de l'audit des vides) sont dans `scripts/etl/lib/atlases.ts`. Un atlas construit sans réglages arrête le pipeline.
+
 6. **`check`** : rapport de qualité.
    - dynasties sans forme ou sans souverain ;
    - trous de la frise ;

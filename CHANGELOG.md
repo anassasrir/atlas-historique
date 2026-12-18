@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ### Améliorations
 
+- **Pipeline multi-atlas** (préparation de l'atlas européen) : une seule base de données pour tous les atlas ; chaque atlas publie sa part dans `public/atlas/<atlas>/`, avec ses propres voisins et son propre rapport des vides. L'atlas musulman est inchangé.
+
 - **Nûl Lamta (Asrir)** : la cité caravanière de l'oasis d'Asrir, dans l'oued Noun (13 km au sud-est de Guelmim), est sur la carte.
   - Du VIIIe siècle à 1055, son repère et sa zone remplissent l'oued Noun, qui était vide.
   - De 1056 au XIIIe siècle, son repère reste visible dans le territoire almoravide puis almohade.
