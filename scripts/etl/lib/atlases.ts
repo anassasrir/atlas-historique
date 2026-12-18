@@ -11,6 +11,11 @@ export interface EtlAtlas {
   atlas: Atlas;
   /** Découpe des voisins (ouest, sud, est, nord) : les empires coloniaux y sont coupés. */
   clip: Box;
+  /**
+   * Territoires découpés à `clip` eux aussi : un atlas régional n'a pas à charger les empires
+   * coloniaux du monde entier. L'atlas musulman garde ses formes entières.
+   */
+  clipTerritories: boolean;
   /** Zone de l'audit des vides (ouest, sud, est, nord). */
   gapArea: Box;
   /** Rapport de l'audit des vides. */
@@ -21,6 +26,7 @@ export interface EtlAtlas {
 const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
   musulman: {
     clip: [-30, -40, 150, 65],
+    clipTerritories: false,
     // Du Sénégal à l'Indonésie, du Sahel aux steppes.
     gapArea: [-20, -12, 130, 56],
     gapsReport: "docs/a-verifier/vides-carte.md",
