@@ -413,6 +413,9 @@ export function AtlasMap({
     loadChunk("territories", century) as Promise<Territories>;
   // Couleur de chaque dynastie, gardée d'un siècle à l'autre (fiche d'une dynastie choisie avant).
   const [colors, setColors] = useState<ReadonlyMap<string, number>>(new Map());
+  // Siècle affiché par la carte : le même fichier n'est pas renvoyé à MapLibre, qui recalculerait
+  // ses tuiles (survol et clic manqués juste après le chargement).
+  const shownTerritories = useRef<Territories | null>(null);
   const showTerritories = (data: Territories) => {
     setColors((previous) => {
       const next = new Map(previous);
@@ -583,6 +586,7 @@ export function AtlasMap({
           if (image && !instance.hasImage(id))
             instance.addImage(id, image, { pixelRatio: ICON_PIXEL_RATIO });
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
+        shownTerritories.current = data;
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
         (instance.getSource("zones") as GeoJSONSource).setData(zones as never);
         // Zones contestées : motif ajouté avant les données, sinon les tuiles déjà mises en page
@@ -649,7 +653,8 @@ export function AtlasMap({
     if (!ready) return;
     let current = true;
     void loadTerritories(century).then((data) => {
-      if (!current) return;
+      if (!current || data === shownTerritories.current) return;
+      shownTerritories.current = data;
       (map.current?.getSource("territories") as GeoJSONSource | undefined)?.setData(data as never);
       showTerritories(data);
     });
