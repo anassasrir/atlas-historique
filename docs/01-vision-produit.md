@@ -19,7 +19,7 @@ L'utilisateur :
 | Mondial        | `/[locale]/mondial`   | Bientôt (V2) | Bleu nuit, laiton, parchemin          | Antiquité – aujourd'hui         |
 | Monde musulman | `/[locale]/musulman`  | **Actif**    | Noir profond, or, géométrie islamique | 610 – aujourd'hui               |
 | Africain       | `/[locale]/africain`  | Bientôt      | Brun nuit, ocre, terre                | Antiquité – aujourd'hui         |
-| Européen       | `/[locale]/europeen`  | Bientôt      | Bleu royal, argent, héraldique        | Antiquité – aujourd'hui         |
+| Européen       | `/[locale]/europeen`  | **Actif**    | Bleu royal, argent, héraldique        | 476 – aujourd'hui               |
 | Asiatique      | `/[locale]/asiatique` | Bientôt      | Laque noire, vermillon, jade          | Antiquité – aujourd'hui         |
 | Amériques      | `/[locale]/ameriques` | Bientôt      | Obsidienne, turquoise, terre cuite    | Période classique – aujourd'hui |
 

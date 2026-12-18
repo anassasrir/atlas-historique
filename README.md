@@ -2,7 +2,7 @@
 
 Carte historique interactive avec frise chronologique et fiches encyclopédiques reliées : dynasties, personnages, batailles, villes et monuments. En français, anglais et arabe, avec double calendrier grégorien et hégirien.
 
-**V1 : Atlas du monde musulman**, de 610 à aujourd'hui. Les autres atlas (mondial, africain, européen, asiatique, Amériques) viendront ensuite.
+**Atlas du monde musulman** (610 à aujourd'hui) et **atlas européen** (476 à aujourd'hui, en cours). Les autres atlas (mondial, africain, asiatique, Amériques) viendront ensuite.
 
 **En ligne : https://atlas-historique.vercel.app** (état : [/api/health](https://atlas-historique.vercel.app/api/health)).
 
