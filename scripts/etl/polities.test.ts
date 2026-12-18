@@ -27,9 +27,15 @@ describe("polities.csv", () => {
       "almoravides",
       "ottomans",
       "moghols",
+      "empire-byzantin",
+      "royaume-de-france",
+      "saint-empire-romain-germanique",
     ])
       expect(slugs).toContain(slug);
-    expect(curated.every((p) => p.spheres.includes("muslim"))).toBe(true);
+    // Chaque dynastie appartient à un atlas construit (musulman ou européen).
+    expect(
+      curated.every((p) => p.spheres.includes("muslim") || p.spheres.includes("european")),
+    ).toBe(true);
   });
 
   it("rejette identifiants, slugs et sphères invalides ou en double", () => {

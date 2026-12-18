@@ -768,3 +768,142 @@ names:
     en: "Republic of Kosovo"
     ar: "جمهورية كوسوفو"
     source: wikidata
+  # Atlas européen : éléments Wikidata « histoire de… » ou sans libellé français (AV-E-1-002).
+  - wikidata_id: Q236036
+    name: "Républiques soviétiques"
+    fr: "Républiques soviétiques"
+    en: "Soviet republics"
+    ar: "الجمهوريات السوفيتية"
+    source: cliopatria
+  - wikidata_id: Q215443
+    name: "Empire suédois"
+    fr: "Empire suédois"
+    en: "Swedish Empire"
+    ar: "الإمبراطورية السويدية"
+    source: cliopatria
+  - wikidata_id: Q2267264
+    name: "Royaume de Suède (ère de la Liberté)"
+    fr: "Royaume de Suède (ère de la Liberté)"
+    en: "Kingdom of Sweden (Age of Liberty)"
+    ar: "مملكة السويد (عصر الحرية)"
+    source: cliopatria
+  - wikidata_id: Q3300409
+    name: "Royaume de Suède (période gustavienne)"
+    fr: "Royaume de Suède (période gustavienne)"
+    en: "Kingdom of Sweden (Gustavian era)"
+    ar: "مملكة السويد (العهد الغوستافي)"
+    source: cliopatria
+  - wikidata_id: Q3290518
+    name: "Royaume de Suède (1523-1611)"
+    fr: "Royaume de Suède (1523-1611)"
+    en: "Kingdom of Sweden (1523-1611)"
+    ar: "مملكة السويد (1523-1611)"
+    source: cliopatria
+  - wikidata_id: Q111953993
+    name: "Danemark-Angleterre"
+    fr: "Danemark-Angleterre"
+    en: "Denmark-England"
+    ar: "الدنمارك وإنجلترا"
+    source: cliopatria
+  - wikidata_id: Q149427
+    name: "Empire de Samo"
+    fr: "Empire de Samo"
+    en: "Samo's Empire"
+    ar: "مملكة سامو"
+    source: cliopatria
+  - wikidata_id: Q187830
+    name: "Autriche"
+    fr: "Autriche"
+    en: "Austria"
+    ar: "النمسا"
+    source: cliopatria
+  - wikidata_id: Q784963
+    name: "Angleterre anglo-saxonne"
+    fr: "Angleterre anglo-saxonne"
+    en: "Anglo-Saxon England"
+    ar: "إنجلترا الأنجلوساكسونية"
+    source: cliopatria
+  - wikidata_id: Q3136880
+    name: "Comté d'Auvergne"
+    fr: "Comté d'Auvergne"
+    en: "County of Auvergne"
+    ar: "كونتية أوفيرن"
+    source: cliopatria
+  - wikidata_id: Q13522657
+    name: "Comté de Roussillon"
+    fr: "Comté de Roussillon"
+    en: "County of Roussillon"
+    ar: "كونتية روسيون"
+    source: cliopatria
+  - wikidata_id: Q474779
+    name: "Ville libre de Brême"
+    fr: "Ville libre de Brême"
+    en: "Free City of Bremen"
+    ar: "مدينة بريمن الحرة"
+    source: cliopatria
+  - wikidata_id: Q680530
+    name: "Principauté de Terebovlia"
+    fr: "Principauté de Terebovlia"
+    en: "Principality of Terebovlia"
+    ar: "إمارة تيريبوفليا"
+    source: cliopatria
+  - wikidata_id: Q2029317
+    name: "Atabégat de Samtskhe"
+    fr: "Atabégat de Samtskhe"
+    en: "Samtskhe Atabegate"
+    ar: "أتابكية سامتسخه"
+    source: cliopatria
+  - wikidata_id: Q1947408
+    name: "Comté de Périgord"
+    fr: "Comté de Périgord"
+    en: "County of Périgord"
+    ar: "كونتية بيريغور"
+    source: cliopatria
+  - wikidata_id: Q2331954
+    name: "Despotat d'Arta"
+    fr: "Despotat d'Arta"
+    en: "Despotate of Arta"
+    ar: "ديسبوتية آرتا"
+    source: cliopatria
+  - wikidata_id: Q7245121
+    name: "Principauté de Valona"
+    fr: "Principauté de Valona"
+    en: "Principality of Valona"
+    ar: "إمارة فلورا"
+    source: cliopatria
+  - wikidata_id: Q3572492
+    name: "Royaume de Sobrarbe"
+    fr: "Royaume de Sobrarbe"
+    en: "Kingdom of Sobrarbe"
+    ar: "مملكة سوبرارب"
+    source: cliopatria
+  - wikidata_id: Q19872858
+    name: "Comté d'Ulster"
+    fr: "Comté d'Ulster"
+    en: "Earldom of Ulster"
+    ar: "إيرلية ألستر"
+    source: cliopatria
+  - wikidata_id: Q16570037
+    name: "Duché de Kalisz"
+    fr: "Duché de Kalisz"
+    en: "Duchy of Kalisz"
+    ar: "دوقية كاليش"
+    source: cliopatria
+  - wikidata_id: Q106311455
+    name: "Duché de Saint-Sava"
+    fr: "Duché de Saint-Sava"
+    en: "Duchy of Saint Sava"
+    ar: "دوقية القديس سافا"
+    source: cliopatria
+  - wikidata_id: Q2502248
+    name: "Principauté de Koknese"
+    fr: "Principauté de Koknese"
+    en: "Principality of Koknese"
+    ar: "إمارة كوكنيسه"
+    source: cliopatria
+  - wikidata_id: Q682001
+    name: "Duché de Bytom"
+    fr: "Duché de Bytom"
+    en: "Duchy of Bytom"
+    ar: "دوقية بيتوم"
+    source: cliopatria
