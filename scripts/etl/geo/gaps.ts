@@ -221,7 +221,12 @@ export function trackGaps(byYear: readonly { year: number; blots: readonly Blot[
 }
 
 /** Rapport Markdown, vides les plus importants d'abord (étendue × durée). */
-export function renderGaps(gaps: readonly Gap[], step: number, limit = 120): string {
+export function renderGaps(
+  gaps: readonly Gap[],
+  step: number,
+  limit = 120,
+  atlas = "musulman",
+): string {
   const weight = (g: Gap) => g.maxCells * (g.to - g.from + step);
   const rows = [...gaps].sort((a, b) => weight(b) - weight(a)).slice(0, limit);
   const lines = [
@@ -237,7 +242,7 @@ export function renderGaps(gaps: readonly Gap[], step: number, limit = 120): str
     "| --- | --: | --- | --- | --- |",
     ...rows.map(
       (g) =>
-        `| ${g.from === g.to ? g.from : `${g.from}-${g.to}`} | ${g.maxCells} | ${g.lon.toFixed(1)}, ${g.lat.toFixed(1)} | ${g.around.slice(0, 6).join(", ") || "—"} | [carte](/fr/musulman?annee=${g.from}&z=5&c=${g.lon.toFixed(1)},${g.lat.toFixed(1)}) |`,
+        `| ${g.from === g.to ? g.from : `${g.from}-${g.to}`} | ${g.maxCells} | ${g.lon.toFixed(1)}, ${g.lat.toFixed(1)} | ${g.around.slice(0, 6).join(", ") || "—"} | [carte](/fr/${atlas}?annee=${g.from}&z=5&c=${g.lon.toFixed(1)},${g.lat.toFixed(1)}) |`,
     ),
     "",
   ];
