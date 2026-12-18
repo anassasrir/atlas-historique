@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 806, souverains : 1900, batailles et sièges : 6032, lieux : 4582
-- Dates disputées : 426
-- Dynasties aux formes prolongées après leur date de fin : 219
-- Sans résumé Wikipédia : 1234 entités (FR 4373, EN 1685, AR 6611)
-- Sans nom français : 158 souverains, 2412 batailles, 547 lieux
-- Sans nom arabe : 130 souverains, 4370 batailles, 1623 lieux
-- Sans position : 430 batailles et lieux
+- Dynasties : 909, souverains : 1953, batailles et sièges : 6295, lieux : 4809
+- Dates disputées : 455
+- Dynasties aux formes prolongées après leur date de fin : 238
+- Sans résumé Wikipédia : 1339 entités (FR 4612, EN 1814, AR 6991)
+- Sans nom français : 161 souverains, 2545 batailles, 594 lieux
+- Sans nom arabe : 142 souverains, 4607 batailles, 1728 lieux
+- Sans position : 467 batailles et lieux
 - Images introuvables sur Commons : 2
 
 ## Dynasties
@@ -321,7 +321,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | empire-allemand |  | 12 | 3 | oui | oui | oui |  |
 | rus-de-kiev |  | 18 | **0** | oui | oui | oui |  |
 | empire-suedois |  | 19 | **0** | oui | oui | oui |  |
-| empire-byzantin |  | 121 | 1 | oui | oui | oui | 1227-1278 |
+| empire-byzantin |  | 133 | 1 | oui | oui | oui | 1227-1278 |
 | royaume-des-francs |  | 155 | **0** | oui | oui | oui |  |
 | khanat-kimek |  | 21 | **0** | oui | oui | **non** |  |
 | suede-ere-de-la-liberte |  | 5 | **0** | oui | oui | oui |  |
@@ -348,7 +348,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | finlande |  | 7 | 1 | oui | oui | oui |  |
 | directoire |  | 6 | **0** | oui | oui | oui |  |
 | suede |  | 5 | 1 | oui | oui | oui |  |
-| royaume-des-wisigoths |  | 22 | **0** | oui | oui | oui |  |
+| royaume-des-wisigoths |  | 28 | **0** | oui | oui | oui |  |
 | consulat |  | 4 | **0** | oui | oui | oui |  |
 | aquitaine |  | 11 | **0** | oui | oui | oui | 633-660, 732-749, 768-887 |
 | quatrieme-republique |  | 11 | **0** | oui | oui | oui |  |
@@ -366,7 +366,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | deuxieme-republique |  | 4 | **0** | oui | oui | oui |  |
 | maison-de-habsbourg |  | 31 | 2 | oui | oui | oui |  |
 | principaute-de-volhynie |  | 5 | **0** | oui | oui | **non** |  |
-| empire-sassanide |  | 26 | **0** | oui | oui | oui |  |
+| empire-sassanide |  | 44 | **0** | oui | oui | oui |  |
 | hetmanat |  | 1 | 1 | oui | oui | oui |  |
 | republique-de-weimar |  | 7 | 2 | oui | oui | oui |  |
 | vikings |  | 43 | **0** | oui | oui | oui |  |
@@ -387,7 +387,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | deuxieme-republique-de-pologne |  | 5 | **0** | oui | oui | oui |  |
 | grande-principaute-de-hongrie |  | 10 | **0** | oui | oui | **non** |  |
 | lotharingie |  | 2 | **0** | oui | oui | oui | 860-898 |
-| ostrogoths |  | 3 | **0** | oui | oui | oui |  |
+| ostrogoths |  | 4 | **0** | oui | oui | oui |  |
 | magyars |  | 7 | **0** | oui | oui | oui |  |
 | principaute-de-galicie-volhynie |  | 14 | **0** | oui | oui | oui | 1241-1293 |
 | royaume-de-prusse |  | 28 | 1 | oui | oui | oui | 1848-1862 |
@@ -408,7 +408,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | second-empire-bulgare |  | 23 | **0** | oui | oui | oui |  |
 | royaume-de-roumanie |  | 13 | 1 | oui | oui | oui |  |
 | grande-moravie |  | 16 | **0** | oui | oui | oui |  |
-| francs-saliens |  | 3 | **0** | oui | oui | oui |  |
+| francs-saliens |  | 8 | **0** | oui | oui | oui |  |
 | royaume-uni |  | 6 | 1 | oui | oui | oui |  |
 | italie |  | 3 | 1 | oui | oui | oui |  |
 | royaume-de-provence |  | 14 | **0** | oui | oui | **non** | 870-879 |
@@ -452,7 +452,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | etat-libre-islandais |  | 2 | **0** | oui | oui | oui |  |
 | royaume-d-islande |  | 1 | **0** | oui | oui | oui |  |
 | islande |  | 1 | 1 | oui | oui | oui |  |
-| bretons-insulaires |  | 97 | **0** | oui | oui | oui |  |
+| bretons-insulaires |  | 105 | **0** | oui | oui | oui |  |
 | domaine-gallo-romain |  | 3 | **0** | oui | oui | oui |  |
 | gepides |  | 4 | **0** | oui | oui | oui |  |
 | principaute-de-kiev |  | 7 | 6 | oui | oui | **non** |  |
@@ -465,7 +465,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | neustrie |  | 1 | **0** | oui | oui | oui |  |
 | republique-democratique-allemande |  | 4 | 7 | oui | oui | oui |  |
 | tchecoslovaquie |  | 8 | 9 | oui | oui | oui |  |
-| royaume-d-armenie |  | 3 | **0** | oui | oui | oui | 490-637 |
+| royaume-d-armenie |  | 11 | **0** | oui | oui | oui | 260-286, 371-386, 439-450, 490-637 |
 | duche-de-silesie |  | 13 | **0** | oui | oui | **non** | 1147-1168 |
 | royaume-des-asturies |  | 10 | 1 | oui | oui | oui |  |
 | duche-de-boheme |  | 9 | **0** | oui | oui | oui |  |
@@ -474,8 +474,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | duche-de-bourgogne |  | 15 | **0** | oui | oui | oui | 1018-1384 |
 | duche-de-spolete |  | 6 | **0** | oui | oui | oui | 587-740, 750-774, 778-859, 888-897 |
 | principaute-de-minsk |  | 8 | **0** | oui | oui | **non** | 1250-1259 |
-| royaume-des-burgondes |  | 6 | 2 | oui | oui | **non** |  |
-| alemanie |  | 10 | **0** | oui | oui | oui | 500-611, 617-643 |
+| royaume-des-burgondes |  | 15 | 2 | oui | oui | **non** |  |
+| alemanie |  | 12 | **0** | oui | oui | oui | 500-611, 617-643 |
 | principaute-de-galicie |  | 5 | **0** | oui | oui | **non** |  |
 | royaume-d-ecosse |  | 10 | 1 | oui | oui | oui |  |
 | principautes-unies-de-moldavie-et-de-valachie |  | 1 | **0** | oui | oui | oui |  |
@@ -497,7 +497,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | premiere-republique-autriche |  | 4 | **0** | oui | oui | oui |  |
 | alba |  | 10 | **0** | oui | oui | **non** |  |
 | marche-de-brandebourg |  | 19 | **0** | oui | oui | oui | 1352-1384 |
-| normands-scandinaves |  | 1 | **0** | **non** | oui | oui |  |
+| normands-scandinaves |  | 4 | **0** | **non** | oui | oui |  |
 | lettonie |  | 4 | 1 | oui | oui | oui | 1940-1991 |
 | estado-novo |  | 13 | **0** | oui | oui | oui |  |
 | premiere-republique-portugaise |  | 6 | **0** | oui | oui | oui |  |
@@ -518,10 +518,10 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | wessex |  | 32 | **0** | oui | oui | oui | 741-754, 788-805 |
 | mercie |  | 29 | **0** | oui | oui | oui | 830-839 |
 | etat-independant-de-croatie |  | 2 | 2 | oui | oui | oui |  |
-| royaume-sueve |  | 2 | **0** | oui | oui | oui |  |
+| royaume-sueve |  | 8 | **0** | oui | oui | oui |  |
 | royaume-de-baviere |  | 16 | **0** | oui | oui | oui |  |
 | royaume-de-galice |  | 4 | 1 | oui | oui | oui | 922-1033, 1040-1065, 1072-1110 |
-| angleterre-anglo-saxonne |  | 55 | **0** | oui | oui | oui |  |
+| angleterre-anglo-saxonne |  | 59 | **0** | oui | oui | oui |  |
 | royaume-bagratide-d-armenie |  | 10 | **0** | oui | oui | oui |  |
 | royaume-de-naples |  | 6 | **0** | oui | oui | oui | 1502-1761 |
 | royaume-de-sicile |  | 7 | **0** | oui | oui | oui | 1285-1304 |
@@ -535,9 +535,9 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | principaute-albanaise |  | 4 | **0** | **non** | oui | **non** |  |
 | maison-de-valois-anjou |  | 11 | **0** | oui | oui | oui |  |
 | dal-riata |  | 9 | 3 | oui | oui | oui |  |
-| royaume-vandale |  | 4 | **0** | oui | oui | oui |  |
+| royaume-vandale |  | 11 | **0** | oui | oui | oui |  |
 | duche-d-apulie-et-de-calabre |  | 9 | **0** | oui | oui | **non** |  |
-| albanie-du-caucase |  | 3 | **0** | oui | oui | oui |  |
+| albanie-du-caucase |  | 7 | **0** | oui | oui | oui | 260-286 |
 | eire |  | 5 | **0** | **non** | oui | **non** |  |
 | etat-libre-d-irlande |  | 2 | **0** | oui | oui | oui |  |
 | balasagan |  | 2 | **0** | **non** | oui | **non** |  |
@@ -601,14 +601,14 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | belgique |  | 17 | 1 | oui | oui | oui |  |
 | carantanie |  | 3 | **0** | oui | oui | **non** |  |
 | comte-de-foix |  | 23 | **0** | oui | oui | **non** |  |
-| francs-rhenans |  | 1 | **0** | oui | oui | **non** |  |
+| francs-rhenans |  | 13 | **0** | oui | oui | **non** |  |
 | royaume-de-vaspurakan |  | 6 | **0** | oui | oui | **non** |  |
 | republique-democratique-d-armenie |  | 2 | **0** | oui | oui | oui |  |
 | royaume-de-hanovre |  | 5 | **0** | oui | oui | oui | 1805-1839 |
 | duche-de-bretagne |  | 18 | **0** | oui | oui | **non** | 1188-1205, 1429-1439 |
 | comte-de-flandre |  | 12 | **0** | oui | oui | oui |  |
 | pays-bas-unis |  | 1 | **0** | oui | oui | oui |  |
-| royaume-d-iberie |  | 2 | **0** | oui | oui | oui |  |
+| royaume-d-iberie |  | 3 | **0** | oui | oui | oui | 260-286 |
 | electorat-de-saxe |  | 19 | 1 | oui | oui | oui | 1429-1486, 1700-1762 |
 | principaute-d-iberie |  | 1 | **0** | oui | oui | **non** |  |
 | royaume-de-saxe |  | 7 | **0** | oui | oui | oui |  |
@@ -636,7 +636,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | judicat-d-arboree |  | 8 | **0** | oui | oui | oui |  |
 | macedoine-du-nord |  | 2 | 1 | oui | oui | oui |  |
 | grand-duche-de-toscane |  | 6 | **0** | oui | oui | oui | 1738-1796 |
-| royaume-de-lazique |  | 8 | **0** | oui | oui | oui | 546-637 |
+| royaume-de-lazique |  | 15 | **0** | oui | oui | oui | 546-637 |
 | bretons |  | 2 | **0** | oui | oui | oui |  |
 | royaume-de-stefan-dragutin |  | 2 | 2 | **non** | oui | **non** |  |
 | comte-de-poitiers |  | 1 | **0** | oui | oui | **non** |  |
@@ -655,7 +655,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | duche-de-lorraine |  | 17 | **0** | oui | oui | oui | 1440-1452, 1636-1647, 1673-1699, 1702-1712, 1734-1747 |
 | duche-de-toscane |  | 1 | **0** | **non** | oui | **non** |  |
 | electorat-de-treves |  | 6 | **0** | oui | oui | **non** |  |
-| rugiland |  | 2 | **0** | **non** | oui | **non** |  |
+| rugiland |  | 3 | **0** | **non** | oui | **non** |  |
 | ancienne-confederation-suisse |  | 9 | **0** | oui | oui | oui |  |
 | rheged |  | 3 | 3 | oui | oui | **non** |  |
 | royaume-de-strathclyde |  | 6 | **0** | oui | oui | oui |  |
@@ -825,6 +825,109 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | liechtenstein |  | 1 | 1 | oui | oui | oui |  |
 | duche-d-amalfi |  | 1 | **0** | oui | oui | oui |  |
 | saint-marin |  | 1 | 2 | oui | oui | oui |  |
+| canada |  | 4 | 1 | oui | oui | oui |  |
+| empire-espagnol |  | 190 | **0** | oui | oui | oui |  |
+| bresil |  | 10 | 1 | oui | oui | oui |  |
+| empire-du-bresil |  | 14 | **0** | oui | oui | oui |  |
+| empire-colonial-portugais |  | 159 | **0** | oui | oui | oui |  |
+| grande-colombie |  | 4 | 1 | oui | oui | oui |  |
+| premier-empire-mexicain |  | 1 | **0** | oui | oui | oui |  |
+| premiere-republique-federale-mexicaine |  | 1 | **0** | oui | oui | oui |  |
+| argentine |  | 10 | 1 | oui | oui | oui |  |
+| confederation-peruvio-bolivienne |  | 1 | **0** | oui | oui | oui |  |
+| republique-centraliste-mexicaine |  | 3 | **0** | oui | oui | oui |  |
+| deuxieme-republique-federale-mexicaine |  | 7 | **0** | oui | oui | oui |  |
+| second-empire-mexicain |  | 2 | **0** | oui | oui | oui |  |
+| mexique |  | 7 | 1 | oui | oui | oui |  |
+| empire-inca |  | 7 | 5 | oui | oui | oui |  |
+| etats-confederes-d-amerique |  | 5 | 1 | oui | oui | oui |  |
+| bolivie |  | 13 | 1 | oui | oui | oui |  |
+| provinces-unies-du-rio-de-la-plata |  | 8 | **0** | oui | oui | oui |  |
+| confederation-argentine |  | 6 | **0** | oui | oui | oui |  |
+| perou |  | 16 | 1 | oui | oui | oui |  |
+| republique-de-nouvelle-grenade |  | 2 | **0** | oui | oui | oui |  |
+| provinces-unies-de-nouvelle-grenade |  | 6 | **0** | oui | oui | oui |  |
+| confederation-grenadine |  | 1 | **0** | oui | oui | oui |  |
+| colombie |  | 3 | 1 | oui | oui | oui |  |
+| etats-unis-de-colombie |  | 1 | **0** | oui | oui | oui |  |
+| venezuela |  | 5 | 1 | oui | oui | oui |  |
+| chili |  | 16 | 1 | oui | oui | oui |  |
+| liga-federal |  | 2 | **0** | **non** | oui | **non** |  |
+| confederation-iroquoise |  | 26 | **0** | oui | oui | oui |  |
+| republique-federale-d-amerique-centrale |  | 1 | 6 | oui | oui | oui |  |
+| republique-du-texas |  | 1 | **0** | oui | oui | oui |  |
+| paraguay |  | 11 | 1 | oui | oui | oui |  |
+| premiere-republique-du-venezuela |  | 2 | **0** | oui | oui | oui |  |
+| cites-etats-mayas |  | 17 | **0** | oui | oui | oui |  |
+| nouvelle-neerlande |  | 13 | **0** | oui | oui | oui |  |
+| republique-du-rio-grande |  | 2 | **0** | oui | oui | oui |  |
+| republique-riograndense |  | 1 | **0** | oui | oui | **non** |  |
+| nouvelle-france |  | 35 | **0** | oui | oui | oui |  |
+| etat-de-buenos-aires |  | 2 | **0** | oui | oui | **non** |  |
+| missions-jesuites-des-guaranis |  | 6 | **0** | oui | oui | **non** |  |
+| equateur |  | 7 | 1 | oui | oui | oui |  |
+| empire-azteque |  | 11 | **0** | oui | oui | oui |  |
+| empire-colonial-anglais |  | 31 | **0** | oui | oui | oui |  |
+| guyana |  | 2 | **0** | oui | oui | oui |  |
+| guyana-1973 |  | 1 | 1 | oui | oui | oui |  |
+| etat-libre-de-cundinamarca |  | 1 | **0** | oui | oui | oui |  |
+| uruguay |  | 4 | 1 | oui | oui | oui |  |
+| republique-de-basse-californie |  | 2 | **0** | oui | oui | **non** |  |
+| antilles-neerlandaises |  | 10 | **0** | oui | oui | oui |  |
+| suriname |  | 1 | 1 | oui | oui | oui |  |
+| junte-de-guayaquil |  | 1 | **0** | oui | oui | oui |  |
+| guatemala |  | 6 | 1 | oui | oui | oui |  |
+| louisiane |  | 2 | **0** | oui | oui | oui |  |
+| nicaragua |  | 6 | 1 | oui | oui | oui |  |
+| cuba |  | 1 | 1 | oui | oui | oui |  |
+| republique-de-cuba |  | 4 | **0** | oui | oui | oui |  |
+| honduras |  | 8 | 1 | oui | oui | oui |  |
+| republique-d-haiti |  | 2 | **0** | oui | oui | oui |  |
+| empire-colonial-francais |  | 8 | **0** | oui | oui | oui | 1792-1804 |
+| chimor |  | 7 | **0** | oui | oui | **non** |  |
+| panama |  | 2 | 1 | oui | oui | oui |  |
+| france-libre |  | 5 | **0** | oui | oui | oui |  |
+| royaume-tarasque |  | 11 | 1 | oui | oui | oui |  |
+| pueblos-ancestraux |  | 3 | **0** | oui | oui | oui |  |
+| republique-dominicaine |  | 3 | 1 | oui | oui | oui |  |
+| civilisation-zapoteque |  | 3 | **0** | oui | oui | oui |  |
+| costa-rica |  | 1 | 1 | oui | oui | oui |  |
+| itza |  | 3 | **0** | oui | oui | oui |  |
+| republique-d-haiti-1807 |  | 2 | **0** | oui | oui | **non** |  |
+| second-empire-d-haiti |  | 1 | **0** | oui | oui | oui |  |
+| republique-d-haiti-1859 |  | 4 | **0** | oui | oui | oui | 1916-1935 |
+| haiti-des-duvalier |  | 1 | 2 | oui | oui | **non** |  |
+| haiti |  | 1 | 1 | oui | oui | oui |  |
+| saint-domingue |  | 1 | **0** | oui | oui | oui |  |
+| premier-empire-d-haiti |  | 1 | **0** | oui | oui | oui |  |
+| republique-du-vermont |  | 1 | **0** | oui | oui | oui |  |
+| groenland-norrois |  | 2 | **0** | oui | oui | oui | 1272-1362 |
+| compagnie-du-nord-ouest |  | 16 | **0** | oui | oui | oui |  |
+| territoires-britanniques-d-outre-mer |  | 1 | **0** | oui | oui | oui |  |
+| los-altos |  | 2 | **0** | oui | oui | oui |  |
+| belize |  | 1 | 1 | oui | oui | oui |  |
+| colonie-de-guyane |  | 1 | **0** | oui | oui | oui |  |
+| royaume-mosquito |  | 1 | **0** | oui | oui | oui |  |
+| salvador |  | 2 | 1 | oui | oui | oui | 1979-1991 |
+| culture-classique-de-veracruz |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-de-cuzco |  | 3 | **0** | oui | oui | **non** |  |
+| teotihuacan |  | 2 | **0** | oui | oui | oui |  |
+| nouvelle-suede |  | 2 | **0** | oui | oui | oui |  |
+| france-antarctique |  | 3 | **0** | oui | oui | oui |  |
+| trinite-et-tobago |  | 1 | 1 | oui | oui | oui |  |
+| tolteques |  | 2 | **0** | oui | oui | oui |  |
+| tezcoco |  | 2 | **0** | oui | oui | **non** |  |
+| mexico-tenochtitlan |  | 1 | 11 | oui | oui | oui |  |
+| curacao |  | 1 | 1 | oui | oui | oui |  |
+| dominique |  | 1 | 1 | oui | oui | oui |  |
+| barbade |  | 1 | 1 | oui | oui | oui |  |
+| sainte-lucie |  | 1 | 1 | oui | oui | oui |  |
+| antigua-et-barbuda |  | 1 | 1 | oui | oui | oui |  |
+| saint-vincent-et-les-grenadines |  | 1 | 1 | oui | oui | oui |  |
+| saint-christophe |  | 1 | **0** | oui | oui | oui |  |
+| grenade |  | 1 | 1 | oui | oui | oui |  |
+| aruba |  | 1 | 1 | oui | oui | oui |  |
+| saint-martin |  | 1 | 2 | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -937,7 +1040,6 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | empire-mongol ([Q12557](https://www.wikidata.org/wiki/Q12557)) | end_year | 1368 (wikidata), 1293 (cliopatria) | Les formes de Cliopatria finissent en 1293. |
 | russie ([Q159](https://www.wikidata.org/wiki/Q159)) | start_year | 1263 (wikidata), 1992 (cliopatria) | Les formes de Cliopatria commencent en 1992. |
 | grande-principaute-de-moscou ([Q170770](https://www.wikidata.org/wiki/Q170770)) | start_year | 1263 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
-| empire-byzantin ([Q12544](https://www.wikidata.org/wiki/Q12544)) | start_year | 395 (wikidata), 469 (cliopatria) | Les formes de Cliopatria commencent en 469. |
 | khaganat-avar ([Q28411](https://www.wikidata.org/wiki/Q28411)) | end_year | 823 (wikidata), 822 (wikidata) |  |
 | saint-empire-romain-germanique ([Q12548](https://www.wikidata.org/wiki/Q12548)) | start_year | 962 (wikidata), 922 (cliopatria) | Les formes de Cliopatria commencent en 922. |
 | espagne ([Q29](https://www.wikidata.org/wiki/Q29)) | start_year | 1516 (wikidata), 1715 (wikidata), 1812 (wikidata), 1931 (wikidata), 1978 (wikidata) |  |
@@ -950,13 +1052,13 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | francie-orientale ([Q153080](https://www.wikidata.org/wiki/Q153080)) | end_year | 962 (wikidata), 910 (cliopatria) | Les formes de Cliopatria finissent en 910. |
 | norvege ([Q20](https://www.wikidata.org/wiki/Q20)) | start_year | 900 (wikidata), 1905 (wikidata), 1814 (wikidata), 866 (cliopatria) | Les formes de Cliopatria commencent en 866. |
 | suede ([Q34](https://www.wikidata.org/wiki/Q34)) | start_year | 900 (wikidata), 1905 (cliopatria) | Les formes de Cliopatria commencent en 1905. |
+| royaume-des-wisigoths ([Q126936](https://www.wikidata.org/wiki/Q126936)) | start_year | 476 (wikidata), 426 (cliopatria) | Les formes de Cliopatria commencent en 426. |
 | aquitaine ([Q1179](https://www.wikidata.org/wiki/Q1179)) | start_year | 1960 (wikidata), 629 (cliopatria) | Les formes de Cliopatria commencent en 629. |
 | aquitaine ([Q1179](https://www.wikidata.org/wiki/Q1179)) | end_year | 2015 (wikidata), 895 (cliopatria) | Les formes de Cliopatria finissent en 895. |
 | maison-de-habsbourg ([Q65968](https://www.wikidata.org/wiki/Q65968)) | start_year | 1001 (wikidata), 1260 (cliopatria) | Les formes de Cliopatria commencent en 1260. |
 | maison-de-habsbourg ([Q65968](https://www.wikidata.org/wiki/Q65968)) | end_year | 1780 (wikidata), 1515 (cliopatria) | Les formes de Cliopatria finissent en 1515. |
 | principaute-de-volhynie ([Q680472](https://www.wikidata.org/wiki/Q680472)) | start_year | 987 (wikidata), 1056 (cliopatria) | Les formes de Cliopatria commencent en 1056. |
 | principaute-de-volhynie ([Q680472](https://www.wikidata.org/wiki/Q680472)) | end_year | 1452 (wikidata), 1201 (cliopatria) | Les formes de Cliopatria finissent en 1201. |
-| empire-sassanide ([Q83891](https://www.wikidata.org/wiki/Q83891)) | start_year | 224 (wikidata), 451 (cliopatria) | Les formes de Cliopatria commencent en 451. |
 | royaume-de-pologne ([Q8890160](https://www.wikidata.org/wiki/Q8890160)) | start_year | 966 (wikidata), 1025 (wikidata) |  |
 | royaume-de-pologne ([Q8890160](https://www.wikidata.org/wiki/Q8890160)) | end_year | 1795 (wikidata), 1569 (wikidata), 1449 (cliopatria) | Les formes de Cliopatria finissent en 1449. |
 | empire-plantagenet ([Q538677](https://www.wikidata.org/wiki/Q538677)) | end_year | 1242 (wikidata), 1209 (cliopatria) | Les formes de Cliopatria finissent en 1209. |
@@ -996,7 +1098,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | neustrie ([Q106577](https://www.wikidata.org/wiki/Q106577)) | start_year | 511 (wikidata), 724 (cliopatria) | Les formes de Cliopatria commencent en 724. |
 | neustrie ([Q106577](https://www.wikidata.org/wiki/Q106577)) | end_year | 977 (wikidata), 751 (wikidata), 731 (cliopatria) | Les formes de Cliopatria finissent en 731. |
 | republique-democratique-allemande ([Q16957](https://www.wikidata.org/wiki/Q16957)) | end_year | 1990 (wikidata), 1989 (wikidata) |  |
-| royaume-d-armenie ([Q208404](https://www.wikidata.org/wiki/Q208404)) | start_year | -553 (wikidata), 451 (cliopatria) | Les formes de Cliopatria commencent en 451. |
+| royaume-d-armenie ([Q208404](https://www.wikidata.org/wiki/Q208404)) | start_year | -553 (wikidata), 165 (cliopatria) | Les formes de Cliopatria commencent en 165. |
 | royaume-d-armenie ([Q208404](https://www.wikidata.org/wiki/Q208404)) | end_year | 428 (wikidata), 646 (cliopatria) | Les formes de Cliopatria finissent en 646. |
 | duche-de-silesie ([Q568638](https://www.wikidata.org/wiki/Q568638)) | end_year | 1742 (wikidata), 1304 (cliopatria) | Les formes de Cliopatria finissent en 1304. |
 | duche-de-boheme ([Q2162698](https://www.wikidata.org/wiki/Q2162698)) | start_year | 870 (wikidata), 896 (cliopatria) | Les formes de Cliopatria commencent en 896. |
@@ -1004,8 +1106,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | duche-de-bourgogne ([Q4712](https://www.wikidata.org/wiki/Q4712)) | start_year | 880 (wikidata), 1003 (cliopatria) | Les formes de Cliopatria commencent en 1003. |
 | duche-de-spolete ([Q2829270](https://www.wikidata.org/wiki/Q2829270)) | end_year | 1203 (wikidata), 898 (cliopatria) | Les formes de Cliopatria finissent en 898. |
 | principaute-de-minsk ([Q2662372](https://www.wikidata.org/wiki/Q2662372)) | end_year | 1413 (wikidata), 1313 (cliopatria) | Les formes de Cliopatria finissent en 1313. |
-| royaume-des-burgondes ([Q13590051](https://www.wikidata.org/wiki/Q13590051)) | start_year | 411 (wikidata), 476 (cliopatria) | Les formes de Cliopatria commencent en 476. |
-| alemanie ([Q2208978](https://www.wikidata.org/wiki/Q2208978)) | start_year | 300 (wikidata), 476 (cliopatria) | Les formes de Cliopatria commencent en 476. |
+| alemanie ([Q2208978](https://www.wikidata.org/wiki/Q2208978)) | start_year | 300 (wikidata), 462 (cliopatria) | Les formes de Cliopatria commencent en 462. |
 | alemanie ([Q2208978](https://www.wikidata.org/wiki/Q2208978)) | end_year | 911 (wikidata), 731 (cliopatria) | Les formes de Cliopatria finissent en 731. |
 | royaume-d-ecosse ([Q230791](https://www.wikidata.org/wiki/Q230791)) | start_year | 843 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
 | royaume-d-ecosse ([Q230791](https://www.wikidata.org/wiki/Q230791)) | end_year | 1707 (wikidata), 1608 (cliopatria) | Les formes de Cliopatria finissent en 1608. |
@@ -1023,7 +1124,6 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | hongrie ([Q28](https://www.wikidata.org/wiki/Q28)) | start_year | 1000 (wikidata), 1947 (cliopatria) | Les formes de Cliopatria commencent en 1947. |
 | northumbrie ([Q107299](https://www.wikidata.org/wiki/Q107299)) | start_year | 653 (wikidata), 612 (cliopatria) | Les formes de Cliopatria commencent en 612. |
 | royaume-d-aragon ([Q199442](https://www.wikidata.org/wiki/Q199442)) | end_year | 1707 (wikidata), 1168 (cliopatria) | Les formes de Cliopatria finissent en 1168. |
-| royaume-sueve ([Q1048918](https://www.wikidata.org/wiki/Q1048918)) | start_year | 409 (wikidata), 476 (cliopatria) | Les formes de Cliopatria commencent en 476. |
 | royaume-de-baviere ([Q154195](https://www.wikidata.org/wiki/Q154195)) | end_year | 1918 (wikidata), 1870 (cliopatria) | Les formes de Cliopatria finissent en 1870. |
 | royaume-de-galice ([Q303421](https://www.wikidata.org/wiki/Q303421)) | start_year | 410 (wikidata), 911 (cliopatria) | Les formes de Cliopatria commencent en 911. |
 | royaume-de-galice ([Q303421](https://www.wikidata.org/wiki/Q303421)) | end_year | 1833 (wikidata), 1125 (cliopatria) | Les formes de Cliopatria finissent en 1125. |
@@ -1035,8 +1135,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | georgie ([Q230](https://www.wikidata.org/wiki/Q230)) | start_year | 1991 (wikidata), 567 (cliopatria) | Les formes de Cliopatria commencent en 567. |
 | dal-riata ([Q111471](https://www.wikidata.org/wiki/Q111471)) | start_year | 498 (wikidata), 540 (cliopatria) | Les formes de Cliopatria commencent en 540. |
 | dal-riata ([Q111471](https://www.wikidata.org/wiki/Q111471)) | end_year | 843 (wikidata), 899 (cliopatria) | Les formes de Cliopatria finissent en 899. |
-| royaume-vandale ([Q10416611](https://www.wikidata.org/wiki/Q10416611)) | start_year | 435 (wikidata), 476 (cliopatria) | Les formes de Cliopatria commencent en 476. |
-| albanie-du-caucase ([Q177076](https://www.wikidata.org/wiki/Q177076)) | start_year | -1 (wikidata), 451 (cliopatria) | Les formes de Cliopatria commencent en 451. |
+| albanie-du-caucase ([Q177076](https://www.wikidata.org/wiki/Q177076)) | start_year | -1 (wikidata), -63 (cliopatria) | Les formes de Cliopatria commencent en -63. |
 | albanie-du-caucase ([Q177076](https://www.wikidata.org/wiki/Q177076)) | end_year | 461 (wikidata), 509 (cliopatria) | Les formes de Cliopatria finissent en 509. |
 | principaute-de-tourov-et-pinsk ([Q671362](https://www.wikidata.org/wiki/Q671362)) | start_year | 988 (wikidata), 1188 (cliopatria) | Les formes de Cliopatria commencent en 1188. |
 | maison-capetienne-d-anjou-sicile ([Q939200](https://www.wikidata.org/wiki/Q939200)) | end_year | 1435 (wikidata), 1384 (cliopatria) | Les formes de Cliopatria finissent en 1384. |
@@ -1075,7 +1174,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | duche-de-bretagne ([Q71747](https://www.wikidata.org/wiki/Q71747)) | end_year | 1547 (wikidata), 1491 (cliopatria) | Les formes de Cliopatria finissent en 1491. |
 | comte-de-flandre ([Q157070](https://www.wikidata.org/wiki/Q157070)) | start_year | 866 (wikidata), 990 (cliopatria) | Les formes de Cliopatria commencent en 990. |
 | comte-de-flandre ([Q157070](https://www.wikidata.org/wiki/Q157070)) | end_year | 1797 (wikidata), 1384 (cliopatria) | Les formes de Cliopatria finissent en 1384. |
-| royaume-d-iberie ([Q19083](https://www.wikidata.org/wiki/Q19083)) | start_year | -299 (wikidata), 287 (cliopatria) | Les formes de Cliopatria commencent en 287. |
+| royaume-d-iberie ([Q19083](https://www.wikidata.org/wiki/Q19083)) | start_year | -299 (wikidata), -63 (cliopatria) | Les formes de Cliopatria commencent en -63. |
 | royaume-d-iberie ([Q19083](https://www.wikidata.org/wiki/Q19083)) | end_year | 580 (wikidata), 533 (cliopatria) | Les formes de Cliopatria finissent en 533. |
 | principaute-d-iberie ([Q199389](https://www.wikidata.org/wiki/Q199389)) | start_year | 588 (wikidata), 682 (cliopatria) | Les formes de Cliopatria commencent en 682. |
 | principaute-d-iberie ([Q199389](https://www.wikidata.org/wiki/Q199389)) | end_year | 888 (wikidata), 740 (cliopatria) | Les formes de Cliopatria finissent en 740. |
@@ -1090,7 +1189,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | comte-de-champagne ([Q546266](https://www.wikidata.org/wiki/Q546266)) | end_year | 1314 (wikidata), 1284 (cliopatria) | Les formes de Cliopatria finissent en 1284. |
 | principaute-de-nitra ([Q837326](https://www.wikidata.org/wiki/Q837326)) | end_year | 1100 (wikidata), 910 (cliopatria) | Les formes de Cliopatria finissent en 910. |
 | judicat-d-arboree ([Q1241847](https://www.wikidata.org/wiki/Q1241847)) | start_year | 800 (wikidata), 866 (cliopatria) | Les formes de Cliopatria commencent en 866. |
-| royaume-de-lazique ([Q136884](https://www.wikidata.org/wiki/Q136884)) | start_year | -100 (wikidata), 402 (cliopatria) | Les formes de Cliopatria commencent en 402. |
+| royaume-de-lazique ([Q136884](https://www.wikidata.org/wiki/Q136884)) | start_year | -100 (wikidata), 127 (cliopatria) | Les formes de Cliopatria commencent en 127. |
 | royaume-de-lazique ([Q136884](https://www.wikidata.org/wiki/Q136884)) | end_year | 700 (wikidata), 777 (cliopatria) | Les formes de Cliopatria finissent en 777. |
 | comte-de-poitiers ([Q2991374](https://www.wikidata.org/wiki/Q2991374)) | start_year | 778 (wikidata), 1206 (cliopatria) | Les formes de Cliopatria commencent en 1206. |
 | comte-d-armagnac ([Q1411349](https://www.wikidata.org/wiki/Q1411349)) | start_year | 960 (wikidata), 1206 (cliopatria) | Les formes de Cliopatria commencent en 1206. |
@@ -1258,6 +1357,39 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | duche-d-amalfi ([Q686312](https://www.wikidata.org/wiki/Q686312)) | start_year | 839 (wikidata), 960 (cliopatria) | Les formes de Cliopatria commencent en 960. |
 | duche-d-amalfi ([Q686312](https://www.wikidata.org/wiki/Q686312)) | end_year | 1137 (wikidata), 1033 (cliopatria) | Les formes de Cliopatria finissent en 1033. |
 | saint-marin ([Q238](https://www.wikidata.org/wiki/Q238)) | start_year | 301 (wikidata), 1797 (cliopatria) | Les formes de Cliopatria commencent en 1797. |
+| canada ([Q16](https://www.wikidata.org/wiki/Q16)) | start_year | 1867 (wikidata), 1932 (cliopatria) | Les formes de Cliopatria commencent en 1932. |
+| empire-espagnol ([Q80702](https://www.wikidata.org/wiki/Q80702)) | start_year | 1402 (wikidata), 1516 (cliopatria) | Les formes de Cliopatria commencent en 1516. |
+| empire-espagnol ([Q80702](https://www.wikidata.org/wiki/Q80702)) | end_year | 1976 (wikidata), 1931 (cliopatria) | Les formes de Cliopatria finissent en 1931. |
+| bresil ([Q155](https://www.wikidata.org/wiki/Q155)) | start_year | 1822 (wikidata), 1890 (cliopatria) | Les formes de Cliopatria commencent en 1890. |
+| empire-colonial-portugais ([Q200464](https://www.wikidata.org/wiki/Q200464)) | start_year | 1415 (wikidata), 1502 (cliopatria) | Les formes de Cliopatria commencent en 1502. |
+| empire-colonial-portugais ([Q200464](https://www.wikidata.org/wiki/Q200464)) | end_year | 1999 (wikidata), 1910 (cliopatria) | Les formes de Cliopatria finissent en 1910. |
+| argentine ([Q414](https://www.wikidata.org/wiki/Q414)) | start_year | 1816 (wikidata), 1861 (cliopatria) | Les formes de Cliopatria commencent en 1861. |
+| mexique ([Q96](https://www.wikidata.org/wiki/Q96)) | start_year | 1810 (wikidata), 1868 (cliopatria) | Les formes de Cliopatria commencent en 1868. |
+| empire-inca ([Q28573](https://www.wikidata.org/wiki/Q28573)) | end_year | 1533 (wikidata), 1571 (cliopatria) | Les formes de Cliopatria finissent en 1571. |
+| provinces-unies-de-nouvelle-grenade ([Q2249661](https://www.wikidata.org/wiki/Q2249661)) | start_year | 181 (wikidata), 1811 (cliopatria) | Les formes de Cliopatria commencent en 1811. |
+| colombie ([Q739](https://www.wikidata.org/wiki/Q739)) | start_year | 1810 (wikidata), 1866 (cliopatria) | Les formes de Cliopatria commencent en 1866. |
+| venezuela ([Q717](https://www.wikidata.org/wiki/Q717)) | start_year | 1811 (wikidata), 1845 (wikidata) |  |
+| cites-etats-mayas ([Q28567](https://www.wikidata.org/wiki/Q28567)) | start_year | -2000 (wikidata), -247 (cliopatria) | Les formes de Cliopatria commencent en -247. |
+| nouvelle-france ([Q170604](https://www.wikidata.org/wiki/Q170604)) | start_year | 1534 (wikidata), 1609 (cliopatria) | Les formes de Cliopatria commencent en 1609. |
+| empire-azteque ([Q2608489](https://www.wikidata.org/wiki/Q2608489)) | start_year | 1325 (wikidata), 1429 (cliopatria) | Les formes de Cliopatria commencent en 1429. |
+| antilles-neerlandaises ([Q25227](https://www.wikidata.org/wiki/Q25227)) | start_year | 1954 (wikidata), 1815 (cliopatria) | Les formes de Cliopatria commencent en 1815. |
+| louisiane ([Q658054](https://www.wikidata.org/wiki/Q658054)) | start_year | 1682 (wikidata), 1800 (cliopatria) | Les formes de Cliopatria commencent en 1800. |
+| cuba ([Q241](https://www.wikidata.org/wiki/Q241)) | start_year | 1898 (wikidata), 1960 (cliopatria) | Les formes de Cliopatria commencent en 1960. |
+| empire-colonial-francais ([Q179023](https://www.wikidata.org/wiki/Q179023)) | start_year | 1534 (wikidata), 1763 (cliopatria) | Les formes de Cliopatria commencent en 1763. |
+| empire-colonial-francais ([Q179023](https://www.wikidata.org/wiki/Q179023)) | end_year | 1980 (wikidata), 1814 (cliopatria) | Les formes de Cliopatria finissent en 1814. |
+| chimor ([Q581741](https://www.wikidata.org/wiki/Q581741)) | start_year | 850 (wikidata), 911 (cliopatria) | Les formes de Cliopatria commencent en 911. |
+| haiti ([Q790](https://www.wikidata.org/wiki/Q790)) | start_year | 1804 (wikidata), 1987 (cliopatria) | Les formes de Cliopatria commencent en 1987. |
+| saint-domingue ([Q861551](https://www.wikidata.org/wiki/Q861551)) | start_year | 1626 (wikidata), 1792 (cliopatria) | Les formes de Cliopatria commencent en 1792. |
+| royaume-mosquito ([Q1165546](https://www.wikidata.org/wiki/Q1165546)) | start_year | 1637 (wikidata), 1853 (cliopatria) | Les formes de Cliopatria commencent en 1853. |
+| royaume-mosquito ([Q1165546](https://www.wikidata.org/wiki/Q1165546)) | end_year | 1894 (wikidata), 1859 (cliopatria) | Les formes de Cliopatria finissent en 1859. |
+| royaume-de-cuzco ([Q2314963](https://www.wikidata.org/wiki/Q2314963)) | start_year | 1197 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
+| teotihuacan ([Q172613](https://www.wikidata.org/wiki/Q172613)) | start_year | -180 (wikidata), 106 (cliopatria) | Les formes de Cliopatria commencent en 106. |
+| teotihuacan ([Q172613](https://www.wikidata.org/wiki/Q172613)) | end_year | 750 (wikidata), 704 (cliopatria) | Les formes de Cliopatria finissent en 704. |
+| mexico-tenochtitlan ([Q13695](https://www.wikidata.org/wiki/Q13695)) | end_year | 1521 (wikidata), 1428 (cliopatria) | Les formes de Cliopatria finissent en 1428. |
+| curacao ([Q25279](https://www.wikidata.org/wiki/Q25279)) | start_year | 1954 (wikidata), 2014 (cliopatria) | Les formes de Cliopatria commencent en 2014. |
+| barbade ([Q244](https://www.wikidata.org/wiki/Q244)) | start_year | 1623 (wikidata), 1967 (cliopatria) | Les formes de Cliopatria commencent en 1967. |
+| sainte-lucie ([Q760](https://www.wikidata.org/wiki/Q760)) | start_year | 1967 (wikidata), 1979 (wikidata) |  |
+| aruba ([Q21203](https://www.wikidata.org/wiki/Q21203)) | start_year | 1986 (wikidata), 2014 (cliopatria) | Les formes de Cliopatria commencent en 2014. |
 
 ## Formes prolongées après la date de fin
 
@@ -1272,6 +1404,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | alides-du-tabaristan | 928 | 935 | 1 |
 | almoravides | 1147 | 1151 | 1 |
 | ancienne-grande-bulgarie | 668 | 681 | 2 |
+| antilles-neerlandaises | 2010 | 2013 | 1 |
 | aq-qoyunlu | 1508 | 1511 | 1 |
 | aydinides | 1426 | 1428 | 1 |
 | bahrein-et-dependances | 1971 | 1972 | 2 |
@@ -1282,6 +1415,8 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | califat-de-cordoue | 1031 | 1033 | 1 |
 | califat-de-sokoto | 1903 | 1904 | 1 |
 | chevaliers-porte-glaive | 1237 | 1240 | 1 |
+| chimor | 1470 | 1481 | 2 |
+| cites-etats-mayas | 1521 | 1546 | 4 |
 | commonwealth-d-angleterre | 1660 | 1661 | 1 |
 | comte-d-edesse | 1150 | 1151 | 1 |
 | comte-d-empuries | 1402 | 1414 | 1 |
@@ -1296,6 +1431,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | dauphine-de-viennois | 1349 | 1351 | 1 |
 | despotat-d-arta | 1416 | 1421 | 1 |
 | despotat-d-epire | 1479 | 1481 | 1 |
+| deuxieme-republique-federale-mexicaine | 1863 | 1864 | 1 |
 | dictature-des-colonels | 1974 | 1975 | 1 |
 | djalayirides | 1432 | 1439 | 1 |
 | domaine-gallo-romain | 486 | 489 | 1 |
@@ -1322,19 +1458,24 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | empire-de-trebizonde | 1461 | 1462 | 1 |
 | empire-du-ouaddai | 1909 | 1910 | 1 |
 | empire-durrani | 1826 | 1845 | 3 |
+| empire-inca | 1533 | 1571 | 2 |
 | empire-latin-de-constantinople | 1261 | 1278 | 2 |
 | empire-serbe | 1371 | 1374 | 1 |
 | estado-novo | 1974 | 1975 | 1 |
 | etat-libre-islandais | 1262 | 1271 | 1 |
 | etats-de-la-treve | 1971 | 1972 | 1 |
 | federation-arabe | 1958 | 1959 | 1 |
+| france-antarctique | 1567 | 1571 | 1 |
+| france-libre | 1943 | 1944 | 1 |
 | francie-mediane | 855 | 969 | 9 |
 | francie-occidentale | 987 | 989 | 2 |
 | germiyanides | 1429 | 1439 | 1 |
 | ghaznevides | 1187 | 1209 | 2 |
 | gokturks | 657 | 660 | 1 |
 | grand-duche-de-berg | 1813 | 1827 | 3 |
+| grande-colombie | 1831 | 1833 | 1 |
 | grande-moravie | 907 | 910 | 1 |
+| guyana | 1970 | 1972 | 1 |
 | hamdanides | 1004 | 1009 | 1 |
 | hetmanat | 1918 | 1919 | 1 |
 | horde-nogai | 1634 | 1737 | 9 |
@@ -1352,6 +1493,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | khanat-kimek | 1220 | 1235 | 2 |
 | khwarazmchahs | 1231 | 1235 | 1 |
 | lodis | 1526 | 1528 | 1 |
+| los-altos | 1840 | 1841 | 1 |
 | mamelouks | 1517 | 1518 | 1 |
 | mamelouks-de-delhi | 1290 | 1293 | 1 |
 | mercie | 918 | 925 | 1 |
@@ -1360,10 +1502,13 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | muzaffarides | 1393 | 1394 | 1 |
 | najahides | 1158 | 1168 | 1 |
 | nawabs-du-bengale | 1757 | 1761 | 1 |
+| nouvelle-neerlande | 1667 | 1669 | 1 |
+| nouvelle-suede | 1655 | 1658 | 1 |
 | omeyyades | 750 | 756 | 2 |
 | ottomans | 1922 | 1923 | 1 |
 | pahang | 1881 | 1889 | 1 |
 | premiere-republique-autriche | 1934 | 1937 | 2 |
+| premiere-republique-du-venezuela | 1812 | 1814 | 1 |
 | premiere-republique-espagnole | 1874 | 1876 | 1 |
 | premiere-republique-hellenique | 1832 | 1833 | 1 |
 | principaute-d-abkhazie | 1810 | 1829 | 2 |
@@ -1382,6 +1527,8 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | principaute-de-tver | 1485 | 1486 | 1 |
 | principaute-de-valona | 1417 | 1421 | 1 |
 | principaute-de-vladimir-souzdal | 1389 | 1394 | 1 |
+| provinces-unies-de-nouvelle-grenade | 1816 | 1821 | 2 |
+| provinces-unies-du-rio-de-la-plata | 1831 | 1833 | 1 |
 | rascie | 1217 | 1219 | 1 |
 | rashidun | 661 | 665 | 1 |
 | rassoulides | 1454 | 1458 | 1 |
@@ -1390,11 +1537,13 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | republique-arabe-unie | 1971 | 1972 | 1 |
 | republique-batave | 1806 | 1810 | 4 |
 | republique-cispadane | 1797 | 1802 | 1 |
+| republique-de-basse-californie | 1854 | 1855 | 1 |
 | republique-de-novgorod | 1478 | 1481 | 1 |
 | republique-de-pskov | 1510 | 1511 | 1 |
 | republique-de-raguse | 1806 | 1808 | 1 |
 | republique-de-weimar | 1933 | 1935 | 1 |
 | republique-des-sept-iles | 1807 | 1819 | 1 |
+| republique-du-rio-grande | 1840 | 1841 | 1 |
 | republique-du-turkestan-oriental | 1946 | 1949 | 1 |
 | republique-florentine | 1569 | 1571 | 1 |
 | republique-helvetique | 1803 | 1814 | 4 |
@@ -1404,10 +1553,11 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | rostemides | 909 | 910 | 1 |
 | royaume-d-angleterre | 1707 | 1708 | 2 |
 | royaume-d-arles | 1378 | 1384 | 1 |
-| royaume-d-armenie | 428 | 646 | 3 |
+| royaume-d-armenie | 428 | 646 | 4 |
 | royaume-d-espagne | 1813 | 1814 | 1 |
 | royaume-de-bosnie | 1463 | 1481 | 3 |
 | royaume-de-chypre | 1489 | 1491 | 1 |
+| royaume-de-cuzco | 1438 | 1439 | 1 |
 | royaume-de-frise | 734 | 771 | 2 |
 | royaume-de-georgie | 1466 | 1467 | 1 |
 | royaume-de-grande-bretagne | 1801 | 1802 | 1 |
@@ -1432,6 +1582,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | royaume-des-wisigoths | 718 | 723 | 1 |
 | royaume-mutawakkilite-du-yemen | 1970 | 1972 | 1 |
 | royaume-sueve | 585 | 586 | 1 |
+| royaume-tarasque | 1530 | 1533 | 1 |
 | rugiland | 487 | 489 | 1 |
 | saadiens | 1659 | 1669 | 1 |
 | safavides | 1736 | 1737 | 1 |
@@ -1647,11 +1798,18 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q30742731](https://www.wikidata.org/wiki/Q30742731) bataille de Fréteval (bataille)
 - [Q140157619](https://www.wikidata.org/wiki/Q140157619) Battle of Oum Souigh (bataille)
 - [Q118668780](https://www.wikidata.org/wiki/Q118668780) Q118668780 (bataille)
+- [Q2890456](https://www.wikidata.org/wiki/Q2890456) bataille de l'Anse-aux-Papillons (bataille)
 - [Q131676300](https://www.wikidata.org/wiki/Q131676300) siège d'Aït-Yacoub (bataille)
+- [Q21695844](https://www.wikidata.org/wiki/Q21695844) Siege of Artogerassa (bataille)
+- [Q16396511](https://www.wikidata.org/wiki/Q16396511) Battle of Voskha (bataille)
 - [Q20507257](https://www.wikidata.org/wiki/Q20507257) Battle of Charmana (bataille)
 - [Q119398610](https://www.wikidata.org/wiki/Q119398610) Battle of 839 (bataille)
+- [Q61105809](https://www.wikidata.org/wiki/Q61105809) Battle of Arest (bataille)
 - [Q3328613](https://www.wikidata.org/wiki/Q3328613) bataille de Fornelos (bataille)
 - [Q78492928](https://www.wikidata.org/wiki/Q78492928) Battle of Nersehapat (bataille)
+- [Q79270309](https://www.wikidata.org/wiki/Q79270309) Battle of Yerevyal (bataille)
+- [Q79313656](https://www.wikidata.org/wiki/Q79313656) Battle of Arest (bataille)
+- [Q79322567](https://www.wikidata.org/wiki/Q79322567) Battle of Voskha (bataille)
 - [Q85984697](https://www.wikidata.org/wiki/Q85984697) Battle of Khaghamakha (bataille)
 - [Q4872825](https://www.wikidata.org/wiki/Q4872825) Battle of the Aguadores (bataille)
 - [Q134543516](https://www.wikidata.org/wiki/Q134543516) Battle of Umm al-Shaftir (bataille)
@@ -1677,10 +1835,12 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q2890267](https://www.wikidata.org/wiki/Q2890267) bataille de Tuberneering (bataille)
 - [Q16253803](https://www.wikidata.org/wiki/Q16253803) Battle of the Lippe (bataille)
 - [Q20584534](https://www.wikidata.org/wiki/Q20584534) Bataille de Rhyd y Groes (bataille)
+- [Q3153839](https://www.wikidata.org/wiki/Q3153839) invasion de la Nouvelle-Amsterdam par les Anglais (bataille)
 - [Q4870448](https://www.wikidata.org/wiki/Q4870448) Battle of Belahoe (bataille)
 - [Q4677345](https://www.wikidata.org/wiki/Q4677345) Action of 30 May 1781 (bataille)
 - [Q4677369](https://www.wikidata.org/wiki/Q4677369) Action of 5 May 1794 (bataille)
 - [Q5037075](https://www.wikidata.org/wiki/Q5037075) Capture of the Fancy (bataille)
+- [Q5317415](https://www.wikidata.org/wiki/Q5317415) Dutch West Indies campaign (bataille)
 - [Q15196571](https://www.wikidata.org/wiki/Q15196571) Action of 18 June 1799 (bataille)
 - [Q16058058](https://www.wikidata.org/wiki/Q16058058) Action of 8 March 1795 (bataille)
 - [Q16058057](https://www.wikidata.org/wiki/Q16058057) Action of 8 June 1794 (bataille)
@@ -1712,6 +1872,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q3149886](https://www.wikidata.org/wiki/Q3149886) incident de Parral (bataille)
 - [Q4087414](https://www.wikidata.org/wiki/Q4087414) Battle of Beicang (bataille)
 - [Q4087483](https://www.wikidata.org/wiki/Q4087483) Battle of Yangcun (bataille)
+- [Q593085](https://www.wikidata.org/wiki/Q593085) Bataille du Suriname (bataille)
 - [Q44810764](https://www.wikidata.org/wiki/Q44810764) Battle of Naauwpoort (bataille)
 - [Q2888116](https://www.wikidata.org/wiki/Q2888116) bataille de Bear Valley (bataille)
 - [Q2888830](https://www.wikidata.org/wiki/Q2888830) bataille de Hwanggan (bataille)
@@ -1757,6 +1918,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q4870408](https://www.wikidata.org/wiki/Q4870408) Battle of Bandera Pass (bataille)
 - [Q130259846](https://www.wikidata.org/wiki/Q130259846) siège de Carthagène (bataille)
 - [Q2984928](https://www.wikidata.org/wiki/Q2984928) combat de l'USS Constellation et de l'Insurgente (bataille)
+- [Q2984929](https://www.wikidata.org/wiki/Q2984929) combat de l'USS Constellation et de la Vengeance (bataille)
 - [Q16058054](https://www.wikidata.org/wiki/Q16058054) Action of 15 July 1805 (bataille)
 - [Q20870284](https://www.wikidata.org/wiki/Q20870284) Action of 27 February 1809 (bataille)
 - [Q1129167](https://www.wikidata.org/wiki/Q1129167) convoi GP55 (bataille)
@@ -1779,6 +1941,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q123125347](https://www.wikidata.org/wiki/Q123125347) Battle of Agaarweyne (bataille)
 - [Q123418519](https://www.wikidata.org/wiki/Q123418519) Battle of Erego (bataille)
 - [Q4087496](https://www.wikidata.org/wiki/Q4087496) Battle of Rostovets (bataille)
+- [Q136660206](https://www.wikidata.org/wiki/Q136660206) Battle of Yerevyal (bataille)
 - [Q130520296](https://www.wikidata.org/wiki/Q130520296) Siege of Campar (bataille)
 - [Q1752752](https://www.wikidata.org/wiki/Q1752752) bataille d'Ambuila (bataille)
 - [Q141404814](https://www.wikidata.org/wiki/Q141404814) Battle of Arakan (bataille)
@@ -1802,10 +1965,25 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q16364426](https://www.wikidata.org/wiki/Q16364426) Battle of Agri-Chai (bataille)
 - [Q98841319](https://www.wikidata.org/wiki/Q98841319) siège de Monaco (bataille)
 - [Q4870334](https://www.wikidata.org/wiki/Q4870334) Battle of Argoed Llwyfain (bataille)
-- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
+- [Q94277038](https://www.wikidata.org/wiki/Q94277038) bataille de Toldos Viejos (bataille)
+- [Q120918501](https://www.wikidata.org/wiki/Q120918501) siège de Bahreïn (bataille)
+- [Q131626380](https://www.wikidata.org/wiki/Q131626380) Battle of Fancá (bataille)
+- [Q131632283](https://www.wikidata.org/wiki/Q131632283) Battle of Mansomine (bataille)
+- [Q131632307](https://www.wikidata.org/wiki/Q131632307) Battle of Buaró (bataille)
+- [Q5748672](https://www.wikidata.org/wiki/Q5748672) Capture of Confederate ships (bataille)
+- [Q138573404](https://www.wikidata.org/wiki/Q138573404) Battle of Pachacamac (bataille)
+- [Q138660064](https://www.wikidata.org/wiki/Q138660064) Battle of Olleros (bataille)
+- [Q3636661](https://www.wikidata.org/wiki/Q3636661) Battle of Vilcaconga (bataille)
+- [Q6086088](https://www.wikidata.org/wiki/Q6086088) première bataille d'Alihuatá (bataille)
+- [Q5488396](https://www.wikidata.org/wiki/Q5488396) Second Battle of Iquique (bataille)
+- [Q5748680](https://www.wikidata.org/wiki/Q5748680) capture de la canonnière Pilcomayo (bataille)
+- [Q5748699](https://www.wikidata.org/wiki/Q5748699) capture du navire à vapeur Rímac (bataille)
+- [Q39081010](https://www.wikidata.org/wiki/Q39081010) Battle of El Manzano (bataille)
+- [Q11688200](https://www.wikidata.org/wiki/Q11688200) Battle of Matalcingo (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
+- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
 - [Q477152](https://www.wikidata.org/wiki/Q477152) Saraï (lieu)
@@ -1823,6 +2001,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q16373727](https://www.wikidata.org/wiki/Q16373727) Q16373727 (lieu)
 - [Q97232627](https://www.wikidata.org/wiki/Q97232627) Partav (lieu)
 - [Q6647173](https://www.wikidata.org/wiki/Q6647173) Visoko during the Middle Ages (lieu)
+- [Q7094482](https://www.wikidata.org/wiki/Q7094482) Onondaga (lieu)
 - [Q12184223](https://www.wikidata.org/wiki/Q12184223) El Baten (lieu)
 - [Q3446210](https://www.wikidata.org/wiki/Q3446210) royaume de Pampelune (lieu)
 - [Q3960268](https://www.wikidata.org/wiki/Q3960268) Siffin (lieu)
@@ -1884,7 +2063,11 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q9700095](https://www.wikidata.org/wiki/Q9700095) Q9700095 (lieu)
 - [Q12243994](https://www.wikidata.org/wiki/Q12243994) délégation de Majel Bel Abbès (lieu)
 - [Q11923206](https://www.wikidata.org/wiki/Q11923206) Fréteval (lieu)
+- [Q16371589](https://www.wikidata.org/wiki/Q16371589) Artogerassa (lieu)
+- [Q79315682](https://www.wikidata.org/wiki/Q79315682) Voskha (lieu)
 - [Q105908852](https://www.wikidata.org/wiki/Q105908852) unparished part of Castle Point (lieu)
+- [Q106681054](https://www.wikidata.org/wiki/Q106681054) Arest (lieu)
+- [Q13052814](https://www.wikidata.org/wiki/Q13052814) Yerevyal (lieu)
 - [Q21957440](https://www.wikidata.org/wiki/Q21957440) Kedouktos (lieu)
 - [Q11828327](https://www.wikidata.org/wiki/Q11828327) Warsaw Przedmoście (lieu)
 - [Q3466592](https://www.wikidata.org/wiki/Q3466592) Arakere (lieu)
@@ -1916,6 +2099,11 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q124799769](https://www.wikidata.org/wiki/Q124799769) Samadlo (lieu)
 - [Q12869888](https://www.wikidata.org/wiki/Q12869888) Partskhisi (lieu)
 - [Q12870872](https://www.wikidata.org/wiki/Q12870872) Q12870872 (lieu)
+- [Q4164042](https://www.wikidata.org/wiki/Q4164042) comté de Xiangshan (lieu)
+- [Q3079884](https://www.wikidata.org/wiki/Q3079884) Fouladou (lieu)
+- [Q96898380](https://www.wikidata.org/wiki/Q96898380) Q96898380 (lieu)
+- [Q7685484](https://www.wikidata.org/wiki/Q7685484) Tarapacá (lieu)
+- [Q5719242](https://www.wikidata.org/wiki/Q5719242) Barahona (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
 
 ## Images introuvables sur Commons
