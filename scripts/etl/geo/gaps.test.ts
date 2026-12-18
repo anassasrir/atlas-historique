@@ -119,5 +119,12 @@ describe("renderGaps", () => {
     );
     expect(md).not.toContain("| 700 |");
     expect(md).toContain("2 vides relevés ; 1 affichés.");
+    const eu = renderGaps(
+      [{ from: 900, to: 900, maxCells: 1, lon: 1, lat: 2, around: [] }],
+      10,
+      5,
+      "europeen",
+    );
+    expect(eu).toContain("[carte](/fr/europeen?annee=900");
   });
 });
