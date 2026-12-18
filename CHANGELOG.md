@@ -4,6 +4,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Nouveautés
+
+- **Atlas des Amériques** (`/fr/ameriques`) : de 250 à aujourd'hui, de l'Alaska à la Terre de Feu.
+  - 103 États viennent s'ajouter au registre, tirés de Cliopatria : cités mayas, Teotihuacan, Toltèques, Chimor, Aztèques, Incas, Iroquois, colonies, puis nations indépendantes.
+  - 23 États européens y figurent aussi : empires coloniaux, Danemark (Groenland)…
+  - La frise compte sept ères, de la période classique aux Amériques contemporaines, et la carte nomme six mers et océans de plus.
+  - Les fiches et la recherche couvrent les entités américaines.
+  - Les points à vérifier sont dans [docs/a-verifier/ameriques-1.md](docs/a-verifier/ameriques-1.md).
+
+### Améliorations
+
+- **Adresses des pages stables** : les adresses déjà publiées des batailles, personnages et villes sont figées (`data/curated/entity-slugs.csv`). Une entité ajoutée plus tard ne prend plus l'adresse d'une page existante : la bataille de Ctésiphon de 1915 garde `bataille-de-ctesiphon` malgré l'arrivée de celle de 363.
+- **Calques bornés à la période de l'atlas** : un atlas n'affiche plus les batailles et les personnages antérieurs à sa première année.
+
 ## [0.6.0] — 2026-12-18 — Atlas européen
 
 ### En bref

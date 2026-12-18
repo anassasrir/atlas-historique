@@ -21,7 +21,7 @@ L'utilisateur :
 | Africain       | `/[locale]/africain`  | Bientôt      | Brun nuit, ocre, terre                | Antiquité – aujourd'hui         |
 | Européen       | `/[locale]/europeen`  | **Actif**    | Bleu royal, argent, héraldique        | 476 – aujourd'hui               |
 | Asiatique      | `/[locale]/asiatique` | Bientôt      | Laque noire, vermillon, jade          | Antiquité – aujourd'hui         |
-| Amériques      | `/[locale]/ameriques` | Bientôt      | Obsidienne, turquoise, terre cuite    | Période classique – aujourd'hui |
+| Amériques      | `/[locale]/ameriques` | **Actif**    | Obsidienne, turquoise, terre cuite    | Période classique – aujourd'hui |
 
 - L'atlas africain partage les entités du monde musulman (Mali, Songhaï, Almoravides…) par les étiquettes de sphère : une entité peut appartenir à plusieurs atlas.
 - **Une seule app** et une seule base. Un atlas est une configuration dans le code (thème, cadrage, période, sphères), pas un déploiement.
