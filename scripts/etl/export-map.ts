@@ -109,7 +109,7 @@ async function main() {
   for (const { atlas, clip, clipTerritories } of etlAtlases()) {
     const base = `public/atlas/${atlas.slug}`;
     // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
-    const scoped = scopeAtlas(atlas, built) as typeof built;
+    const scoped = scopeAtlas(atlas, built, clip) as typeof built;
     const { polities, graph, points } = scoped;
     const territories = clipTerritories
       ? clipToBox(scoped.territories as Parameters<typeof clipToBox>[0], clip)
@@ -145,7 +145,21 @@ async function main() {
         mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
       );
     // Calques : batailles, capitales, monuments et routes commerciales (3.4).
-    const layers = { graph, polities, participants, routes, sources, maxYear, figureLinks };
+    // Routes commerciales du cadre de l'atlas (une étape au moins dedans) : les routes de
+    // l'océan Indien n'ont rien à faire dans l'atlas des Amériques.
+    const [west, south, east, north] = clip;
+    const atlasRoutes = routes.filter((r) =>
+      r.path.some(([x, y]) => x >= west && x <= east && y >= south && y <= north),
+    );
+    const layers = {
+      graph,
+      polities,
+      participants,
+      routes: atlasRoutes,
+      sources,
+      maxYear,
+      figureLinks,
+    };
     const published = new Set<string>();
     for (const locale of LOCALES) {
       const data = mapLayers(layers, locale);
