@@ -130,6 +130,7 @@
     "legend": "Territories in {year}",
     "loading": "Loading the map…",
     "empty": "No known territory this year.",
+    "lastYear": "Territories as of {year}, the last year of data.",
     "dates": "{start} – {end}",
     "vassal": "Vassal of {overlord}",
     "nominal": "Nominally subject to {overlord}",

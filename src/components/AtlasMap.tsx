@@ -64,6 +64,7 @@ import { yearText } from "@/lib/year-label";
 import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   LAYERS,
+  mapYear,
   VIEW_ZOOM,
   layersGeoJson,
   layersParam,
@@ -216,6 +217,8 @@ export function AtlasMap({
   useEffect(() => {
     pinnedSlug.current = pinned?.kind === "polity" ? pinned.props.slug : null;
   }, [pinned]);
+  // Après 2024, dernière année des données, la carte garde les derniers territoires connus.
+  const shapeYear = mapYear(year);
   const yearRef = useRef(year);
   useEffect(() => {
     yearRef.current = year;
@@ -832,15 +835,15 @@ export function AtlasMap({
   useEffect(() => {
     const instance = map.current;
     if (!ready || !instance) return;
-    for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(year));
-    instance.setFilter("territories-highlight", highlightFilter(year, highlighted));
-    instance.setFilter("territories-occupied", occupiedFilter(year));
-    instance.setFilter("territories-hatch", subordinateFilter(year));
+    for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(shapeYear));
+    instance.setFilter("territories-highlight", highlightFilter(shapeYear, highlighted));
+    instance.setFilter("territories-occupied", occupiedFilter(shapeYear));
+    instance.setFilter("territories-hatch", subordinateFilter(shapeYear));
     instance.setFilter(
       "neighbours-highlight",
-      neighbourHighlightFilter(year, highlightedNeighbour),
+      neighbourHighlightFilter(shapeYear, highlightedNeighbour),
     );
-  }, [year, ready, highlighted, highlightedNeighbour]);
+  }, [shapeYear, ready, highlighted, highlightedNeighbour]);
 
   // Calques de l'année : batailles de la décennie, monuments construits,
   // capitales et routes en place.
@@ -851,25 +854,27 @@ export function AtlasMap({
   }, [year, ready]);
 
   const shown = useMemo(
-    () => (territories ? visiblePolities(territories.features, year) : []),
-    [territories, year],
+    () => (territories ? visiblePolities(territories.features, shapeYear) : []),
+    [territories, shapeYear],
   );
   // Clé des hachures dans la légende, si un territoire de l'année est sous suzeraineté.
   const hasSubordinate = useMemo(
     () =>
       territories?.features.some(
         ({ properties: p }) =>
-          p.from <= year && year <= p.to && (p.control === "vassal" || p.control === "nominal"),
+          p.from <= shapeYear &&
+          shapeYear <= p.to &&
+          (p.control === "vassal" || p.control === "nominal"),
       ) ?? false,
-    [territories, year],
+    [territories, shapeYear],
   );
   const zoneColor = useMemo(
     () => new Map((zones?.features ?? []).map((f) => [f.properties.slug, f.properties.color ?? 0])),
     [zones],
   );
   const shownPoints = useMemo(
-    () => (points ? visiblePoints(points.features, year) : []),
-    [points, year],
+    () => (points ? visiblePoints(points.features, shapeYear) : []),
+    [points, shapeYear],
   );
   const colorOf = (slug: string) => colors.get(slug) ?? 0;
   // Libellés Wikidata souvent en minuscule (« califat abbasside ») : majuscule initiale à l'affichage.
@@ -882,7 +887,7 @@ export function AtlasMap({
   const mentionsAt = (slug: string) => [
     ...new Set(
       (territories?.features ?? [])
-        .filter(({ properties: p }) => p.slug === slug && p.from <= year && year <= p.to)
+        .filter(({ properties: p }) => p.slug === slug && p.from <= shapeYear && shapeYear <= p.to)
         .flatMap(({ properties: p }) => (p.dependency ? [mentionOf(p.dependency)!] : [])),
     ),
   ];
@@ -905,7 +910,12 @@ export function AtlasMap({
     // Une dynastie : sa plus grande forme de l'année (hors formes prolongées après sa fin).
     const largest = new Map<string, TerritoryProps>();
     for (const { properties: p } of territories.features)
-      if (p.from <= year && year <= p.to && p.beyondEnd === undefined && p.lr !== undefined)
+      if (
+        p.from <= shapeYear &&
+        shapeYear <= p.to &&
+        p.beyondEnd === undefined &&
+        p.lr !== undefined
+      )
         if ((largest.get(p.slug)?.lr ?? -1) < p.lr) largest.set(p.slug, p);
     for (const [slug, p] of largest) {
       const radius = p.lr! * scale;
@@ -917,7 +927,7 @@ export function AtlasMap({
     }
     const neighbourLargest = new Map<string, NeighbourProps>();
     for (const { properties: p } of neighbours?.features ?? [])
-      if (p.from <= year && year <= p.to && p.lr !== undefined)
+      if (p.from <= shapeYear && shapeYear <= p.to && p.lr !== undefined)
         if ((neighbourLargest.get(p.en)?.lr ?? -1) < p.lr) neighbourLargest.set(p.en, p);
     for (const [en, p] of neighbourLargest)
       add(
@@ -932,7 +942,7 @@ export function AtlasMap({
     // n'est écrit sur un rond.
     const markers: Box[] = [];
     for (const { properties: p, geometry } of points?.features ?? []) {
-      if (p.from > year || year > p.to) continue;
+      if (p.from > shapeYear || shapeYear > p.to) continue;
       const place = { fr: p.pfr, en: p.pen, ar: p.par }[locale];
       const lines = [capitalize(p[locale] || p.en), ...(place ? [place] : [])];
       const { x, y } = projectPoint(geometry.coordinates, camera);
@@ -1536,6 +1546,11 @@ export function AtlasMap({
                 </li>
               )}
             </ul>
+            {shapeYear < year && (
+              <p data-testid="map-last-year" className="text-muted mt-2 text-xs">
+                {t("lastYear", { year: shapeYear })}
+              </p>
+            )}
             <p className="text-muted mt-2 text-xs">{t("hint")}</p>
           </>
         )}

@@ -5,7 +5,7 @@
 import { extentEdge, outsideExtent, type Extent } from "./map-extent";
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "@/theme/themes";
-import { battleFilter, monumentFilter, spanFilter, type LayerKey } from "@/lib/map-layers";
+import { battleFilter, mapYear, monumentFilter, spanFilter, type LayerKey } from "@/lib/map-layers";
 
 /**
  * Palette des territoires : douze teintes bien séparées, lisibles sur un fond sombre.
@@ -194,7 +194,7 @@ export function layerFilters(year: number) {
     battles: battleFilter(year, false),
     naval: battleFilter(year, true),
     monuments: monumentFilter(year),
-    cities: spanFilter(year),
+    cities: spanFilter(mapYear(year)),
     figures: spanFilter(year),
     routes: spanFilter(year),
     "routes-casing": spanFilter(year),
