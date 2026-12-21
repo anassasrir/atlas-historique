@@ -19,6 +19,16 @@ import {
 
 const SPHERES: readonly Sphere[] = ["muslim", "european", "asian", "americas", "african"];
 
+/** Sphères séparées par « ; » : une au moins, toutes connues. `where` situe l'erreur. */
+export function readSpheres(text: unknown, where: string): Sphere[] {
+  const spheres = String(text ?? "")
+    .split(";")
+    .filter(Boolean) as Sphere[];
+  if (spheres.length === 0 || !spheres.every((s) => SPHERES.includes(s)))
+    throw new Error(`${where} : sphères « ${String(text)} »`);
+  return spheres;
+}
+
 export interface CuratedPolity {
   wikidataId: string;
   slug: string;
@@ -59,11 +69,8 @@ export function readCuratedPolities(csv: string): CuratedPolity[] {
     if (slugs.has(slug)) throw new Error(`polities.csv ligne ${line} : slug ${slug} en double`);
     ids.add(wikidataId);
     slugs.add(slug);
-    const spheres = (row.spheres ?? "").split(";").filter(Boolean);
-    const unknown = spheres.filter((s) => !SPHERES.includes(s as Sphere));
-    if (spheres.length === 0 || unknown.length > 0)
-      throw new Error(`polities.csv ligne ${line} : sphères « ${row.spheres} »`);
-    return { wikidataId, slug, subtype: row.subtype ?? "", spheres: spheres as Sphere[] };
+    const spheres = readSpheres(row.spheres, `polities.csv ligne ${line}`);
+    return { wikidataId, slug, subtype: row.subtype ?? "", spheres };
   });
 }
 
