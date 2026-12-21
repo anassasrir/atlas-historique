@@ -62,3 +62,15 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
   - Mamelouks (Cilicie).
 - **Ce qui trancherait :** le seuil de trois cases.
 - **Statut :** à vérifier
+
+### AV-E-1-005 — Personnalités modernes d'Europe
+
+- **Entité :** 437 lignes de `data/curated/regional-figures.csv` (de 1850 à aujourd'hui)
+- **Méthode et règle du domaine « Crime et justice » :** les mêmes que pour les Amériques (AV-A-1-010).
+- **Rattachement :** à l'État de l'époque plutôt qu'au pays actuel. Marc Chagall et Lessia Oukraïnka sont dans l'Empire russe, Ivo Andrić en Yougoslavie, Nikola Tesla en Autriche-Hongrie, Andreï Tarkovski en Union soviétique.
+- **À confirmer :**
+  - personnes à cheval sur deux États (Kundera, Mère Teresa, Garry Kasparov) : un seul rattachement est possible aujourd'hui ;
+  - artistes rattachés au pays de leur carrière plutôt que de leur naissance (Mark Rothko et Emmanuel Levinas sont laissés à leur pays de naissance).
+- **Sources :** ouvrage de référence général, Wikipédia pour les moins connus ; l'article précis n'a pas été relu.
+- **Ce qui trancherait :** une relecture par pays, et la possibilité de plusieurs rattachements par personne.
+- **Statut :** à vérifier
