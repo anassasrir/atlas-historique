@@ -460,3 +460,31 @@
     en: Natural Earth
   url: https://www.naturalearthdata.com
   license: domaine public
+- slug: silverman-isbell-south-america
+  kind: etude_moderne
+  author: Helaine Silverman et William H. Isbell (dir.)
+  title:
+    en: Handbook of South American Archaeology
+  original_date: "2008"
+  edition: Springer
+- slug: pauketat-north-america
+  kind: etude_moderne
+  author: Timothy R. Pauketat (dir.)
+  title:
+    en: The Oxford Handbook of North American Archaeology
+  original_date: "2012"
+  edition: Oxford University Press
+- slug: keegan-caribbean
+  kind: etude_moderne
+  author: William F. Keegan, Corinne L. Hofman et Reniel Rodríguez Ramos (dir.)
+  title:
+    en: The Oxford Handbook of Caribbean Archaeology
+  original_date: "2013"
+  edition: Oxford University Press
+- slug: friesen-mason-arctic
+  kind: etude_moderne
+  author: T. Max Friesen et Owen K. Mason (dir.)
+  title:
+    en: The Oxford Handbook of the Prehistoric Arctic
+  original_date: "2016"
+  edition: Oxford University Press
