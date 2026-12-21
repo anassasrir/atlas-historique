@@ -3,6 +3,7 @@ import {
   BATTLE_YEARS,
   battleFilter,
   capitalOf,
+  mapYear,
   layersGeoJson,
   layersParam,
   mergeSpans,
@@ -182,5 +183,13 @@ describe("cadrage dans l'adresse", () => {
       z: "4.26",
       c: "12.35,-33.21",
     });
+  });
+});
+
+describe("mapYear", () => {
+  it("après 2024, dernière année des territoires, la carte garde 2024", () => {
+    expect(mapYear(1099)).toBe(1099);
+    expect(mapYear(2024)).toBe(2024);
+    expect(mapYear(2026)).toBe(2024);
   });
 });

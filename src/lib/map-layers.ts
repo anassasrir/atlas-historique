@@ -233,9 +233,16 @@ export function mergeSpans(spans: [number, number][]): [number, number][] {
   return out;
 }
 
+/** Dernière année des territoires (Cliopatria) ; la frise, elle, va jusqu'à l'année en cours. */
+export const LAST_MAP_YEAR = 2024;
+
+/** Année des territoires à montrer : la dernière connue pour les années qui suivent. */
+export const mapYear = (year: number): number => Math.min(year, LAST_MAP_YEAR);
+
 /** Dynasties dont la ville est la capitale l'année choisie. */
 export function capitalOf(city: CityRecord, year: number): string[] {
-  return [...new Set(city.c.filter(([, from, to]) => from <= year && year <= to).map(([s]) => s))];
+  const at = mapYear(year);
+  return [...new Set(city.c.filter(([, from, to]) => from <= at && at <= to).map(([s]) => s))];
 }
 
 /** Zoom permis par la carte (AtlasMap). */
