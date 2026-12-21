@@ -1,5 +1,7 @@
 "use client";
 
+import type { PageImage } from "./EntityImage";
+import { Portrait } from "./Portraits";
 import { useTranslations } from "next-intl";
 import { hijriLabel } from "@/lib/calendar";
 import { isFamous, type FamousFigure } from "@/lib/famous";
@@ -38,6 +40,7 @@ export function LayerTooltip({
   pinned,
   nameOf,
   onOpenFigure,
+  image,
   hijri: withCalendar = true,
 }: {
   /** Années aussi en hégire (atlas musulman) ; non par défaut ailleurs. */
@@ -47,6 +50,8 @@ export function LayerTooltip({
   pinned: boolean;
   /** Nom d'une dynastie de l'atlas (slug). */
   nameOf: (slug: string) => string;
+  /** Portrait du personnage survolé, s'il existe. */
+  image?: PageImage;
   /** Ouvre la fiche d'un personnage célèbre (infobulle épinglée). */
   onOpenFigure?: (figure: FamousFigure) => void;
 }) {
@@ -137,16 +142,23 @@ export function LayerTooltip({
       const [born, died] = f.life;
       return (
         <div data-testid="layer-tooltip" data-kind="figure">
-          {title(f.n, "icon-figure")}
-          <p className="text-muted text-xs" dir="ltr">
-            {born === null ? "?" : withHijri(born)} – {died === null ? "?" : withHijri(died)}
-          </p>
-          {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
-          {f.p && <p className="text-muted text-xs">{f.p}</p>}
-          {f.d && <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>}
-          {isFamous(f) && (
-            <p className="text-accent text-xs font-semibold">{tf(`domains.${f.f}`)}</p>
-          )}
+          <div className="flex gap-3">
+            <Portrait key={f.id} image={image} name={f.n} className="h-24 w-[4.75rem]" />
+            <div className="min-w-0">
+              {title(f.n, "icon-figure")}
+              <p className="text-muted text-xs" dir="ltr">
+                {born === null ? "?" : withHijri(born)} – {died === null ? "?" : withHijri(died)}
+              </p>
+              {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
+              {f.p && <p className="text-muted text-xs">{f.p}</p>}
+              {f.d && (
+                <p className="text-text/90 text-xs">{t("figureOf", { name: nameOf(f.d) })}</p>
+              )}
+              {isFamous(f) && (
+                <p className="text-accent text-xs font-semibold">{tf(`domains.${f.f}`)}</p>
+              )}
+            </div>
+          </div>
           {link(f.w)}
           {pinned && isFamous(f) && onOpenFigure && (
             <div className="border-line mt-2 border-t pt-1.5 text-end text-xs">
