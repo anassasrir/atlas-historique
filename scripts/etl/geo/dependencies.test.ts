@@ -215,3 +215,30 @@ describe("gaps et shapeAt", () => {
     expect(within[0]?.properties.ref).toBe("dependencies.csv : forme tunis@1884 dans Q2");
   });
 });
+
+describe("mentions des États dépendants", () => {
+  it("hachures selon le lien : satellite serrées, membre de l'Empire espacées, union aucune", () => {
+    const control = (over: Partial<Dependency>) =>
+      markDependencies([shape("tunis", 1900, 1910)], [dep(over)])[0]?.properties.control;
+    expect(control({ kind: "satellite" })).toBe("vassal");
+    expect(control({ kind: "membre", overlord: "saintEmpire" })).toBe("nominal");
+    expect(control({ kind: "union", overlord: "pologne" })).toBe("direct");
+  });
+
+  it("chaque lien de dependencies.csv a sa mention dans les trois langues", () => {
+    const rows = readDependencies(
+      readFileSync("data/curated/dependencies.csv", "utf8"),
+      new Set(
+        readCuratedPolities(readFileSync("data/curated/polities.csv", "utf8")).map((p) => p.slug),
+      ),
+      new Set(readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((x) => x.slug)),
+    );
+    for (const locale of ["fr", "en", "ar"]) {
+      const { map } = JSON.parse(readFileSync(`messages/${locale}.json`, "utf8")) as {
+        map: { dependency: Record<string, Record<string, string>> };
+      };
+      const missing = rows.filter((d) => !map.dependency[d.kind]?.[d.overlord]).map(dependencyKey);
+      expect(missing, locale).toEqual([]);
+    }
+  });
+});

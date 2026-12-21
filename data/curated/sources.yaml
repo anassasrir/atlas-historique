@@ -712,3 +712,108 @@
     en: "The Basques"
   original_date: "1986"
   edition: "Blackwell"
+- slug: karman-kuncevic-tributary-states
+  kind: etude_moderne
+  author: Gábor Kármán et Lovro Kunčević (dir.)
+  title:
+    en: "The European Tributary States of the Ottoman Empire in the Sixteenth and Seventeenth Centuries"
+  original_date: "2013"
+  edition: "Brill"
+- slug: whaley-holy-roman-empire
+  kind: etude_moderne
+  author: Joachim Whaley
+  title:
+    en: "Germany and the Holy Roman Empire, 1493–1806"
+  original_date: "2012"
+  edition: "Oxford University Press"
+- slug: dunbabin-france-making
+  kind: etude_moderne
+  author: Jean Dunbabin
+  title:
+    en: "France in the Making, 843–1180"
+  original_date: "2000"
+  edition: "Oxford University Press"
+- slug: halperin-golden-horde
+  kind: etude_moderne
+  author: Charles J. Halperin
+  title:
+    en: "Russia and the Golden Horde: The Mongol Impact on Medieval Russian History"
+  original_date: "1985"
+  edition: "Indiana University Press"
+- slug: suny-georgian-nation
+  kind: etude_moderne
+  author: Ronald Grigor Suny
+  title:
+    en: "The Making of the Georgian Nation"
+  original_date: "1994"
+  edition: "Indiana University Press"
+- slug: broers-napoleon
+  kind: etude_moderne
+  author: Michael Broers
+  title:
+    en: "Europe under Napoleon 1799–1815"
+  original_date: "1996"
+  edition: "Arnold"
+- slug: stone-polish-lithuanian
+  kind: etude_moderne
+  author: Daniel Stone
+  title:
+    en: "The Polish-Lithuanian State, 1386–1795"
+  original_date: "2001"
+  edition: "University of Washington Press"
+- slug: jelavich-balkans
+  kind: etude_moderne
+  author: Barbara Jelavich
+  title:
+    en: "History of the Balkans"
+  original_date: "1983"
+  edition: "Cambridge University Press"
+- slug: jackson-mongols-west
+  kind: etude_moderne
+  author: Peter Jackson
+  title:
+    en: "The Mongols and the West, 1221–1410"
+  original_date: "2005"
+  edition: "Pearson Longman"
+- slug: hill-cyprus
+  kind: etude_moderne
+  author: George Hill
+  title:
+    en: "A History of Cyprus"
+  original_date: "1940-1952"
+  edition: "Cambridge University Press"
+- slug: karlsson-iceland
+  kind: etude_moderne
+  author: Gunnar Karlsson
+  title:
+    en: "Iceland's 1100 Years: The History of a Marginal Society"
+  original_date: "2000"
+  edition: "Hurst"
+- slug: davies-the-isles
+  kind: etude_moderne
+  author: Norman Davies
+  title:
+    en: "The Isles: A History"
+  original_date: "1999"
+  edition: "Macmillan"
+- slug: davies-age-of-conquest
+  kind: etude_moderne
+  author: R. R. Davies
+  title:
+    en: "The Age of Conquest: Wales 1063–1415"
+  original_date: "1991"
+  edition: "Oxford University Press"
+- slug: robert-monaco
+  kind: etude_moderne
+  author: Jean-Baptiste Robert
+  title:
+    fr: "Histoire de Monaco"
+  original_date: "1973"
+  edition: "Presses universitaires de France"
+- slug: tomasevich-yugoslavia
+  kind: etude_moderne
+  author: Jozo Tomasevich
+  title:
+    en: "War and Revolution in Yugoslavia, 1941–1945: Occupation and Collaboration"
+  original_date: "2001"
+  edition: "Stanford University Press"
