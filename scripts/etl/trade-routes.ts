@@ -4,6 +4,8 @@
  * data/curated/sources.yaml ; le tracé est indicatif (étapes principales).
  */
 import { parse } from "yaml";
+import type { Sphere } from "../../src/atlases/config";
+import { readSpheres } from "./polities";
 
 export const ROUTE_KINDS = ["terrestre", "maritime"] as const;
 
@@ -17,12 +19,14 @@ export const GOODS = [
   "argent",
   "armes",
   "bois",
+  "cacao",
   "cafe",
   "cauris",
   "ceramique",
   "cereales",
   "chevaux",
   "cire",
+  "coca",
   "copal",
   "corail",
   "coton",
@@ -48,13 +52,16 @@ export const GOODS = [
   "muscade",
   "natron",
   "noix-de-cola",
+  "obsidienne",
   "or",
   "papier",
   "parfums",
   "pelerins",
   "perles",
   "pierres-precieuses",
+  "plumes",
   "plumes-d-autruche",
+  "poisson",
   "poivre",
   "porcelaine",
   "riz",
@@ -62,10 +69,13 @@ export const GOODS = [
   "sel",
   "soie",
   "sucre",
+  "tabac",
   "tamarin",
   "tapis",
   "textiles",
+  "turquoise",
   "verre",
+  "vin",
 ] as const;
 export type Good = (typeof GOODS)[number];
 type Names = { fr: string; en: string; ar: string };
@@ -77,6 +87,8 @@ export interface TradeRoute {
   to: number;
   name: Names;
   sources: string[];
+  /** Atlas qui la montrent ; à défaut, tous ceux dont elle traverse le cadre. */
+  spheres?: Sphere[];
   /** Principaux échanges, dans l'ordre d'importance. */
   goods: Good[];
   /** Tracé (longitude, latitude), étapes nommées et points de passage. */
@@ -142,6 +154,7 @@ export function readTradeRoutes(yaml: string, sources: ReadonlySet<string>): Tra
         stops.push({ at, name: { fr, en, ar } });
       }
     }
+    const spheres = entry.spheres === undefined ? undefined : readSpheres(entry.spheres, where);
     return {
       slug,
       kind,
@@ -149,6 +162,7 @@ export function readTradeRoutes(yaml: string, sources: ReadonlySet<string>): Tra
       to: to as number,
       name: entry.name,
       sources: refs.map(String),
+      ...(spheres ? { spheres } : {}),
       goods: goods as Good[],
       path,
       stops,
