@@ -79,7 +79,7 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | URL                                                                    | Ce qu'on doit voir                                                                         |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | http://localhost:3000                                                  | Redirection vers `/fr` (ou la langue du navigateur)                                        |
-| http://localhost:3000/fr                                               | Portail : 6 atlas illustrés, mondial en premier, musulman, européen et Amériques actifs    |
+| http://localhost:3000/fr                                               | Portail : carte du monde, classée par région ou par religion ; encart au survol            |
 | http://localhost:3000/ar                                               | Même portail en arabe, de droite à gauche                                                  |
 | http://localhost:3000/fr/musulman?annee=1099                           | Frise : « Année 1099 ap. J.-C. / 492-493 H — XIe siècle », boutons ±1 et ±10               |
 | http://localhost:3000/fr/musulman?annee=615                            | « avant l'Hégire » ; une année hors période est ramenée à 610 ou à l'année en cours        |
@@ -88,7 +88,7 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | http://localhost:3000/fr/europeen?annee=1000                           | Atlas européen : Empire byzantin, Saint-Empire, royaume de France ; ères européennes       |
 | http://localhost:3000/fr/ameriques?annee=1500                          | Atlas des Amériques : Empire aztèque, Empire inca ; ères américaines                       |
 | http://localhost:3000/ar/africain                                      | Atlas africain « Bientôt disponible », en arabe                                            |
-| http://localhost:3000/fr/design                                        | Palettes des 7 thèmes et contrastes calculés                                               |
+| http://localhost:3000/fr/design                                        | Identité de chaque atlas, composants communs, palettes et contrastes                       |
 | http://localhost:3000/fr/sources                                       | Sources et licences                                                                        |
 | http://localhost:3000/fr/musulman/dynasties                            | Dynasties par siècle de fondation                                                          |
 | http://localhost:3000/fr/musulman/dynasties/almoravides                | Page complète : souverains, batailles, mini-carte, contemporaines, « Situer sur la carte » |
@@ -106,7 +106,7 @@ Pour tester le build de production : `pnpm build && pnpm start`.
 Les SVG de `public/maps/<atlas>.svg` sont versionnés. Pour les régénérer (après l'ajout d'un atlas ou un changement de cadrage `frame` dans `src/atlases/config.ts`) :
 
 ```sh
-pnpm maps:generate   # télécharge Natural Earth dans data/raw/ (non versionné), écrit public/maps/
+pnpm maps:generate   # télécharge Natural Earth dans data/raw/ (non versionné), écrit public/maps/ et src/atlases/portal-area.json (après etl:export-map)
 ```
 
 Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thème, une seule image suffit pour tous les thèmes.
@@ -118,15 +118,16 @@ Le SVG sert de masque CSS (`mask-image`) : la couleur vient de l'accent du thèm
 - `src/components/ui/` : gabarit commun des pages, à utiliser pour toute nouvelle page plutôt que des classes recopiées. Une page hors carte tient en `<PageLayout atlas theme width breadcrumb>` puis `<PageTitle>`.
   - `PageLayout` : thème, en-tête, fil d'Ariane, colonne de contenu. Deux largeurs : `text` (1 024 px) pour les listes et les sources, `wide` (1 280 px) pour les fiches et le portail. Marges identiques partout.
   - `PageTitle` et `SectionTitle` : titres h1 et h2.
-  - `styles.ts` : classe `card` des encadrés.
+  - `styles.ts` : classes `card` (encadrés), `control` (commandes de l'en-tête) et `primaryButton` (bouton principal).
+- Identité d'un atlas : `AtlasTitle` (emblème et nom dans la police de l'atlas), `AtlasEmblem` (dessins), `HomeButton` (retour au portail).
 
   La page `/fr/design` (non indexée) est le catalogue vivant de ces composants : chaque exemple est rendu avec le vrai composant, son nom et son fichier. Ajouter tout nouveau composant commun à ce catalogue.
 
   Le test `tests/gabarit.spec.ts` vérifie, page par page, l'en-tête, le titre unique, la largeur, les marges et le pied de page.
 
-- `src/atlases/config.ts` : la liste des atlas, dans l'ordre du portail (statut, thème, période, cadrage de la carte `view`, cadrage de l'illustration `frame`).
+- `src/atlases/config.ts` : la liste des atlas, dans l'ordre du portail (statut, thème, période, cadrage de la carte `view`, cadrage de l'illustration `frame`, zone `extent` que la carte ne dépasse pas, place `portal` sur la carte du portail).
 - `scripts/maps/` : génération des cartes d'illustration ; `src/components/MapArt.tsx` les affiche.
-- `src/theme/themes.ts` : les jetons de couleur de chaque thème, injectés en variables CSS `--at-*`.
+- `src/theme/themes.ts` : les couleurs et la police de titres (`HEADINGS`) de chaque thème, injectées en variables CSS `--at-*` ; `src/theme/fonts.ts` charge les polices.
 - `src/lib/calendar.ts` : calendrier hégirien tabulaire, siècles, chiffres romains ; `src/lib/year-label.ts` choisit la phrase de la frise.
 - `src/lib/panel-offset.ts` : position des panneaux déplaçables de la carte. Elle est stockée comme un décalage depuis la place par défaut, ramenée dans le cadre et gardée dans le navigateur : `atlas.legendOffset`, `atlas.panelOffset`, `atlas.toolbarOffset`, `atlas.timelineOffset`.
   - `src/components/use-draggable.ts` : le crochet qui rend un panneau déplaçable. Il fournit la référence, la translation, les gestionnaires de la poignée et la remise en place, et émet `atlas:panel-moved` pour que la carte remesure ce que ses noms doivent éviter.
