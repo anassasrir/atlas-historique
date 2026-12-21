@@ -866,13 +866,10 @@ export function AtlasMap({
         if ((largest.get(p.slug)?.lr ?? -1) < p.lr) largest.set(p.slug, p);
     for (const [slug, p] of largest) {
       const radius = p.lr! * scale;
-      const arabic = polities[slug]?.name.ar;
       const lines = [nameOf(slug).toLocaleUpperCase(locale)];
       const mention = mentionOf(p.dependency);
-      // Dépendance en second ; sinon, sur un grand territoire, le nom arabe, comme sur les cartes
-      // historiques bilingues.
+      // Dépendance en second ; une seule langue sur la carte, celle de la page.
       if (mention) lines.push(`(${mention})`);
-      else if (locale !== "ar" && arabic && radius > 70) lines.push(arabic);
       add(`p:${slug}`, [p.lx!, p.ly!], radius, lines, "polity", 1_000_000 + radius);
     }
     const neighbourLargest = new Map<string, NeighbourProps>();
@@ -1185,19 +1182,13 @@ export function AtlasMap({
                       {now.length > 0 && (
                         <div>
                           <p className="text-text font-semibold">{t("currentRuler")}</p>
-                          {now.map(([name, from, to, arabic]) => (
+                          {now.map(([name, from, to]) => (
                             <p
                               key={`${name}-${from}`}
                               data-testid="map-ruler"
                               className="text-text/90"
                             >
-                              {name}
-                              {arabic && (
-                                <>
-                                  {" ("}
-                                  <bdi lang="ar">{arabic}</bdi>)
-                                </>
-                              )}{" "}
+                              {name}{" "}
                               <span className="text-muted" dir="ltr">
                                 ({t("dates", { start: from, end: to })})
                               </span>

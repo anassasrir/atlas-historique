@@ -397,7 +397,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
             {t("figures")}
           </h3>
           <ol>
-            {figures.map(([name, from, to, arabic]) => {
+            {figures.map(([name, from, to]) => {
               const active = from <= p.year && p.year <= to;
               return (
                 <li key={`${name}-${from}`}>
@@ -419,12 +419,6 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
                         {name}
                       </span>
                       <span className="text-muted block truncate text-xs">
-                        {arabic && (
-                          <>
-                            <bdi lang="ar">{arabic}</bdi>
-                            {" · "}
-                          </>
-                        )}
                         <span dir="ltr">{`${from} – ${to}`}</span>
                       </span>
                     </span>

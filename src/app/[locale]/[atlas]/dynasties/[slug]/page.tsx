@@ -79,7 +79,6 @@ export default async function DynastyPage({
   const built = monumentsOf(monuments(atlasSlug, locale), shapes, slug);
   const others = contemporaries(index, slug, maxYear());
   const name = p.name[lang];
-  const nativeName = lang !== "ar" && p.name.ar !== name ? p.name.ar : null;
   const y = (year: number) => String(year);
   const period =
     p.start === null
@@ -124,11 +123,6 @@ export default async function DynastyPage({
               />
             )}
             <p className="font-heading text-accent mt-3 text-lg">{name}</p>
-            {nativeName && (
-              <p lang="ar" dir="rtl" className="text-muted">
-                {nativeName}
-              </p>
-            )}
           </div>
           <dl className={`${card} space-y-2 p-4 text-sm`}>
             {period && (
@@ -212,17 +206,7 @@ export default async function DynastyPage({
 
         {/* Corps : titre, résumé, souverains, batailles, figures, monuments, sources. */}
         <article className={`${card} min-w-0 p-5 md:p-8`}>
-          <PageTitle testId="dynasty-title">
-            {name}
-            {nativeName && (
-              <>
-                {" "}
-                <bdi lang="ar" className="text-text text-2xl">
-                  ({nativeName})
-                </bdi>
-              </>
-            )}
-          </PageTitle>
+          <PageTitle testId="dynasty-title">{name}</PageTitle>
           {period && (
             <p className="text-muted mt-1">
               {period}
@@ -244,7 +228,7 @@ export default async function DynastyPage({
                 className="border-line mt-3 space-y-2 border-s-2 ps-4"
                 data-testid="dynasty-rulers"
               >
-                {rulers.map(([ruler, from, to, ar]) => (
+                {rulers.map(([ruler, from, to]) => (
                   <li key={`${ruler}-${from}`} className="relative">
                     <span
                       aria-hidden
@@ -254,14 +238,6 @@ export default async function DynastyPage({
                       {from === to ? y(from) : t("map.dates", { start: y(from), end: y(to) })}
                     </span>{" "}
                     {ruler}
-                    {ar && (
-                      <>
-                        {" · "}
-                        <bdi lang="ar" className="text-muted">
-                          {ar}
-                        </bdi>
-                      </>
-                    )}
                   </li>
                 ))}
               </ol>
