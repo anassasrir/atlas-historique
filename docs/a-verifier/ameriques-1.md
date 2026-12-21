@@ -121,3 +121,11 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
   - monarque britannique des États du Commonwealth.
 - **Ce qui trancherait :** une liste de référence par État, pour les règnes manquants ou en double.
 - **Statut :** à vérifier
+
+### AV-A-1-009 — Entités nommées seulement en arabe
+
+- **Entité :** 26 lignes de `data/curated/entity-names.csv` (trois atlas)
+- **Constat :** ces entités n'avaient qu'un nom arabe dans les données : noms multilingues absents du cache de Wikidata (Jacques Chirac, Almería, Malcolm X…), ou princes peu documentés (Uyunides, Jabrides, Banu Khalid).
+- **Action :** noms français et anglais saisis à la main. Les noms d'usage sont sûrs ; ceux des princes sont des translittérations simples.
+- **Ce qui trancherait :** pour les Uyunides, les Jabrides et les Banu Khalid, la graphie d'un ouvrage de référence.
+- **Statut :** à vérifier

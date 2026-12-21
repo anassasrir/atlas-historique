@@ -42,7 +42,7 @@ public/maps/            SVG générés, un par atlas
 ## Choix notables
 
 - **Atlas = configuration**, pas déploiement : ajouter un atlas, c'est une entrée dans `src/atlases/config.ts`, un thème et ses libellés.
-- **Thèmes** : les couleurs sont des données (`src/theme/themes.ts`), converties en variables CSS `--at-*` (une règle `[data-theme="…"]` par thème) et exposées à Tailwind (`bg-bg`, `text-accent`…). Aucune couleur en dur dans les classes (UI-01) ; contrastes AA testés (UI-02).
+- **Thèmes** : les couleurs sont des données (`src/theme/themes.ts`), converties en variables CSS `--at-*` (une règle `[data-theme="…"]` par thème) et exposées à Tailwind (`bg-bg`, `text-accent`…). Aucune couleur en dur dans les classes (UI-01) ; contrastes AA testés (UI-02). La police des titres suit la même règle : `HEADINGS` donne la variable `--at-heading` du thème ; seule la police de la page est téléchargée.
 - **Calendrier** : hégirien tabulaire calculé à l'affichage (aucune dépendance), dates juliennes avant 1583. Une année grégorienne recouvre deux années hégiriennes.
 - **Bidirectionnel** : en arabe, les nombres et intervalles sont isolés (U+2066…U+2069) pour ne pas s'afficher à l'envers (« 492-493 »).
 - **Frise sans JavaScript (v0.1.0)** : l'année est dans l'URL (`?annee=`), chaque bouton est un lien. La lecture automatique arrive avec la carte.

@@ -2,17 +2,21 @@
 
 ## 1. Portail (`/[locale]`)
 
-- Barre supérieure : Logo + Titre bilingue + Sélecteur de langue (`FR | EN | AR`).
-- Hero section : Présentation du projet et invitation à l'exploration.
-- Grille de cartes interactives des Atlas :
-  - Carte active (`Atlas du Monde Musulman`) avec bordure lumineuse, aperçu cartographique et bouton _"Explorer l'Atlas →"_.
-  - Cartes futures (`Atlas Mondial` en premier, `Atlas du monde africain`, `Atlas Européen`, `Atlas Asiatique`, `Atlas des Amériques`) en style verrouillé avec badge _"Bientôt disponible"_.
+Maquette de référence : `docs/mockups/08-portail-carte.png`.
+
+- **En-tête** : arabe d'un côté, titre au centre, français, anglais et recherche de l'autre.
+- **Carte du monde plein écran** (`PortalMap`, SVG statique sans MapLibre), avec les frontières actuelles. Un bouton classe les atlas :
+  - **Par région** (par défaut) : Europe, Amériques, Afrique, Asie. Le contour de chaque région (`portal.outline` dans `src/atlases/config.ts`) suit les continents : Moyen-Orient en Asie, Anatolie et Caucase en Europe.
+  - **Par religion** : le monde musulman, dont l'aire est tirée des territoires de l'atlas (terres tenues au moins deux siècles, ou encore aujourd'hui) ; les autres religions ont un simple repère, « Bientôt disponible ».
+- **Interactions** : au survol ou au focus, la région grandit et un encart présente l'atlas ; un clic ouvre l'atlas. Au toucher, un appui ouvre l'encart. Échap ferme.
+- **Téléphone** : la liste des atlas (`AtlasCard`) remplace la carte.
+- L'atlas mondial n'est pas proposé tant que les périodes des atlas ne sont pas harmonisées (ticket 89).
 
 ## 2. Carte (`/[locale]/musulman?annee=1099&z=4&c=lng,lat`, état partageable dans l'URL)
 
 ### A. Barre Supérieure (Header)
 
-- Logo + Titre de l'Atlas actif (avec lien retour vers le portail).
+- Bouton « Accueil » (`HomeButton`), puis emblème et nom de l'atlas dans sa police (`AtlasTitle`). Le titre n'est pas un lien.
 - **V2**, vue `Atlas Mondial` : pilules de filtrage rapide par sphère (`Tous`, `Monde Musulman`, `Europe`, `Asie`, `Amériques`, `Afrique`).
 - Barre de recherche globale avec autocomplétion (recherche simultanée dans les dynasties, souverains, batailles et villes).
 - Sélecteur de langue (`FR | EN | AR`).
@@ -25,6 +29,8 @@
 - **V2** — Toggle **Routes commerciales & Savoirs** (Route de la Soie, routes transsahariennes, routes du Hajj).
 - **V2** — Bouton **Mode Comparateur (Split-Screen)** : divise l'écran en deux cartes synchronisées avec deux curseurs temporels indépendants (ex: `750` vs `1250`).
 - **V2** — Bouton **Mode Récit (Storytelling)** : ouvre un tiroir de parcours historiques guidés qui animent automatiquement la carte et la frise étape par étape.
+
+**Zone de la carte** (`extent`) : un atlas régional ne recule ni ne glisse au-delà de sa zone. L'extérieur est masqué, sans survol ni étiquette, et les points hors zone ne sont pas affichés. Seul l'atlas mondial montre toute la carte.
 
 ### C. Interactions sur la Carte (MapLibre GL JS)
 
@@ -55,7 +61,7 @@
 
 - Médaillon plus grand, nom écrit sous le médaillon dès le zoom 3 (les plus connus d'abord, sans chevauchement).
 - Bouton « Personnages célèbres » dans la barre des calques : liste par domaine, par date de naissance, avec un filtre « Vivants en <année> ». Un clic ouvre la fiche et situe le personnage (à l'année choisie s'il vit alors, sinon au milieu de sa vie).
-- Fiche (`FigurePanel`, même place que la fiche de dynastie, feuille du bas sur téléphone) : domaine ; nom arabe sous le nom latin ; vie en double calendrier ; rôle et lieu ; bouton vers la dynastie liée ; « Contemporain de » ; biographie (introduction Wikipédia, lien vers l'article) ; œuvres majeures. Aucune image (décision 0005).
+- Fiche (`FigurePanel`, même place que la fiche de dynastie, feuille du bas sur téléphone) : portrait avec son crédit ; domaine ; vie en double calendrier ; rôle et lieu ; bouton vers la dynastie liée ; « Contemporain de » ; biographie (introduction Wikipédia, lien vers l'article) ; œuvres majeures. Le portrait apparaît aussi dans l'infobulle. Aucune image pour les prophètes, les Compagnons et les Ahl al-Bayt (décision 0005).
 - Ouverture : clic sur le médaillon (ordinateur), « Voir la fiche » dans l'infobulle épinglée (toucher), ou depuis la section « Personnages » d'une fiche de dynastie.
 
 ### F. Disposition adaptative (téléphone et bureau)
@@ -64,7 +70,7 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 
 - **Bureau** (≥ 768 px) : légende en haut à gauche, calques en haut à droite, fiche de la dynastie à droite sous les calques. La légende et la fiche se replient sur leur en-tête par un bouton chevron ; le repli de la légende est gardé dans le navigateur (`localStorage`, clé `atlas.legendFolded`).
 - **Téléphone** (< 768 px) :
-  - en-tête compact (étoile réduite, ligne des titres dans les autres langues masquée) ;
+  - en-tête compact (emblème masqué, bouton « Accueil » réduit à son icône) ;
   - légende dans un tiroir latéral, ouvert par le bouton « Légende » et fermé par × ou Échap ;
   - calques derrière un seul bouton « Calques », qui ouvre un menu vertical (cibles de 44 px) ; ouvrir l'un ferme l'autre ;
   - pas de survol : un appui épingle l'infobulle, posée en bas au-dessus de la frise (40 % de la hauteur au plus, défilante) ; un second appui sur le même territoire, ou « Voir la fiche complète », ouvre la fiche ; un appui dans le vide ferme ;
@@ -77,12 +83,12 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 
 **Étape 4a, fait : pages des dynasties.** `/[locale]/musulman/dynasties` (liste par siècle de fondation) et `/[locale]/musulman/dynasties/[slug]` (251 dynasties, 753 pages). Pages statiques générées au build à partir des fichiers publiés de la carte (`public/atlas/musulman/`), sans base de données (décision 0007 du dépôt `projects-docs`). Elles contiennent :
 
-- colonne d'identité : emblème, nom dans la langue de la page et nom arabe, période en double calendrier, capitales datées, nombre de souverains, mini-carte de l'étendue à l'apogée (forme la plus vaste, avec en gris les États et voisins de la même année) et bouton « Situer sur la carte interactive » (année de l'apogée, centre et zoom) ;
-- corps : titre et nom arabe, résumé Wikipédia, frise des souverains, batailles principales (lien vers la carte à l'année et au lieu), figures liées, monuments bâtis sous la dynastie dans ses frontières, sources ;
+- colonne d'identité : emblème, nom dans la langue de la page, période en double calendrier, capitales datées, nombre de souverains, mini-carte de l'étendue à l'apogée (forme la plus vaste, avec en gris les États et voisins de la même année) et bouton « Situer sur la carte interactive » (année de l'apogée, centre et zoom) ;
+- corps : titre, résumé Wikipédia, galerie de portraits (12 personnages au plus, les plus connus d'abord), frise des souverains, batailles principales (lien vers la carte à l'année et au lieu), figures liées, monuments bâtis sous la dynastie dans ses frontières, sources ;
 - colonne droite : dynasties contemporaines (plus longue période commune) ;
 - la fiche de la carte a un lien « Fiche complète de la dynastie ».
 
-**Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, nom arabe, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). Pas de portrait sur la carte (décision 0005) ; la page porte le portrait ou la calligraphie quand il y en a un (voir « Illustrations »). Liens depuis la fiche de personnage de la carte (« Fiche complète du personnage ») et depuis les figures liées des pages de dynastie.
+**Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). La page et la fiche de la carte portent le portrait ou la calligraphie quand il y en a un (voir « Illustrations »). Liens depuis la fiche de personnage de la carte (« Fiche complète du personnage ») et depuis les figures liées des pages de dynastie.
 
 **Étape 4c, fait : pages des batailles et des villes.** `/[locale]/musulman/battles` (1 952 batailles par siècle) et `/[locale]/musulman/battles/[id]` : type, année en double calendrier, belligérants, lieu, État qui tenait le lieu cette année-là (calculé sur les formes), autres batailles à moins de 50 km, carte, Wikipédia. `/[locale]/musulman/places` (221 villes) et `/[locale]/musulman/places/[id]` : capitale de quelles dynasties, succession des pouvoirs qui ont tenu la ville (calculée sur les formes), monuments à moins de 30 km, personnages qui y ont vécu, batailles à moins de 50 km. Les pages de dynastie renvoient à ces pages (batailles, capitales). Points ouverts : `docs/a-verifier/etape-4.md`.
 
@@ -117,12 +123,31 @@ Chaque page suit une mise en page éditoriale riche (cf. `docs/mockups/03-entity
 **Étape 5, fait :**
 
 - **Champ de l'en-tête**, sur toutes les pages. Sur téléphone, une loupe ouvre le champ en haut de l'écran.
-- **Index statique** par langue, `/<langue>/musulman/search.json` (3 330 entités, 101 Ko compressés). Il est généré au build et chargé au premier focus du champ. Chaque entrée garde les noms des trois langues et le nom arabe, normalisés par `normalizeForSearch` (accents, tashkil, alef, ya et ta marbuta).
+- **Index statique** par langue, `/<langue>/musulman/search.json` (3 330 entités, 101 Ko compressés). Il est généré au build et chargé au premier focus du champ. Chaque entrée garde les noms des trois langues, normalisés par `normalizeForSearch` (accents, tashkil, alef, ya et ta marbuta).
 - **Classement** : tous les mots de la requête doivent être présents. Passent d'abord les noms qui commencent par la requête, puis ceux dont un mot commence par elle, puis le reste ; à rang égal, la notoriété l'emporte (dynasties, villes, personnages célèbres, puis nombre d'éditions de Wikipédia).
 - **Accessibilité** : combobox ARIA (flèches, Entrée, Échap), types affichés (Dynastie, Personnage, Bataille, Ville).
 - **Référencement** : `sitemap.xml` (une entrée par page avec ses versions `hreflang`), `robots.txt`, `metadataBase` et Open Graph. Adresse publique : `NEXT_PUBLIC_SITE_URL`, à défaut https://atlas-historique.vercel.app.
 - La recherche floue en base (`pg_trgm`, colonne `search_text`) reste prête pour une API, si l'index statique devient trop gros.
 
-## 5. Page « Sources et licences »
+## 5. Une seule langue à l'écran
+
+Une page en français ou en anglais n'affiche aucun texte en écriture arabe : ni nom secondaire, ni parenthèse d'un texte Wikipédia. La recherche trouve toujours les noms arabes. Deux exceptions : « العربية » dans le choix de la langue, et le nom de l'auteur d'une image, repris tel quel pour l'attribution.
+
+## 6. Identité de chaque atlas
+
+Chaque atlas a ses couleurs, sa police de titres et son emblème, visibles sur `/fr/design`.
+
+| Atlas          | Emblème                          | Police des titres           |
+| -------------- | -------------------------------- | --------------------------- |
+| Mondial        | Rose des vents                   | Cinzel                      |
+| Monde musulman | Étoile à huit branches           | Aref Ruqaa (latin et arabe) |
+| Africain       | Arbre de la savane               | Philosopher                 |
+| Européen       | Couronne                         | Cormorant Garamond          |
+| Asiatique      | Lotus                            | Shippori Mincho             |
+| Amériques      | Pyramide à degrés sous le soleil | Federo                      |
+
+Les titres sont en trait léger, avec des capitales de même hauteur d'une police à l'autre. En arabe, les titres sont en Amiri, sauf dans l'atlas du monde musulman.
+
+## 7. Page « Sources et licences »
 
 - Attributions de Cliopatria (CC BY 4.0), CShapes 2.0 (CC BY-NC-SA 4.0), Natural Earth, Wikipédia (CC BY-SA) et des images Wikimedia Commons.

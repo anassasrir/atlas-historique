@@ -26,6 +26,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 | `world-contemporaries.csv` | Repères mondiaux (noms et dates Wikidata) pour « Contemporain de » (AV-3-031)                                                                          |
 | `figures.csv`              | Personnages ajoutés à la main, sous le seuil de notoriété de Wikidata ou non musulmans (Fatima al-Fihriya, Maïmonide), avec leur source (AV-3-028)     |
 | `geo-overrides/*.geojson`  | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                 |
+| `entity-names.csv`         | Noms français et anglais saisis à la main pour les entités que Wikidata ne nomme qu'en arabe (AV-A-1-009)                                              |
 | `overrides.yaml`           | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                                                      |
 | `sources.yaml`             | Ouvrages de référence                                                                                                                                  |
 | `citations/*.yaml`         | Citations saisies à la main, avec leur emplacement précis                                                                                              |
@@ -74,3 +75,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 - **Références académiques :** jamais générées ni déduites. Une citation sans emplacement précis reste `a_verifier` et n'est pas affichée comme vérifiée.
 - **Attribution :** chaque texte Wikipédia affiché porte son lien et la licence CC BY-SA. Une page « Sources et licences » liste Cliopatria (CC BY 4.0), CShapes (CC BY-NC-SA), Natural Earth et Wikimedia.
 - **Reproductibilité :** les versions des jeux de données sont figées dans `data/sources.lock.json` (URL, version, empreinte).
+
+## Une seule langue par fichier publié
+
+`etl:export-map` retire l'écriture arabe des fichiers `*.fr.json` et `*.en.json` (`scripts/etl/map/one-language.ts`) : parenthèses des introductions Wikipédia, titres d'œuvres donnés seulement en arabe. Restent le champ `ar`, qui sert à la recherche et n'est pas affiché, et le nom des auteurs d'images. Un test parcourt les fichiers publiés.
