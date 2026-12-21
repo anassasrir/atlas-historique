@@ -1,27 +1,176 @@
-wikidata_id,name_fr,name_en
-Q2105,Jacques Chirac,Jacques Chirac
-Q5771800,Claudia Sheinbaum,Claudia Sheinbaum
-Q120630427,Mohammed ben al-Fadl al-Uyuni,Muhammad ibn al-Fadl al-Uyuni
-Q120944018,Choukr ben Mansour al-Uyuni,Shukr ibn Mansur al-Uyuni
-Q120941480,Mohammed ben Ahmed al-Uyuni,Muhammad ibn Ahmad al-Uyuni
-Q120969861,Mohammed ben Mohammed al-Uyuni,Muhammad ibn Muhammad al-Uyuni
-Q6416769,Barrak ben Ghurayr Al Humayd,Barrak ibn Ghurayr Al Humayd
-Q12240235,Mohammed ben Ghurayr Al Humayd,Muhammad ibn Ghurayr Al Humayd
-Q117474445,Uray'ir ben Dujayn Al Humayd,Uray'ir ibn Dujayn Al Humayd
-Q118593841,Barrak ben Abd al-Muhsin al-Sirdah,Barrak ibn Abd al-Muhsin al-Sirdah
-Q125678759,Zamil ben Husayn al-Jabri,Zamil ibn Husayn al-Jabri
-Q125676769,Sayf ben Zamil al-Jabri,Sayf ibn Zamil al-Jabri
-Q125626790,Ghusayb ben Zamil al-Jabri,Ghusayb ibn Zamil al-Jabri
-Q10400,Almería,Almería
-Q12195000,Al-Yaqusa,Al-Yaqusa
-Q15623,Martorell,Martorell
-Q100041,Carpi,Carpi
-Q81046,Charleroi,Charleroi
-Q875070,Dagupan,Dagupan
-Q81997,Boulogne-sur-Mer,Boulogne-sur-Mer
-Q12865033,Tilitl,Tilitl
-Q43303,Malcolm X,Malcolm X
-Q36881,Madhubala,Madhubala
-Q154216,Yusuf Islam (Cat Stevens),Yusuf Islam (Cat Stevens)
-Q179051,Kareem Abdul-Jabbar,Kareem Abdul-Jabbar
-Q305975,Abbas Ibn Firnas,Abbas ibn Firnas
+wikidata_id,name_fr,name_en,name_ar
+Q2105,Jacques Chirac,Jacques Chirac,
+Q5771800,Claudia Sheinbaum,Claudia Sheinbaum,
+Q120630427,Mohammed ben al-Fadl al-Uyuni,Muhammad ibn al-Fadl al-Uyuni,
+Q120944018,Choukr ben Mansour al-Uyuni,Shukr ibn Mansur al-Uyuni,
+Q120941480,Mohammed ben Ahmed al-Uyuni,Muhammad ibn Ahmad al-Uyuni,
+Q120969861,Mohammed ben Mohammed al-Uyuni,Muhammad ibn Muhammad al-Uyuni,
+Q6416769,Barrak ben Ghurayr Al Humayd,Barrak ibn Ghurayr Al Humayd,
+Q12240235,Mohammed ben Ghurayr Al Humayd,Muhammad ibn Ghurayr Al Humayd,
+Q117474445,Uray'ir ben Dujayn Al Humayd,Uray'ir ibn Dujayn Al Humayd,
+Q118593841,Barrak ben Abd al-Muhsin al-Sirdah,Barrak ibn Abd al-Muhsin al-Sirdah,
+Q125678759,Zamil ben Husayn al-Jabri,Zamil ibn Husayn al-Jabri,
+Q125676769,Sayf ben Zamil al-Jabri,Sayf ibn Zamil al-Jabri,
+Q125626790,Ghusayb ben Zamil al-Jabri,Ghusayb ibn Zamil al-Jabri,
+Q10400,Almería,Almería,
+Q12195000,Al-Yaqusa,Al-Yaqusa,
+Q15623,Martorell,Martorell,
+Q100041,Carpi,Carpi,
+Q81046,Charleroi,Charleroi,
+Q875070,Dagupan,Dagupan,
+Q81997,Boulogne-sur-Mer,Boulogne-sur-Mer,
+Q12865033,Tilitl,Tilitl,
+Q43303,Malcolm X,Malcolm X,
+Q36881,Madhubala,Madhubala,
+Q154216,Yusuf Islam (Cat Stevens),Yusuf Islam (Cat Stevens),
+Q179051,Kareem Abdul-Jabbar,Kareem Abdul-Jabbar,
+Q305975,Abbas Ibn Firnas,Abbas ibn Firnas,
+Q2829005,,,أخولغو
+Q589185,,,أركوت
+Q1074347,,,تشيمغي تورا
+Q1017178,,,تشوفوت كالي
+Q4155037,,,دارغو
+Q109235938,,,ديوغيري
+Q1296393,,,إفلاني
+Q1524976,,,جينجي
+Q14404,,,بولونغان
+Q3183029,,,كارتاسورا
+Q12489692,,,كيرتو
+Q657168,,,كوتا غيدي
+Q4262427,,,كوين أوتارا
+Q156090,,,مايمبونغ
+Q2358819,,,مارتابورا
+Q2365632,,,كوتا باتو
+Q7066653,,,نوهاتا
+Q2454236,,,نوشيرا
+Q4257150,,,بيماكوان
+Q12505828,,,بليريت
+Q1815305,,,قشليق (سيبير)
+Q17305931,,,سلاجيق
+Q4445604,,,سوزاق
+Q1012840,,,أولوبورلو
+Q319240,,,علو ألخانوف
+Q379724,,,منكلي كراي الأول
+Q379718,,,حاجي كراي الأول
+Q313573,,,أغيم تشيكو
+Q349211,,,ليكا زوغو
+Q16365061,,,قلعة أردانوتش
+Q1280770,,,أرمازي
+Q399139,,,بيوغراد نا مورو
+Q2660634,,,دينيفور
+Q736296,,,كامبولونغ
+Q1226281,,,قلعة ديناس بران
+Q158530,,,كاسلتاون
+Q1139893,,,كريكيث
+Q2449703,,,بروكسل القديمة
+Q854385,,,دبرتس
+Q2607478,,,دروتسك
+Q33186,,,قلعة بوبوفاتس الملكية
+Q1783374,,,غريمي
+Q31916975,,,وشقة
+Q1226112,,,إيسكا دومنونيوروم
+Q31917158,,,جاقة
+Q2025603,,,يرسيكا
+Q4206513,,,قبالا
+Q215315,,,كيرنافيه
+Q504681,,,كوكنيسه
+Q473919,,,ليكتور
+Q756598,,,ليبوفا
+Q1886727,,,مالاموكو
+Q702126,,,ماريا سال
+Q278743,,,نافاهروداك
+Q2586542,,,نوكالاكيفي
+Q472574,,,بيرن ليه فونتين
+Q115738657,,,رافينا
+Q322361,,,ريبه
+Q1020516,,,رودا دي إيسابينا
+Q65075158,,,البلاط الملكي في سوتيسكا
+Q1106404,,,سانت مارتي دامبورياس
+Q2632366,,,شيراكافان
+Q12690,,,سورت
+Q917814,,,ستاري راس
+Q413452,,,سوياب
+Q631340,,,تالغارث
+Q704864,,,تامورث
+Q11225429,,,طيبة
+Q720583,,,تيغراناكرت
+Q1292728,,,تل أوشنا
+Q39297398,,,أوترخت
+Q31925679,,,بلد الوليد
+Q4439776,,,ريازان القديمة
+Q31844059,,,طليطلة
+Q1024911,,,ويلشبول
+Q1848222,,,روكستر
+Q723999,,,أحجار يلينغ
+Q651388,,,دير مون سان ميشيل
+Q2423898,,,دير هاغبات
+Q18820,,,قلعة فافل
+Q436286,,,كنيس إرفورت القديم
+Q210678,,,كنيسة أورنيس الخشبية
+Q736692,,,دير المسيح في تومار
+Q209705,,,كاتدرائية روسكيلد
+Q593147,,,دير ألكوباسا
+Q143042,,,دير ستودينيتسا
+Q443107,,,الكنيس القديم الجديد
+Q1482013,,,قلعة تراكاي
+Q384463,,,دير فورونيتس
+Q477462,,,كنائس كيجي
+Q67841,,,غريغوريوس التوري
+Q13189531,,,باتان غراندي
+Q1749869,,,كاسابافا دو سول
+Q2063470,,,حصن كريستينا
+Q9002249,,,هاتونكويا
+Q3322143,,,واري
+Q1638441,,,بيراتيني
+Q1677131,,,توكومي
+Q1574289,,,تزينتزونتزان
+Q540250,,,واشنطن أون ذا برازوس
+Q1632711,,,هواكا ديل سول
+Q1035336,,,كاراكول
+Q2559153,,,معبد النقوش
+Q2185890,,,معبد تيكال الأول
+Q1060888,,,بويبلو بونيتو
+Q1361820,,,كويلاب
+Q1366027,,,ميتلا
+Q968802,,,تل الأفعى
+Q774021,,,تيمبلو مايور
+Q817594,,,كوريكانتشا
+Q14237615,,,تزينتزونتزان
+Q1478056,,,إنغابيركا
+Q4868419,,,كاتدرائية سانتو دومينغو
+Q550502,,,حصن سان فيليبي ديل مورو
+Q2942242,,,كاتدرائية كوسكو
+Q635199,,,حصن المورو في هافانا
+Q91110,,,قلعة سان فيليبي دي باراخاس
+Q540062,,,حصن لويسبورغ
+Q2636724,,,بعثة ألامو
+Q503828,,,ساو ميغيل داس ميسويس
+Q2337984,,,كنيسة القديس فرنسيس الأسيزي في أورو بريتو
+Q930795,,,قصر سان سوسي
+Q1589289,,,تلة البرلمان
+Q1434444,,,مسرح الأمازون
+Q201720,,,كاتدرائية برازيليا
+Q371384,,,كينيتش جاناب باكال
+Q453666,,,الزعيم جوزيف
+Q315628,,,كويتلاهواك
+Q351758,,,أهويتزوتل
+Q456259,,,أناكاونا
+Q554264,,,أنطونيو ماسيو
+Q716530,,,كاوبوليكان
+Q439152,,,كوتشيس
+Q7960729,,,السيدة ست سماوات
+Q473217,,,فيليبي غوامان بوما دي أيالا
+Q540324,,,هاتوي
+Q318072,,,إتزكواتل
+Q2623438,,,خاساو تشان كاويل الأول
+Q453156,,,لاوتارو
+Q2405773,,,لويس دلغريس
+Q453589,,,لوي جوزيف دي مونكالم
+Q736578,,,ميغيل غراو
+Q578878,,,الزعيم بوهاتان
+Q711498,,,سكوانتو
+Q2413702,,,تانغاشوان الثاني
+Q64554,,,تيكون أومان
+Q2341986,,,تلاكائيليل
+Q6644671,,,واشاكلاجون أوباه كاويل
+Q3083253,,,يوكنوم تشين الثاني
