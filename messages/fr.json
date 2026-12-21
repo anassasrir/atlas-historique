@@ -319,8 +319,12 @@
         "mystique": "Mystique et soufisme",
         "droit": "Droit et théologie",
         "arts": "Arts et architecture",
+        "musique": "Musique",
+        "cinema": "Cinéma",
+        "sport": "Sport",
         "politique": "Souverains et politique",
-        "resistance": "Résistance"
+        "resistance": "Résistance",
+        "criminalite": "Crime et justice"
       },
       "fullPage": "Fiche complète du personnage"
     },
