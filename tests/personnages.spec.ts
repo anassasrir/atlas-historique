@@ -62,11 +62,11 @@ test.describe("personnages célèbres (modèle Lumni)", () => {
     await page.getByTestId("famous-toggle").click();
     await page.getByTestId("famous-item").filter({ hasText: "Ibn Sina (Avicenne)" }).click();
     await expect(page.getByTestId("figure-panel")).toContainText("Ibn Sina (Avicenne)");
-    // L’adresse suit l’année après le rendu : attendue, pas lue tout de suite.
+    // L’adresse suit l’année après le rendu : on attend qu’elle quitte 1700.
     await expect
       .poll(() => Number(new URL(page.url()).searchParams.get("annee")), { timeout: 10_000 })
-      .toBeGreaterThan(980);
-    expect(Number(new URL(page.url()).searchParams.get("annee"))).toBeLessThan(1037);
+      .toBeLessThan(1037);
+    expect(Number(new URL(page.url()).searchParams.get("annee"))).toBeGreaterThan(980);
   });
 
   test("nom écrit sous le médaillon dès le zoom 3, et clic qui ouvre la fiche", async ({
