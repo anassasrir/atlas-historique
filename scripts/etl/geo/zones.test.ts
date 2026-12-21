@@ -1,7 +1,14 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
 import { createPglite } from "../../../src/db/pglite";
-import { computeZones, extent, periods, seatExtent, type Area, type ZoneSeat } from "./zones";
+import {
+  computeZones,
+  extent,
+  periods,
+  seatExtent,
+  type Area,
+  type ZoneSeat,
+} from "./zones";
 
 const square = (x0: number, y0: number, x1: number, y1: number): Area => ({
   type: "Polygon",
@@ -74,6 +81,16 @@ describe("computeZones (PostGIS)", () => {
     // … mais coupé par la forme connue à l'ouest, avec 2 km de marge.
     expect(extent(a[1]!.geometry)[0]).toBeGreaterThan(-1.5);
     expect(zones.find((z) => z.slug === "b")).toMatchObject({ from: 1000, to: 1049 });
+  });
+
+  it("zone gardée entière sur une forme seulement revendiquée (overClaims)", async () => {
+    const claimed = [{ from: 1000, to: 1100, geometry: square(-5, -5, 5, 5) }];
+    const land = [square(-5, -5, 5, 5)];
+    const base = seat("a", 0, 1000, 1100);
+    expect(await computeZones(db, [base], claimed, land)).toEqual([]);
+    const [zone] = await computeZones(db, [{ ...base, overClaims: true }], claimed, land);
+    expect(zone).toMatchObject({ slug: "a", from: 1000, to: 1100 });
+    expect(extent(zone!.geometry)[2]).toBeCloseTo(0.9, 1);
   });
 
   it("trou entre deux sièges, formes sans effet ignorées ou fusionnées", async () => {

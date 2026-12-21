@@ -25,6 +25,8 @@ export interface CuratedPoint {
   source: string | null;
   /** Rayon de la zone reconstituée autour du siège (km) ; null : pas de zone. */
   radiusKm: number | null;
+  /** Zone tracée aussi par-dessus les formes connues (simple revendication, décision 0006). */
+  overClaims: boolean;
 }
 
 const optionalYear = (value: string | undefined, file: string, line: number) => {
@@ -56,6 +58,9 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
     const radiusKm = row.radius_km ? Number(row.radius_km) : null;
     if (radiusKm !== null && !(radiusKm > 0 && radiusKm <= 1000))
       throw new Error(`${file} ligne ${line} : rayon « ${row.radius_km} »`);
+    const overClaims = row.over_claims || "";
+    if (overClaims !== "" && overClaims !== "oui")
+      throw new Error(`${file} ligne ${line} : over_claims doit valoir oui ou rester vide`);
     return {
       wikidataId,
       slug: row.slug ?? "",
@@ -67,6 +72,7 @@ export function readCuratedPoints(csv: string): CuratedPoint[] {
       place,
       source,
       radiusKm,
+      overClaims: overClaims === "oui",
     };
   });
 }
@@ -88,6 +94,7 @@ export interface PolityPoint {
   place: { fr: string; en: string; ar: string } | null;
   source: string | null;
   radiusKm: number | null;
+  overClaims: boolean;
 }
 
 /**
@@ -122,5 +129,6 @@ export function buildPoint(
     place: placeEn ? { fr: p.fr ?? placeEn, en: placeEn, ar: p.ar ?? placeEn } : null,
     source: point.source,
     radiusKm: point.radiusKm,
+    overClaims: point.overClaims,
   };
 }
