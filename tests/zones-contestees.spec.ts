@@ -11,9 +11,10 @@ async function hoverAt(
   lng: number,
   lat: number,
   wait = true,
+  atlas = "musulman",
 ) {
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto(`/${locale}/musulman?annee=${year}&z=7&c=${lng},${lat}`);
+  await page.goto(`/${locale}/${atlas}?annee=${year}&z=7&c=${lng},${lat}`);
   const map = page.getByTestId("atlas-map");
   await expect(map).toHaveAttribute("data-ready", "true", { timeout: MAP_READY });
   const box = (await map.boundingBox())!;
@@ -61,5 +62,24 @@ test.describe("Zones contestées contemporaines (décision 0005)", () => {
     await expect(tooltip.getByTestId("map-contested")).toContainText("قره باغ");
     const after = await hoverAt(page, "ar", 2024, 46.6, 40, false);
     await expect(after.getByTestId("map-contested")).toHaveCount(0);
+  });
+
+  for (const [zone, year, lng, lat, name, note] of [
+    ["Crimée", 2020, 34.2, 45.3, "Crimée et Sébastopol (Ukraine)", "résolution 68/262"],
+    ["Kosovo", 2005, 20.9, 42.6, "Kosovo (résolution 1244", "Cour internationale de Justice"],
+    ["Transnistrie", 2000, 29.6, 46.85, "Transnistrie (République de Moldova)", "72/282"],
+    ["Abkhazie", 2000, 41.2, 43.0, "Abkhazie (Géorgie)", "reconnue par la Russie"],
+    ["Donetsk", 2020, 38.2, 47.9, "région de Donetsk (Ukraine)", "ES-11/4"],
+  ] as const) {
+    test(`atlas européen, ${zone} en ${year} (AV-E-3-002)`, async ({ page }) => {
+      const tooltip = await hoverAt(page, "fr", year, lng, lat, true, "europeen");
+      await expect(tooltip.getByTestId("map-contested")).toContainText(name);
+      await expect(tooltip.getByTestId("map-note")).toContainText(note);
+    });
+  }
+
+  test("Crimée en 2010 : pas encore de zone contestée", async ({ page }) => {
+    const tooltip = await hoverAt(page, "fr", 2010, 34.2, 45.3, false, "europeen");
+    await expect(tooltip.getByTestId("map-contested")).toHaveCount(0);
   });
 });
