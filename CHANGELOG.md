@@ -4,6 +4,44 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.13.0] — 2026-12-21 — Nations autochtones
+
+### En bref
+
+L'Ouest américain, le Canada, l'Amazonie et la Patagonie ne sont plus vides : 75 nations autochtones ont leur territoire nommé et leur fiche, des Comanches aux Tehuelches, avec leurs chefs.
+
+### Comment tester
+
+- `/fr/ameriques?annee=1700` : Hurons, Cris, Ojibwés, Apaches, Cherokees, Tehuelches.
+- `/fr/ameriques?annee=1835&z=5&c=-101.5,36` : les Comanches restent visibles sur les terres que le Mexique revendique.
+- `/fr/ameriques?annee=1870` : Lakotas, Cheyennes, Pieds-Noirs, Apaches.
+- `/fr/ameriques/dynasties/lakotas` : Sitting Bull, Crazy Horse et Red Cloud.
+
+### Limites connues
+
+- **Zones, pas frontières** : des ronds autour du centre de chaque territoire, en pointillé (AV-A-3-001).
+- **La fin d'une zone** marque la perte de l'autonomie, pas la fin du peuple.
+- **Il manque encore des nations** : Odawas, Sauks, Mundurukus…
+
+### Détails
+
+#### Nouveautés
+
+- **75 nations autochtones**, noms en français, en anglais et en arabe.
+- **28 personnages** : Quanah Parker, Mangas Coloradas, Manuelito, Popé, Calfucurá… (AV-A-3-002).
+
+#### Corrections
+
+- 15 personnages, dont Sitting Bull, Geronimo et Sacagawea, sont rattachés à leur nation.
+- Deux zones reconstituées voisines ne se superposent plus aux hautes latitudes, dans tous les atlas.
+- « Situer sur la carte » mène à la zone d'un peuple sans forme connue, et sa fiche n'a plus de case vide.
+- La source d'une zone s'affiche même quand le siège n'est pas une ville.
+
+#### Technique
+
+- Colonne `over_claims` de `polity-points.csv` : la zone reste entière sur un territoire seulement revendiqué par un État.
+- Chaque atlas ne publie plus que ses propres zones et repères : les nations américaines n'alourdissent pas les autres.
+
 ## [0.12.0] — 2026-12-21 — Civilisations précolombiennes
 
 ### En bref
