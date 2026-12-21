@@ -71,11 +71,6 @@ export function FigurePanel({
         <p className="text-accent text-xs font-semibold tracking-wide uppercase">
           {t(`domains.${f.f}`)}
         </p>
-        {famous?.ar && (
-          <p lang="ar" dir="rtl" className="text-text font-heading text-lg">
-            {famous.ar}
-          </p>
-        )}
         <p data-testid="figure-life" className="text-muted text-xs" dir="ltr">
           {withHijri(born)} – {withHijri(died)}
         </p>

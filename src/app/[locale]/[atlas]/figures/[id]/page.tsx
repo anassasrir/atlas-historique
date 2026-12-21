@@ -136,17 +136,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
               {t("figurePage.famous")}
             </p>
           )}
-          <PageTitle testId="figure-page-title">
-            {f.n}
-            {record?.ar && lang !== "ar" && (
-              <>
-                {" "}
-                <bdi lang="ar" className="text-text text-2xl">
-                  ({record.ar})
-                </bdi>
-              </>
-            )}
-          </PageTitle>
+          <PageTitle testId="figure-page-title">{f.n}</PageTitle>
           {record?.con && (
             <p className="text-muted mt-2" data-testid="figure-page-contemporary">
               {t("figurePage.worldContemporary", {
