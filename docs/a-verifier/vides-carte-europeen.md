@@ -25,7 +25,7 @@ Terres à moins de 4 degrés d'un territoire de l'atlas qu'aucune forme (dynasti
 | 476-496   |          90 | 33.1, 62.7  | Samis                                                                                                             | [carte](/fr/europeen?annee=476&z=5&c=33.1,62.7)  |
 | 706-986   |           9 | 24.1, 53.6  | Aukštaitiens (Lituaniens), Croates blancs, Dregovitches, Mazoviens, Prussiens baltes, Samogitiens                 | [carte](/fr/europeen?annee=706&z=5&c=24.1,53.6)  |
 | 1296-1426 |          17 | 57.1, 58.9  | Bachkirs, Komis (Permiens), Oudmourtes, République de Novgorod                                                    | [carte](/fr/europeen?annee=1296&z=5&c=57.1,58.9) |
-| 1346-1556 |          10 | -7.7, 53.4  | comte de Desmond, royaume d'Angleterre, royaume d'Écosse                                                          | [carte](/fr/europeen?annee=1346&z=5&c=-7.7,53.4) |
+| 1346-1556 |          10 | -7.7, 53.4  | comté de Desmond, royaume d'Angleterre, royaume d'Écosse                                                          | [carte](/fr/europeen?annee=1346&z=5&c=-7.7,53.4) |
 | 1006-1306 |           7 | 58.5, 63.6  | Empire mongol, Komis (Permiens), Nénètses                                                                         | [carte](/fr/europeen?annee=1006&z=5&c=58.5,63.6) |
 | 1406-1446 |          35 | 57.4, 47.6  | Bachkirs, Empire timouride, Horde d'or, Khanat de Sibir (voisin)                                                  | [carte](/fr/europeen?annee=1406&z=5&c=57.4,47.6) |
 | 1636-1666 |          41 | 38.1, 50.2  | Cosaques du Don, Empire ottoman, Horde nogaï, cosaques zaporogues, khanat de Crimée, principauté de Moldavie      | [carte](/fr/europeen?annee=1636&z=5&c=38.1,50.2) |
