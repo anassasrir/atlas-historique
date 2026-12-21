@@ -23,6 +23,7 @@ import { applyEntityNames, oneLanguage } from "./map/one-language";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
+import { mapWorks, markCulture, type BuiltWork } from "./map/works";
 import { etlAtlases } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { clampYears, scopeAtlas } from "./map/scope";
@@ -108,6 +109,8 @@ async function main() {
       new Set(sources.map((s) => s.slug)),
     ),
   );
+  // Œuvres de la rubrique « Culture » (etl:fetch-works, ticket 94).
+  const works = JSON.parse(readFileSync("data/build/works.json", "utf8")) as BuiltWork[];
   const maxYear = new Date().getUTCFullYear();
 
   for (const { atlas, clip, clipTerritories } of etlAtlases()) {
@@ -159,7 +162,10 @@ async function main() {
       write(
         `${base}/panel.${locale}.json`,
         oneLanguage(
-          mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
+          markCulture(
+            mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
+            works,
+          ),
           locale,
         ),
       );
@@ -185,6 +191,15 @@ async function main() {
         for (const item of list) published.add(item.id);
       write(`${base}/layers.${locale}.json`, data);
     }
+    // Culture : films, livres et musiques des pays, avec le lien vers la fiche de l'auteur.
+    const figurePages = new Map(
+      (graph.entities as { kind: string; wikidataId: string; slug: string }[])
+        .filter((e) => e.kind === "figure" && published.has(e.slug))
+        .map((e) => [e.wikidataId, e.slug]),
+    );
+    const slugs = new Set((polities as { slug: string }[]).map((p) => p.slug));
+    for (const locale of LOCALES)
+      write(`${base}/works.${locale}.json`, mapWorks(works, slugs, figurePages, locale));
     // Illustrations des pages d'entités : portrait, illustration de bataille, photo de lieu.
     write(`${base}/images.json`, mapImages(graph.entities, media, published));
     // Personnages célèbres : biographie, œuvres et contemporain, chargés à la première fiche.
