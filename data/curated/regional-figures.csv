@@ -113,7 +113,7 @@ Q9696,politique,americas,american-national-biography,"John F. Kennedy ; lieu pri
 Q8027,resistance,americas,american-national-biography,Martin Luther King Jr. ; lieu principal : Atlanta (AV-A-1-007),Q23556,etats-unis,,,,,,
 Q41921,resistance,americas,encyclopaedia-britannica,"Rosa Parks ; lieu principal : Montgomery, Alabama (AV-A-1-007)",Q29364,etats-unis,,,,,,
 Q158060,histoire,americas,american-national-biography,W. E. B. Du Bois ; lieu principal : Atlanta (AV-A-1-007),Q23556,etats-unis,,,,,,
-Q1779,arts,americas,american-national-biography,Louis Armstrong ; lieu principal : New Orleans (AV-A-1-007),Q34404,etats-unis,,,,,,
+Q1779,musique,americas,american-national-biography,Louis Armstrong ; lieu principal : New Orleans (AV-A-1-007),Q34404,etats-unis,,,,trompettiste et chanteur de jazz,jazz trumpeter and singer,عازف بوق ومغني جاز
 Q23434,lettres,americas,american-national-biography,"Ernest Hemingway ; lieu principal : Key West, Florida (AV-A-1-007)",Q485186,etats-unis,,,,,,
 Q128702,politique,americas,dictionary-canadian-biography,John A. Macdonald ; lieu principal : Ottawa (AV-A-1-007),Q1930,canada,,,,,,
 Q128664,politique,americas,dictionary-canadian-biography,Wilfrid Laurier ; lieu principal : Ottawa (AV-A-1-007),Q1930,canada,,,,,,
@@ -371,3 +371,367 @@ Q7416,politique,european,oxford-dnb,Margaret Thatcher ; lieu principal : London 
 Q298180,politique,european,encyclopaedia-britannica,Simone Veil ; lieu principal : Paris (AV-A-1-007),Q90,cinquieme-republique-francaise,,,,,,
 Q36233,politique,european,encyclopaedia-britannica,Václav Havel ; lieu principal : Prague (AV-A-1-007),Q1085,tchequie,,,,,,
 Q30487,politique,european,encyclopaedia-britannica,Mikhail Gorbachev ; lieu principal : Moscow (AV-A-1-007),Q649,union-sovietique,,,,,,
+Q34424,musique,americas,encyclopaedia-britannica,Shakira ; lieu principal : Barranquilla (AV-A-1-010),Q62823,colombie,,,,chanteuse,singer,مغنية
+Q965888,musique,americas,wikipedia,Carlos Vives ; lieu principal : Santa Marta (AV-A-1-010),Q209016,colombie,,,,,,
+Q272877,arts,americas,dictionary-of-art,Fernando Botero ; lieu principal : Medellín (AV-A-1-010),Q48278,colombie,,,,,,
+Q204089,sport,americas,encyclopaedia-britannica,Carlos Valderrama ; lieu principal : Santa Marta (AV-A-1-010),Q209016,colombie,,,,,,
+Q210616,sport,americas,encyclopaedia-britannica,Andrés Escobar ; lieu principal : Medellín (AV-A-1-010),Q48278,colombie,,,,,,
+Q368441,sport,americas,encyclopaedia-britannica,James Rodríguez ; lieu principal : Cúcuta (AV-A-1-010),Q216847,colombie,,,,,,
+Q2358275,sport,americas,wikipedia,Mariana Pajón ; lieu principal : Medellín (AV-A-1-010),Q48278,colombie,,,,,,
+Q21936667,sport,americas,wikipedia,Egan Bernal ; lieu principal : Zipaquirá (AV-A-1-010),Q205429,colombie,,,,,,
+Q2337396,sciences,americas,wikipedia,Rodolfo Llinás ; lieu principal : Bogotá (AV-A-1-010),Q2841,colombie,,,,,,
+Q187447,criminalite,americas,encyclopaedia-britannica,Pablo Escobar ; lieu principal : Medellín (AV-A-1-010),Q48278,colombie,,,,baron de la drogue,drug lord,زعيم تجارة مخدرات
+Q509644,criminalite,americas,wikipedia,Griselda Blanco ; lieu principal : Medellín (AV-A-1-010),Q48278,colombie,,,,,,
+Q3046401,criminalite,americas,wikipedia,Luis Carlos Galán Sarmiento ; lieu principal : Soacha (AV-A-1-010),Q1011151,colombie,Luis Carlos Galán,Luis Carlos Galán,,,,
+Q154691,lettres,americas,encyclopaedia-britannica,Carlos Fuentes ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q200661,lettres,americas,encyclopaedia-britannica,Juan Rulfo ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q260862,lettres,americas,wikipedia,Rosario Castellanos ; lieu principal : Comitán (AV-A-1-010),Q1961680,mexique,,,,,,
+Q315647,arts,americas,dictionary-of-art,David Alfaro Siqueiros ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q332041,arts,americas,dictionary-of-art,José Clemente Orozco ; lieu principal : Guadalajara (AV-A-1-010),Q9022,mexique,,,,,,
+Q243295,arts,americas,dictionary-of-art,Luis Barragán ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q19045,sciences,americas,encyclopaedia-britannica,Mario Molina ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,Mario Molina,Mario Molina,,,,
+Q399318,musique,americas,new-grove-music,Agustín Lara ; lieu principal : Veracruz (AV-A-1-010),Q173270,mexique,,,,,,
+Q467954,musique,americas,new-grove-music,Pedro Infante ; lieu principal : Mazatlán (AV-A-1-010),Q40194,mexique,,,,,,
+Q236024,musique,americas,new-grove-music,Chavela Vargas ; lieu principal : Cuernavaca (AV-A-1-010),Q204245,mexique,,,,chanteuse,singer,مغنية
+Q119069,musique,americas,new-grove-music,Vicente Fernández ; lieu principal : Guadalajara (AV-A-1-010),Q9022,mexique,,,,,,
+Q195371,cinema,americas,encyclopaedia-britannica,Cantinflas ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,acteur comique,comic actor,ممثل كوميدي
+Q465189,cinema,americas,encyclopaedia-britannica,María Félix ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q51545,cinema,americas,encyclopaedia-britannica,Luis Buñuel ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q219124,cinema,americas,encyclopaedia-britannica,Guillermo del Toro ; lieu principal : Guadalajara (AV-A-1-010),Q9022,mexique,,,,,,
+Q28028,cinema,americas,encyclopaedia-britannica,Alfonso Cuarón ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q55215,cinema,americas,encyclopaedia-britannica,Alejandro González Iñárritu ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q487155,sport,americas,encyclopaedia-britannica,Hugo Sánchez ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,,,
+Q471461,sport,americas,wikipedia,Julio César Chávez ; lieu principal : Culiacán (AV-A-1-010),Q211760,mexique,,,,,,
+Q970321,sport,americas,wikipedia,El Santo ; lieu principal : Mexico City (AV-A-1-010),Q1489,mexique,,,,"catcheur, acteur","wrestler, actor",مصارع وممثل
+Q456321,criminalite,americas,encyclopaedia-britannica,Joaquín Guzmán ; lieu principal : Culiacán (AV-A-1-010),Q211760,mexique,Joaquín « El Chapo » Guzmán,Joaquín “El Chapo” Guzmán,,,,
+Q452109,criminalite,americas,wikipedia,Amado Carrillo ; lieu principal : Ciudad Juárez (AV-A-1-010),Q26590,mexique,Amado Carrillo Fuentes,Amado Carrillo Fuentes,,,,
+Q2786877,criminalite,americas,wikipedia,Enrique Camarena ; lieu principal : Guadalajara (AV-A-1-010),Q9022,mexique,Enrique « Kiki » Camarena,Enrique “Kiki” Camarena,,,,
+Q12897,sport,americas,encyclopaedia-britannica,Pelé ; lieu principal : Santos (AV-A-1-010),Q81882,bresil,,,,footballeur,footballer,لاعب كرة قدم
+Q180642,sport,americas,encyclopaedia-britannica,Garrincha ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q10490,sport,americas,encyclopaedia-britannica,Ayrton Senna ; lieu principal : São Paulo (AV-A-1-010),Q174,bresil,,,,,,
+Q228616,sport,americas,encyclopaedia-britannica,Marta ; lieu principal : Dois Riachos (AV-A-1-010),Q988800,bresil,,,,,,
+Q529207,sport,americas,encyclopaedia-britannica,Ronaldo ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q39444,sport,americas,encyclopaedia-britannica,Ronaldinho ; lieu principal : Porto Alegre (AV-A-1-010),Q40269,bresil,,,,footballeur,footballer,لاعب كرة قدم
+Q184440,lettres,americas,encyclopaedia-britannica,Jorge Amado ; lieu principal : Salvador (AV-A-1-010),Q36947,bresil,,,,,,
+Q235955,lettres,americas,encyclopaedia-britannica,Clarice Lispector ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,"romancière, nouvelliste","novelist, short story writer",روائية وقاصة
+Q12881,lettres,americas,encyclopaedia-britannica,Paulo Coelho ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q466627,arts,americas,dictionary-of-art,Tarsila do Amaral ; lieu principal : São Paulo (AV-A-1-010),Q174,bresil,,,تارسيلا دو أمارال,,,
+Q319532,arts,americas,dictionary-of-art,Candido Portinari ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,كانديدو بورتيناري,,,
+Q358158,arts,americas,encyclopaedia-britannica,Sebastião Salgado ; lieu principal : Aimorés (AV-A-1-010),Q1650790,bresil,,,,,,
+Q203514,musique,americas,new-grove-music,Heitor Villa-Lobos ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q200131,musique,americas,new-grove-music,Antônio Carlos Jobim ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q192359,musique,americas,new-grove-music,João Gilberto ; lieu principal : Juazeiro (AV-A-1-010),Q753044,bresil,,,,,,
+Q221479,musique,americas,new-grove-music,Gilberto Gil ; lieu principal : Salvador (AV-A-1-010),Q36947,bresil,,,,,,
+Q309983,musique,americas,new-grove-music,Caetano Veloso ; lieu principal : Santo Amaro (AV-A-1-010),Q739789,bresil,,,,"auteur-compositeur, chanteur",singer-songwriter,مغن ومؤلف أغان
+Q465877,musique,americas,new-grove-music,Elis Regina ; lieu principal : Porto Alegre (AV-A-1-010),Q40269,bresil,,,,,,
+Q121655,cinema,americas,encyclopaedia-britannica,Carmen Miranda ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q55426,cinema,americas,wikipedia,Glauber Rocha ; lieu principal : Vitória da Conquista (AV-A-1-010),Q22062839,bresil,,,,,,
+Q335455,cinema,americas,encyclopaedia-britannica,Fernanda Montenegro ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q164797,philosophie,americas,encyclopaedia-britannica,Paulo Freire ; lieu principal : Recife (AV-A-1-010),Q48344,bresil,,,,"pédagogue, philosophe","educator, philosopher",مربّ وفيلسوف
+Q438907,medecine,americas,wikipedia,Carlos Chagas ; lieu principal : Rio de Janeiro (AV-A-1-010),Q8678,bresil,,,,,,
+Q550176,resistance,americas,wikipedia,Chico Mendes ; lieu principal : Xapuri (AV-A-1-010),Q1012531,bresil,,,,,,
+Q1391970,criminalite,americas,wikipedia,Lampião ; lieu principal : Serra Talhada (AV-A-1-010),Q2000133,bresil,,,,chef de bandits (cangaço),bandit leader (cangaço),زعيم عصابة
+Q17515,sport,americas,encyclopaedia-britannica,Diego Maradona ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q615,sport,americas,encyclopaedia-britannica,Lionel Messi ; lieu principal : Rosario (AV-A-1-010),Q52535,argentine,,,,,,
+Q2069,sport,americas,encyclopaedia-britannica,Juan Manuel Fangio ; lieu principal : Balcarce (AV-A-1-010),Q2365352,argentine,,,,pilote de Formule 1,Formula One driver,سائق فورمولا 1
+Q164546,sport,americas,encyclopaedia-britannica,Alfredo Di Stéfano ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q105868,sport,americas,encyclopaedia-britannica,Gabriela Sabatini ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,joueuse de tennis,tennis player,لاعبة تنس
+Q174210,lettres,americas,encyclopaedia-britannica,Julio Cortázar ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q186630,lettres,americas,encyclopaedia-britannica,Ernesto Sabato ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,"écrivain, physicien","writer, physicist",كاتب وفيزيائي
+Q298035,lettres,americas,encyclopaedia-britannica,Adolfo Bioy Casares ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q238557,lettres,americas,encyclopaedia-britannica,Alfonsina Storni ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,poétesse,poet,شاعرة
+Q317139,arts,americas,dictionary-of-art,Quino ; lieu principal : Mendoza (AV-A-1-010),Q44237,argentine,,,,,,
+Q172505,musique,americas,new-grove-music,Astor Piazzolla ; lieu principal : Mar del Plata (AV-A-1-010),Q52607,argentine,,,,,,
+Q216450,musique,americas,new-grove-music,Mercedes Sosa ; lieu principal : San Miguel de Tucumán (AV-A-1-010),Q44255,argentine,,,,,,
+Q284017,musique,americas,new-grove-music,Atahualpa Yupanqui ; lieu principal : Pergamino (AV-A-1-010),Q921239,argentine,,,,,,
+Q156810,musique,americas,new-grove-music,Martha Argerich ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q463860,cinema,americas,wikipedia,Ricardo Darín ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q508497,cinema,americas,wikipedia,Fernando Solanas ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,réalisateur de cinéma,film director,مخرج سينمائي
+Q237160,medecine,americas,encyclopaedia-britannica,Bernardo Houssay ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,,,,,,
+Q1343024,medecine,americas,wikipedia,René Favaloro ; lieu principal : La Plata (AV-A-1-010),Q44059,argentine,,,,,,
+Q450675,droit,americas,encyclopaedia-britannica,Pope Francis ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,argentine,François (pape),Pope Francis,,pape de 2013 à 2025,pope from 2013 to 2025,بابا الكنيسة الكاثوليكية (2013-2025)
+Q83566,lettres,americas,encyclopaedia-britannica,Isabel Allende ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q297532,lettres,americas,encyclopaedia-britannica,Roberto Bolaño ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q360832,lettres,americas,encyclopaedia-britannica,Nicanor Parra ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q230499,musique,americas,new-grove-music,Violeta Parra ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q125133,musique,americas,new-grove-music,Víctor Jara ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,"auteur-compositeur-interprète, metteur en scène","singer-songwriter, theatre director",مغن ومؤلف أغان ومخرج مسرحي
+Q160223,musique,americas,new-grove-music,Claudio Arrau ; lieu principal : Chillán (AV-A-1-010),Q3774,chili,,,,,,
+Q450236,arts,americas,dictionary-of-art,Roberto Matta ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,روبرتو ماتا,,,
+Q263730,cinema,americas,encyclopaedia-britannica,Alejandro Jodorowsky ; lieu principal : Tocopilla (AV-A-1-010),Q188192,chili,,,,"réalisateur de cinéma, écrivain","film director, writer",مخرج سينمائي وكاتب
+Q2057315,cinema,americas,wikipedia,Patricio Guzmán ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q192035,sport,americas,encyclopaedia-britannica,Iván Zamorano ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q272532,sport,americas,encyclopaedia-britannica,Marcelo Ríos ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,,,
+Q923582,sciences,americas,wikipedia,Francisco Varela ; lieu principal : Santiago (AV-A-1-010),Q2887,chili,,,,"neurobiologiste, philosophe","neurobiologist, philosopher",عالم أحياء عصبية وفيلسوف
+Q311401,lettres,americas,encyclopaedia-britannica,Rómulo Gallegos ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,,,,,,
+Q3518359,lettres,americas,wikipedia,Ana Teresa Parra Sanojo ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,Teresa de la Parra,Teresa de la Parra,,,,
+Q160390,musique,americas,wikipedia,Gustávo Dudamel ; lieu principal : Barquisimeto (AV-A-1-010),Q4709,venezuela,Gustavo Dudamel,Gustavo Dudamel,غوستافو دوداميل,chef d'orchestre,conductor,قائد أوركسترا
+Q241494,musique,americas,wikipedia,Teresa Carreño ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,,,,,,
+Q2519623,musique,americas,wikipedia,Simón Díaz ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,Simón Díaz,Simón Díaz,,,,
+Q2007584,musique,americas,wikipedia,Oscar D'León ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,,,أوسكار دي ليون,,,
+Q519367,arts,americas,wikipedia,Jesús Rafael Soto ; lieu principal : Ciudad Bolívar (AV-A-1-010),Q26906,venezuela,Jesús Rafael Soto,Jesús Rafael Soto,,,,
+Q1042835,arts,americas,wikipedia,Carlos Cruz-Diez ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,,,,,,
+Q20680380,sport,americas,encyclopaedia-britannica,Yulimar Rojas ; lieu principal : Barcelona (AV-A-1-010),Q391221,venezuela,,,,triple sauteuse,triple jumper,لاعبة الوثب الثلاثي
+Q540248,sport,americas,wikipedia,Luis Aparicio ; lieu principal : Maracaibo (AV-A-1-010),Q171632,venezuela,,,لويس أباريسيو,,,
+Q1371228,medecine,americas,wikipedia,Jacinto Convit ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,,,خاسينتو كونفيت,,,
+Q222831,criminalite,americas,encyclopaedia-britannica,Carlos the Jackal ; lieu principal : Caracas (AV-A-1-010),Q1533,venezuela,"Ilich Ramírez Sánchez, dit Carlos",Carlos the Jackal,,terroriste,terrorist,إرهابي
+Q222744,lettres,americas,encyclopaedia-britannica,César Vallejo ; lieu principal : Trujillo (AV-A-1-010),Q214173,perou,,,,,,
+Q39803,lettres,americas,encyclopaedia-britannica,Mario Vargas Llosa ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,,,,
+Q266816,lettres,americas,wikipedia,José María Arguedas ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,,"romancier, anthropologue","novelist, anthropologist",روائي وعالم أنثروبولوجيا
+Q335544,philosophie,americas,wikipedia,José Carlos Mariátegui ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,خوسيه كارلوس مارياتيغي,"essayiste, philosophe","essayist, philosopher",كاتب مقالات وفيلسوف
+Q335384,droit,americas,wikipedia,Gustavo Gutiérrez ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,,,,
+Q239030,musique,americas,new-grove-music,Yma Sumac ; lieu principal : Callao (AV-A-1-010),Q105037,perou,,,إيما سوماك,chanteuse,singer,مغنية
+Q2605806,musique,americas,wikipedia,Chabuca Granda ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,تشابوكا غراندا,,,
+Q152266,musique,americas,wikipedia,Susana Baca ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,سوزانا باكا,,,
+Q288159,arts,americas,wikipedia,Martín Chambi ; lieu principal : Cusco (AV-A-1-010),Q5582862,perou,,,مارتين تشامبي,,,
+Q1395135,histoire,americas,wikipedia,Julio C. Tello ; lieu principal : Lima (AV-A-1-010),Q2868,perou,Julio C. Tello,Julio C. Tello,,,,
+Q213577,sciences,americas,wikipedia,Maria Reiche ; lieu principal : Nazca (AV-A-1-010),Q1711521,perou,,,,,,
+Q311403,sport,americas,encyclopaedia-britannica,Teófilo Cubillas ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,,,,
+Q59149,cinema,americas,wikipedia,Claudia Llosa ; lieu principal : Lima (AV-A-1-010),Q2868,perou,,,,,,
+Q321322,criminalite,americas,wikipedia,Abimael Guzmán ; lieu principal : Ayacucho (AV-A-1-010),Q504215,perou,,,,chef du Sentier lumineux,leader of the Shining Path,زعيم حركة الدرب المضيء
+Q353784,lettres,americas,wikipedia,Adela Zamudio ; lieu principal : Cochabamba (AV-A-1-010),Q183124,bolivie,,,,,,
+Q1395155,lettres,americas,wikipedia,Alcides Arguedas ; lieu principal : La Paz (AV-A-1-010),Q1491,bolivie,,,ألسيديس أرغيداس,"écrivain, historien","writer, historian",كاتب ومؤرخ
+Q706773,lettres,americas,wikipedia,Jaime Sáenz ; lieu principal : La Paz (AV-A-1-010),Q1491,bolivie,,,,,,
+Q6763879,arts,americas,wikipedia,Marina Núñez del Prado ; lieu principal : La Paz (AV-A-1-010),Q1491,bolivie,,,مارينا نونييث ديل برادو,,,
+Q1052444,arts,americas,wikipedia,Cecilio Guzmán de Rojas ; lieu principal : La Paz (AV-A-1-010),Q1491,bolivie,,,,peintre,painter,رسام
+Q2520253,musique,americas,wikipedia,Jaime Laredo ; lieu principal : Cochabamba (AV-A-1-010),Q183124,bolivie,,,خايمي لاريدو,"violoniste, chef d'orchestre","violinist, conductor",عازف كمان وقائد أوركسترا
+Q466102,musique,americas,wikipedia,Luzmila Carpio ; lieu principal : Potosí (AV-A-1-010),Q35045,bolivie,,,لوزميلا كاربيو,"chanteuse, diplomate","singer, diplomat",مغنية ودبلوماسية
+Q1395146,cinema,americas,wikipedia,Jorge Sanjinés ; lieu principal : La Paz (AV-A-1-010),Q1491,bolivie,,,خورخي سانخينيس,,,
+Q246243,sport,americas,wikipedia,Marco Etcheverry ; lieu principal : Santa Cruz de la Sierra (AV-A-1-010),Q170688,bolivie,,,,,,
+Q4165879,resistance,americas,wikipedia,Domitila Chungara ; lieu principal : Llallagua (AV-A-1-010),Q283043,bolivie,,,دوميتيلا تشونغارا,"syndicaliste, militante féministe","trade unionist, feminist activist",نقابية وناشطة نسوية
+Q3436982,criminalite,americas,wikipedia,Roberto Suárez Gómez ; lieu principal : Cochabamba (AV-A-1-010),Q183124,bolivie,,,,,,
+Q216466,lettres,americas,encyclopaedia-britannica,Alejo Carpanter ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,Alejo Carpentier,Alejo Carpentier,,,,
+Q334118,lettres,americas,wikipedia,Nicolás Guillén ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,,,
+Q315024,lettres,americas,wikipedia,Reinaldo Arenas ; lieu principal : Holguín (AV-A-1-010),Q244154,cuba,Reinaldo Arenas,Reinaldo Arenas,,,,
+Q474045,musique,americas,new-grove-music,Celia Cruz ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,,,
+Q316102,musique,americas,new-grove-music,Compay Segundo ; lieu principal : Santiago de Cuba (AV-A-1-010),Q117040,cuba,,,,,,
+Q309913,musique,americas,new-grove-music,Ibrahim Ferrer ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,,,
+Q345446,musique,americas,wikipedia,Ernesto Lecuona ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,,,
+Q465342,arts,americas,dictionary-of-art,Wifredo Lam ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,ويفريدو لام,,,
+Q236013,arts,americas,dictionary-of-art,Alicia Alonso ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,"danseuse étoile, chorégraphe","prima ballerina, choreographer",راقصة باليه ومصممة رقصات
+Q215938,arts,americas,dictionary-of-art,Alberto Korda ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,photographe,photographer,مصور فوتوغرافي
+Q722461,cinema,americas,wikipedia,Tomás Gutiérrez Alea ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,,,
+Q160702,sport,americas,encyclopaedia-britannica,José Raúl Capablanca ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,,,,champion du monde d'échecs,world chess champion,بطل العالم في الشطرنج
+Q508514,sport,americas,encyclopaedia-britannica,Teófilo Stevenson ; lieu principal : Las Tunas (AV-A-1-010),Q115527,cuba,,,,boxeur,boxer,ملاكم
+Q208693,sport,americas,encyclopaedia-britannica,Javier Sotomayor ; lieu principal : Limonar (AV-A-1-010),Q2737469,cuba,,,,,,
+Q742233,medecine,americas,wikipedia,Carlos Juan Finlay ; lieu principal : Havana (AV-A-1-010),Q1563,cuba,Carlos Finlay,Carlos Finlay,,,,
+Q961263,lettres,americas,wikipedia,Jorge Icaza Coronel ; lieu principal : Quito (AV-A-1-010),Q2900,equateur,,,خورخي إيكاثا,romancier,novelist,روائي
+Q555200,arts,americas,wikipedia,Oswaldo Guayasamín ; lieu principal : Quito (AV-A-1-010),Q2900,equateur,Oswaldo Guayasamín,Oswaldo Guayasamín,,,,
+Q734630,arts,americas,wikipedia,Eduardo Kingman ; lieu principal : Loja (AV-A-1-010),Q944697,equateur,,,إدواردو كينغمان,,,
+Q1395127,musique,americas,wikipedia,Julio Jaramillo ; lieu principal : Guayaquil (AV-A-1-010),Q43509,equateur,,,,,,
+Q15542,sport,americas,wikipedia,Jefferson Pérez ; lieu principal : Cuenca (AV-A-1-010),Q54886,equateur,,,,marcheur (athlétisme),race walker,لاعب سباق المشي
+Q918388,sport,americas,wikipedia,Alberto Spencer ; lieu principal : Ancón (AV-A-1-010),Q489530,equateur,,,,footballeur,footballer,لاعب كرة قدم
+Q335350,sport,americas,wikipedia,Andrés Gómez ; lieu principal : Guayaquil (AV-A-1-010),Q43509,equateur,,,,,,
+Q16298132,sport,americas,wikipedia,Richard Carapaz ; lieu principal : Tulcán (AV-A-1-010),Q752113,equateur,,,,,,
+Q3034278,resistance,americas,wikipedia,Dolores Cacuango ; lieu principal : Cayambe (AV-A-1-010),Q1051957,equateur,,,,,,
+Q159967,lettres,americas,encyclopaedia-britannica,Augusto Roa Bastos ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,,,,,,
+Q464474,lettres,americas,wikipedia,Josefina Plá ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,Josefina Plá,Josefina Plá,,,,
+Q399102,musique,americas,wikipedia,Agustín Pío Barrios ; lieu principal : San Juan Bautista (AV-A-1-010),Q530895,paraguay,,,,,,
+Q1395857,musique,americas,wikipedia,José Asunción Flores ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,,,,,,
+Q470395,sport,americas,wikipedia,Arsenio Erico ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,,,,,,
+Q216312,sport,americas,encyclopaedia-britannica,José Luis Chilavert ; lieu principal : Luque (AV-A-1-010),Q946497,paraguay,,,,,,
+Q152492,sport,americas,encyclopaedia-britannica,Roque Santa Cruz ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,,,,,,
+Q1362136,resistance,americas,wikipedia,Martín Almada ; lieu principal : Asunción (AV-A-1-010),Q2933,paraguay,,,,,,
+Q44575,lettres,americas,encyclopaedia-britannica,Eduardo Galeano ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q16285,lettres,americas,encyclopaedia-britannica,Mario Benedetti ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q16873,lettres,americas,encyclopaedia-britannica,Juan Carlos Onetti ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q237914,lettres,americas,wikipedia,Juana de Ibarbourou ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q520713,arts,americas,wikipedia,Joaquín Torres-García ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,peintre,painter,رسام
+Q229613,musique,americas,new-grove-music,Carlos Gardel ; lieu principal : Buenos Aires (AV-A-1-010),Q1486,uruguay,,,,,,
+Q203413,musique,americas,wikipedia,Alfredo Zitarrosa ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,auteur-compositeur-interprète,singer-songwriter,مغن ومؤلف أغان
+Q543506,musique,americas,wikipedia,Jorge Drexler ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,خورخي دريكسلر,,,
+Q352611,sport,americas,encyclopaedia-britannica,Alcides Ghiggia ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q312164,sport,americas,encyclopaedia-britannica,José Nasazzi ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q26517,sport,americas,encyclopaedia-britannica,Luis Suárez ; lieu principal : Salto (AV-A-1-010),Q335506,uruguay,,,,footballeur,footballer,لاعب كرة قدم
+Q9094,politique,americas,encyclopaedia-britannica,José Mujica ; lieu principal : Montevideo (AV-A-1-010),Q1335,uruguay,,,,,,
+Q276510,lettres,americas,wikipedia,Ernesto Cardenal ; lieu principal : Managua (AV-A-1-010),Q3274,nicaragua,,,,,,
+Q270601,lettres,americas,wikipedia,Claribel Alegría ; lieu principal : Managua (AV-A-1-010),Q3274,nicaragua,,,,,,
+Q290491,lettres,americas,wikipedia,Gioconda Belli ; lieu principal : Managua (AV-A-1-010),Q3274,nicaragua,,,,,,
+Q2501478,musique,americas,wikipedia,Carlos Mejía Godoy ; lieu principal : Somoto (AV-A-1-010),Q1010954,nicaragua,,,كارلوس ميخيا غودوي,,,
+Q467944,sport,americas,wikipedia,Alexis Argüello ; lieu principal : Managua (AV-A-1-010),Q3274,nicaragua,,,,boxeur,boxer,ملاكم
+Q3023184,sport,americas,wikipedia,Dennise Martínez ; lieu principal : Granada (AV-A-1-010),Q205648,nicaragua,Dennis Martínez,Dennis Martínez,,,,
+Q114142,politique,americas,encyclopaedia-britannica,Violeta Barrios de Chamorro ; lieu principal : Managua (AV-A-1-010),Q3274,nicaragua,,,,,,
+Q22999106,resistance,americas,encyclopaedia-britannica,Berta Cáceres ; lieu principal : La Esperanza (AV-A-1-010),Q2561304,honduras,,,,,,
+Q7290435,lettres,americas,wikipedia,Ramón Amaya Amador ; lieu principal : Tegucigalpa (AV-A-1-010),Q3238,honduras,,,,,,
+Q5772495,lettres,americas,wikipedia,Clementina Suárez ; lieu principal : Tegucigalpa (AV-A-1-010),Q3238,honduras,,,,,,
+Q5938178,arts,americas,wikipedia,José Antonio Velásquez ; lieu principal : San Antonio de Oriente (AV-A-1-010),Q1834215,honduras,,,خوسيه أنطونيو فيلاسكيث,,,
+Q212756,sport,americas,encyclopaedia-britannica,David Suazo ; lieu principal : San Pedro Sula (AV-A-1-010),Q274584,honduras,,,,,,
+Q16297398,musique,americas,wikipedia,Guillermo Anderson ; lieu principal : La Ceiba (AV-A-1-010),Q916536,honduras,,,,,,
+Q901998,medecine,americas,wikipedia,Salvador Moncada ; lieu principal : Tegucigalpa (AV-A-1-010),Q3238,honduras,,,سلفادور مونكادا,,,
+Q75603,lettres,americas,encyclopaedia-britannica,Miguel Ángel Asturias ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,,,,,,
+Q447026,lettres,americas,wikipedia,Augusto Monterroso ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,,,,,,
+Q1043100,arts,americas,wikipedia,Carlos Santiago Mérida ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,Carlos Mérida,Carlos Mérida,كارلوس ميريدا,,,
+Q5347601,arts,americas,wikipedia,Enrique Efraín  Recinos Valenzuela ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,Efraín Recinos,Efraín Recinos,إفراين ريسينوس,"architecte, sculpteur","architect, sculptor",معماري ونحات
+Q719841,musique,americas,wikipedia,Ricardo Arjona ; lieu principal : Jocotenango (AV-A-1-010),Q2607781,guatemala,,,,auteur-compositeur-interprète,singer-songwriter,مغن ومؤلف أغان
+Q19199110,cinema,americas,wikipedia,Jayro Bustamante ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,,,خايرو بوستامانتي,,,
+Q475730,sport,americas,wikipedia,Carlos Ruiz ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,,,,,,
+Q1712,sport,americas,wikipedia,Erick Barrondo ; lieu principal : San Cristóbal Verapaz (AV-A-1-010),Q284529,guatemala,,,,,,
+Q92984,sciences,americas,wikipedia,Luis von Ahn ; lieu principal : Guatemala City (AV-A-1-010),Q1555,guatemala,,,,,,
+Q234819,lettres,americas,encyclopaedia-britannica,Alice Munro ; lieu principal : Clinton (AV-A-1-010),Q2979345,canada,,,,,,
+Q183492,lettres,americas,encyclopaedia-britannica,Margaret Atwood ; lieu principal : Toronto (AV-A-1-010),Q172,canada,,,,,,
+Q273034,lettres,americas,encyclopaedia-britannica,Lucy Maud Montgomery ; lieu principal : Cavendish (AV-A-1-010),Q2943286,canada,,,,,,
+Q294999,lettres,americas,wikipedia,Gabrielle Roy ; lieu principal : Quebec City (AV-A-1-010),Q2145,canada,,,,,,
+Q193871,philosophie,americas,encyclopaedia-britannica,Marshall McLuhan ; lieu principal : Toronto (AV-A-1-010),Q172,canada,,,,,,
+Q289624,arts,americas,dictionary-of-art,Emily Carr ; lieu principal : Victoria (AV-A-1-010),Q2132,canada,,,,,,
+Q122347,arts,americas,wikipedia,Kenojuak Ashevak ; lieu principal : Kinngait (AV-A-1-010),Q665280,canada,Kenojuak Ashevak,Kenojuak Ashevak,كينوجواك أشيفاك,,,
+Q2035136,arts,americas,wikipedia,Tom Thomson ; lieu principal : Algonquin Provincial Park (AV-A-1-010),Q1543478,canada,,,,,,
+Q1276,musique,americas,new-grove-music,Leonard Cohen ; lieu principal : Montreal (AV-A-1-010),Q340,canada,,,,,,
+Q205721,musique,americas,new-grove-music,Joni Mitchell ; lieu principal : Saskatoon (AV-A-1-010),Q10566,canada,,,,,,
+Q633,musique,americas,new-grove-music,Neil Young ; lieu principal : Toronto (AV-A-1-010),Q172,canada,,,,,,
+Q5105,musique,americas,encyclopaedia-britannica,Céline Dion ; lieu principal : Charlemagne (AV-A-1-010),Q142017,canada,,,,,,
+Q216924,musique,americas,new-grove-music,Glenn Gould ; lieu principal : Toronto (AV-A-1-010),Q172,canada,,,,,,
+Q105349,musique,americas,new-grove-music,Oscar Peterson ; lieu principal : Montreal (AV-A-1-010),Q340,canada,,,,pianiste de jazz,jazz pianist,عازف بيانو جاز
+Q594644,musique,americas,wikipedia,Félix Leclerc ; lieu principal : Saint-Pierre-de-l'Île-d'Orléans (AV-A-1-010),Q3463183,canada,,,,,,
+Q104109,cinema,americas,encyclopaedia-britannica,Mary Pickford ; lieu principal : Toronto (AV-A-1-010),Q172,canada,,,,"actrice de cinéma, productrice","film actress, producer",ممثلة ومنتجة سينمائية
+Q42574,cinema,americas,encyclopaedia-britannica,James Cameron ; lieu principal : Kapuskasing (AV-A-1-010),Q1027634,canada,,,,,,
+Q548823,cinema,americas,encyclopaedia-britannica,Denis Villeneuve ; lieu principal : Trois-Rivières (AV-A-1-010),Q44012,canada,,,,,,
+Q209518,sport,americas,encyclopaedia-britannica,Wayne Gretzky ; lieu principal : Edmonton (AV-A-1-010),Q2096,canada,,,,,,
+Q325138,sport,americas,wikipedia,Maurice Richard ; lieu principal : Montreal (AV-A-1-010),Q340,canada,,,,,,
+Q295053,sport,americas,encyclopaedia-britannica,Terry Fox ; lieu principal : Port Coquitlam (AV-A-1-010),Q643326,canada,,,,"athlète, militant contre le cancer","athlete, cancer research activist",رياضي وناشط لمكافحة السرطان
+Q172843,sport,americas,encyclopaedia-britannica,Jacques Villeneuve ; lieu principal : Saint-Jean-sur-Richelieu (AV-A-1-010),Q141977,canada,,,,,,
+Q1438480,criminalite,americas,wikipedia,Vito Rizzuto ; lieu principal : Montreal (AV-A-1-010),Q340,canada,,,فيتو ريزوتو,chef mafieux,crime boss,زعيم مافيا
+Q539461,lettres,americas,wikipedia,Roque Dalton Garcia ; lieu principal : San Salvador (AV-A-1-010),Q3110,salvador,Roque Dalton,Roque Dalton,روكي دالتون,,,
+Q443889,lettres,americas,wikipedia,Salarrue ; lieu principal : San Salvador (AV-A-1-010),Q3110,salvador,Salarrué,Salarrué,سالارويه,"écrivain, peintre","writer, painter",كاتب ورسام
+Q3062580,arts,americas,wikipedia,Fernando Llort Choussy ; lieu principal : La Palma (AV-A-1-010),Q3821027,salvador,Fernando Llort,Fernando Llort,فرناندو يورت,,,
+Q762497,sport,americas,wikipedia,Mágico González ; lieu principal : San Salvador (AV-A-1-010),Q3110,salvador,,,ماخيكو غونزاليس,,,
+Q3408576,resistance,americas,wikipedia,Prudencia Ayala ; lieu principal : Santa Ana (AV-A-1-010),Q739664,salvador,,,برودينسيا أيالا,"écrivaine, militante féministe","writer, feminist activist",كاتبة وناشطة نسوية
+Q332055,politique,americas,encyclopaedia-britannica,Omar Torrijos ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,,,,
+Q5573605,lettres,americas,wikipedia,Ricardo Miró ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,ريكاردو ميرو,,,
+Q474980,musique,americas,new-grove-music,Rubén Blades ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,,,,
+Q1164102,musique,americas,wikipedia,Danilo Pérez ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,,,,
+Q471571,sport,americas,wikipedia,Roberto Durán ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,,boxeur,boxer,ملاكم
+Q382303,sport,americas,wikipedia,Mariano Rivera ; lieu principal : Puerto Caimito (AV-A-1-010),Q7258545,panama,,,,,,
+Q310417,sport,americas,wikipedia,Irving Saladino ; lieu principal : Colón (AV-A-1-010),Q12825018,panama,,,إيرفينغ سالادينو,,,
+Q192667,criminalite,americas,encyclopaedia-britannica,Manuel Noriega ; lieu principal : Panama City (AV-A-1-010),Q3306,panama,,,,,,
+Q439980,lettres,americas,wikipedia,Juan Bosch ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,,,
+Q1153831,lettres,americas,wikipedia,Pedro Henríquez Ureña ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,,,
+Q2740930,lettres,americas,wikipedia,Pedro Mir ; lieu principal : San Pedro de Macorís (AV-A-1-010),Q680596,republique-dominicaine,,,بيدرو مير,,,
+Q158753,musique,americas,new-grove-music,Juan Luis Guerra ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,,,
+Q1702424,musique,americas,wikipedia,Johnny Ventura ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,,,
+Q288029,arts,americas,dictionary-of-art,Óscar de la Renta ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,couturier,fashion designer,مصمم أزياء
+Q1689,sport,americas,wikipedia,Félix Sánchez ; lieu principal : San Juan de la Maguana (AV-A-1-010),Q2430320,republique-dominicaine,,,,,,
+Q726918,sport,americas,wikipedia,Pedro Martinez ; lieu principal : Santo Domingo (AV-A-1-010),Q34820,republique-dominicaine,,,,,,
+Q6017004,resistance,americas,wikipedia,Minerva Mirabal ; lieu principal : Salcedo (AV-A-1-010),Q1023951,republique-dominicaine,,,مينيرفا ميرابال,,,
+Q2939620,lettres,americas,wikipedia,Carmen Lyra ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,,,,"écrivaine, pédagogue","writer, educator",كاتبة ومربية
+Q2939388,lettres,americas,wikipedia,Carlos Luis Fallas ; lieu principal : Alajuela (AV-A-1-010),Q37104,costa-rica,,,كارلوس لويس فاياس,,,
+Q3081786,arts,americas,wikipedia,Francisco Amighetti ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,,,فرانسيسكو أميغيتي,,,
+Q360433,sciences,americas,wikipedia,Franklin Chang-Díaz ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,Franklin Chang Díaz,Franklin Chang Díaz,,,,
+Q3247151,sciences,americas,wikipedia,Clodomiro Picado ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,,,,,,
+Q233560,sport,americas,wikipedia,Claudia Maria Poll ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,Claudia Poll,Claudia Poll,,,,
+Q969423,sport,americas,encyclopaedia-britannica,Keylor Navas ; lieu principal : San Isidro de El General (AV-A-1-010),Q2518620,costa-rica,,,,,,
+Q49344,politique,americas,encyclopaedia-britannica,Óscar Arias Sánchez ; lieu principal : San José (AV-A-1-010),Q3070,costa-rica,,,,,,
+Q44593,lettres,americas,encyclopaedia-britannica,V. S. Naipaul ; lieu principal : Chaguanas (AV-A-1-010),Q1444575,trinite-et-tobago,,,,,,
+Q773828,histoire,americas,wikipedia,C. L. R. James ; lieu principal : Tunapuna (AV-A-1-010),Q2522343,trinite-et-tobago,C. L. R. James,C. L. R. James,,,,
+Q205876,musique,americas,wikipedia,Mighty Sparrow ; lieu principal : Port of Spain (AV-A-1-010),Q39178,trinite-et-tobago,,,مايتي سبارو,,,
+Q938082,musique,americas,wikipedia,Lord Kitchener ; lieu principal : Arima (AV-A-1-010),Q661405,trinite-et-tobago,Lord Kitchener (chanteur de calypso),Lord Kitchener (calypsonian),لورد كيتشنر (مغني كاليبسو),,,
+Q318850,sport,americas,wikipedia,Hasely Crawford ; lieu principal : San Fernando (AV-A-1-010),Q1023712,trinite-et-tobago,,,هاسلي كروفورد,,,
+Q202877,sport,americas,wikipedia,Brian Lara ; lieu principal : Port of Spain (AV-A-1-010),Q39178,trinite-et-tobago,,,,,,
+Q192175,sport,americas,encyclopaedia-britannica,Dwight Yorke ; lieu principal : Tobago (AV-A-1-010),Q185111,trinite-et-tobago,,,,,,
+Q1356852,lettres,americas,wikipedia,Jacques Roumain ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,جاك رومان,,,
+Q3031679,lettres,americas,wikipedia,Jacques Stephen Alexis ; lieu principal : Gonaïves (AV-A-1-010),Q852550,haiti,,,,romancier,novelist,روائي
+Q1165217,lettres,americas,wikipedia,Dany Laferrière ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,داني لافيريير,romancier,novelist,روائي
+Q450346,lettres,americas,wikipedia,Edwidge Danticat ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,,,,
+Q162778,lettres,americas,wikipedia,Frankétienne ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,فرانكيتيان,,,
+Q3129262,arts,americas,wikipedia,Hector Hyppolite ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,هيكتور هيبوليت,peintre,painter,رسام
+Q202663,musique,americas,encyclopaedia-britannica,Wyclef Jean ; lieu principal : Croix-des-Bouquets (AV-A-1-010),Q2076213,haiti,,,,,,
+Q1357018,cinema,americas,wikipedia,Raoul Peck ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,,,,
+Q472493,sport,americas,wikipedia,Emmanuel Sanon ; lieu principal : Port-au-Prince (AV-A-1-010),Q34261,haiti,,,,,,
+Q109063,musique,americas,new-grove-music,Jimmy Cliff ; lieu principal : Kingston (AV-A-1-010),Q34692,-,,,,,,
+Q273049,musique,americas,new-grove-music,Peter Tosh ; lieu principal : Kingston (AV-A-1-010),Q34692,-,,,,,,
+Q965821,lettres,americas,wikipedia,Louise Bennett-Coverley ; lieu principal : Kingston (AV-A-1-010),Q34692,-,,,,"poétesse, conteuse","poet, storyteller",شاعرة وراوية
+Q1189,sport,americas,encyclopaedia-britannica,Usain Bolt ; lieu principal : Sherwood Content (AV-A-1-010),Q1278713,-,,,,,,
+Q217358,sport,americas,wikipedia,Merlene Ottey ; lieu principal : Kingston (AV-A-1-010),Q34692,-,,,,,,
+Q1086587,criminalite,americas,wikipedia,Christopher Coke ; lieu principal : Kingston (AV-A-1-010),Q34692,-,,,,,,
+Q684020,sport,americas,wikipedia,Roberto Clemente ; lieu principal : Carolina (AV-A-1-010),Q990293,-,,,,,,
+Q317122,musique,americas,new-grove-music,Tito Puente ; lieu principal : San Juan (AV-A-1-010),Q41211,-,,,تيتو بوينتي,"percussionniste, chef d'orchestre","percussionist, bandleader",عازف إيقاع وقائد فرقة
+Q44333953,musique,americas,encyclopaedia-britannica,Bad Bunny ; lieu principal : Vega Baja (AV-A-1-010),Q2179051,-,,,,,,
+Q468516,lettres,americas,wikipedia,Julia de Burgos ; lieu principal : Carolina (AV-A-1-010),Q990293,-,,,,,,
+Q104049,cinema,americas,encyclopaedia-britannica,Sidney Poitier ; lieu principal : Cat Island (AV-A-1-010),Q1050154,-,,,,,,
+Q3481592,sport,americas,wikipedia,Shaunae Miller ; lieu principal : Nassau (AV-A-1-010),Q2467,-,,,,,,
+Q36844,musique,americas,encyclopaedia-britannica,Rihanna ; lieu principal : Bridgetown (AV-A-1-010),Q36168,barbade,,,,"chanteuse, femme d'affaires","singer, businesswoman",مغنية وسيدة أعمال
+Q981485,sport,americas,wikipedia,Garfield Sobers ; lieu principal : Bridgetown (AV-A-1-010),Q36168,barbade,,,,,,
+Q1722859,lettres,americas,wikipedia,Kamau Brathwaite ; lieu principal : Bridgetown (AV-A-1-010),Q36168,barbade,,,,,,
+Q433137,sport,americas,wikipedia,Anthony Nesty ; lieu principal : Paramaribo (AV-A-1-010),Q3001,suriname,,,أنتوني نيستي,,,
+Q260251,sport,americas,wikipedia,Letitia Vriesde ; lieu principal : Coronie District (AV-A-1-010),Q1130141,suriname,,,ليتيسيا فريسدي,,,
+Q443374,lettres,americas,wikipedia,Cynthia McLeod ; lieu principal : Paramaribo (AV-A-1-010),Q3001,suriname,,,,romancière,novelist,روائية
+Q1394990,histoire,americas,wikipedia,Walter Rodney ; lieu principal : Georgetown (AV-A-1-010),Q10717,guyana-1973,,,,,,
+Q964765,lettres,americas,wikipedia,Wilson Harris ; lieu principal : New Amsterdam (AV-A-1-010),Q923811,guyana-1973,,,,,,
+Q1101987,sport,americas,wikipedia,Clive Lloyd ; lieu principal : Georgetown (AV-A-1-010),Q10717,guyana-1973,,,,,,
+Q399890,musique,americas,new-grove-music,Eddy Grant ; lieu principal : Plaisance (AV-A-1-010),Q7200790,guyana-1973,,,,,,
+Q278024,musique,americas,wikipedia,Andy Palacio ; lieu principal : Punta Gorda (AV-A-1-010),Q883362,belize,,,,,,
+Q8068403,lettres,americas,wikipedia,Zee Edgell ; lieu principal : Belize City (AV-A-1-010),Q108223,belize,,,,,,
+Q132701,lettres,americas,encyclopaedia-britannica,Derek Walcott ; lieu principal : Castries (AV-A-1-010),Q41699,sainte-lucie,,,,,,
+Q272519,sciences,americas,encyclopaedia-britannica,Arthur Lewis ; lieu principal : Castries (AV-A-1-010),Q41699,sainte-lucie,,,,,,
+Q111507605,sport,americas,encyclopaedia-britannica,Julien Alfred ; lieu principal : Castries (AV-A-1-010),Q41699,sainte-lucie,,,,,,
+Q468234,politique,americas,wikipedia,Maurice Bishop ; lieu principal : St. George's (AV-A-1-010),Q41547,grenade,,,,,,
+Q1655,sport,americas,encyclopaedia-britannica,Kirani James ; lieu principal : Gouyave (AV-A-1-010),Q375507,grenade,,,,sprinteur,sprinter,عداء
+Q738016,sport,americas,wikipedia,Viv Richards ; lieu principal : St. John's (AV-A-1-010),Q36262,antigua-et-barbuda,,,,joueur de cricket,cricketer,لاعب كريكت
+Q275601,lettres,americas,wikipedia,Jamaica Kincaid ; lieu principal : St. John's (AV-A-1-010),Q36262,antigua-et-barbuda,,,,,,
+Q230598,lettres,americas,encyclopaedia-britannica,Jean Rhys ; lieu principal : Roseau (AV-A-1-010),Q36281,dominique,,,,,,
+Q258685,politique,americas,encyclopaedia-britannica,Eugenia Charles ; lieu principal : Roseau (AV-A-1-010),Q36281,dominique,,,,,,
+Q311298,sport,americas,wikipedia,Kim Collins ; lieu principal : Basseterre (AV-A-1-010),Q41295,saint-christophe,,,,,,
+Q4030,musique,americas,american-national-biography,Duke Ellington ; lieu principal : Washington (AV-A-1-010),Q61,etats-unis,,,,,,
+Q104358,musique,americas,american-national-biography,Billie Holiday ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,chanteuse de jazz,jazz singer,مغنية جاز
+Q1768,musique,americas,american-national-biography,Ella Fitzgerald ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q93341,musique,americas,american-national-biography,Miles Davis ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,"trompettiste de jazz, compositeur","jazz trumpeter, composer",عازف بوق جاز وملحن
+Q303,musique,americas,american-national-biography,Elvis Presley ; lieu principal : Memphis (AV-A-1-010),Q16563,etats-unis,,,,,,
+Q42775,musique,americas,new-grove-music,Johnny Cash ; lieu principal : Nashville (AV-A-1-010),Q23197,etats-unis,,,,,,
+Q125121,musique,americas,new-grove-music,Aretha Franklin ; lieu principal : Detroit (AV-A-1-010),Q12439,etats-unis,,,,,,
+Q392,musique,americas,new-grove-music,Bob Dylan ; lieu principal : Duluth (AV-A-1-010),Q485708,etats-unis,,,,auteur-compositeur-interprète,singer-songwriter,مغن ومؤلف أغان
+Q5928,musique,americas,american-national-biography,Jimi Hendrix ; lieu principal : Seattle (AV-A-1-010),Q5083,etats-unis,,,,"guitariste, chanteur","guitarist, singer",عازف غيتار ومغن
+Q2831,musique,americas,new-grove-music,Michael Jackson ; lieu principal : Gary (AV-A-1-010),Q184116,etats-unis,,,,"chanteur, danseur","singer, dancer",مغن وراقص
+Q1744,musique,americas,new-grove-music,Madonna ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q7542,musique,americas,new-grove-music,Prince ; lieu principal : Minneapolis (AV-A-1-010),Q36091,etats-unis,,,,"chanteur, musicien","singer, musician",مغن وموسيقي
+Q6107,musique,americas,american-national-biography,Tupac Shakur ; lieu principal : Los Angeles (AV-A-1-010),Q65,etats-unis,,,,,,
+Q36153,musique,americas,encyclopaedia-britannica,Beyoncé ; lieu principal : Houston (AV-A-1-010),Q16555,etats-unis,,,,,,
+Q152505,musique,americas,american-national-biography,Leonard Bernstein ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q123829,musique,americas,american-national-biography,George Gershwin ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,"compositeur, pianiste","composer, pianist",ملحن وعازف بيانو
+Q882,cinema,americas,american-national-biography,Charlie Chaplin ; lieu principal : Los Angeles (AV-A-1-010),Q65,etats-unis,,,,,,
+Q103949,cinema,americas,american-national-biography,Buster Keaton ; lieu principal : Los Angeles (AV-A-1-010),Q65,etats-unis,,,,"acteur comique, réalisateur","comic actor, film director",ممثل كوميدي ومخرج
+Q8704,cinema,americas,american-national-biography,Walt Disney ; lieu principal : Burbank (AV-A-1-010),Q39561,etats-unis,,,,,,
+Q24829,cinema,americas,american-national-biography,Orson Welles ; lieu principal : Kenosha (AV-A-1-010),Q462161,etats-unis,,,,,,
+Q4616,cinema,americas,american-national-biography,Marilyn Monroe ; lieu principal : Los Angeles (AV-A-1-010),Q65,etats-unis,,,,,,
+Q56016,cinema,americas,encyclopaedia-britannica,Katharine Hepburn ; lieu principal : Hartford (AV-A-1-010),Q33486,etats-unis,,,,,,
+Q34012,cinema,americas,encyclopaedia-britannica,Marlon Brando ; lieu principal : Omaha (AV-A-1-010),Q43199,etats-unis,,,,,,
+Q2001,cinema,americas,encyclopaedia-britannica,Stanley Kubrick ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q56094,cinema,americas,encyclopaedia-britannica,Francis Ford Coppola ; lieu principal : San Francisco (AV-A-1-010),Q62,etats-unis,,,,,,
+Q41148,cinema,americas,encyclopaedia-britannica,Martin Scorsese ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q8877,cinema,americas,encyclopaedia-britannica,Steven Spielberg ; lieu principal : Los Angeles (AV-A-1-010),Q65,etats-unis,,,,,,
+Q52651,sport,americas,american-national-biography,Jesse Owens ; lieu principal : Cleveland (AV-A-1-010),Q37320,etats-unis,,,,,,
+Q213812,sport,americas,american-national-biography,Babe Ruth ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q221048,sport,americas,american-national-biography,Jackie Robinson ; lieu principal : Brooklyn (AV-A-1-010),Q18419,etats-unis,,,,joueur de baseball,baseball player,لاعب بيسبول
+Q36107,sport,americas,encyclopaedia-britannica,Muhammad Ali ; lieu principal : Louisville (AV-A-1-010),Q43668,etats-unis,,,,,,
+Q31083,sport,americas,american-national-biography,Wilma Rudolph ; lieu principal : Clarksville (AV-A-1-010),Q328941,etats-unis,,,,,,
+Q54527,sport,americas,encyclopaedia-britannica,Billie Jean King ; lieu principal : Long Beach (AV-A-1-010),Q16739,etats-unis,,,,,,
+Q131237,sport,americas,encyclopaedia-britannica,Carl Lewis ; lieu principal : Houston (AV-A-1-010),Q16555,etats-unis,,,,,,
+Q41421,sport,americas,encyclopaedia-britannica,Michael Jordan ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,joueur de basket-ball,basketball player,لاعب كرة سلة
+Q11459,sport,americas,encyclopaedia-britannica,Serena Williams ; lieu principal : Compton (AV-A-1-010),Q487119,etats-unis,,,,joueuse de tennis,tennis player,لاعبة تنس
+Q39562,sport,americas,encyclopaedia-britannica,Michael Phelps ; lieu principal : Baltimore (AV-A-1-010),Q5092,etats-unis,,,,,,
+Q10993,sport,americas,encyclopaedia-britannica,Tiger Woods ; lieu principal : Orlando (AV-A-1-010),Q49233,etats-unis,,,,golfeur,golfer,لاعب غولف
+Q93354,lettres,americas,american-national-biography,F. Scott Fitzgerald ; lieu principal : Saint Paul (AV-A-1-010),Q28848,etats-unis,,,,,,
+Q38392,lettres,americas,american-national-biography,William Faulkner ; lieu principal : Oxford (AV-A-1-010),Q983822,etats-unis,,,,romancier,novelist,روائي
+Q39212,lettres,americas,american-national-biography,John Steinbeck ; lieu principal : Salinas (AV-A-1-010),Q488125,etats-unis,,,,,,
+Q72334,lettres,americas,encyclopaedia-britannica,Toni Morrison ; lieu principal : Lorain (AV-A-1-010),Q609698,etats-unis,,,,,,
+Q273210,lettres,americas,american-national-biography,James Baldwin ; lieu principal : Harlem (AV-A-1-010),Q189074,etats-unis,,,,,,
+Q133054,lettres,americas,american-national-biography,Sylvia Plath ; lieu principal : Boston (AV-A-1-010),Q100,etats-unis,,,,,,
+Q39829,lettres,americas,encyclopaedia-britannica,Stephen King ; lieu principal : Bangor (AV-A-1-010),Q327012,etats-unis,,,,romancier,novelist,روائي
+Q5604,arts,americas,american-national-biography,Frank Lloyd Wright ; lieu principal : Spring Green (AV-A-1-010),Q2046759,etats-unis,,,,,,
+Q46408,arts,americas,american-national-biography,Georgia O'Keeffe ; lieu principal : Abiquiú (AV-A-1-010),Q321422,etats-unis,,,,,,
+Q203401,arts,americas,american-national-biography,Edward Hopper ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,,,
+Q37571,arts,americas,american-national-biography,Jackson Pollock ; lieu principal : Springs (AV-A-1-010),Q3111100,etats-unis,,,,,,
+Q5603,arts,americas,american-national-biography,Andy Warhol ; lieu principal : Pittsburgh (AV-A-1-010),Q1342,etats-unis,,,,"peintre, cinéaste","painter, filmmaker",رسام وسينمائي
+Q155407,arts,americas,american-national-biography,Jean-Michel Basquiat ; lieu principal : Brooklyn (AV-A-1-010),Q18419,etats-unis,,,,peintre,painter,رسام
+Q230673,arts,americas,american-national-biography,Dorothea Lange ; lieu principal : Berkeley (AV-A-1-010),Q484678,etats-unis,,,,photographe,photographer,مصورة فوتوغرافية
+Q487604,arts,americas,american-national-biography,Martha Graham ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,,,,"danseuse, chorégraphe","dancer, choreographer",راقصة ومصممة رقصات
+Q132537,sciences,americas,american-national-biography,J. Robert Oppenheimer ; lieu principal : Los Alamos (AV-A-1-010),Q318637,etats-unis,,,,physicien théoricien,theoretical physicist,فيزيائي نظري
+Q39246,sciences,americas,american-national-biography,Richard Feynman ; lieu principal : Pasadena (AV-A-1-010),Q485176,etats-unis,,,,,,
+Q11740,sciences,americas,encyclopaedia-britannica,Katherine Johnson ; lieu principal : Hampton (AV-A-1-010),Q342043,etats-unis,,,,mathématicienne,mathematician,عالمة رياضيات
+Q1615,sciences,americas,encyclopaedia-britannica,Neil Armstrong ; lieu principal : Houston (AV-A-1-010),Q16555,etats-unis,,,,astronaute,astronaut,رائد فضاء
+Q199654,sciences,americas,american-national-biography,Barbara McClintock ; lieu principal : Cold Spring Harbor (AV-A-1-010),Q953080,etats-unis,,,,généticienne,geneticist,عالمة وراثة
+Q43027,sciences,americas,american-national-biography,Edwin Hubble ; lieu principal : Pasadena (AV-A-1-010),Q485176,etats-unis,,,,,,
+Q200101,medecine,americas,american-national-biography,Jonas Salk ; lieu principal : Pittsburgh (AV-A-1-010),Q1342,etats-unis,,,,,,
+Q19837,sciences,americas,encyclopaedia-britannica,Steve Jobs ; lieu principal : Cupertino (AV-A-1-010),Q189471,etats-unis,,,,,,
+Q80048,criminalite,americas,american-national-biography,Al Capone ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,chef mafieux,crime boss,زعيم عصابة
+Q208357,criminalite,americas,american-national-biography,Lucky Luciane ; lieu principal : New York City (AV-A-1-010),Q60,etats-unis,Lucky Luciano,Lucky Luciano,,chef mafieux,crime boss,زعيم مافيا
+Q301646,criminalite,americas,encyclopaedia-britannica,John Gotti ; lieu principal : Queens (AV-A-1-010),Q18424,etats-unis,,,,chef mafieux,crime boss,زعيم مافيا
+Q243918,criminalite,americas,american-national-biography,John Dillinger ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,,,
+Q358505,criminalite,americas,american-national-biography,Eliot Ness ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,agent fédéral,federal agent,عميل فدرالي
