@@ -8,6 +8,7 @@ import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { figuresByCentury } from "@/lib/figure-page";
+import { lifeText } from "@/lib/life";
 import { centuryValuesOf } from "@/lib/year-label";
 import { ENTITY_ATLASES, figures } from "../data";
 
@@ -70,10 +71,7 @@ export default async function FiguresPage({ params }: PageProps<"/[locale]/[atla
                     )}
                     {f.n}
                   </Link>{" "}
-                  <span className="text-muted text-xs">
-                    ({f.life[0] === null ? "?" : String(f.life[0])} –{" "}
-                    {f.life[1] === null ? "?" : String(f.life[1])})
-                  </span>
+                  <span className="text-muted text-xs">({lifeText(f.life)})</span>
                 </li>
               ))}
             </ul>

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Ref, RefObject } from "react";
 import { hijriLabel } from "@/lib/calendar";
 import { yearFor, type FamousFigure } from "@/lib/famous";
+import { lifeText } from "@/lib/life";
 import type { FamousRecord } from "@/lib/map-layers";
 import type { PageImage } from "./EntityImage";
 import { PanelShell } from "./PanelShell";
@@ -53,9 +54,7 @@ export function FigurePanel({
   const t = useTranslations("map.famous");
   const tl = useTranslations("map.layers");
   const ti = useTranslations("entityImage");
-  const [born, died] = f.life;
-  const withHijri = (value: number | null) => {
-    if (value === null) return "?";
+  const withHijri = (value: number) => {
     const hijri = withCalendar ? hijriLabel(value) : null;
     return hijri ? tl("yearHijri", { year: value, hijri }) : String(value);
   };
@@ -89,7 +88,7 @@ export function FigurePanel({
           {t(`domains.${f.f}`)}
         </p>
         <p data-testid="figure-life" className="text-muted text-xs" dir="ltr">
-          {withHijri(born)} – {withHijri(died)}
+          {lifeText(f.life, withHijri)}
         </p>
         {f.role && <p className="text-text/90 text-xs">{f.role}</p>}
         {f.p && <p className="text-muted text-xs">{f.p}</p>}

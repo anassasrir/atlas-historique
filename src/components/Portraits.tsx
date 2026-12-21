@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { lifeText } from "@/lib/life";
 import type { PageImage } from "./EntityImage";
 
 /** Portrait d'un personnage (vignette Commons) ; rien si l'image n'est plus servie. */
@@ -70,7 +71,7 @@ export function PortraitStrip({
             />
             <span className="mt-1 line-clamp-2 leading-tight font-semibold">{item.name}</span>
             <span dir="ltr" className="text-muted block text-[0.7rem]">
-              {item.life[0] ?? "?"} – {item.life[1] ?? "?"}
+              {lifeText(item.life)}
             </span>
           </a>
         </li>

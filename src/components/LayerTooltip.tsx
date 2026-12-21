@@ -5,6 +5,7 @@ import { Portrait } from "./Portraits";
 import { useTranslations } from "next-intl";
 import { hijriLabel } from "@/lib/calendar";
 import { isFamous, type FamousFigure } from "@/lib/famous";
+import { lifeText } from "@/lib/life";
 import { iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   capitalOf,
@@ -139,7 +140,6 @@ export function LayerTooltip({
     }
     case "figure": {
       const f = target.record;
-      const [born, died] = f.life;
       return (
         <div data-testid="layer-tooltip" data-kind="figure">
           <div className="flex gap-3">
@@ -147,7 +147,7 @@ export function LayerTooltip({
             <div className="min-w-0">
               {title(f.n, "icon-figure")}
               <p className="text-muted text-xs" dir="ltr">
-                {born === null ? "?" : withHijri(born)} – {died === null ? "?" : withHijri(died)}
+                {lifeText(f.life, withHijri)}
               </p>
               {f.role && <p className="text-text/90 mt-1 text-xs">{f.role}</p>}
               {f.p && <p className="text-muted text-xs">{f.p}</p>}

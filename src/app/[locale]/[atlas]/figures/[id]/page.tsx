@@ -11,6 +11,7 @@ import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
+import { isLiving, lifeText } from "@/lib/life";
 import { contemporaryFigures, figureQuery } from "@/lib/figure-page";
 import { ENTITY_ATLASES, famous, figures, images, polities } from "../../data";
 
@@ -96,7 +97,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
             <div>
               <dt className="text-muted inline">{t("figurePage.life")} : </dt>
               <dd className="inline" data-testid="figure-page-life">
-                <bdi>{year(born)}</bdi> – <bdi>{year(died)}</bdi>
+                <bdi>{year(born)}</bdi> –{!isLiving(f.life) && <bdi> {year(died)}</bdi>}
               </dd>
             </div>
             {f.role && (
@@ -217,9 +218,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
                     className={`${card} hover:border-accent block px-3 py-2`}
                   >
                     {other.n}
-                    <span className="text-muted block text-xs">
-                      {other.life[0] ?? "?"} – {other.life[1] ?? "?"}
-                    </span>
+                    <span className="text-muted block text-xs">{lifeText(other.life)}</span>
                   </Link>
                 </li>
               ))}

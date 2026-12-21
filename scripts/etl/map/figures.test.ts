@@ -70,6 +70,11 @@ describe("lifeSpan", () => {
     expect(lifeSpan({ startYear: null, endYear: 1000 })).toEqual([1000 - LIFE_SPAN, 1000]);
     expect(lifeSpan({ startYear: null, endYear: null })).toBeNull();
   });
+
+  it("une personne vivante est affichée jusqu'à aujourd'hui", () => {
+    const now = new Date().getFullYear();
+    expect(lifeSpan({ startYear: now - 80, endYear: null })).toEqual([now - 80, now]);
+  });
 });
 
 describe("linkFigures", () => {

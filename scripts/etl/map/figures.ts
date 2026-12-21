@@ -3,6 +3,7 @@
  * est gardé si son lieu principal est dans un territoire de l'atlas pendant sa vie ; la dynastie
  * liée est celle de ce territoire au milieu de sa vie (sinon à sa mort, sinon à ses 20 ans).
  */
+import { isLiving } from "../../../src/lib/life";
 import type { MultiPolygonGeometry, PolygonGeometry } from "../geo/types";
 
 /** Durée supposée d'une vie quand une des deux dates manque. */
@@ -82,11 +83,15 @@ export function distanceKm(
   return best;
 }
 
-/** Années de vie, complétées par `LIFE_SPAN` quand une date manque ; null sans aucune date. */
+/**
+ * Années de vie, complétées par `LIFE_SPAN` quand une date manque (jusqu'à aujourd'hui pour une
+ * personne vivante) ; null sans aucune date.
+ */
 export function lifeSpan(f: Pick<FigureLike, "startYear" | "endYear">): [number, number] | null {
   if (f.startYear === null && f.endYear === null) return null;
   const from = f.startYear ?? f.endYear! - LIFE_SPAN;
-  const to = f.endYear ?? f.startYear! + LIFE_SPAN;
+  const now = new Date().getFullYear();
+  const to = f.endYear ?? (isLiving([f.startYear, null], now) ? now : f.startYear! + LIFE_SPAN);
   return [from, to];
 }
 
