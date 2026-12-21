@@ -12,25 +12,25 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 
 ## Fichiers versionnés (`data/curated/`)
 
-| Fichier                    | Contenu                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `polities.csv`             | Liste de départ : environ 190 dynasties d'après _The New Islamic Dynasties_ (Bosworth), avec `wikidata_id`, `slug` et `spheres`                        |
-| `geo-mapping.csv`          | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant)                                                                   |
-| `polity-points.csv`        | Repères nommés : royaumes sans forme connue (Aurès…), placés à leur centre attesté, avec `in_atlas` et des dates facultatives                          |
-| `late-phases.csv`          | Dynasties dont une phase tardive est reconnue après la date de fin retenue (royaume Dendi du Songhaï…) : leurs formes ne sont pas atténuées (AV-3-009) |
-| `dependencies.csv`         | États dépendants (vassal, protectorat, mandat, tributaire) : période, suzerain, forme reprise pour les années fondues dans l'empire, source (AV-3-026) |
-| `derived-shapes.csv`       | Formes dérivées d'autres formes (`slug@année`), pour corriger une conquête mal datée par Cliopatria : Niger saadien, pachalik de Tombouctou (AV-3-027) |
-| `famous-figures.csv`       | Personnages célèbres (modèle Lumni) : domaine, nom arabe et latin, lieu ou dynastie imposés ; fiche détaillée (AV-3-031)                               |
-| `regional-figures.csv`     | Personnages célèbres des atlas européen et des Amériques : domaine, sphères, source, lieu et dynastie imposés (AV-A-1-007)                             |
-| `rulers.csv`               | Règnes saisis à la main, quand Wikidata les rattache à une autre entité ou sans date (AV-A-1-008)                                                      |
-| `world-contemporaries.csv` | Repères mondiaux (noms et dates Wikidata) pour « Contemporain de » (AV-3-031)                                                                          |
-| `figures.csv`              | Personnages ajoutés à la main, sous le seuil de notoriété de Wikidata ou non musulmans (Fatima al-Fihriya, Maïmonide), avec leur source (AV-3-028)     |
-| `works.csv`                | Films, livres et musiques de la rubrique « Culture » : type, pays actuel, année et titres corrigés, auteurs et UNESCO absents de Wikidata (AV-C-1-001) |
-| `geo-overrides/*.geojson`  | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                 |
-| `entity-names.csv`         | Noms français et anglais saisis à la main pour les entités que Wikidata ne nomme qu'en arabe (AV-A-1-009)                                              |
-| `overrides.yaml`           | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                                                      |
-| `sources.yaml`             | Ouvrages de référence                                                                                                                                  |
-| `citations/*.yaml`         | Citations saisies à la main, avec leur emplacement précis                                                                                              |
+| Fichier                    | Contenu                                                                                                                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `polities.csv`             | Liste de départ : environ 190 dynasties d'après _The New Islamic Dynasties_ (Bosworth), avec `wikidata_id`, `slug` et `spheres`                                                                              |
+| `geo-mapping.csv`          | Exceptions de correspondance forme → `wikidata_id` (Cliopatria a déjà l'identifiant)                                                                                                                         |
+| `polity-points.csv`        | Repères nommés : royaumes sans forme connue (Aurès…), placés à leur centre attesté, avec `in_atlas` et des dates facultatives                                                                                |
+| `late-phases.csv`          | Dynasties dont une phase tardive est reconnue après la date de fin retenue (royaume Dendi du Songhaï…) : leurs formes ne sont pas atténuées (AV-3-009)                                                       |
+| `dependencies.csv`         | États dépendants (vassal, protectorat, mandat, tributaire, membre du Saint-Empire, union personnelle, satellite) : période, suzerain, forme reprise pour les années fondues dans l'empire, source (AV-3-026) |
+| `derived-shapes.csv`       | Formes dérivées d'autres formes (`slug@année`), pour corriger une conquête mal datée par Cliopatria : Niger saadien, pachalik de Tombouctou (AV-3-027)                                                       |
+| `famous-figures.csv`       | Personnages célèbres (modèle Lumni) : domaine, nom arabe et latin, lieu ou dynastie imposés ; fiche détaillée (AV-3-031)                                                                                     |
+| `regional-figures.csv`     | Personnages célèbres des atlas européen et des Amériques : domaine, sphères, source, lieu et dynastie imposés (AV-A-1-007)                                                                                   |
+| `rulers.csv`               | Règnes saisis à la main, quand Wikidata les rattache à une autre entité ou sans date (AV-A-1-008)                                                                                                            |
+| `world-contemporaries.csv` | Repères mondiaux (noms et dates Wikidata) pour « Contemporain de » (AV-3-031)                                                                                                                                |
+| `figures.csv`              | Personnages ajoutés à la main, sous le seuil de notoriété de Wikidata ou non musulmans (Fatima al-Fihriya, Maïmonide), avec leur source (AV-3-028)                                                           |
+| `works.csv`                | Films, livres et musiques de la rubrique « Culture » : type, pays actuel, année et titres corrigés, auteurs et UNESCO absents de Wikidata (AV-C-1-001)                                                       |
+| `geo-overrides/*.geojson`  | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                                                                       |
+| `entity-names.csv`         | Noms français et anglais saisis à la main pour les entités que Wikidata ne nomme qu'en arabe (AV-A-1-009)                                                                                                    |
+| `overrides.yaml`           | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                                                                                                            |
+| `sources.yaml`             | Ouvrages de référence                                                                                                                                                                                        |
+| `citations/*.yaml`         | Citations saisies à la main, avec leur emplacement précis                                                                                                                                                    |
 
 `data/raw/` sert de cache des téléchargements et n'est pas versionné.
 
