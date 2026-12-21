@@ -72,3 +72,26 @@ test.describe("Personnages et souverains des Amériques", () => {
     await expect(page.getByTestId("dynasty-rulers")).toContainText("Moctezuma II");
   });
 });
+
+test.describe("Civilisations précolombiennes absentes de Cliopatria (AV-A-2-001)", () => {
+  for (const [place, year, lng, lat, name] of [
+    ["lac Titicaca", 800, -68.9, -16.9, "Tiwanaku"],
+    ["Ayacucho", 800, -74.2, -13.3, "Empire wari"],
+    ["côte nord du Pérou", 500, -78.7, -8.0, "Culture moche"],
+    ["Bogota", 1400, -74.0, 4.9, "Confédération muisca"],
+    ["Cahokia", 1200, -89.8, 38.4, "Culture mississippienne"],
+    ["Haïti", 1400, -72.2, 19.0, "Taïnos"],
+    ["Araucanie", 1700, -72.3, -38.6, "Mapuches"],
+  ] as const) {
+    test(`${place} en ${year} : ${name}`, async ({ page }) => {
+      const tooltip = await hoverAt(page, year, lng, lat);
+      await expect(tooltip).toContainText(name, { timeout: 10_000 });
+    });
+  }
+
+  test("la recherche et la fiche connaissent Tiwanaku", async ({ page }) => {
+    await page.goto("/fr/ameriques/dynasties/tiwanaku");
+    await expect(page.getByTestId("dynasty-title")).toHaveText("Tiwanaku");
+    await expect(page.getByTestId("dynasty-period").first()).toContainText("500 – 1000");
+  });
+});
