@@ -31,6 +31,144 @@ no_figurative_images:
     name: Marwan Ier
     # Né vers 623, enfant du vivant du Prophète : compté parmi les Compagnons par précaution (AV-2-033).
     group: compagnon
+  # Autres personnes de l'atlas, relevé complet du 2026-12-21 (AV-2-040), avec ou sans image.
+  - wikidata_id: Q180123
+    name: "Fatima Zahra"
+    group: ahl-al-bayt
+  - wikidata_id: Q112128
+    name: "Al-Hussein ibn Ali"
+    group: ahl-al-bayt
+  - wikidata_id: Q34418
+    name: "Zayd ibn Harithah"
+    group: compagnon
+  - wikidata_id: Q42104
+    name: "Oumm Salama bint Abi Oumaya"
+    group: compagnon
+  - wikidata_id: Q144394
+    name: "Zaynab bint Khouzayma"
+    group: compagnon
+  - wikidata_id: Q144396
+    name: "Zaynab bint Jahsh"
+    group: compagnon
+  - wikidata_id: Q76330
+    name: "Anas ibn Malik"
+    group: compagnon
+  - wikidata_id: Q380184
+    name: "Saʿd ibn Abi Waqqas"
+    group: compagnon
+  - wikidata_id: Q423557
+    name: "Abdullah ibn Masud"
+    group: compagnon
+  - wikidata_id: Q423600
+    name: "Abdullah ibn Abbas"
+    group: compagnon
+  - wikidata_id: Q2743400
+    name: "Ubay ibn Ka'b"
+    group: compagnon
+  - wikidata_id: Q263791
+    name: "Hafsa bint Omar ibn al-Khattab"
+    group: compagnon
+  - wikidata_id: Q263829
+    name: "Safiyya bint Huyayy"
+    group: compagnon
+  - wikidata_id: Q747731
+    name: "Abu Ubayda ibn al-Djarrah"
+    group: compagnon
+  - wikidata_id: Q770033
+    name: "Hamza ibn Abd al-Muttalib"
+    group: compagnon
+  - wikidata_id: Q293565
+    name: "Zubayr ibn al-Awwam"
+    group: compagnon
+  - wikidata_id: Q293599
+    name: "Al-Abbas ibn Abd al-Muttalib"
+    group: compagnon
+  - wikidata_id: Q465845
+    name: "Rayhana bint Zayd ibn ʿAmr"
+    group: compagnon
+  - wikidata_id: Q1647771
+    name: "Abd ar-Rahmân ibn `Awf"
+    group: compagnon
+  - wikidata_id: Q1647787
+    name: "Talha ibn Ubayd Allah"
+    group: compagnon
+  - wikidata_id: Q493136
+    name: "Bilal ibn Rabah"
+    group: compagnon
+  - wikidata_id: Q307665
+    name: "Abdullah ibn az-Zubayr"
+    group: compagnon
+  - wikidata_id: Q314781
+    name: "Amr ibn al-As"
+    group: compagnon
+  - wikidata_id: Q557378
+    name: "Salman le Perse"
+    group: compagnon
+  - wikidata_id: Q1943555
+    name: "Sawda bint Zama"
+    group: compagnon
+  - wikidata_id: Q1110653
+    name: "Ammar ibn Yassir"
+    group: compagnon
+  - wikidata_id: Q1112739
+    name: "Abu ad-Darda'a"
+    group: compagnon
+  - wikidata_id: Q335170
+    name: "Abu Musa al-Achari"
+    group: compagnon
+  - wikidata_id: Q335430
+    name: "Abu Sufyan ibn Harb"
+    group: compagnon
+  - wikidata_id: Q2046261
+    name: "Abdullah ibn Omar"
+    group: compagnon
+  - wikidata_id: Q3303021
+    name: "Maymouna bint al-Harith"
+    group: compagnon
+  - wikidata_id: Q3595927
+    name: "Juwayriyya bint al-Harith"
+    group: compagnon
+  - wikidata_id: Q1145757
+    name: "Saïd ibn Zayd"
+    group: compagnon
+  - wikidata_id: Q1147464
+    name: "Muadh ibn Jabal"
+    group: compagnon
+  - wikidata_id: Q1147498
+    name: "Djafar ibn Abi Talib"
+    group: compagnon
+  - wikidata_id: Q1164707
+    name: "Zaynab bint Muhammad"
+    group: compagnon
+  - wikidata_id: Q2138599
+    name: "Rumleh bint Abi-Sufyan"
+    group: compagnon
+  - wikidata_id: Q3505301
+    name: "Ibrahim ibn Muhammad"
+    group: compagnon
+  - wikidata_id: Q2300129
+    name: "Ruqayya bint Muhammad"
+    group: compagnon
+  - wikidata_id: Q2420369
+    name: "Al-H̠ansā’"
+    group: compagnon
+  - wikidata_id: Q2426845
+    name: "Oumm Koulthoum bint Muhammad"
+    group: compagnon
+  - wikidata_id: Q2444841
+    name: "Asmaa bint Abu Bakr"
+    group: compagnon
+  - wikidata_id: Q4730963
+    name: "Aïcha"
+    group: compagnon
+  - wikidata_id: Q423772
+    name: "Oqba Ibn Nafi Al Fihri"
+    # Enfant du vivant du Prophète : par précaution, comme Marwan Ier (AV-2-033).
+    group: compagnon
+  - wikidata_id: Q1111208
+    name: "Zaynab bint Ali"
+    # Enfant du vivant du Prophète : par précaution, comme Marwan Ier (AV-2-033).
+    group: compagnon
   # Illustrations d'événements représentant des Compagnons (AV-2-034, relevé du 2026-12-11).
   - wikidata_id: Q735876
     name: Bataille de Siffin (miniature du Tarikhnama de Bal'ami)
@@ -40,6 +178,9 @@ no_figurative_images:
     group: scene
   - wikidata_id: Q1278576
     name: Bataille de Dhat al-Sawari (illustration)
+    group: scene
+  - wikidata_id: Q626058
+    name: Bataille de Kerbala (peinture)
     group: scene
 
 # Dates corrigées des dynasties. La valeur de Wikidata est gardée comme variante dans « disputes »,
