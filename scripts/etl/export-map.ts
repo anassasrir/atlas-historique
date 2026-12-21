@@ -24,7 +24,7 @@ import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
 import { mapWorks, markCulture, type BuiltWork } from "./map/works";
-import { etlAtlases } from "./lib/atlases";
+import { etlAtlases, inAtlas } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { clampYears, inAtlasExtent, scopeAtlas } from "./map/scope";
 import { clipToBox } from "./map/clip";
@@ -172,8 +172,11 @@ async function main() {
     // Calques : batailles, capitales, monuments et routes commerciales (3.4).
     // Routes commerciales du cadre de l'atlas (une étape au moins dedans) : les routes de
     // l'océan Indien n'ont rien à faire dans l'atlas des Amériques.
+    // Une route rangée dans des atlas précis (`spheres`) n'est montrée que par eux.
     const atlasRoutes = routes.filter((r) =>
-      r.path.some(([x, y]) => x >= west && x <= east && y >= south && y <= north),
+      r.spheres
+        ? inAtlas(r.spheres, atlas)
+        : r.path.some(([x, y]) => x >= west && x <= east && y >= south && y <= north),
     );
     const layers = {
       graph,
