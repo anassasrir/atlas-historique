@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 1027, souverains : 6345, batailles et sièges : 6315, lieux : 5007
+- Dynasties : 1088, souverains : 6358, batailles et sièges : 6338, lieux : 5020
 - Dates disputées : 462
 - Dynasties aux formes prolongées après leur date de fin : 238
-- Sans résumé Wikipédia : 1457 entités (FR 5024, EN 1950, AR 8432)
-- Sans nom français : 263 souverains, 2561 batailles, 598 lieux
-- Sans nom arabe : 1265 souverains, 4627 batailles, 1779 lieux
-- Sans position : 469 batailles et lieux
+- Sans résumé Wikipédia : 1467 entités (FR 5059, EN 1962, AR 8512)
+- Sans nom français : 263 souverains, 2574 batailles, 599 lieux
+- Sans nom arabe : 1265 souverains, 4650 batailles, 1788 lieux
+- Sans position : 475 batailles et lieux
 - Images introuvables sur Commons : 2
 
 ## Dynasties
@@ -1046,6 +1046,67 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | kayapos |  | **0** | **0** | oui | oui | oui |  |
 | xavantes |  | **0** | **0** | oui | oui | **non** |  |
 | botocudos |  | **0** | **0** | oui | oui | **non** |  |
+| drevlianes |  | **0** | **0** | oui | oui | **non** |  |
+| polianes |  | **0** | **0** | oui | oui | **non** |  |
+| severianes |  | **0** | **0** | oui | oui | **non** |  |
+| krivitches |  | **0** | **0** | oui | oui | **non** |  |
+| slovenes-de-l-ilmen |  | **0** | **0** | oui | oui | **non** |  |
+| viatitches |  | **0** | **0** | oui | oui | **non** |  |
+| radimitches |  | **0** | **0** | **non** | oui | **non** |  |
+| dregovitches |  | **0** | **0** | **non** | oui | **non** |  |
+| volhyniens |  | **0** | **0** | **non** | oui | **non** |  |
+| croates-blancs |  | **0** | **0** | oui | oui | **non** |  |
+| polanes |  | **0** | **0** | oui | oui | **non** |  |
+| vislanes |  | **0** | **0** | oui | oui | **non** |  |
+| silesiens |  | **0** | **0** | oui | oui | **non** |  |
+| pomeraniens |  | **0** | **0** | oui | oui | oui |  |
+| mazoviens |  | **0** | **0** | oui | oui | **non** |  |
+| sorabes |  | **0** | **0** | **non** | oui | **non** |  |
+| veletes |  | **0** | **0** | oui | oui | **non** |  |
+| bohemiens |  | **0** | **0** | **non** | oui | **non** |  |
+| moraves |  | **0** | **0** | **non** | oui | **non** |  |
+| antes |  | **0** | **0** | oui | oui | oui |  |
+| sclavenes |  | **0** | **0** | **non** | oui | oui |  |
+| prussiens |  | **0** | **0** | oui | oui | oui |  |
+| yotvingiens |  | **0** | **0** | **non** | oui | **non** |  |
+| aukstaitiens |  | **0** | **0** | oui | oui | **non** |  |
+| samogitiens |  | **0** | **0** | oui | oui | oui |  |
+| latgaliens |  | **0** | **0** | oui | oui | **non** |  |
+| semigaliens |  | **0** | **0** | oui | oui | **non** |  |
+| coures |  | **0** | **0** | oui | oui | **non** |  |
+| lives |  | **0** | **0** | oui | oui | oui |  |
+| estes |  | **0** | **0** | oui | oui | oui |  |
+| galindiens-de-l-est |  | **0** | **0** | **non** | oui | **non** |  |
+| finnois |  | **0** | **0** | **non** | oui | **non** |  |
+| tavastes |  | **0** | **0** | **non** | oui | **non** |  |
+| careliens |  | **0** | **0** | oui | oui | oui |  |
+| samis |  | **0** | **0** | oui | oui | oui |  |
+| vepses |  | **0** | **0** | oui | oui | oui |  |
+| meriens |  | **0** | **0** | oui | oui | **non** |  |
+| mouromiens |  | **0** | **0** | oui | oui | **non** |  |
+| mordves |  | **0** | **0** | oui | oui | oui |  |
+| maris |  | **0** | **0** | oui | oui | oui |  |
+| komis |  | **0** | **0** | oui | oui | oui |  |
+| oudmourtes |  | **0** | **0** | oui | oui | oui |  |
+| bachkirs |  | **0** | **0** | oui | oui | oui |  |
+| nenets |  | **0** | **0** | oui | oui | oui |  |
+| koutrigoures |  | **0** | **0** | oui | oui | **non** |  |
+| petchenegues |  | **0** | **0** | oui | oui | oui |  |
+| alains |  | **0** | **0** | oui | oui | oui |  |
+| circassiens |  | **0** | **0** | oui | oui | oui |  |
+| tchetchenes |  | **0** | **0** | oui | oui | oui |  |
+| saxons |  | **0** | **0** | oui | oui | oui |  |
+| varnes |  | **0** | **0** | oui | oui | **non** |  |
+| herules |  | **0** | **0** | oui | oui | oui |  |
+| pictes |  | **0** | **0** | oui | oui | oui |  |
+| connacht |  | **0** | **0** | oui | oui | **non** |  |
+| munster |  | **0** | **0** | oui | oui | oui |  |
+| leinster |  | **0** | **0** | **non** | oui | **non** |  |
+| meath |  | **0** | **0** | oui | oui | **non** |  |
+| ulaid |  | **0** | **0** | oui | oui | **non** |  |
+| ailech |  | **0** | **0** | oui | oui | **non** |  |
+| vascons |  | **0** | **0** | oui | oui | **non** |  |
+| serbes |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -2106,6 +2167,10 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q39081010](https://www.wikidata.org/wiki/Q39081010) Battle of El Manzano (bataille)
 - [Q11688200](https://www.wikidata.org/wiki/Q11688200) Battle of Matalcingo (bataille)
 - [Q135643280](https://www.wikidata.org/wiki/Q135643280) Battle of Reynogüelén (bataille)
+- [Q11688118](https://www.wikidata.org/wiki/Q11688118) Battle of Mieszko I with Wichmann and Wolinians (bataille)
+- [Q2733426](https://www.wikidata.org/wiki/Q2733426) bataille de Mayence (bataille)
+- [Q81588826](https://www.wikidata.org/wiki/Q81588826) Battle of Germania Prima (bataille)
+- [Q52159188](https://www.wikidata.org/wiki/Q52159188) Battle of Achadh Leith-dheirg (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
@@ -2231,6 +2296,8 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q7685484](https://www.wikidata.org/wiki/Q7685484) Tarapacá (lieu)
 - [Q5719242](https://www.wikidata.org/wiki/Q5719242) Barahona (lieu)
 - [Q252165](https://www.wikidata.org/wiki/Q252165) Reynogüelén (lieu)
+- [Q1514139](https://www.wikidata.org/wiki/Q1514139) Germanie première (lieu)
+- [Q4673417](https://www.wikidata.org/wiki/Q4673417) Achaidh Leithdeircc (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
 
 ## Images introuvables sur Commons
