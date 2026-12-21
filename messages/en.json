@@ -483,11 +483,14 @@
     "kicker": "Component catalogue",
     "toc": "Contents",
     "sections": {
+      "identity": "Atlas identity",
+      "header": "Header and buttons",
       "layout": "Layout",
       "titles": "Titles",
       "cards": "Cards and chips",
       "images": "Images",
       "atlasCard": "Atlas card",
+      "portalMap": "Portal map",
       "themes": "Themes and contrasts",
       "typography": "Typography"
     },
@@ -505,8 +508,11 @@
       "section": "Section title",
       "sectionSmall": "Side column title",
       "card": "Box: facts, lists, legends.",
-      "cardLink": "Clickable box: the border takes the accent colour on hover."
-    }
+      "cardLink": "Clickable box: the border takes the accent colour on hover.",
+      "button": "Main button"
+    },
+    "identityText": "Each atlas has its own emblem, heading typeface and colours. Colours and typeface are set in src/theme, the emblem in AtlasEmblem; AtlasTitle combines them everywhere.",
+    "portalMapMobile": "The portal map is shown from tablet screens up."
   },
   "notFound": {
     "title": "Page not found",

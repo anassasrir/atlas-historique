@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { ATLASES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
+import { AtlasTitle } from "@/components/AtlasTitle";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EntityImage } from "@/components/EntityImage";
+import { HomeButton } from "@/components/HomeButton";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MonumentChip } from "@/components/MonumentChip";
-import { StarMark } from "@/components/StarMark";
+import { PortalMap } from "@/components/PortalMap";
+import { PortraitStrip } from "@/components/Portraits";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
-import { card, PAGE_WIDTHS } from "@/components/ui/styles";
+import { card, PAGE_WIDTHS, primaryButton } from "@/components/ui/styles";
+import { portraitsOf } from "@/lib/portraits";
 import { contrast } from "@/theme/color";
-import { THEME_IDS, THEMES, type CssToken, type Theme } from "@/theme/themes";
-import { images, monuments } from "../[atlas]/data";
+import { HEADINGS, THEME_IDS, THEMES, type CssToken, type Theme } from "@/theme/themes";
+import { figures, images, monuments } from "../[atlas]/data";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -28,11 +33,14 @@ const PAIRS: ReadonlyArray<readonly [CssToken, CssToken]> = [
 
 /** Sections du catalogue, dans l'ordre du sommaire (ancres). */
 const SECTIONS = [
+  "identity",
+  "header",
   "layout",
   "titles",
   "cards",
   "images",
   "atlasCard",
+  "portalMap",
   "themes",
   "typography",
 ] as const;
@@ -62,6 +70,12 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
   const ta = await getTranslations("atlases");
   const monument = monuments("musulman", locale).find((m) => m.id.includes("koutoubia"));
   const pictures = images("musulman");
+  const portraits = portraitsOf(
+    "empire-azteque",
+    figures("ameriques", locale),
+    images("ameriques"),
+    `/${locale}/ameriques`,
+  );
   const openAtlas = ATLASES.find((a) => a.status !== "coming_soon") ?? ATLASES[0]!;
 
   return (
@@ -81,6 +95,44 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
           ))}
         </ul>
       </nav>
+
+      <section id="identity" className="mt-12">
+        <SectionTitle>{t("sections.identity")}</SectionTitle>
+        <p className="text-muted mt-2">{t("identityText")}</p>
+        <div className="grid gap-x-4 md:grid-cols-2">
+          {ATLASES.map(({ slug, theme }) => (
+            <div key={slug} data-theme={theme} data-testid={`design-identity-${slug}`}>
+              <Specimen name="AtlasTitle" file={`${HEADINGS[theme].family} · src/theme/themes.ts`}>
+                <AtlasTitle atlas={slug} size="lg" />
+                <p className="font-heading text-text mt-4 text-xl">{ta(`${slug}.tagline`)}</p>
+              </Specimen>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="header" className="mt-12">
+        <SectionTitle>{t("sections.header")}</SectionTitle>
+        <div className="grid gap-x-4 md:grid-cols-2">
+          <Specimen name="HomeButton" file="src/components/HomeButton.tsx">
+            <div className="flex">
+              <HomeButton />
+            </div>
+          </Specimen>
+          <Specimen name="LanguageSwitcher" file="src/components/LanguageSwitcher.tsx">
+            <div className="flex">
+              <Suspense>
+                <LanguageSwitcher />
+              </Suspense>
+            </div>
+          </Specimen>
+        </div>
+        <Specimen name="primaryButton" file="src/components/ui/styles.ts">
+          <a href="#header" className={primaryButton}>
+            {t("sample.button")}
+          </a>
+        </Specimen>
+      </section>
 
       <section id="layout" className="mt-12">
         <SectionTitle>{t("sections.layout")}</SectionTitle>
@@ -155,16 +207,12 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
           </Specimen>
           <Specimen name="EntityImage · sans image" file="src/components/EntityImage.tsx">
             <div className="mx-auto max-w-56">
-              <EntityImage image={undefined} name="" variant="portrait" />
+              <EntityImage image={undefined} name="" variant="portrait" atlas="musulman" />
             </div>
           </Specimen>
         </div>
-        <Specimen name="StarMark" file="src/components/StarMark.tsx">
-          <div className="text-accent flex items-end gap-4">
-            <StarMark className="size-6" />
-            <StarMark className="size-10" />
-            <StarMark className="size-16" />
-          </div>
+        <Specimen name="PortraitStrip" file="src/components/Portraits.tsx">
+          <PortraitStrip items={portraits} />
         </Specimen>
       </section>
 
@@ -177,6 +225,16 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
         </div>
       </section>
 
+      <section id="portalMap" className="mt-12">
+        <SectionTitle>{t("sections.portalMap")}</SectionTitle>
+        <Specimen name="PortalMap" file="src/components/PortalMap.tsx">
+          <div className="hidden h-[34rem] md:flex">
+            <PortalMap />
+          </div>
+          <p className="text-muted text-sm md:hidden">{t("portalMapMobile")}</p>
+        </Specimen>
+      </section>
+
       <section id="themes" className="mt-12">
         <SectionTitle>{t("sections.themes")}</SectionTitle>
         <div className="mt-4 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -187,6 +245,7 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
               className="border-line bg-bg text-text rounded-lg border p-5"
             >
               <h3 className="font-heading text-accent text-xl">{id}</h3>
+              <p className="text-muted text-xs">{HEADINGS[id].family}</p>
               <div className="mt-4 grid grid-cols-7 gap-1">
                 {(Object.entries(THEMES[id] as Theme) as [keyof Theme, string][]).map(
                   ([key, value]) => (
