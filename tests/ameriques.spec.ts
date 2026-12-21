@@ -55,3 +55,20 @@ test.describe("Atlas des Amériques (étape 1)", () => {
     await expect(page.getByText("Postclassique", { exact: true }).first()).toBeVisible();
   });
 });
+
+test.describe("Personnages et souverains des Amériques", () => {
+  test("Moctezuma II et Hernán Cortés ont leur page", async ({ page }) => {
+    await page.goto("/fr/ameriques/figures/moctezuma-ii");
+    await expect(page.getByTestId("figure-page-title")).toContainText("Moctezuma II");
+    await expect(page.getByTestId("figure-page-dynasty")).toContainText(/aztèque/i);
+    await expect(page.getByTestId("figure-page-bio")).toBeVisible();
+    await page.goto("/fr/ameriques/figures/hernan-cortes");
+    await expect(page.getByTestId("figure-page-title")).toContainText("Hernán Cortés");
+    await expect(page.getByTestId("figure-page-dynasty")).toContainText(/espagnol/i);
+  });
+
+  test("l'Empire aztèque liste ses souverains", async ({ page }) => {
+    await page.goto("/fr/ameriques/dynasties/empire-azteque");
+    await expect(page.getByTestId("dynasty-rulers")).toContainText("Moctezuma II");
+  });
+});
