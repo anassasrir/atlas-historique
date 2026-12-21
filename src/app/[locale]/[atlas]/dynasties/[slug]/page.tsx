@@ -15,7 +15,9 @@ import { hijriLabel } from "@/lib/calendar";
 import { apogee, contemporaries, locateQuery, miniMap, monumentsOf } from "@/lib/dynasty-page";
 import { figureIdOf } from "@/lib/figure-page";
 import { maxYear } from "@/atlases/config";
+import { lifeText } from "@/lib/life";
 import { hijriRange } from "@/lib/polity-details";
+import { figuresByDomain } from "@/lib/polity-panel";
 import { portraitsOf } from "@/lib/portraits";
 import {
   ENTITY_ATLASES,
@@ -104,6 +106,7 @@ export default async function DynastyPage({
   const rulers = detail?.rulers ?? [];
   const battles = panel?.battles ?? [];
   const figures = panel?.figures ?? [];
+  const groups = figuresByDomain(figures);
   const capitals = panel?.capitals ?? [];
   const battleIds = new Map(allBattles(atlasSlug, locale).map((b) => [`${b.n}|${b.y}`, b.id]));
   const cityIds = new Map(allCities(atlasSlug, locale).map((c) => [c.n, c.id]));
@@ -303,42 +306,52 @@ export default async function DynastyPage({
           {figures.length > 0 && (
             <section className="mt-8" aria-labelledby="figures">
               <SectionTitle id="figures">{t("dynasty.figures")}</SectionTitle>
-              <ul
-                className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3"
-                data-testid="dynasty-figures"
-              >
-                {figures.map(([person, born, died, role, lon, lat]) => {
-                  const year =
-                    born !== null && died !== null ? Math.round((born + died) / 2) : (born ?? died);
-                  const q =
-                    year === null
-                      ? ""
-                      : lon === null || lat === null
-                        ? `annee=${year}`
-                        : `annee=${year}&z=6&c=${lon},${lat}`;
-                  const figureId = figureIdOf(allFigures(atlasSlug, locale), person, born);
-                  return (
-                    <li key={person} className="border-line rounded-md border p-3">
-                      <Link
-                        href={figureId ? `/${atlas.slug}/figures/${figureId}` : mapHref(q)}
-                        className="hover:text-accent font-semibold"
-                      >
-                        {person}
-                      </Link>
-                      <p className="text-muted text-sm">
-                        {[
-                          born !== null || died !== null
-                            ? `${born === null ? "?" : y(born)} – ${died === null ? "?" : y(died)}`
-                            : null,
-                          role,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div className="mt-3 space-y-4" data-testid="dynasty-figures">
+                {groups.map(([domain, people]) => (
+                  <div key={domain ?? "autres"} data-domain={domain ?? undefined}>
+                    {groups.length > 1 && (
+                      <h3 className="text-accent mb-2 text-sm font-semibold">
+                        {domain ? t(`map.famous.domains.${domain}`) : t("dynasty.otherFigures")}
+                      </h3>
+                    )}
+                    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                      {people.map(([person, born, died, role, lon, lat, famous]) => {
+                        const year =
+                          born !== null && died !== null
+                            ? Math.round((born + died) / 2)
+                            : (born ?? died);
+                        const q =
+                          year === null
+                            ? ""
+                            : lon === null || lat === null
+                              ? `annee=${year}`
+                              : `annee=${year}&z=6&c=${lon},${lat}`;
+                        const figureId =
+                          famous ?? figureIdOf(allFigures(atlasSlug, locale), person, born);
+                        return (
+                          <li
+                            key={`${person}-${born}`}
+                            className="border-line rounded-md border p-3"
+                          >
+                            <Link
+                              href={figureId ? `/${atlas.slug}/figures/${figureId}` : mapHref(q)}
+                              className="hover:text-accent font-semibold"
+                            >
+                              {person}
+                            </Link>
+                            {(born !== null || died !== null) && (
+                              <p className="text-muted text-sm">
+                                <bdi dir="ltr">{lifeText([born, died])}</bdi>
+                              </p>
+                            )}
+                            {role && <p className="text-muted text-sm">{role}</p>}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </section>
           )}
 

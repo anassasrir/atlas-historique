@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
+import { lifeText } from "@/lib/life";
 import type { PolityDetail } from "@/lib/polity-details";
 import {
   battlesNear,
@@ -156,6 +157,8 @@ function Ornament({
 
 /** Batailles et figures affichées : la fiche tient sans défilement, comme la maquette 02. */
 const ITEMS_MAX = 3;
+/** Personnages affichés : assez pour montrer plusieurs domaines (lettres, sport, musique…). */
+const PEOPLE_MAX = 5;
 
 /**
  * Fiche d'une dynastie ouverte au clic sur la carte (étape 3.6b), d'après la maquette 02 :
@@ -381,10 +384,10 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
             {t("people", { count: p.panel.figureCount ?? p.panel.figures.length })}
           </h3>
           <ul data-testid="panel-people">
-            {figuresNear(p.panel.figures, clamped, ITEMS_MAX).map((f) => {
+            {figuresNear(p.panel.figures, clamped, PEOPLE_MAX).map((f) => {
               const [name, born, died, role, lon, lat, famous] = f;
               const alive = lifeDistance(f, p.year) === 0;
-              const life = `${born ?? "?"} – ${died ?? "?"}`;
+              const life = lifeText([born, died]);
               const goTo = born ?? died!;
               return (
                 <li key={`${name}-${born}`}>
@@ -422,6 +425,15 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
               );
             })}
           </ul>
+          {p.fullHref && p.panel.figures.length > PEOPLE_MAX && (
+            <a
+              href={`/${locale}${p.fullHref}#figures`}
+              data-testid="panel-people-all"
+              className="text-accent text-xs font-semibold underline-offset-4 hover:underline"
+            >
+              {t("peopleAll")} <span className="rtl:inline-block rtl:rotate-180">→</span>
+            </a>
+          )}
         </section>
       )}
 

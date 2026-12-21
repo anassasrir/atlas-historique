@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   battlesNear,
   capitalsAt,
+  figuresByDomain,
   figuresNear,
   lifeDistance,
   yearPosition,
@@ -79,5 +80,41 @@ describe("figuresNear et lifeDistance", () => {
     expect(
       figuresNear([figure("?", null, null), figure("b", 5, 6)], 1, 2).map((f) => f[0]),
     ).toEqual(["?", "b"]);
+  });
+
+  it("une personne vivante est présente jusqu'à aujourd'hui", () => {
+    const born = new Date().getFullYear() - 40;
+    expect(lifeDistance(figure("vit", born, null), born + 30)).toBe(0);
+    expect(lifeDistance(figure("vit", born, null), born - 5)).toBe(5);
+  });
+
+  it("à écart égal, les domaines alternent", () => {
+    const people: PanelFigure[] = [
+      ["footballeur 1", 1940, 2020, null, null, null, "f1", "sport"],
+      ["footballeur 2", 1941, 2020, null, null, null, "f2", "sport"],
+      ["footballeur 3", 1942, 2020, null, null, null, "f3", "sport"],
+      ["écrivaine", 1943, 2020, null, null, null, "e", "lettres"],
+      ["chanteur", 1944, 2020, null, null, null, "c", "musique"],
+    ];
+    expect(figuresNear(people, 2000, 3).map((p) => p[0])).toEqual([
+      "footballeur 1",
+      "écrivaine",
+      "chanteur",
+    ]);
+  });
+
+  it("groupes par domaine, par naissance, sans domaine à la fin", () => {
+    const people: PanelFigure[] = [
+      figure("prince", 1100, 1150),
+      ["mort seul", null, 1910, null, null, null, "m", "sport"],
+      ["footballeur", 1900, 1960, null, null, null, "f", "sport"],
+      ["poète", 1850, 1900, null, null, null, "p", "lettres"],
+      figure("sans dates", null, null),
+    ];
+    expect(figuresByDomain(people).map(([d, l]) => [d, l.map((p) => p[0])])).toEqual([
+      ["lettres", ["poète"]],
+      ["sport", ["footballeur", "mort seul"]],
+      [null, ["sans dates", "prince"]],
+    ]);
   });
 });
