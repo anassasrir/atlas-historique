@@ -13,6 +13,7 @@ import {
 } from "@/lib/polity-panel";
 import { yearStep } from "@/lib/year-keys";
 import { PanelShell } from "./PanelShell";
+import { PortraitStrip, type PortraitItem } from "./Portraits";
 
 type Emblem = { src: string; author: string; license: string };
 
@@ -32,6 +33,10 @@ export interface PolityPanelProps {
   onLocate: (battle: { name: string; year: number; at: [number, number] | null }) => void;
   /** Page complète de la dynastie (étape 4a). */
   fullHref?: string;
+  /** Portraits des personnages de l'État, les plus connus d'abord. */
+  portraits?: readonly PortraitItem[];
+  /** Ouvre un portrait sur la carte ; `false` : suivre le lien vers sa page. */
+  onPortrait?: (id: string) => boolean;
   /** Ouvre la fiche d'un personnage célèbre (slug). */
   onFigure?: (slug: string) => void;
   ref?: Ref<HTMLElement>;
@@ -216,6 +221,15 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
         >
           {t("fullPage")} <span className="rtl:inline-block rtl:rotate-180">→</span>
         </a>
+      )}
+
+      {p.portraits && p.portraits.length > 0 && (
+        <section aria-labelledby="panel-portraits-title" className="mt-3">
+          <h3 id="panel-portraits-title" className="text-text mb-2 font-semibold">
+            {t("portraits")}
+          </h3>
+          <PortraitStrip items={p.portraits} onOpen={p.onPortrait} />
+        </section>
       )}
 
       <section aria-labelledby="panel-reigns-title">

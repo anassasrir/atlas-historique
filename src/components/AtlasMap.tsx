@@ -20,6 +20,7 @@ import { PANEL_MOVED, useDraggable } from "./use-draggable";
 import { isFamous, yearFor, type FamousFigure } from "@/lib/famous";
 import type { FamousData } from "@/lib/map-layers";
 import { FamousList } from "./FamousList";
+import type { PageImage } from "./EntityImage";
 import { FigurePanel } from "./FigurePanel";
 import {
   BORDER_LAYERS,
@@ -737,6 +738,24 @@ export function AtlasMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantsPanels, locale]);
 
+  // Illustrations (portraits) : un fichier sans langue, chargé au premier besoin.
+  const [images, setImages] = useState<Record<string, PageImage> | null>(null);
+  const tipIsFigure = pin?.kind === "layer" || hover?.kind === "layer";
+  const wantsImages = figure !== null || selected !== null || tipIsFigure;
+  useEffect(() => {
+    if (!wantsImages) return;
+    let current = true;
+    fetch(`${base}/images.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<Record<string, PageImage>>) : {}))
+      .then((data) => current && setImages((known) => known ?? data))
+      .catch(() => undefined);
+    return () => {
+      current = false;
+    };
+    // base ne dépend que de l'atlas ; le navigateur garde le fichier en cache.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsImages]);
+
   // Fiches des personnages célèbres : chargées à l'ouverture de la première.
   const wantsFamous = figure !== null;
   useEffect(() => {
@@ -1241,6 +1260,7 @@ export function AtlasMap({
               <LayerTooltip
                 hijri={atlas.calendars.includes("hijri")}
                 target={layerTarget}
+                image={layerTarget.kind === "figure" ? images?.[layerTarget.record.id] : undefined}
                 year={year}
                 pinned={pinned !== null}
                 nameOf={nameOf}
@@ -1634,6 +1654,7 @@ export function AtlasMap({
           bottomInset={bottomInset}
           figure={shownFigure}
           fullHref={`/${atlas.slug}/figures/${shownFigure.id}`}
+          image={images?.[shownFigure.id]}
           famous={famousData?.[shownFigure.id] ?? (famousData ? {} : undefined)}
           year={year}
           nameOf={nameOf}
@@ -1666,6 +1687,18 @@ export function AtlasMap({
           emblem={polities[selected]?.emblem}
           detail={details[selected]}
           panel={panels?.[selected]}
+          portraits={
+            images
+              ? portraitsOf(selected, layerData?.figures ?? [], images, `/${locale}/${atlas.slug}`)
+              : undefined
+          }
+          onPortrait={(id) => {
+            const f = records.figures.get(id);
+            if (!f || !isFamous(f)) return false;
+            openFigure(f);
+            locateFigure(f, yearFor(f, year));
+            return true;
+          }}
           onClose={() => {
             setSelected(null);
             setFocus(null);

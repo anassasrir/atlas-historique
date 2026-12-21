@@ -169,7 +169,8 @@
       "shrink": "Réduire la fiche",
       "fullPage": "Fiche complète de la dynastie",
       "move": "Déplacer la fiche (glisser ou flèches)",
-      "reset": "Replacer la fiche à droite"
+      "reset": "Replacer la fiche à droite",
+      "portraits": "Portraits"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",

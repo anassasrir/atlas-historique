@@ -169,7 +169,8 @@
       "shrink": "Shrink the panel",
       "fullPage": "Full page of the dynasty",
       "move": "Move the panel (drag or arrow keys)",
-      "reset": "Put the panel back on the side"
+      "reset": "Put the panel back on the side",
+      "portraits": "Portraits"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",

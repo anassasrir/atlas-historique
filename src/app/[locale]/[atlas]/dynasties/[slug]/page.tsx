@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { findAtlas, usesHijri } from "@/atlases/config";
 import { MonumentChip } from "@/components/MonumentChip";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { PortraitStrip } from "@/components/Portraits";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { card } from "@/components/ui/styles";
@@ -15,6 +16,7 @@ import { apogee, contemporaries, locateQuery, miniMap, monumentsOf } from "@/lib
 import { figureIdOf } from "@/lib/figure-page";
 import { maxYear } from "@/atlases/config";
 import { hijriRange } from "@/lib/polity-details";
+import { portraitsOf } from "@/lib/portraits";
 import {
   ENTITY_ATLASES,
   battles as allBattles,
@@ -93,6 +95,12 @@ export default async function DynastyPage({
       ? t("map.sinceHijri", { start: y(hijri.start) })
       : t("map.datesHijri", { start: y(hijri.start), end: y(hijri.end) });
   const mapHref = (q: string) => `/${atlas.slug}${q ? `?${q}` : ""}`;
+  const portraits = portraitsOf(
+    slug,
+    allFigures(atlasSlug, locale),
+    images(atlasSlug),
+    `/${locale}/${atlas.slug}`,
+  );
   const rulers = detail?.rulers ?? [];
   const battles = panel?.battles ?? [];
   const figures = panel?.figures ?? [];
@@ -217,6 +225,15 @@ export default async function DynastyPage({
             <p className="mt-5 leading-relaxed" data-testid="dynasty-intro" lang={detail?.lang}>
               {panel?.intro ?? detail?.summary}
             </p>
+          )}
+
+          {portraits.length > 0 && (
+            <section className="mt-8" aria-labelledby="portraits">
+              <SectionTitle id="portraits">{t("map.panel.portraits")}</SectionTitle>
+              <div className="mt-3">
+                <PortraitStrip items={portraits} />
+              </div>
+            </section>
           )}
 
           <section className="mt-8" aria-labelledby="souverains">

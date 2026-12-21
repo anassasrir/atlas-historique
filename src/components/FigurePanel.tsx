@@ -5,7 +5,9 @@ import type { Ref, RefObject } from "react";
 import { hijriLabel } from "@/lib/calendar";
 import { yearFor, type FamousFigure } from "@/lib/famous";
 import type { FamousRecord } from "@/lib/map-layers";
+import type { PageImage } from "./EntityImage";
 import { PanelShell } from "./PanelShell";
+import { Portrait } from "./Portraits";
 
 export interface FigurePanelProps {
   figure: FamousFigure;
@@ -13,6 +15,8 @@ export interface FigurePanelProps {
   hijri?: boolean;
   /** `undefined` : fichier des fiches en cours de chargement. */
   famous?: FamousRecord;
+  /** Portrait libre de droits (Commons), avec son crédit. */
+  image?: PageImage;
   year: number;
   /** Nom d'une dynastie de l'atlas (slug). */
   nameOf: (slug: string) => string;
@@ -31,13 +35,15 @@ export interface FigurePanelProps {
 }
 
 /**
- * Fiche d'un personnage célèbre (modèle de la page Lumni) : nom arabe et nom latin, domaine, vie
+ * Fiche d'un personnage célèbre (modèle de la page Lumni) : portrait, domaine, vie
  * en double calendrier, rôle, lieu et dynastie, contemporain mondial, biographie (introduction
- * Wikipédia) et œuvres majeures. Aucune image (décision 0005).
+ * Wikipédia) et œuvres majeures. Portrait filtré au pipeline (décision 0005 : jamais celui du
+ * Prophète ni des Compagnons).
  */
 export function FigurePanel({
   figure: f,
   famous,
+  image,
   ref,
   titleRef,
   hijri: withCalendar = true,
@@ -46,6 +52,7 @@ export function FigurePanel({
   const locale = useLocale();
   const t = useTranslations("map.famous");
   const tl = useTranslations("map.layers");
+  const ti = useTranslations("entityImage");
   const [born, died] = f.life;
   const withHijri = (value: number | null) => {
     if (value === null) return "?";
@@ -67,6 +74,16 @@ export function FigurePanel({
       topInset={p.topInset}
       bottomInset={p.bottomInset}
     >
+      {image && (
+        <figure data-testid="figure-portrait">
+          <Portrait key={image[0]} image={image} name={f.n} className="h-56 w-full" />
+          <figcaption className="text-muted mt-1 truncate text-[0.7rem]">
+            <a href={image[3]} target="_blank" rel="noopener noreferrer" className="underline">
+              {ti("credit", { author: image[1] || ti("unknownAuthor"), license: image[2] })}
+            </a>
+          </figcaption>
+        </figure>
+      )}
       <header className="space-y-1">
         <p className="text-accent text-xs font-semibold tracking-wide uppercase">
           {t(`domains.${f.f}`)}
