@@ -20,7 +20,8 @@ import {
   notabilityQuery,
   readCuratedFigures,
   WORKS_MAX,
-  ROLES_MAX,
+  ROLES_READ,
+  orderedRoles,
 } from "./figures";
 import { slugByWikidata } from "./geo/mapping";
 import { buildGraph, capitals, headsOfState, type PolityRef } from "./graph";
@@ -235,8 +236,8 @@ async function main() {
   for (const person of people.values()) {
     const place = mainPlace(person, curated.get(person.id));
     if (place) linked.add(place);
-    refs(person, "P106")
-      .slice(0, ROLES_MAX)
+    orderedRoles(person, curated.get(person.id)?.domain)
+      .slice(0, ROLES_READ)
       .forEach((r) => linked.add(r));
     // Œuvres majeures des personnages célèbres : leur nom.
     if (curated.get(person.id)?.domain)

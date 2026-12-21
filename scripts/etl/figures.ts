@@ -32,6 +32,8 @@ import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
 export const MIN_SITELINKS = 30;
 /** Rôles gardés par personnage (P106, dans l'ordre de Wikidata). */
 export const ROLES_MAX = 2;
+/** Occupations lues par personnage : de quoi garder deux rôles une fois les répétitions ôtées. */
+export const ROLES_READ = 4;
 /** Œuvres majeures gardées par personnage célèbre (P800, dans l'ordre de Wikidata). */
 export const WORKS_MAX = 4;
 /** Islam et ses branches (P140). */
@@ -170,6 +172,65 @@ export function mainPlace(entity: WbEntity, curated?: CuratedFigure): string | n
   return null;
 }
 
+/**
+ * Occupations (P106) qui disent le mieux pourquoi un personnage célèbre figure dans son domaine.
+ * Wikidata ne les classe pas : Brigitte Bardot y est d'abord chanteuse.
+ */
+const DOMAIN_ROLES: Partial<Record<FamousDomain, readonly string[]>> = {
+  // Physicien, mathématicien, astronome, inventeur, ingénieur, chimiste, physicien théoricien,
+  // aviateur, astronaute, naturaliste, informaticien, biologiste, botaniste, explorateur.
+  sciences: [
+    ...["Q169470", "Q170790", "Q11063", "Q205375", "Q81096", "Q593644", "Q19350898", "Q2095549"],
+    ...["Q11631", "Q18805", "Q82594", "Q864503", "Q2374149", "Q11900058", "Q188094"],
+  ],
+  // Médecin, chirurgien, biologiste, neurologue, bactériologiste, pharmacologue, psychiatre.
+  medecine: ["Q39631", "Q774306", "Q2919046", "Q783906", "Q15816836", "Q2114605", "Q211346"],
+  // Philosophe, sociologue, essayiste, anthropologue, pédagogue, historien.
+  philosophie: ["Q4964182", "Q2306091", "Q11774202", "Q4773904", "Q1231865", "Q201788"],
+  // Romancier, poète, dramaturge, écrivain, nouvelliste, essayiste.
+  lettres: ["Q6625963", "Q49757", "Q214917", "Q36180", "Q15949613", "Q11774202"],
+  // Historien, archéologue, anthropologue, journaliste.
+  histoire: ["Q201788", "Q3621491", "Q4773904", "Q1930187"],
+  // Explorateur, voyageur, navigateur, géographe, conquistador.
+  voyage: ["Q11900058", "Q12356615", "Q12038843", "Q901402", "Q126236"],
+  // Peintre, sculpteur, architecte, photographe, dessinateur, graveur, danseurs, couturiers.
+  arts: [
+    ...["Q1028181", "Q1281618", "Q42973", "Q33231", "Q15296811", "Q11569986", "Q2490358"],
+    ...["Q3501317", "Q805221"],
+  ],
+  // Chanteur, compositeur, auteurs-compositeurs, pianiste, chef d'orchestre, guitariste, violoniste.
+  musique: [
+    ...["Q177220", "Q36834", "Q488205", "Q753110", "Q486748", "Q158852", "Q855091", "Q1259917"],
+    ...["Q2865819", "Q15981151"],
+  ],
+  // Réalisateur, acteur de cinéma, acteur.
+  cinema: ["Q2526255", "Q10800557", "Q33999"],
+  // Un métier par sport.
+  sport: [
+    ...["Q937857", "Q10833314", "Q11338576", "Q4009406", "Q2309784", "Q10841764", "Q10873124"],
+    ...["Q4439155", "Q10871364", "Q13381753", "Q3665646", "Q12299841", "Q11774891", "Q13382122"],
+    ...["Q13381428", "Q11513337"],
+  ],
+};
+
+/** Occupations d'une personne, celles de son domaine d'abord, sinon dans l'ordre de Wikidata. */
+export function orderedRoles(entity: WbEntity, domain?: FamousDomain): string[] {
+  const preferred = new Set(domain ? DOMAIN_ROLES[domain] : []);
+  const all = refs(entity, "P106");
+  return [...all.filter((r) => preferred.has(r)), ...all.filter((r) => !preferred.has(r))];
+}
+
+/** Rôles sans répétition : « acteur, acteur de cinéma » ne garde que le premier. */
+export function distinctRoles(roles: readonly Localized[]): Localized[] {
+  const text = (l: Localized) => l.fr ?? l.en ?? l.ar ?? "";
+  return roles.filter(
+    (role, i) =>
+      !roles
+        .slice(0, i)
+        .some((r) => text(role).startsWith(text(r)) || text(r).startsWith(text(role))),
+  );
+}
+
 /** Formes masculine (P3321) et féminine (P2521) d'un libellé d'occupation. */
 const GENDER_FORM: Record<string, string> = { Q6581097: "P3321", Q6581072: "P2521" };
 
@@ -262,12 +323,14 @@ export function buildFigures(input: FiguresInput): {
     const sex = refs(entity, "P21")[0];
     const roles = fix?.role
       ? [fix.role]
-      : refs(entity, "P106")
-          .map((r) => input.entities.get(r))
-          .filter((r): r is WbEntity => !!r)
-          .map((r) => roleLabel(r, sex))
-          .filter((l) => l.fr || l.en || l.ar)
-          .slice(0, ROLES_MAX);
+      : distinctRoles(
+          orderedRoles(entity, fix?.domain)
+            .slice(0, ROLES_READ)
+            .map((r) => input.entities.get(r))
+            .filter((r): r is WbEntity => !!r)
+            .map((r) => roleLabel(r, sex))
+            .filter((l) => l.fr || l.en || l.ar),
+        ).slice(0, ROLES_MAX);
     const isKnown = input.known.has(id);
     const base = slugify(name.fr || name.en || "") || id.toLowerCase();
     const slug = isKnown || !slugs.has(base) ? base : `${base}-${id.toLowerCase()}`;

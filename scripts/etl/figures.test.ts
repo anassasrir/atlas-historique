@@ -8,8 +8,10 @@ import {
   enrich,
   mainPlace,
   majorWorks,
+  distinctRoles,
   mergeCurated,
   notabilityQuery,
+  orderedRoles,
   readCuratedFigures,
   roleLabel,
   sitelinkCount,
@@ -62,6 +64,28 @@ describe("discoveryQuery", () => {
     expect(q).toContain(`wd:${ISLAM[0]}`);
     expect(q).toContain("YEAR(?born) >= 560 && YEAR(?born) <= 1960");
     expect(discoveryQuery(50)).toContain("?n >= 50");
+  });
+});
+
+describe("orderedRoles et distinctRoles", () => {
+  const bardot = {
+    id: "Q1",
+    claims: { P106: [item("Q177220"), item("Q18814623"), item("Q33999")] },
+  };
+
+  it("le métier du domaine passe d'abord, sinon l'ordre de Wikidata", () => {
+    expect(orderedRoles(bardot as WbEntity, "cinema")).toEqual(["Q33999", "Q177220", "Q18814623"]);
+    expect(orderedRoles(bardot as WbEntity, "politique")).toEqual([
+      "Q177220",
+      "Q18814623",
+      "Q33999",
+    ]);
+    expect(orderedRoles(bardot as WbEntity)[0]).toBe("Q177220");
+  });
+
+  it("sans répétition du même métier", () => {
+    const roles = [{ fr: "acteur" }, { fr: "acteur de cinéma" }, { en: "singer" }, { ar: "كاتب" }];
+    expect(distinctRoles(roles)).toEqual([{ fr: "acteur" }, { en: "singer" }, { ar: "كاتب" }]);
   });
 });
 
