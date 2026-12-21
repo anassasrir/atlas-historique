@@ -35,6 +35,7 @@ import {
   polities,
   territories,
   works,
+  zones,
 } from "../../data";
 
 export const dynamicParams = false;
@@ -83,7 +84,7 @@ export default async function DynastyPage({
   const shapes = territories(atlasSlug);
   const top = apogee(shapes, slug);
   const map = miniMap(shapes, slug, top ? neighbours(atlasSlug, top.properties.from) : []);
-  const query = locateQuery(shapes, slug, p.start);
+  const query = locateQuery(top ? shapes : zones(atlasSlug), slug, p.start);
   const built = monumentsOf(monuments(atlasSlug, locale), shapes, slug);
   const others = contemporaries(index, slug, maxYear());
   const name = p.name[lang];
@@ -140,7 +141,8 @@ export default async function DynastyPage({
             )}
             <p className="font-heading text-accent mt-3 text-lg">{name}</p>
           </div>
-          <dl className={`${card} space-y-2 p-4 text-sm`}>
+          {/* Un peuple sans dates, capitales ni souverains n'a pas de case vide. */}
+          <dl className={`${card} space-y-2 p-4 text-sm empty:hidden`}>
             {period && (
               <div>
                 <dt className="text-muted inline">{t("dynasty.period")} : </dt>
