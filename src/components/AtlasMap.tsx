@@ -1709,6 +1709,7 @@ export function AtlasMap({
           sheet={compact}
           topInset={toolbarBottom !== null && !compact ? toolbarBottom + 8 : undefined}
           bottomInset={bottomInset}
+          atlas={atlas.slug}
           slug={selected}
           fullHref={`/${atlas.slug}/dynasties/${selected}`}
           year={year}

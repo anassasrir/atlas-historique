@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { control } from "./ui/styles";
 
 /** Ordre de la maquette : français, arabe, anglais. */
 const ORDER = ["fr", "ar", "en"] as const;
@@ -18,7 +19,7 @@ export function LanguageSwitcher() {
   return (
     <nav
       aria-label={t("header.languages")}
-      className="border-line bg-bg/60 flex items-center gap-0.5 rounded-md border px-2 py-1 text-sm"
+      className={`${control} flex items-center gap-0.5 px-2 py-1`}
     >
       {ORDER.filter((l) => routing.locales.includes(l)).map((locale, index) => (
         <span key={locale} className="flex items-center gap-1">

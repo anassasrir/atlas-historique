@@ -113,6 +113,11 @@ export function findAtlas(slug: string): Atlas | undefined {
   return ATLASES.find((atlas) => atlas.slug === slug);
 }
 
+/** Thème d'un atlas ; celui du portail pour une page commune ou une religion sans atlas. */
+export function themeOf(slug: string | undefined): ThemeId {
+  return (slug && findAtlas(slug)?.theme) || "portal";
+}
+
 /** L'atlas date-t-il aussi en années de l'hégire (atlas mondial et musulman) ? */
 export function usesHijri(slug: string): boolean {
   return findAtlas(slug)?.calendars.includes("hijri") ?? false;

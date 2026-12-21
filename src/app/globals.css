@@ -12,13 +12,31 @@
   --color-muted: var(--at-muted);
   --color-accent: var(--at-accent);
   --color-on-accent: var(--at-on-accent);
-  /* Police latine d'abord ; les glyphes arabes retombent sur la police arabe de la pile. */
-  --font-heading: var(--font-cinzel), var(--font-amiri), serif;
+  /* Police du thème d'abord ; les glyphes arabes qu'elle n'a pas retombent sur Amiri. */
+  --font-heading: var(--at-heading), var(--font-amiri), serif;
   --font-body: var(--font-inter), var(--font-plex-arabic), sans-serif;
 }
 
 body {
   margin: 0;
+}
+
+/*
+ * Titres : graisse du thème, et capitales de même hauteur d'une police à l'autre, pour que les
+ * atlas restent homogènes. En arabe, les polices n'ont pas de capitales : taille d'origine.
+ */
+@layer base {
+  .font-heading {
+    font-weight: var(--at-heading-weight, 400);
+    font-size-adjust: cap-height 0.7;
+  }
+  /* Les noms de Wikidata commencent parfois par une minuscule (« royaume de France »). */
+  .font-heading::first-letter {
+    text-transform: uppercase;
+  }
+  .font-heading:lang(ar) {
+    font-size-adjust: none;
+  }
 }
 
 /* Attribution MapLibre aux couleurs du thème (fond sombre). */

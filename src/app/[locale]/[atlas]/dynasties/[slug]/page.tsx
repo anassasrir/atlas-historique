@@ -8,7 +8,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { PortraitStrip } from "@/components/Portraits";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
-import { card } from "@/components/ui/styles";
+import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
@@ -206,7 +206,7 @@ export default async function DynastyPage({
           <Link
             href={mapHref(query)}
             data-testid="dynasty-locate"
-            className="bg-accent text-on-accent flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
+            className={`${primaryButton} w-full`}
           >
             {t("dynasty.locate")}
           </Link>

@@ -104,6 +104,20 @@ export type ThemeId = keyof typeof THEMES;
 
 export const THEME_IDS = Object.keys(THEMES) as ThemeId[];
 
+/**
+ * Police des titres de chaque thème : nom affiché dans /design, variable déclarée dans fonts.ts et
+ * graisse. Un trait léger partout ; Cormorant, très fin, monte d'un cran.
+ */
+export const HEADINGS: Record<ThemeId, { family: string; variable: string; weight: number }> = {
+  portal: { family: "Cinzel", variable: "--font-cinzel", weight: 400 },
+  global: { family: "Cinzel", variable: "--font-cinzel", weight: 400 },
+  muslim: { family: "Aref Ruqaa", variable: "--font-aref-ruqaa", weight: 400 },
+  african: { family: "Philosopher", variable: "--font-philosopher", weight: 400 },
+  european: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
+  asian: { family: "Shippori Mincho", variable: "--font-shippori", weight: 400 },
+  americas: { family: "Federo", variable: "--font-federo", weight: 400 },
+};
+
 /** Jetons exposés en variables CSS (les couleurs de carte restent dans le style MapLibre). */
 export type CssToken = Exclude<keyof Theme, "sea" | "land">;
 const VARS: Record<CssToken, string> = {
@@ -123,14 +137,22 @@ export function themeVars(theme: Theme): Record<string, string> {
   );
 }
 
-/** Feuille de style : une règle `[data-theme="<id>"]` par thème, le portail sur `:root`. */
+/** Variables CSS de la police des titres d'un thème. */
+const headingCss = (id: ThemeId) =>
+  `--at-heading:var(${HEADINGS[id].variable});--at-heading-weight:${HEADINGS[id].weight};`;
+
+/**
+ * Feuille de style : une règle `[data-theme="<id>"]` par thème, le portail sur `:root`.
+ * `[data-heading="<id>"]` ne prend que la police : nom d'un atlas cité hors de ses pages.
+ */
 export function themeCss(): string {
-  const rule = (selector: string, theme: Theme) =>
-    `${selector}{${Object.entries(themeVars(theme))
+  const rule = (selector: string, id: ThemeId) =>
+    `${selector}{${Object.entries(themeVars(THEMES[id]))
       .map(([name, value]) => `${name}:${value};`)
-      .join("")}color-scheme:dark;}`;
+      .join("")}${headingCss(id)}color-scheme:dark;}`;
   return [
-    rule(":root", THEMES.portal),
-    ...THEME_IDS.map((id) => rule(`[data-theme="${id}"]`, THEMES[id])),
+    rule(":root", "portal"),
+    ...THEME_IDS.map((id) => rule(`[data-theme="${id}"]`, id)),
+    ...THEME_IDS.map((id) => `[data-heading="${id}"]{${headingCss(id)}}`),
   ].join("");
 }
