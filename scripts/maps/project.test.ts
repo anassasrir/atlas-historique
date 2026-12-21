@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { graticulePath, projection, ringIntersects, ringPath } from "./project";
+import { graticulePath, linePath, projection, ringIntersects, ringPath, thin } from "./project";
 
 describe("projection", () => {
   it("monde : coins de l'emprise aux coins de l'image", () => {
@@ -42,6 +42,51 @@ describe("ringIntersects", () => {
         africa,
       ),
     ).toBe(false);
+  });
+});
+
+describe("thin", () => {
+  it("retire les points trop proches et garde les extrémités", () => {
+    const line = [
+      [0, 0],
+      [0.1, 0],
+      [5, 0],
+      [5.1, 0],
+    ];
+    // 10 pixels par degré : 0,1° vaut 1 pixel.
+    expect(thin(line, projection([0, -5, 10, 5], 100), 2)).toEqual([
+      [0, 0],
+      [5, 0],
+      [5.1, 0],
+    ]);
+  });
+});
+
+describe("linePath", () => {
+  const p = projection([0, -5, 10, 5], 100);
+  it("trace une ligne ouverte, sans doublons", () => {
+    expect(
+      linePath(
+        [
+          [0, 5],
+          [0, 5],
+          [10, -5],
+        ],
+        p,
+      ),
+    ).toBe("M0,0L100,100");
+  });
+
+  it("ignore une ligne réduite à un point", () => {
+    expect(
+      linePath(
+        [
+          [1, 1],
+          [1, 1],
+        ],
+        p,
+      ),
+    ).toBe("");
   });
 });
 

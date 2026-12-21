@@ -4,16 +4,30 @@
  *
  *   pnpm maps:generate   # télécharge Natural Earth dans data/raw/ si besoin, écrit public/maps/*.svg
  *
+ * Écrit aussi src/atlases/portal-area.json : l'aire du monde musulman sur la carte du portail,
+ * tirée des territoires publiés de l'atlas (à relancer après `pnpm etl:export-map`).
+ *
  * Les SVG sont monochromes et servent de masque CSS : la couleur vient du thème de l'atlas.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { ATLASES } from "../../src/atlases/config";
-import { graticulePath, projection, ringIntersects, ringPath, type Frame } from "./project";
+import mapshaper from "mapshaper";
+import { ATLASES, findAtlas } from "../../src/atlases/config";
+import { cellRectangles, lastingCells, worldGrid } from "./area";
+import {
+  graticulePath,
+  linePath,
+  projection,
+  ringIntersects,
+  ringPath,
+  thin,
+  type Frame,
+} from "./project";
 
 const SOURCES = {
   // 1:110m pour le monde (léger), 1:50m pour les régions (côtes plus fines).
   world: "ne_110m_land.geojson",
   region: "ne_50m_land.geojson",
+  borders: "ne_50m_admin_0_boundary_lines_land.geojson",
 };
 const BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/";
 const RAW = "data/raw/natural-earth";
@@ -22,7 +36,18 @@ type Geometry =
   | { type: "Polygon"; coordinates: number[][][] }
   | { type: "MultiPolygon"; coordinates: number[][][][] };
 
+interface Border {
+  properties: Record<string, string | null>;
+  geometry:
+    | { type: "LineString"; coordinates: number[][] }
+    | { type: "MultiLineString"; coordinates: number[][][] };
+}
+
 async function load(file: string): Promise<Geometry[]> {
+  return (await features<{ geometry: Geometry }>(file)).map((f) => f.geometry);
+}
+
+async function features<T>(file: string): Promise<T[]> {
   const path = `${RAW}/${file}`;
   if (!existsSync(path)) {
     mkdirSync(RAW, { recursive: true });
@@ -30,8 +55,8 @@ async function load(file: string): Promise<Geometry[]> {
     if (!response.ok) throw new Error(`Téléchargement de ${file} : HTTP ${response.status}`);
     writeFileSync(path, await response.text());
   }
-  const data = JSON.parse(readFileSync(path, "utf8")) as { features: { geometry: Geometry }[] };
-  return data.features.map((f) => f.geometry);
+  const data = JSON.parse(readFileSync(path, "utf8")) as { features: T[] };
+  return data.features;
 }
 
 function svg(frame: Frame, land: Geometry[], world: boolean): string {
@@ -51,6 +76,77 @@ function svg(frame: Frame, land: Geometry[], world: boolean): string {
   ].join("");
 }
 
+/** Finesse du fond du portail, en pixels pour une carte large de 1 600 pixels. */
+const DETAIL = 2;
+
+/**
+ * Fond du portail : les frontières actuelles y sont évidées dans les terres, si bien que chaque
+ * calque teinté par ce masque les montre. Tracé plein : frontières reconnues ; pointillé :
+ * disputées ou lignes de contrôle. Le Sahara occidental suit la position de l'atlas (FCLASS_MA).
+ */
+function portalSvg(frame: Frame, land: Geometry[], borders: Border[]): string {
+  const p = projection(frame, 1600);
+  const rings = land.flatMap((g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat()));
+  const kept = borders.filter((b) => b.properties.FCLASS_MA !== "Unrecognized");
+  const path = (settled: boolean) =>
+    kept
+      .filter((b) => b.properties.FEATURECLA!.startsWith("International") === settled)
+      .flatMap(({ geometry: g }) => (g.type === "LineString" ? [g.coordinates] : g.coordinates))
+      .map((line) => linePath(thin(line, p, DETAIL), p))
+      .join("");
+  const landPath = rings.map((ring) => ringPath(thin(ring, p, DETAIL), p)).join("");
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${p.width} ${p.height}">`,
+    `<path d="${graticulePath(frame, p, 30)}" fill="none" stroke="#000" stroke-opacity=".35"/>`,
+    '<mask id="b" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="#fff"/>',
+    '<g fill="none" stroke="#000" stroke-opacity=".75" stroke-width="1.2" stroke-linejoin="round">',
+    `<path d="${path(true)}"/><path d="${path(false)}" stroke-dasharray="4 3"/></g></mask>`,
+    `<path d="${landPath}" fill="#000" fill-rule="evenodd" mask="url(#b)"/>`,
+    "</svg>",
+    "",
+  ].join("");
+}
+
+/** Aire durable d'un atlas en un seul chemin SVG : x = longitude, y = latitude, depuis le coin nord-ouest. */
+async function areaPath(slug: string, frame: Frame): Promise<string> {
+  const data = JSON.parse(readFileSync(`public/atlas/${slug}/territories.json`, "utf8")) as {
+    features: { properties: { from: number; to: number }; geometry: Geometry }[];
+  };
+  const holdings = data.features.map(({ properties, geometry }) => ({
+    from: properties.from,
+    to: properties.to,
+    rings: geometry.type === "Polygon" ? geometry.coordinates : geometry.coordinates.flat(),
+  }));
+  const grid = worldGrid(0.5);
+  // Deux siècles : au-delà de l'étendue d'un règne ou d'une conquête sans lendemain.
+  const cells = lastingCells(holdings, grid, { start: 625, end: 2000, every: 25, minYears: 200 });
+  const features = cellRectangles(cells, grid, 0.4).map((ring) => ({
+    type: "Feature",
+    properties: {},
+    geometry: { type: "Polygon", coordinates: [ring] },
+  }));
+  const output = await mapshaper.applyCommands(
+    "-i in.json -dissolve2 -filter-islands min-area=30000km2 -filter-slivers min-area=30000km2 " +
+      "-simplify interval=70km visvalingam weighted -clean -o out.json format=geojson precision=0.1",
+    { "in.json": { type: "FeatureCollection", features } },
+  );
+  const result = JSON.parse(String(output["out.json"])) as {
+    geometries?: Geometry[];
+    features?: { geometry: Geometry }[];
+  };
+  const area = result.geometries ?? result.features!.map((f) => f.geometry);
+  const [west, , , north] = frame;
+  const p = {
+    width: 0,
+    height: 0,
+    project: (lon: number, lat: number): [number, number] => [lon - west, north - lat],
+  };
+  return area
+    .flatMap((g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat()))
+    .map((ring) => ringPath(ring, p))
+    .join("");
+}
+
 async function main() {
   const world = await load(SOURCES.world);
   const region = await load(SOURCES.region);
@@ -61,6 +157,13 @@ async function main() {
     writeFileSync(`public/maps/${atlas.slug}.svg`, out);
     console.info(`public/maps/${atlas.slug}.svg — ${Math.round(out.length / 1024)} Ko`);
   }
+  const globe = findAtlas("mondial")!.frame;
+  const portal = portalSvg(globe, region, await features<Border>(SOURCES.borders));
+  writeFileSync("public/maps/portail.svg", portal);
+  console.info(`public/maps/portail.svg — ${Math.round(portal.length / 1024)} Ko`);
+  const path = await areaPath("musulman", globe);
+  writeFileSync("src/atlases/portal-area.json", `${JSON.stringify({ path }, null, 2)}\n`);
+  console.info(`src/atlases/portal-area.json — ${Math.round(path.length / 1024)} Ko`);
 }
 
 main().catch((error) => {
