@@ -70,6 +70,12 @@ describe("applyEntityNames", () => {
     });
     expect(entities[1]!.name).toEqual({ fr: "Autre" });
   });
+
+  it("ajoute l'arabe seul, sans toucher aux autres langues", () => {
+    const entities = [{ wikidataId: "Q18820", name: { fr: "château du Wawel" } }];
+    applyEntityNames(entities, "wikidata_id,name_fr,name_en,name_ar\nQ18820,,,قلعة فافل\n");
+    expect(entities[0]!.name).toEqual({ fr: "château du Wawel", ar: "قلعة فافل" });
+  });
 });
 
 describe("fichiers publiés", () => {
