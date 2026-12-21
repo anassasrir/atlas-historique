@@ -158,7 +158,13 @@ export default async function DynastyPage({
                         c
                       )}
                       {from !== null &&
-                        ` (${t("map.dates", { start: y(from), end: y(to ?? from) })})`}
+                        ` (${
+                          to === null
+                            ? t("map.since", { start: y(from) })
+                            : from === to
+                              ? y(from)
+                              : t("map.dates", { start: y(from), end: y(to) })
+                        })`}
                     </span>
                   ))}
                 </dd>
@@ -189,7 +195,9 @@ export default async function DynastyPage({
             )}
             {map && (
               <figcaption className="text-muted px-3 py-2 text-xs">
-                {t("dynasty.extent", { start: y(map.from), end: y(map.to) })}
+                {map.from === map.to
+                  ? t("dynasty.extentYear", { year: y(map.from) })
+                  : t("dynasty.extent", { start: y(map.from), end: y(map.to) })}
               </figcaption>
             )}
           </figure>
