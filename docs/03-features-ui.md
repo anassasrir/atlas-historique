@@ -62,6 +62,7 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
 - Médaillon plus grand, nom écrit sous le médaillon dès le zoom 3 (les plus connus d'abord, sans chevauchement).
 - Bouton « Personnages célèbres » dans la barre des calques : liste par domaine, par date de naissance, avec un filtre « Vivants en <année> ». Un clic ouvre la fiche et situe le personnage (à l'année choisie s'il vit alors, sinon au milieu de sa vie).
 - Fiche (`FigurePanel`, même place que la fiche de dynastie, feuille du bas sur téléphone) : portrait avec son crédit ; domaine ; vie en double calendrier ; rôle et lieu ; bouton vers la dynastie liée ; « Contemporain de » ; biographie (introduction Wikipédia, lien vers l'article) ; œuvres majeures. Le portrait apparaît aussi dans l'infobulle. Aucune image pour les prophètes, les Compagnons et les Ahl al-Bayt (décision 0005).
+- Fiche d'un pays : cinq personnalités proches de l'année choisie, avec des domaines variés, et le lien « Toutes les personnalités » vers la page du pays, où elles sont groupées par domaine (lettres, arts, musique, cinéma, sport…).
 - Ouverture : clic sur le médaillon (ordinateur), « Voir la fiche » dans l'infobulle épinglée (toucher), ou depuis la section « Personnages » d'une fiche de dynastie.
 
 ### F. Disposition adaptative (téléphone et bureau)
