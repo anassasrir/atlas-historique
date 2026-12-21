@@ -830,6 +830,12 @@ dates:
     value: 1600
     source: friesen-mason-arctic
     note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2249661
+    name: Provinces-Unies de Nouvelle-Grenade
+    field: start_year
+    value: 1811
+    source: cambridge-latin-america
+    note: Wikidata donne l'an 181, une faute de frappe pour 1811 (AV-A-2-002).
 
 names:
   - wikidata_id: Q4155828
