@@ -592,11 +592,6 @@ export function AtlasMap({
           target && !(compactRef.current && again) ? { ...target, year: yearRef.current } : null,
         );
       });
-      // Hachures des territoires sous suzeraineté, dessinées à la demande.
-      instance.on("styleimagemissing", ({ id }) => {
-        if (id === HATCH.vassal) instance.addImage(id, hatchPattern(4));
-        if (id === HATCH.nominal) instance.addImage(id, hatchPattern(12));
-      });
       instance.getCanvas().addEventListener("mouseleave", () => setHover(null));
       // Un clic (souris, doigt) ne garde pas le focus sur la carte : les flèches restent à la
       // frise. Atteinte au clavier (Tab), la carte garde ses flèches pour se déplacer.
@@ -611,14 +606,18 @@ export function AtlasMap({
         for (const [id, image] of icons)
           if (image && !instance.hasImage(id))
             instance.addImage(id, image, { pixelRatio: ICON_PIXEL_RATIO });
+        // Hachures : motifs ajoutés avant les données, sinon les tuiles déjà mises en page restent
+        // sans hachures.
+        for (const [id, pattern] of [
+          [HATCH.vassal, hatchPattern(4)],
+          [HATCH.nominal, hatchPattern(12)],
+          [HATCH.contested, hatchPattern(6, 12, 170, true)],
+        ] as const)
+          if (!instance.hasImage(id)) instance.addImage(id, pattern);
         (instance.getSource("territories") as GeoJSONSource).setData(data as never);
         shownTerritories.current = data;
         (instance.getSource("points") as GeoJSONSource).setData(marks as never);
         (instance.getSource("zones") as GeoJSONSource).setData(zones as never);
-        // Zones contestées : motif ajouté avant les données, sinon les tuiles déjà mises en page
-        // restent sans hachures.
-        if (!instance.hasImage(HATCH.contested))
-          instance.addImage(HATCH.contested, hatchPattern(6, 12, 170, true));
         fetch(`${base}/contested.json`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => d && (instance.getSource("contested") as GeoJSONSource).setData(d))
