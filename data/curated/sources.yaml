@@ -628,3 +628,87 @@
     en: "New Mexico's Royal Road"
   original_date: "1958"
   edition: "University of Oklahoma Press"
+- slug: barford-early-slavs
+  kind: etude_moderne
+  author: Paul M. Barford
+  title:
+    en: "The Early Slavs: Culture and Society in Early Medieval Eastern Europe"
+  original_date: "2001"
+  edition: "Cornell University Press"
+- slug: bojtar-baltic-people
+  kind: etude_moderne
+  author: Endre Bojtár
+  title:
+    en: "Foreword to the Past: A Cultural History of the Baltic People"
+  original_date: "1999"
+  edition: "Central European University Press"
+- slug: helle-scandinavia
+  kind: etude_moderne
+  author: Knut Helle (dir.)
+  title:
+    en: "The Cambridge History of Scandinavia, vol. I: Prehistory to 1520"
+  original_date: "2003"
+  edition: "Cambridge University Press"
+- slug: hansen-olsen-sami
+  kind: etude_moderne
+  author: Lars Ivar Hansen et Bjørnar Olsen
+  title:
+    en: "Hunters in Transition: An Outline of Early Sámi History"
+  original_date: "2014"
+  edition: "Brill"
+- slug: sinor-inner-asia
+  kind: etude_moderne
+  author: Denis Sinor (dir.)
+  title:
+    en: "The Cambridge History of Early Inner Asia"
+  original_date: "1990"
+  edition: "Cambridge University Press"
+- slug: alemany-alans
+  kind: etude_moderne
+  author: Agustí Alemany
+  title:
+    en: "Sources on the Alans: A Critical Compilation"
+  original_date: "2000"
+  edition: "Brill"
+- slug: jaimoukha-circassians
+  kind: etude_moderne
+  author: Amjad Jaimoukha
+  title:
+    en: "The Circassians: A Handbook"
+  original_date: "2001"
+  edition: "Curzon"
+- slug: jaimoukha-chechens
+  kind: etude_moderne
+  author: Amjad Jaimoukha
+  title:
+    en: "The Chechens: A Handbook"
+  original_date: "2005"
+  edition: "RoutledgeCurzon"
+- slug: wolfram-germanic-peoples
+  kind: etude_moderne
+  author: Herwig Wolfram
+  title:
+    en: "The Roman Empire and Its Germanic Peoples"
+  original_date: "1997"
+  edition: "University of California Press"
+- slug: fraser-caledonia-pictland
+  kind: etude_moderne
+  author: James E. Fraser
+  title:
+    en: "From Caledonia to Pictland: Scotland to 795"
+  original_date: "2009"
+  edition: "Edinburgh University Press"
+- slug: byrne-irish-kings
+  kind: etude_moderne
+  author: Francis John Byrne
+  title:
+    en: "Irish Kings and High-Kings"
+  original_date: "1973"
+  edition: "Batsford"
+- slug: collins-basques
+  kind: etude_moderne
+  author: Roger Collins
+  title:
+    en: "The Basques"
+  original_date: "1986"
+  edition: "Blackwell"

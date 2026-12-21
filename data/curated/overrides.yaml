@@ -2166,3 +2166,369 @@ names:
     en: "Botocudo (Aimoré)"
     ar: "البوتوكودو"
     source: salomon-schwartz-native-peoples
+  - wikidata_id: Q32739
+    name: "Drevlianes"
+    fr: "Drevlianes"
+    en: "Drevlians"
+    ar: "الدريفليان"
+    source: franklin-shepard-rus
+  - wikidata_id: Q722913
+    name: "Polianes"
+    fr: "Polianes"
+    en: "Eastern Polans"
+    ar: "البوليان الشرقيون"
+    source: franklin-shepard-rus
+  - wikidata_id: Q640444
+    name: "Sévérianes"
+    fr: "Sévérianes"
+    en: "Severians"
+    ar: "السيفيريان"
+    source: franklin-shepard-rus
+  - wikidata_id: Q48287
+    name: "Krivitches"
+    fr: "Krivitches"
+    en: "Krivichs"
+    ar: "الكريفيتش"
+    source: franklin-shepard-rus
+  - wikidata_id: Q1659009
+    name: "Slovènes de l'Ilmen"
+    fr: "Slovènes de l'Ilmen"
+    en: "Ilmen Slavs"
+    ar: "سلاف إيلمن"
+    source: franklin-shepard-rus
+  - wikidata_id: Q1520835
+    name: "Viatitches"
+    fr: "Viatitches"
+    en: "Vyatichi"
+    ar: "الفياتيتش"
+    source: franklin-shepard-rus
+  - wikidata_id: Q918815
+    name: "Radimitches"
+    fr: "Radimitches"
+    en: "Radimichs"
+    ar: "الراديميتش"
+    source: franklin-shepard-rus
+  - wikidata_id: Q32799
+    name: "Dregovitches"
+    fr: "Dregovitches"
+    en: "Dregoviches"
+    ar: "الدريغوفيتش"
+    source: franklin-shepard-rus
+  - wikidata_id: Q1580069
+    name: "Volhyniens"
+    fr: "Volhyniens"
+    en: "Volhynians"
+    ar: "الفولينيون"
+    source: franklin-shepard-rus
+  - wikidata_id: Q997263
+    name: "Croates blancs"
+    fr: "Croates blancs"
+    en: "White Croats"
+    ar: "الكروات البيض"
+    source: barford-early-slavs
+  - wikidata_id: Q428713
+    name: "Polanes"
+    fr: "Polanes"
+    en: "Western Polans"
+    ar: "البولان"
+    source: barford-early-slavs
+  - wikidata_id: Q162874
+    name: "Vislanes"
+    fr: "Vislanes"
+    en: "Vistulans"
+    ar: "الفيسلان"
+    source: barford-early-slavs
+  - wikidata_id: Q2294144
+    name: "Slézanes (Silésiens)"
+    fr: "Slézanes (Silésiens)"
+    en: "Slensans (Silesians)"
+    ar: "السيليزيون"
+    source: barford-early-slavs
+  - wikidata_id: Q1937043
+    name: "Poméraniens"
+    fr: "Poméraniens"
+    en: "Pomeranians"
+    ar: "البوميرانيون"
+    source: barford-early-slavs
+  - wikidata_id: Q492686
+    name: "Mazoviens"
+    fr: "Mazoviens"
+    en: "Masovians"
+    ar: "المازوفيون"
+    source: barford-early-slavs
+  - wikidata_id: Q25393785
+    name: "Sorabes"
+    fr: "Sorabes"
+    en: "Sorbs"
+    ar: "الصورب"
+    source: barford-early-slavs
+  - wikidata_id: Q697224
+    name: "Vélètes (Wilzes)"
+    fr: "Vélètes (Wilzes)"
+    en: "Veleti (Wilzi)"
+    ar: "الفيليت"
+    source: barford-early-slavs
+  - wikidata_id: Q3565812
+    name: "Slaves de Bohême"
+    fr: "Slaves de Bohême"
+    en: "Bohemian Slavs"
+    ar: "سلاف بوهيميا"
+    source: barford-early-slavs
+  - wikidata_id: Q15965770
+    name: "Slaves de Moravie"
+    fr: "Slaves de Moravie"
+    en: "Moravian Slavs"
+    ar: "سلاف مورافيا"
+    source: barford-early-slavs
+  - wikidata_id: Q571813
+    name: "Antes"
+    fr: "Antes"
+    en: "Antes"
+    ar: "الآنتس"
+    source: barford-early-slavs
+  - wikidata_id: Q1257426
+    name: "Sclavènes"
+    fr: "Sclavènes"
+    en: "Sclaveni"
+    ar: "السكلافينيون"
+    source: barford-early-slavs
+  - wikidata_id: Q109073
+    name: "Prussiens baltes"
+    fr: "Prussiens baltes"
+    en: "Old Prussians"
+    ar: "البروسيون القدماء"
+    source: bojtar-baltic-people
+  - wikidata_id: Q691268
+    name: "Yotvingiens"
+    fr: "Yotvingiens"
+    en: "Yotvingians"
+    ar: "اليوتفينغيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q508828
+    name: "Aukštaitiens (Lituaniens)"
+    fr: "Aukštaitiens (Lituaniens)"
+    en: "Aukštaitians (Lithuanians)"
+    ar: "الأوكشتايتيون (الليتوانيون)"
+    source: bojtar-baltic-people
+  - wikidata_id: Q393779
+    name: "Samogitiens"
+    fr: "Samogitiens"
+    en: "Samogitians"
+    ar: "الساموغيتيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q1060538
+    name: "Latgaliens"
+    fr: "Latgaliens"
+    en: "Latgalians"
+    ar: "اللاتغاليون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q287800
+    name: "Sémigaliens"
+    fr: "Sémigaliens"
+    en: "Semigallians"
+    ar: "السيميغاليون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q756922
+    name: "Coures"
+    fr: "Coures"
+    en: "Curonians"
+    ar: "الكورونيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q690126
+    name: "Lives"
+    fr: "Lives"
+    en: "Livonians"
+    ar: "الليفونيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q173302
+    name: "Estes (Estoniens)"
+    fr: "Estes (Estoniens)"
+    en: "Estonians"
+    ar: "الإستونيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q17276517
+    name: "Galindiens de l'Est (Goliades)"
+    fr: "Galindiens de l'Est (Goliades)"
+    en: "Eastern Galindians (Golyad)"
+    ar: "الغالينديون الشرقيون"
+    source: bojtar-baltic-people
+  - wikidata_id: Q4446080
+    name: "Finnois proprement dits"
+    fr: "Finnois proprement dits"
+    en: "Finns proper"
+    ar: "الفنلنديون الأصليون"
+    source: helle-scandinavia
+  - wikidata_id: Q11864082
+    name: "Tavastes"
+    fr: "Tavastes"
+    en: "Tavastians"
+    ar: "التافاستيون"
+    source: helle-scandinavia
+  - wikidata_id: Q213470
+    name: "Caréliens"
+    fr: "Caréliens"
+    en: "Karelians"
+    ar: "الكاريليون"
+    source: helle-scandinavia
+  - wikidata_id: Q48199
+    name: "Samis"
+    fr: "Samis"
+    en: "Sámi"
+    ar: "الساميون (سابمي)"
+    source: hansen-olsen-sami
+  - wikidata_id: Q37556
+    name: "Vepses"
+    fr: "Vepses"
+    en: "Vepsians"
+    ar: "الفيبسيون"
+    source: sinor-inner-asia
+  - wikidata_id: Q1144528
+    name: "Mériens"
+    fr: "Mériens"
+    en: "Merya"
+    ar: "الميريا"
+    source: sinor-inner-asia
+  - wikidata_id: Q1470744
+    name: "Mouromiens"
+    fr: "Mouromiens"
+    en: "Muromians"
+    ar: "الموروما"
+    source: sinor-inner-asia
+  - wikidata_id: Q33543
+    name: "Mordves"
+    fr: "Mordves"
+    en: "Mordvins"
+    ar: "الموردوفيون"
+    source: sinor-inner-asia
+  - wikidata_id: Q214361
+    name: "Maris (Tchérémisses)"
+    fr: "Maris (Tchérémisses)"
+    en: "Mari (Cheremis)"
+    ar: "الماريون"
+    source: sinor-inner-asia
+  - wikidata_id: Q203319
+    name: "Komis (Permiens)"
+    fr: "Komis (Permiens)"
+    en: "Komi (Permians)"
+    ar: "الكوميون"
+    source: sinor-inner-asia
+  - wikidata_id: Q184922
+    name: "Oudmourtes"
+    fr: "Oudmourtes"
+    en: "Udmurts"
+    ar: "الأدمورتيون"
+    source: sinor-inner-asia
+  - wikidata_id: Q485348
+    name: "Bachkirs"
+    fr: "Bachkirs"
+    en: "Bashkirs"
+    ar: "الباشكير"
+    source: golden-turkic-peoples
+  - wikidata_id: Q166176
+    name: "Nénètses"
+    fr: "Nénètses"
+    en: "Nenets"
+    ar: "النينيتس"
+    source: sinor-inner-asia
+  - wikidata_id: Q856958
+    name: "Koutrigoures"
+    fr: "Koutrigoures"
+    en: "Kutrigurs"
+    ar: "الكوتريغور"
+    source: golden-turkic-peoples
+  - wikidata_id: Q181752
+    name: "Petchénègues"
+    fr: "Petchénègues"
+    en: "Pechenegs"
+    ar: "البجناك"
+    source: golden-turkic-peoples
+  - wikidata_id: Q178054
+    name: "Alains"
+    fr: "Alains"
+    en: "Alans"
+    ar: "اللان"
+    source: alemany-alans
+  - wikidata_id: Q15763
+    name: "Circassiens (Adyguéens)"
+    fr: "Circassiens (Adyguéens)"
+    en: "Circassians (Adyghe)"
+    ar: "الشركس"
+    source: jaimoukha-circassians
+  - wikidata_id: Q31230
+    name: "Tchétchènes"
+    fr: "Tchétchènes"
+    en: "Chechens"
+    ar: "الشيشانيون"
+    source: jaimoukha-chechens
+  - wikidata_id: Q101985
+    name: "Saxons continentaux"
+    fr: "Saxons continentaux"
+    en: "Continental Saxons"
+    ar: "سكسون القارة"
+    source: wolfram-germanic-peoples
+  - wikidata_id: Q161561
+    name: "Varnes (Warnes)"
+    fr: "Varnes (Warnes)"
+    en: "Varini (Warini)"
+    ar: "الوارنيون"
+    source: wolfram-germanic-peoples
+  - wikidata_id: Q220643
+    name: "Hérules"
+    fr: "Hérules"
+    en: "Heruli"
+    ar: "الهيروليون"
+    source: wolfram-germanic-peoples
+  - wikidata_id: Q102891
+    name: "Pictes"
+    fr: "Pictes"
+    en: "Picts"
+    ar: "البيكتيون"
+    source: fraser-caledonia-pictland
+  - wikidata_id: Q938504
+    name: "Royaume de Connacht"
+    fr: "Royaume de Connacht"
+    en: "Kingdom of Connacht"
+    ar: "مملكة كوناخت"
+    source: byrne-irish-kings
+  - wikidata_id: Q20973653
+    name: "Royaume de Munster"
+    fr: "Royaume de Munster"
+    en: "Kingdom of Munster"
+    ar: "مملكة مونستر"
+    source: byrne-irish-kings
+  - wikidata_id: Q4671762
+    name: "Royaume de Leinster"
+    fr: "Royaume de Leinster"
+    en: "Kingdom of Leinster"
+    ar: "مملكة لينستر"
+    source: byrne-irish-kings
+  - wikidata_id: Q2089487
+    name: "Royaume de Mide (Meath)"
+    fr: "Royaume de Mide (Meath)"
+    en: "Kingdom of Meath"
+    ar: "مملكة ميث"
+    source: byrne-irish-kings
+  - wikidata_id: Q1991460
+    name: "Ulaid (Ulster)"
+    fr: "Ulaid (Ulster)"
+    en: "Ulaid (Ulster)"
+    ar: "أولايد (أولستر)"
+    source: byrne-irish-kings
+  - wikidata_id: Q2542840
+    name: "Uí Néill du Nord (Ailech)"
+    fr: "Uí Néill du Nord (Ailech)"
+    en: "Northern Uí Néill (Ailech)"
+    ar: "أوي نيل الشماليون (آيلخ)"
+    source: byrne-irish-kings
+  - wikidata_id: Q1246837
+    name: "Vascons"
+    fr: "Vascons"
+    en: "Vascones"
+    ar: "الفاسكون"
+    source: collins-basques
+  - wikidata_id: Q127885
+    name: "Serbes"
+    fr: "Serbes"
+    en: "Serbs"
+    ar: "الصرب"
+    source: barford-early-slavs
