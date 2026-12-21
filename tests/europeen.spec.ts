@@ -39,3 +39,14 @@ test.describe("Atlas européen (étape 1)", () => {
     await expect(page.getByText("Moyen Âge central").first()).toBeVisible({ timeout: MAP_READY });
   });
 });
+
+test.describe("Personnages et souverains européens", () => {
+  test("Charlemagne a sa page et le royaume de France ses rois", async ({ page }) => {
+    await page.goto("/fr/europeen/figures/charlemagne");
+    await expect(page.getByTestId("figure-page-title")).toContainText("Charlemagne");
+    // Repère mondial lui-même : jamais « contemporain de Charlemagne ».
+    await expect(page.getByTestId("figure-page-contemporary")).not.toContainText("Charlemagne");
+    await page.goto("/fr/europeen/dynasties/royaume-de-france");
+    await expect(page.getByTestId("dynasty-rulers")).toContainText("Louis XIV");
+  });
+});
