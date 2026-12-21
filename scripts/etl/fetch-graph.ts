@@ -16,6 +16,8 @@ import {
   enrich,
   mainPlace,
   mergeCurated,
+  MIN_SITELINKS,
+  notabilityQuery,
   readCuratedFigures,
   WORKS_MAX,
   ROLES_MAX,
@@ -40,6 +42,8 @@ import { refs } from "./graph";
 import { qid, runSparql, values } from "./wikidata/sparql";
 
 /** Début de la période des atlas construits (le plus ancien). */
+/** Personnes par requête de notoriété (longueur de l'adresse). */
+const FIGURES_PER_QUERY = 200;
 const MIN_YEAR = pipelineMinYear();
 const BATTLE = "Q178561";
 const SIEGE = "Q188055";
@@ -215,6 +219,14 @@ async function main() {
   );
   const curated = mergeCurated(curatedFigures, famousFigures, regionalFigures);
   curatedFigures.push(...famousFigures, ...regionalFigures);
+  // Notoriété des listes manuelles, au moins le seuil pour ne pas finir en bas des fiches.
+  const unranked = curatedFigures.map((c) => c.wikidataId).filter((id) => !notability.has(id));
+  for (let i = 0; i < unranked.length; i += FIGURES_PER_QUERY)
+    for (const row of await runSparql(
+      notabilityQuery(unranked.slice(i, i + FIGURES_PER_QUERY)),
+      options,
+    ))
+      notability.set(qid(row.person!.value), Math.max(Number(row.n!.value), MIN_SITELINKS));
   const figureIds = [
     ...new Set([...notability.keys(), ...curatedFigures.map((c) => c.wikidataId)]),
   ];
