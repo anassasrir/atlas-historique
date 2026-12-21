@@ -45,7 +45,7 @@ test.describe("Personnages et souverains européens", () => {
     await page.goto("/fr/europeen/figures/charlemagne");
     await expect(page.getByTestId("figure-page-title")).toContainText("Charlemagne");
     // Repère mondial lui-même : jamais « contemporain de Charlemagne ».
-    await expect(page.getByTestId("figure-page-contemporary")).not.toContainText("Charlemagne");
+    await expect(page.getByTestId("figure-page-contemporary")).toHaveCount(0);
     await page.goto("/fr/europeen/dynasties/royaume-de-france");
     await expect(page.getByTestId("dynasty-rulers")).toContainText("Louis XIV");
   });
