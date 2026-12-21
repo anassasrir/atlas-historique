@@ -4,6 +4,7 @@
  * atlas restent sur la carte, en voisins (gris).
  */
 import type { Atlas } from "../../../src/atlases/config";
+import { inExtent, type Extent } from "../../../src/lib/map-extent";
 import { inAtlas } from "../lib/atlases";
 
 interface Scoped {
@@ -104,4 +105,17 @@ export function clampYears<T extends { from: number; to: number }>(
   return items
     .filter((i) => i.to >= minYear)
     .map((i) => (i.from >= minYear ? i : { ...i, from: minYear }));
+}
+
+/**
+ * Repères et zones reconstituées propres à un atlas : ceux des entités qui ont un siège dans sa
+ * zone, comme sur la carte. Les autres ne sont pas publiés, pour ne pas alourdir le chargement.
+ */
+export function inAtlasExtent<
+  P extends { slug: string; lon: number; lat: number },
+  Z extends { properties: { slug: string } },
+>(points: readonly P[], zones: readonly Z[], extent: Extent) {
+  const near = points.filter((p) => inExtent([p.lon, p.lat], extent));
+  const slugs = new Set(near.map((p) => p.slug));
+  return { points: near, zones: zones.filter((z) => slugs.has(z.properties.slug)) };
 }

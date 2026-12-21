@@ -26,7 +26,7 @@ import { mapPanel } from "./map/panel";
 import { mapWorks, markCulture, type BuiltWork } from "./map/works";
 import { etlAtlases } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
-import { clampYears, scopeAtlas } from "./map/scope";
+import { clampYears, inAtlasExtent, scopeAtlas } from "./map/scope";
 import { clipToBox } from "./map/clip";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
@@ -212,13 +212,18 @@ async function main() {
     const polityNames = new Map(
       (built.polities as { slug: string; name: Localized }[]).map((p) => [p.slug, p.name]),
     );
-    write(`${base}/points.json`, mapPoints(points, sources, polityNames));
+    const local = inAtlasExtent(
+      points as Parameters<typeof mapPoints>[0],
+      zones.features as Parameters<typeof mapZones>[0],
+      atlas.extent,
+    );
+    write(`${base}/points.json`, mapPoints(local.points, sources, polityNames));
     // Zones reconstituées autour des sièges des repères nommés (décision 0006).
     write(
       `${base}/zones.json`,
       mapZones(
         // Dates ramenées au début de l'atlas, comme celles des repères.
-        zones.features.flatMap((f: { properties: { from: number; to: number } }) =>
+        local.zones.flatMap((f) =>
           clampYears([f.properties], atlas.minYear).map((properties) => ({ ...f, properties })),
         ),
         points,
