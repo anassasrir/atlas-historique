@@ -30,3 +30,10 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
 - **Ce qui trancherait :** une carte publiée pour chaque culture, et les pages exactes des manuels.
 - **Statut :** à vérifier
 
+### AV-A-2-002 — Début des Provinces-Unies de Nouvelle-Grenade
+
+- **Entité :** `Q2249661` dans `data/curated/overrides.yaml`.
+- **Constat :** Wikidata donne 181 comme année de début, une année à laquelle il manque un chiffre. L'entité apparaissait donc parmi les contemporains des civilisations antiques.
+- **Correction :** 1811, année de l'acte de fédération des Provinces-Unies (27 novembre 1811).
+- **Ce qui trancherait :** la correction de la date sur Wikidata.
+- **Statut :** corrigé à la main
