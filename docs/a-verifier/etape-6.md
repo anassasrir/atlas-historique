@@ -107,3 +107,18 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
   - le tracé actuel de la ligne de contrôle est appliqué dès 1949 (ligne de cessez-le-feu, peu différente) ;
   - Haut-Karabagh : seule l'étendue d'après le cessez-le-feu de novembre 2020 existe ; la période 1991-2020 (étendue plus grande, districts voisins) n'est pas dessinée, faute de forme sourcée.
 - **Statut :** à vérifier (période 1991-2020 du Haut-Karabagh)
+
+### AV-6-011 — Personnalités modernes du monde musulman
+
+- **Entité :** 279 lignes de `data/curated/famous-figures.csv` (de 1850 à aujourd'hui)
+- **Méthode et règle du domaine « Crime et justice » :** les mêmes que pour les Amériques (AV-A-1-010).
+- **Critère d'appartenance :** le pays, pas la religion. Des personnalités chrétiennes, juives ou sans religion y figurent (Fairuz, Khalil Gibran, Youssef Chahine).
+- **Rattachement :** à l'État de l'époque (Khalil Gibran aux Ottomans, Sayed Darwich au royaume d'Égypte, Forough Farrokhzad à l'Iran Pahlavi).
+- **Exception :** l'Union soviétique n'est pas un État de cet atlas. Les écrivains et musiciens d'Asie centrale et d'Azerbaïdjan sont donc rattachés au pays actuel.
+- **À confirmer :**
+  - Mouloud Feraoun, mort en mars 1962, rattaché à l'Algérie indépendante ;
+  - Ghassan Kanafani et Naji al-Ali, rattachés à la Palestine, dont la fiche commence en 1988 ;
+  - Battling Siki, né au Sénégal colonial, sans rattachement.
+- **Sources :** ouvrage de référence général, Wikipédia pour les moins connus ; l'article précis n'a pas été relu.
+- **Ce qui trancherait :** une relecture par pays.
+- **Statut :** à vérifier
