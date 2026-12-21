@@ -1,9 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { lifeText } from "@/lib/life";
 import type { PageImage } from "./EntityImage";
+import { RemoteImage } from "./RemoteImage";
 
 /** Portrait d'un personnage (vignette Commons) ; rien si l'image n'est plus servie. */
 export function Portrait({
@@ -16,19 +16,13 @@ export function Portrait({
   className?: string;
 }) {
   const t = useTranslations("entityImage");
-  const [broken, setBroken] = useState<string | null>(null);
-  if (!image || image[0] === broken) return null;
+  if (!image) return null;
   const [src, , , , kind] = image;
   return (
-    // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      data-testid="portrait"
+    <RemoteImage
+      testId="portrait"
       src={src}
       alt={t(`alt.${kind}`, { name })}
-      onError={() => setBroken(src)}
-      loading="lazy"
-      referrerPolicy="no-referrer"
       className={`border-line bg-bg shrink-0 rounded border ${
         kind === "calligraphie" ? "object-contain p-1" : "object-cover object-top"
       } ${className}`}
