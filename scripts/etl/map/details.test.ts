@@ -78,7 +78,7 @@ describe("mapDetails", () => {
       lang: "en",
       url: "https://en.wikipedia.org/wiki/Almoravid_dynasty",
       rulers: [
-        ["Youssef ben Tachfine", 1061, 1106, "يوسف بن تاشفين"],
+        ["Youssef ben Tachfine", 1061, 1106],
         ["Ali ibn Yusuf", 1106, 1143],
         ["سواء", 1145, 1146],
       ],

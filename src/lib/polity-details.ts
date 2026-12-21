@@ -10,8 +10,8 @@ export interface PolityDetail {
   /** Langue du résumé quand ce n'est pas celle de la page. */
   lang?: "fr" | "en" | "ar";
   url?: string;
-  /** Souverains : [nom, début, fin, nom arabe (pages fr et en, s'il diffère)]. */
-  rulers: [string, number, number, string?][];
+  /** Souverains : [nom, début, fin], dans la langue de la page. */
+  rulers: [string, number, number][];
   /** Capitales (trois au plus, par ordre chronologique). */
   capitals?: string[];
 }
