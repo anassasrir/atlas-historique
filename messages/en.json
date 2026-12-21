@@ -174,21 +174,46 @@
         "espagne": "Spanish protectorate",
         "royaumeUni": "British protectorate",
         "russie": "Russian protectorate",
-        "italie": "Italian protectorate"
+        "italie": "Italian protectorate",
+        "sardaigne": "Sardinian protectorate"
       },
       "vassal": {
         "ottomans": "Ottoman vassal",
         "russie": "Russian vassal",
-        "royaumeUni": "British paramountcy"
+        "royaumeUni": "British paramountcy",
+        "pologne": "Polish vassal",
+        "royaumeDeFrance": "fief of the Kingdom of France",
+        "mongols": "Mongol vassal",
+        "angleterre": "vassal of England"
       },
       "nominal": {
         "maroc": "nominal Moroccan suzerainty",
         "abbassides": "nominal Abbasid suzerainty",
-        "moghols": "nominal Mughal suzerainty"
+        "moghols": "nominal Mughal suzerainty",
+        "ottomans": "nominal Ottoman suzerainty"
       },
       "mandat": {
         "royaumeUni": "British mandate",
         "france": "French mandate"
+      },
+      "tributaire": {
+        "ottomans": "Ottoman tributary",
+        "hordeDor": "tributary of the Golden Horde",
+        "mamelouks": "Mamluk tributary"
+      },
+      "membre": {
+        "saintEmpire": "member of the Holy Roman Empire"
+      },
+      "union": {
+        "pologne": "union with Poland",
+        "danemark": "personal union with Denmark",
+        "angleterre": "personal union with England",
+        "france": "personal union with France",
+        "royaumeUni": "personal union with the United Kingdom"
+      },
+      "satellite": {
+        "france": "French client state",
+        "allemagne": "German puppet state"
       }
     },
     "occupe": "Under military occupation (UN terminology)",

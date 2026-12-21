@@ -17,13 +17,21 @@ import { parseCsv } from "../lib/csv";
 import type { Territory } from "./cliopatria";
 import type { MultiPolygonGeometry, PolygonGeometry } from "./types";
 
-/** `nominal` : suzeraineté seulement reconnue (prière du vendredi, monnaie), hachures espacées. */
+/**
+ * `nominal` : suzeraineté seulement reconnue (prière du vendredi, monnaie), hachures espacées ;
+ * `membre` : prince du Saint-Empire, maître chez lui, hachures espacées ;
+ * `union` : même souverain, deux États, sans hachures ;
+ * `satellite` : État créé ou dirigé par une puissance (républiques sœurs, royaumes napoléoniens).
+ */
 export const DEPENDENCY_KINDS = [
   "protectorat",
   "mandat",
   "vassal",
   "tributaire",
   "nominal",
+  "membre",
+  "union",
+  "satellite",
 ] as const;
 export type DependencyKind = (typeof DEPENDENCY_KINDS)[number];
 
@@ -38,6 +46,28 @@ export const OVERLORDS: Readonly<Record<string, string | null>> = {
   royaumeUni: null,
   italie: null,
   russie: null,
+  pologne: null,
+  danemark: null,
+  angleterre: null,
+  allemagne: null,
+  sardaigne: "royaume-de-sardaigne",
+  mongols: null,
+  mamelouks: "mamelouks",
+  hordeDor: "horde-d-or",
+  saintEmpire: "saint-empire-romain-germanique",
+  royaumeDeFrance: "royaume-de-france",
+};
+
+/** Dessin sur la carte : hachures serrées, espacées (`nominal`) ou aucune (`direct`). */
+const CONTROLS: Readonly<Record<DependencyKind, Territory["properties"]["control"]>> = {
+  protectorat: "vassal",
+  mandat: "vassal",
+  vassal: "vassal",
+  tributaire: "vassal",
+  satellite: "vassal",
+  nominal: "nominal",
+  membre: "nominal",
+  union: "direct",
 };
 
 export interface Dependency {
@@ -141,7 +171,7 @@ function dependent(t: Territory["properties"], d: Dependency, from: number, to: 
     ...t,
     from,
     to,
-    control: d.kind === "nominal" ? ("nominal" as const) : ("vassal" as const),
+    control: CONTROLS[d.kind],
     overlord: OVERLORDS[d.overlord] ?? null,
     overlordName: null,
     dependency: dependencyKey(d),

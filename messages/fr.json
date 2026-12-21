@@ -174,21 +174,46 @@
         "espagne": "protectorat espagnol",
         "royaumeUni": "protectorat britannique",
         "russie": "protectorat russe",
-        "italie": "protectorat italien"
+        "italie": "protectorat italien",
+        "sardaigne": "protectorat sarde"
       },
       "vassal": {
         "ottomans": "vassal des Ottomans",
         "russie": "vassal de la Russie",
-        "royaumeUni": "suzeraineté britannique"
+        "royaumeUni": "suzeraineté britannique",
+        "pologne": "vassal de la Pologne",
+        "royaumeDeFrance": "fief du royaume de France",
+        "mongols": "vassal des Mongols",
+        "angleterre": "vassal de l’Angleterre"
       },
       "nominal": {
         "maroc": "suzeraineté nominale du Maroc",
         "abbassides": "suzeraineté nominale des Abbassides",
-        "moghols": "suzeraineté nominale des Moghols"
+        "moghols": "suzeraineté nominale des Moghols",
+        "ottomans": "suzeraineté nominale des Ottomans"
       },
       "mandat": {
         "royaumeUni": "mandat britannique",
         "france": "mandat français"
+      },
+      "tributaire": {
+        "ottomans": "tributaire des Ottomans",
+        "hordeDor": "tributaire de la Horde d’or",
+        "mamelouks": "tributaire des Mamelouks"
+      },
+      "membre": {
+        "saintEmpire": "membre du Saint-Empire"
+      },
+      "union": {
+        "pologne": "union avec la Pologne",
+        "danemark": "union personnelle avec le Danemark",
+        "angleterre": "union personnelle avec l’Angleterre",
+        "france": "union personnelle avec la France",
+        "royaumeUni": "union personnelle avec le Royaume-Uni"
+      },
+      "satellite": {
+        "france": "État satellite de la France",
+        "allemagne": "État satellite de l’Allemagne"
       }
     },
     "occupe": "Sous occupation militaire (terminologie de l’ONU)",
