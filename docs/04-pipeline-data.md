@@ -25,6 +25,7 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 | `rulers.csv`               | Règnes saisis à la main, quand Wikidata les rattache à une autre entité ou sans date (AV-A-1-008)                                                      |
 | `world-contemporaries.csv` | Repères mondiaux (noms et dates Wikidata) pour « Contemporain de » (AV-3-031)                                                                          |
 | `figures.csv`              | Personnages ajoutés à la main, sous le seuil de notoriété de Wikidata ou non musulmans (Fatima al-Fihriya, Maïmonide), avec leur source (AV-3-028)     |
+| `works.csv`                | Films, livres et musiques de la rubrique « Culture » : type, pays actuel, année et titres corrigés, auteurs et UNESCO absents de Wikidata (AV-C-1-001) |
 | `geo-overrides/*.geojson`  | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                 |
 | `entity-names.csv`         | Noms français et anglais saisis à la main pour les entités que Wikidata ne nomme qu'en arabe (AV-A-1-009)                                              |
 | `overrides.yaml`           | Corrections de dates, de slugs, d'images refusées (décision 0005)                                                                                      |
