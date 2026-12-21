@@ -371,7 +371,7 @@ export function mapStyle(
       },
       {
         // Hachures : vassal (serrées) ou sous suzeraineté nominale (espacées). Motifs ajoutés par
-        // la carte à la demande (événement styleimagemissing), voir hatchPattern.
+        // la carte avant les données, voir hatchPattern.
         id: "territories-hatch",
         type: "fill",
         source: "territories",
