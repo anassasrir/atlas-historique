@@ -113,7 +113,7 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
 - **Entité :** `data/curated/ruler-positions.csv`, lignes ajoutées après « maroc ».
 - **Constat :** les fonctions de souverain n'étaient saisies que pour l'atlas musulman ; les autres fiches disaient à tort « non renseignés dans Wikidata ».
 - **Méthode :** fonction du chef de l'État donnée par Wikidata (P1906) pour chaque État, plus quelques fonctions trouvées par leur nom (Huey tlatoani, Sapa Inca, empereur byzantin, doge de Venise…).
-- **Règnes saisis à la main** (`data/curated/rulers.csv`) : souverains aztèques d'Itzcoatl à Cuauhtémoc, rangés sous Tenochtitlan sur Wikidata, et Maximilien Ier du Mexique ; années de Wikidata, à confirmer.
+- **Règnes saisis à la main** (`data/curated/rulers.csv`) : souverains aztèques d'Itzcoatl à Cuauhtémoc, rangés sous Tenochtitlan sur Wikidata, et Maximilien Ier du Mexique (années de Wikidata) ; Soundiata Keïta, Mansa Moussa et Mansa Souleymane pour l'Empire du Mali, dont la seule entrée était le mot « mansa » (années usuelles, à confirmer chez Levtzion).
 - **Écartés :**
   - personnages de fiction, juntes et pages de listes, que Wikidata donne aussi comme chefs d'État ;
   - titres génériques (consul, roi des rois, khagan…) et listes ;
