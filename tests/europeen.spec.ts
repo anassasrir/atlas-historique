@@ -33,6 +33,14 @@ test.describe("Atlas européen (étape 1)", () => {
     await expect(tooltip).toContainText(/Roum/, { timeout: 10_000 });
   });
 
+  test("après la dernière année des données, la carte garde les territoires de 2024", async ({
+    page,
+  }) => {
+    const tooltip = await hoverAt(page, new Date().getUTCFullYear(), 2.35, 47.5);
+    await expect(tooltip).toContainText(/France|française/, { timeout: 10_000 });
+    await expect(page.getByTestId("map-last-year")).toContainText("2024");
+  });
+
   test("la frise affiche les ères européennes", async ({ page }) => {
     await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/fr/europeen?annee=1000");
