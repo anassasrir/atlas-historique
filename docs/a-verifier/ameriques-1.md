@@ -91,3 +91,33 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
   - une carte de l'étendue de la Nouvelle-France (Trudel, _Atlas de la Nouvelle-France_) ;
   - le traitement des colonies comme dépendances de leur métropole, à l'étape des vassalités.
 - **Statut :** à vérifier
+
+### AV-A-1-007 — Personnages célèbres des Amériques et de l'Europe
+
+- **Entité :** `data/curated/regional-figures.csv` (182 personnages pour les Amériques, 190 pour l'Europe).
+- **Constat :** les deux atlas n'avaient aucun personnage propre ; Moctezuma II n'était qu'un souverain de Tenochtitlan, sans fiche, et Hernán Cortés manquait.
+- **Méthode :**
+  - liste choisie à la main, sans personne vivante ; identifiants trouvés par l'article Wikipédia en anglais ;
+  - dates, rôles et œuvres tirés de Wikidata, biographies de Wikipédia ;
+  - lieu et dynastie fixés à la main : un seul lieu par personnage, le plus lié à son action ;
+  - chefs autochtones sans État dans l'atlas (Lautaro, Tecumseh, Sitting Bull…) : sans dynastie, jusqu'à l'étape des nations autochtones.
+- **Source :** ouvrage de référence général par domaine, sans page ni article consultés ligne à ligne.
+- **Limites :**
+  - plusieurs noms arabes manquent sur Wikidata (souverains mayas, Hatuey, Lautaro…) : le nom latin s'affiche ;
+  - le choix est subjectif et reste ouvert aux ajouts.
+- **Ce qui trancherait :** l'article de chaque personnage dans l'ouvrage cité.
+- **Statut :** à vérifier
+
+### AV-A-1-008 — Souverains des États européens et américains
+
+- **Entité :** `data/curated/ruler-positions.csv`, lignes ajoutées après « maroc ».
+- **Constat :** les fonctions de souverain n'étaient saisies que pour l'atlas musulman ; les autres fiches disaient à tort « non renseignés dans Wikidata ».
+- **Méthode :** fonction du chef de l'État donnée par Wikidata (P1906) pour chaque État, plus quelques fonctions trouvées par leur nom (Huey tlatoani, Sapa Inca, empereur byzantin, doge de Venise…).
+- **Règnes saisis à la main** (`data/curated/rulers.csv`) : souverains aztèques d'Itzcoatl à Cuauhtémoc, rangés sous Tenochtitlan sur Wikidata, et Maximilien Ier du Mexique ; années de Wikidata, à confirmer.
+- **Écartés :**
+  - personnages de fiction, juntes et pages de listes, que Wikidata donne aussi comme chefs d'État ;
+  - titres génériques (consul, roi des rois, khagan…) et listes ;
+  - collèges : Conseil fédéral suisse, capitaines-régents de Saint-Marin, présidence bosnienne ;
+  - monarque britannique des États du Commonwealth.
+- **Ce qui trancherait :** une liste de référence par État, pour les règnes manquants ou en double.
+- **Statut :** à vérifier

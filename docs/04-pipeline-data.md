@@ -21,6 +21,8 @@ Tout est en **TypeScript** (`tsx`) dans `scripts/etl/`, rejouable en local ou en
 | `dependencies.csv`         | États dépendants (vassal, protectorat, mandat, tributaire) : période, suzerain, forme reprise pour les années fondues dans l'empire, source (AV-3-026) |
 | `derived-shapes.csv`       | Formes dérivées d'autres formes (`slug@année`), pour corriger une conquête mal datée par Cliopatria : Niger saadien, pachalik de Tombouctou (AV-3-027) |
 | `famous-figures.csv`       | Personnages célèbres (modèle Lumni) : domaine, nom arabe et latin, lieu ou dynastie imposés ; fiche détaillée (AV-3-031)                               |
+| `regional-figures.csv`     | Personnages célèbres des atlas européen et des Amériques : domaine, sphères, source, lieu et dynastie imposés (AV-A-1-007)                             |
+| `rulers.csv`               | Règnes saisis à la main, quand Wikidata les rattache à une autre entité ou sans date (AV-A-1-008)                                                      |
 | `world-contemporaries.csv` | Repères mondiaux (noms et dates Wikidata) pour « Contemporain de » (AV-3-031)                                                                          |
 | `figures.csv`              | Personnages ajoutés à la main, sous le seuil de notoriété de Wikidata ou non musulmans (Fatima al-Fihriya, Maïmonide), avec leur source (AV-3-028)     |
 | `geo-overrides/*.geojson`  | Formes dessinées à la main : État de Médine, Ikhchidides, zones contestées contemporaines, corrections                                                 |
