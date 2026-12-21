@@ -339,3 +339,12 @@ Après 2.3, 22 dynasties n'avaient aucun souverain : aucune fonction trouvée su
 - **Ce qui trancherait :** Bosworth ; cartes historiques
 - **Action :** Liste dans [controle-automatique.md](controle-automatique.md) ; pour chaque cas, retenir une date dans `overrides.yaml` avec sa source, ou garder l'écart comme débat.
 - **Statut :** à vérifier
+
+### AV-2-040 — Compagnons et proches du Prophète absents de la liste
+
+- **Entité :** 45 personnes et la bataille de Kerbala (Q626058)
+- **Constat :** `no_figurative_images` ne contenait que les huit personnes connues à l'étape 2. Les Compagnons ajoutés ensuite n'y étaient pas : une miniature de Fatima, un dessin d'al-Khansa et une image de Salman le Perse étaient publiés. L'illustration de Kerbala représente des proches du Prophète.
+- **Correction (2026-12-21) :** relevé de toutes les personnes musulmanes de l'atlas nées avant 641 ; les 43 Compagnons et proches sont inscrits, avec ou sans image. Oqba ibn Nafi et Zaynab bint Ali, enfants du vivant du Prophète, le sont par précaution, comme Marwan Ier (AV-2-033). La photo d'un lieu (mosquée d'Amr, sanctuaire de Zaynab) est retirée avec le reste.
+- **Reste ouvert :** les imams alides suivants (Ali Zayn al-Abidin, Jafar al-Sadiq, Ali al-Hadi) gardent leur image, selon le sens restreint retenu en AV-2-035.
+- **Action :** inscrire tout nouveau Compagnon à la liste dès son ajout à l'atlas.
+- **Statut :** corrigé
