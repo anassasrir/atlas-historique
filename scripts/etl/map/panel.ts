@@ -13,7 +13,7 @@ import type { FigureLink } from "./figures";
 export const INTRO_MAX = 600;
 /** Nombre de batailles listées par dynastie. */
 export const BATTLES_MAX = 8;
-/** Nombre de personnages listés par dynastie. */
+/** Personnages listés par dynastie ; les personnages célèbres le sont tous. */
 export const FIGURES_MAX = 8;
 /** Belligérants nommés sous une bataille. */
 export const SIDES_MAX = 3;
@@ -184,7 +184,7 @@ export function mapPanel(
         (a, b) =>
           (b.notability ?? 0) - (a.notability ?? 0) || a.wikidataId.localeCompare(b.wikidataId),
       )
-      .slice(0, FIGURES_MAX)
+      .filter((e, rank) => !!e.famous || rank < FIGURES_MAX)
       .map((e) => {
         const roles = (e.roles ?? []).map(localName).filter((r): r is string => !!r);
         return [
@@ -195,7 +195,7 @@ export function mapPanel(
           round(e.location?.[0]),
           round(e.location?.[1]),
           // Personnage célèbre : sa fiche s'ouvre depuis la liste.
-          ...(e.famous && e.slug ? [e.slug] : []),
+          ...(e.famous && e.slug ? [e.slug, e.famous] : []),
         ] as PanelFigure;
       });
     out[p.slug] = {

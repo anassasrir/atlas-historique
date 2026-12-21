@@ -205,6 +205,15 @@ describe("mapPanel : personnages", () => {
     expect(out.vide!.figures).toBeUndefined();
   });
 
+  it("les personnages célèbres sont tous listés, avec leur fiche et leur domaine", () => {
+    const famous = { ...person("P9", 1, 1310), famous: "sport" };
+    const entities = [...people.filter((p) => p.wikidataId !== "P9"), famous];
+    const out = mapPanel(polities, [], { entities, relations: [] }, "fr", [], undefined, links);
+    const figures = out.merinides!.figures!;
+    expect(figures).toHaveLength(FIGURES_MAX + 1);
+    expect(figures.at(-1)!.slice(6)).toEqual(["p9", "sport"]);
+  });
+
   it("à notoriété égale, ordre des identifiants", () => {
     const tied = mapPanel(
       polities,
