@@ -159,7 +159,14 @@
       "aksai-chin": "Administré par la Chine depuis la guerre sino-indienne de 1962, revendiqué par l’Inde comme partie du Ladakh.",
       "demchok": "Administré par l’Inde, revendiqué par la Chine.",
       "siachen": "Zone indéterminée : la ligne de contrôle s’arrête au point NJ9842. Tenu par l’Inde depuis 1984, revendiqué par le Pakistan.",
-      "haut-karabagh": "Région de l’Azerbaïdjan tenue par une république autoproclamée qu’aucun État membre de l’ONU n’a reconnue. Étendue après le cessez-le-feu de novembre 2020 ; reprise par l’Azerbaïdjan en septembre 2023."
+      "haut-karabagh": "Région de l’Azerbaïdjan tenue par une république autoproclamée qu’aucun État membre de l’ONU n’a reconnue. Étendue après le cessez-le-feu de novembre 2020 ; reprise par l’Azerbaïdjan en septembre 2023.",
+      "abkhazie": "Hors du contrôle de la Géorgie depuis la guerre de 1992-1993. Sécession reconnue par la Russie en 2008 et par quelques États ; l’Assemblée générale de l’ONU emploie « Abkhazie (Géorgie) ».",
+      "ossetie-du-sud": "Largement hors du contrôle de la Géorgie depuis le cessez-le-feu de 1992, entièrement depuis la guerre d’août 2008. Sécession reconnue par la Russie en 2008 et par quelques États.",
+      "transnistrie": "Hors du contrôle de la Moldova depuis la guerre de 1992. Aucun État membre de l’ONU ne reconnaît sa sécession ; l’Assemblée générale a demandé en 2018 le retrait des forces russes (résolution 72/282).",
+      "kosovo": "Sous administration intérimaire de l’ONU depuis 1999 (résolution 1244, MINUK). Indépendance déclarée en 2008, reconnue par une centaine d’États, refusée par la Serbie. En 2010, la Cour internationale de Justice a jugé que la déclaration ne violait pas le droit international.",
+      "crimee": "Territoire ukrainien occupé par la Russie depuis 2014 (terminologie de l’ONU). L’Assemblée générale a déclaré sans validité le référendum de mars 2014 (résolution 68/262).",
+      "donetsk": "Territoire ukrainien tenu depuis 2014 par des groupes armés soutenus par la Russie, qui en a proclamé l’annexion en 2022. L’Assemblée générale de l’ONU l’a déclarée sans validité (résolution ES-11/4). Tracé d’avant février 2022 : les territoires occupés depuis ne sont pas dessinés.",
+      "louhansk": "Territoire ukrainien tenu depuis 2014 par des groupes armés soutenus par la Russie, qui en a proclamé l’annexion en 2022. L’Assemblée générale de l’ONU l’a déclarée sans validité (résolution ES-11/4). Tracé d’avant février 2022 : les territoires occupés depuis ne sont pas dessinés."
     },
     "dependency": {
       "protectorat": {
@@ -350,7 +357,14 @@
       "aksai-chin": "Aksai Chin (administré par la Chine)",
       "demchok": "Demchok (administré par l’Inde)",
       "siachen": "Glacier de Siachen",
-      "haut-karabagh": "Haut-Karabagh (territoire de l’Azerbaïdjan)"
+      "haut-karabagh": "Haut-Karabagh (territoire de l’Azerbaïdjan)",
+      "abkhazie": "Abkhazie (Géorgie)",
+      "ossetie-du-sud": "Région de Tskhinvali / Ossétie du Sud (Géorgie)",
+      "transnistrie": "Transnistrie (République de Moldova)",
+      "kosovo": "Kosovo (résolution 1244 du Conseil de sécurité)",
+      "crimee": "Crimée et Sébastopol (Ukraine), occupées par la Russie",
+      "donetsk": "Partie de la région de Donetsk (Ukraine)",
+      "louhansk": "Partie de la région de Louhansk (Ukraine)"
     },
     "timelineMove": "Déplacer la frise (glisser ou flèches haut et bas)",
     "timelineReset": "Replacer la frise en bas",
