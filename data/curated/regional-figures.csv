@@ -735,3 +735,440 @@ Q208357,criminalite,americas,american-national-biography,Lucky Luciane ; lieu pr
 Q301646,criminalite,americas,encyclopaedia-britannica,John Gotti ; lieu principal : Queens (AV-A-1-010),Q18424,etats-unis,,,,chef mafieux,crime boss,زعيم مافيا
 Q243918,criminalite,americas,american-national-biography,John Dillinger ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,,,
 Q358505,criminalite,americas,american-national-biography,Eliot Ness ; lieu principal : Chicago (AV-A-1-010),Q1297,etats-unis,,,,agent fédéral,federal agent,عميل فدرالي
+Q9364,philosophie,european,encyclopaedia-britannica,Jean-Paul Sartre ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,"philosophe, écrivain","philosopher, writer",فيلسوف وكاتب
+Q44272,philosophie,european,encyclopaedia-britannica,Michel Foucault ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,Michel Foucault,,"philosophe, historien","philosopher, historian",فيلسوف ومؤرخ
+Q128126,philosophie,european,encyclopaedia-britannica,Claude Lévi-Strauss ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q34670,lettres,european,encyclopaedia-britannica,Albert Camus ; lieu principal : Paris (AV-E-1-005),Q90,quatrieme-republique,,,,,,
+Q163118,lettres,european,encyclopaedia-britannica,Marguerite Yourcenar ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q1153825,lettres,european,encyclopaedia-britannica,Annie Ernaux ; lieu principal : Cergy (AV-E-1-005),Q193903,cinquieme-republique-francaise,,,,,,
+Q1631,musique,european,new-grove-music,Édith Piaf ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q449,musique,european,new-grove-music,Georges Brassens ; lieu principal : Sète (AV-E-1-005),Q191141,cinquieme-republique-francaise,,,,,,
+Q1785,musique,european,new-grove-music,Charles Aznavour ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q1698,musique,european,new-grove-music,Serge Gainsbourg ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,auteur-compositeur-interprète,singer-songwriter,مغن ومؤلف أغان
+Q156485,musique,european,new-grove-music,Juliette Gréco ; lieu principal : Saint-Germain-des-Prés (AV-E-1-005),Q604717,cinquieme-republique-francaise,,,,,,
+Q36268,cinema,european,encyclopaedia-britannica,Brigitte Bardot ; lieu principal : Saint-Tropez (AV-E-1-005),Q1813,cinquieme-republique-francaise,,,,,,
+Q23842,cinema,european,encyclopaedia-britannica,Jean Gabin ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q53002,cinema,european,encyclopaedia-britannica,François Truffaut ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q229990,cinema,european,encyclopaedia-britannica,Agnès Varda ; lieu principal : Sète (AV-E-1-005),Q191141,cinquieme-republique-francaise,,,,,,
+Q106529,cinema,european,encyclopaedia-britannica,Alain Delon ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,acteur de cinéma,film actor,ممثل سينمائي
+Q106418,cinema,european,encyclopaedia-britannica,Catherine Deneuve ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q5589,arts,european,dictionary-of-art,Henri Matisse ; lieu principal : Nice (AV-E-1-005),Q33959,quatrieme-republique,,,,,,
+Q4724,arts,european,dictionary-of-art,Le Corbusier ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q45661,arts,european,dictionary-of-art,Coco Chanel ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,couturière,fashion designer,مصممة أزياء
+Q156567,arts,european,dictionary-of-art,Henri Cartier-Bresson ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q168704,arts,european,dictionary-of-art,Niki de Saint Phalle ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,,,
+Q83233,sciences,european,encyclopaedia-britannica,Jacques Cousteau ; lieu principal : Toulon (AV-E-1-005),Q44160,cinquieme-republique-francaise,,,,,,
+Q1835,sport,european,encyclopaedia-britannica,Zinedine Zidane ; lieu principal : Marseille (AV-E-1-005),Q23482,cinquieme-republique-francaise,,,,,,
+Q4261,sport,european,encyclopaedia-britannica,Michel Platini ; lieu principal : Saint-Étienne (AV-E-1-005),Q42716,cinquieme-republique-francaise,,,,,,
+Q10494,sport,european,encyclopaedia-britannica,Alain Prost ; lieu principal : Saint-Chamond (AV-E-1-005),Q235739,cinquieme-republique-francaise,,,,,,
+Q232831,sport,european,encyclopaedia-britannica,Suzanne Lenglen ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q221001,sport,european,encyclopaedia-britannica,Jacques Anquetil ; lieu principal : Rouen (AV-E-1-005),Q30974,cinquieme-republique-francaise,,,,,,
+Q520852,criminalite,european,wikipedia,Jacques Mesrine ; lieu principal : Paris (AV-E-1-005),Q90,cinquieme-republique-francaise,,,,gangster,gangster,رجل عصابات
+Q296,arts,european,dictionary-of-art,Claude Monet ; lieu principal : Giverny (AV-E-1-005),Q165061,troisieme-republique-francaise,,,,peintre,painter,رسام
+Q30755,arts,european,dictionary-of-art,Auguste Rodin ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q120582,arts,european,dictionary-of-art,Camille Claudel ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,sculptrice,sculptor,نحاتة
+Q7199,lettres,european,encyclopaedia-britannica,Marcel Proust ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q504,lettres,european,encyclopaedia-britannica,Émile Zola ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q218679,lettres,european,encyclopaedia-britannica,Colette ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q4700,musique,european,new-grove-music,Claude Debussy ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,,,
+Q1178,musique,european,new-grove-music,Maurice Ravel ; lieu principal : Montfort-l'Amaury (AV-E-1-005),Q251655,troisieme-republique-francaise,,,,compositeur,composer,ملحن
+Q152272,cinema,european,encyclopaedia-britannica,Georges Méliès ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,"réalisateur de cinéma, illusionniste","film director, illusionist",مخرج سينمائي وساحر
+Q4605,cinema,european,encyclopaedia-britannica,Sarah Bernhardt ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,,actrice de théâtre,stage actress,ممثلة مسرحية
+Q81082,sciences,european,encyclopaedia-britannica,Henri Poincaré ; lieu principal : Nancy (AV-E-1-005),Q40898,troisieme-republique-francaise,,,,,,
+Q719829,criminalite,european,wikipedia,Jules Bonnot ; lieu principal : Paris (AV-E-1-005),Q90,troisieme-republique-francaise,,,جول بونو,chef de la bande à Bonnot,leader of the Bonnot Gang,زعيم عصابة بونو
+Q40909,lettres,european,encyclopaedia-britannica,Virginia Woolf ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q3335,lettres,european,encyclopaedia-britannica,George Orwell ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q35064,lettres,european,encyclopaedia-britannica,Agatha Christie ; lieu principal : Torquay (AV-E-1-005),Q209055,royaume-uni,,,,,,
+Q892,lettres,european,encyclopaedia-britannica,J. R. R. Tolkien ; lieu principal : Oxford (AV-E-1-005),Q34217,royaume-uni,,,,"romancier, linguiste","novelist, linguist",روائي ولغوي
+Q34660,lettres,european,encyclopaedia-britannica,J. K. Rowling ; lieu principal : Edinburgh (AV-E-1-005),Q23436,royaume-uni,,,,,,
+Q93356,lettres,european,encyclopaedia-britannica,Seamus Heaney ; lieu principal : Derry (AV-E-1-005),Q163584,royaume-uni,,,,poète,poet,شاعر
+Q191023,lettres,european,encyclopaedia-britannica,Dylan Thomas ; lieu principal : Swansea (AV-E-1-005),Q23051,royaume-uni,,,,,,
+Q7374,cinema,european,encyclopaedia-britannica,Alfred Hitchcock ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q129429,cinema,european,encyclopaedia-britannica,Vivien Leigh ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q4573,cinema,european,encyclopaedia-britannica,Sean Connery ; lieu principal : Edinburgh (AV-E-1-005),Q23436,royaume-uni,,,,,,
+Q42786,cinema,european,encyclopaedia-britannica,Audrey Hepburn ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q168724,cinema,european,encyclopaedia-britannica,Emma Thompson ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q55238,cinema,european,encyclopaedia-britannica,Ken Loach ; lieu principal : Nuneaton (AV-E-1-005),Q175632,royaume-uni,,,,,,
+Q1203,musique,european,new-grove-music,John Lennon ; lieu principal : Liverpool (AV-E-1-005),Q24826,royaume-uni,,,,,,
+Q2599,musique,european,new-grove-music,Paul McCartney ; lieu principal : Liverpool (AV-E-1-005),Q24826,royaume-uni,,,,auteur-compositeur-interprète,singer-songwriter,مغن ومؤلف أغان
+Q5383,musique,european,new-grove-music,David Bowie ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q15869,musique,european,new-grove-music,Freddie Mercury ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q15897,musique,european,encyclopaedia-britannica,Amy Winehouse ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q2808,musique,european,new-grove-music,Elton John ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q150767,musique,european,new-grove-music,Benjamin Britten ; lieu principal : Aldeburgh (AV-E-1-005),Q2077402,royaume-uni,,,,compositeur,composer,ملحن
+Q151097,arts,european,dictionary-of-art,Henry Moore ; lieu principal : Castleford (AV-E-1-005),Q546485,royaume-uni,,,,,,
+Q154340,arts,european,dictionary-of-art,Francis Bacon ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q47780,arts,european,encyclopaedia-britannica,Zaha Hadid ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q17714,sciences,european,encyclopaedia-britannica,Stephen Hawking ; lieu principal : Cambridge (AV-E-1-005),Q350,royaume-uni,,,,,,
+Q37064,medecine,european,encyclopaedia-britannica,Alexander Fleming ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q7474,sciences,european,encyclopaedia-britannica,Rosalind Franklin ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,Rosalind Franklin,Rosalind Franklin,,,,
+Q80,sciences,european,encyclopaedia-britannica,Tim Berners-Lee ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,,,
+Q9123,sciences,european,encyclopaedia-britannica,Ernest Rutherford ; lieu principal : Cambridge (AV-E-1-005),Q350,royaume-uni,,,,,,
+Q171583,sport,european,encyclopaedia-britannica,Bobby Charlton ; lieu principal : Manchester (AV-E-1-005),Q18125,royaume-uni,,,,,,
+Q164521,sport,european,encyclopaedia-britannica,George Best ; lieu principal : Belfast (AV-E-1-005),Q10686,royaume-uni,,,,,,
+Q10520,sport,european,encyclopaedia-britannica,David Beckham ; lieu principal : Manchester (AV-E-1-005),Q18125,royaume-uni,,,,,,
+Q9673,sport,european,encyclopaedia-britannica,Lewis Hamilton ; lieu principal : Stevenage (AV-E-1-005),Q19795,royaume-uni,,Lewis Hamilton,,,,
+Q319351,sport,european,encyclopaedia-britannica,Roger Bannister ; lieu principal : Oxford (AV-E-1-005),Q34217,royaume-uni,,,,,,
+Q560955,criminalite,european,wikipedia,Ronnie Biggs ; lieu principal : London (AV-E-1-005),Q84,royaume-uni,,,,participant à l'attaque du train postal (1963),Great Train Robber (1963),أحد لصوص قطار البريد (1963)
+Q310260,criminalite,european,wikipedia,Harold Shipman ; lieu principal : Hyde (AV-E-1-005),Q2080165,royaume-uni,,,,"médecin, tueur en série","doctor, serial killer",طبيب وقاتل متسلسل
+Q7371,cinema,european,encyclopaedia-britannica,Federico Fellini ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q43252,cinema,european,encyclopaedia-britannica,Sophia Loren ; lieu principal : Naples (AV-E-1-005),Q2634,italie,,,,,,
+Q55469,cinema,european,encyclopaedia-britannica,Marcello Mastroianni ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q164562,cinema,european,encyclopaedia-britannica,Sergio Leone ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q56011,cinema,european,encyclopaedia-britannica,Anna Magnani ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q53004,cinema,european,encyclopaedia-britannica,Vittorio De Sica ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q37615,musique,european,new-grove-music,Luciano Pavarotti ; lieu principal : Modena (AV-E-1-005),Q279,italie,,Luciano Pavarotti,,,,
+Q23848,musique,european,new-grove-music,Ennio Morricone ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,compositeur de musique de film,film composer,ملحن موسيقى الأفلام
+Q128297,musique,european,new-grove-music,Maria Callas ; lieu principal : Milan (AV-E-1-005),Q490,italie,Maria Callas,Maria Callas,,cantatrice,opera singer,مغنية أوبرا
+Q154756,lettres,european,encyclopaedia-britannica,Italo Calvino ; lieu principal : Turin (AV-E-1-005),Q495,italie,,,,,,
+Q12807,lettres,european,encyclopaedia-britannica,Umberto Eco ; lieu principal : Bologna (AV-E-1-005),Q1891,italie,,,,,,
+Q153670,lettres,european,encyclopaedia-britannica,Primo Levi ; lieu principal : Turin (AV-E-1-005),Q495,italie,,,,,,
+Q275979,lettres,european,encyclopaedia-britannica,Elsa Morante ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q765,lettres,european,encyclopaedia-britannica,Dario Fo ; lieu principal : Milan (AV-E-1-005),Q490,italie,,,,,,
+Q120993,arts,european,dictionary-of-art,Amedeo Modigliani ; lieu principal : Livorno (AV-E-1-005),Q6761,royaume-d-italie,,,,,,
+Q190148,arts,european,encyclopaedia-britannica,Renzo Piano ; lieu principal : Genoa (AV-E-1-005),Q1449,italie,,,,architecte,architect,معماري
+Q185007,medecine,european,encyclopaedia-britannica,Rita Levi-Montalcini ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q8753,sciences,european,encyclopaedia-britannica,Enrico Fermi ; lieu principal : Rome (AV-E-1-005),Q220,italie,,,,,,
+Q181282,sport,european,encyclopaedia-britannica,Enzo Ferrari ; lieu principal : Maranello (AV-E-1-005),Q100060,italie,,,,"constructeur automobile, pilote","car maker, racing driver",صانع سيارات وسائق سباقات
+Q219912,sport,european,encyclopaedia-britannica,Fausto Coppi ; lieu principal : Castellania Coppi (AV-E-1-005),Q17324,italie,,,,,,
+Q483027,sport,european,encyclopaedia-britannica,Paolo Maldini ; lieu principal : Milan (AV-E-1-005),Q490,italie,,,,footballeur,footballer,لاعب كرة قدم
+Q67964,sport,european,encyclopaedia-britannica,Roberto Baggio ; lieu principal : Caldogno (AV-E-1-005),Q48011,italie,,,,,,
+Q5444,sport,european,encyclopaedia-britannica,Pietro Mennea ; lieu principal : Barletta (AV-E-1-005),Q13470,italie,,,,,,
+Q312308,criminalite,european,encyclopaedia-britannica,Salvatore Riina ; lieu principal : Corleone (AV-E-1-005),Q485724,italie,Totò Riina,Salvatore Riina,,chef mafieux,crime boss,زعيم مافيا
+Q316315,criminalite,european,wikipedia,Bernardo Provenzano ; lieu principal : Corleone (AV-E-1-005),Q485724,italie,,,,chef mafieux,crime boss,زعيم مافيا
+Q207073,criminalite,european,encyclopaedia-britannica,Giovanni Falcone ; lieu principal : Palermo (AV-E-1-005),Q2656,italie,,,,juge antimafia,anti-Mafia judge,قاض مكافح للمافيا
+Q312302,criminalite,european,wikipedia,Paolo Borsellino ; lieu principal : Palermo (AV-E-1-005),Q2656,italie,,,,juge antimafia,anti-Mafia judge,قاض مكافح للمافيا
+Q5577,arts,european,dictionary-of-art,Salvador Dalí ; lieu principal : Figueres (AV-E-1-005),Q6839,espagne,,,,,,
+Q152384,arts,european,dictionary-of-art,Joan Miró ; lieu principal : Barcelona (AV-E-1-005),Q1492,espagne,,,,,,
+Q25328,arts,european,dictionary-of-art,Antoni Gaudí ; lieu principal : Barcelona (AV-E-1-005),Q1492,espagne,,,,,,
+Q381088,arts,european,dictionary-of-art,Cristóbal Balenciaga ; lieu principal : Getaria (AV-E-1-005),Q849330,espagne,,,,couturier,fashion designer,مصمم أزياء
+Q243771,lettres,european,encyclopaedia-britannica,Antonio Machado ; lieu principal : Seville (AV-E-1-005),Q8717,espagne,,,,,,
+Q132589,lettres,european,encyclopaedia-britannica,Camilo José Cela ; lieu principal : Madrid (AV-E-1-005),Q2807,espagne,,,,,,
+Q269123,lettres,european,wikipedia,Carmen Laforet ; lieu principal : Barcelona (AV-E-1-005),Q1492,espagne,,,,,,
+Q193283,musique,european,new-grove-music,Manuel de Falla ; lieu principal : Granada (AV-E-1-005),Q8810,espagne,,,,,,
+Q192529,musique,european,new-grove-music,Andrés Segovia ; lieu principal : Linares (AV-E-1-005),Q281272,espagne,,,,guitariste classique,classical guitarist,عازف غيتار كلاسيكي
+Q153300,musique,european,new-grove-music,Paco de Lucía ; lieu principal : Algeciras (AV-E-1-005),Q484552,espagne,,,,,,
+Q312093,musique,european,new-grove-music,Camarón de la Isla ; lieu principal : San Fernando (AV-E-1-005),Q741765,espagne,,,,,,
+Q151435,musique,european,new-grove-music,Montserrat Caballé ; lieu principal : Barcelona (AV-E-1-005),Q1492,espagne,,,,,,
+Q208537,musique,european,new-grove-music,Pau Casals ; lieu principal : El Vendrell (AV-E-1-005),Q929759,espagne,,,,"violoncelliste, chef d'orchestre","cellist, conductor",عازف تشيلو وقائد أوركسترا
+Q55171,cinema,european,encyclopaedia-britannica,Pedro Almodóvar ; lieu principal : Madrid (AV-E-1-005),Q2807,espagne,,,,,,
+Q39666,cinema,european,encyclopaedia-britannica,Penélope Cruz ; lieu principal : Alcobendas (AV-E-1-005),Q487679,espagne,,,,,,
+Q105542,sport,european,encyclopaedia-britannica,Miguel Induráin ; lieu principal : Villava (AV-E-1-005),Q600671,espagne,,,,coureur cycliste,racing cyclist,دراج
+Q10132,sport,european,encyclopaedia-britannica,Rafael Nadal ; lieu principal : Manacor (AV-E-1-005),Q49567,espagne,,,,joueur de tennis,tennis player,لاعب تنس
+Q43729,sport,european,encyclopaedia-britannica,Andrés Iniesta ; lieu principal : Fuentealbilla (AV-E-1-005),Q389171,espagne,,,,,,
+Q272190,sport,european,wikipedia,Severiano Ballesteros ; lieu principal : Pedreña (AV-E-1-005),Q3754560,espagne,,Severiano Ballesteros,,,,
+Q150526,medecine,european,encyclopaedia-britannica,Santiago Ramón y Cajal ; lieu principal : Madrid (AV-E-1-005),Q2807,espagne,,,,,,
+Q3320231,sciences,european,wikipedia,Margarita Salas ; lieu principal : Madrid (AV-E-1-005),Q2807,espagne,,,,,,
+Q173481,lettres,european,encyclopaedia-britannica,Fernando Pessoa ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,,,,,
+Q37060,lettres,european,encyclopaedia-britannica,José Saramago ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,,,,,
+Q235992,lettres,european,wikipedia,Sophia de Mello Breyner Andresen ; lieu principal : Porto (AV-E-1-005),Q36433,portugal,,,,,,
+Q214813,musique,european,new-grove-music,Amália Rodrigues ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,,,,,
+Q559269,musique,european,new-grove-music,Zeca Afonso ; lieu principal : Coimbra (AV-E-1-005),Q45412,portugal,,Zeca Afonso,زيكا أفونسو,,,
+Q43264,cinema,european,encyclopaedia-britannica,Manoel de Oliveira ; lieu principal : Porto (AV-E-1-005),Q36433,portugal,,,,,,
+Q235318,arts,european,wikipedia,Paula Rego ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,,,,,
+Q251365,arts,european,dictionary-of-art,Álvaro Siza Vieira ; lieu principal : Porto (AV-E-1-005),Q36433,portugal,,,,,,
+Q162043,sport,european,encyclopaedia-britannica,Eusébio ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,,,,,
+Q11571,sport,european,encyclopaedia-britannica,Cristiano Ronaldo ; lieu principal : Funchal (AV-E-1-005),Q25444,portugal,,,,,,
+Q231084,sport,european,wikipedia,Rosa Mota ; lieu principal : Porto (AV-E-1-005),Q36433,portugal,,,,,,
+Q273219,medecine,european,encyclopaedia-britannica,Egas Moniz ; lieu principal : Lisbon (AV-E-1-005),Q597,portugal,,Egas Moniz,,,,
+Q37030,lettres,european,encyclopaedia-britannica,Thomas Mann ; lieu principal : Lübeck (AV-E-1-005),Q2843,allemagne,,,,,,
+Q25973,lettres,european,encyclopaedia-britannica,Hermann Hesse ; lieu principal : Calw (AV-E-1-005),Q487921,allemagne,,,,,,
+Q38757,lettres,european,encyclopaedia-britannica,Bertolt Brecht ; lieu principal : Berlin (AV-E-1-005),Q64,allemagne,,,,,,
+Q6538,lettres,european,encyclopaedia-britannica,Günter Grass ; lieu principal : Lübeck (AV-E-1-005),Q2843,allemagne,,,,,,
+Q42747,lettres,european,encyclopaedia-britannica,Heinrich Böll ; lieu principal : Cologne (AV-E-1-005),Q365,allemagne,,,,,,
+Q60025,philosophie,european,encyclopaedia-britannica,Hannah Arendt ; lieu principal : Hanover (AV-E-1-005),Q1715,allemagne,,,,,,
+Q48301,philosophie,european,encyclopaedia-britannica,Martin Heidegger ; lieu principal : Freiburg im Breisgau (AV-E-1-005),Q2833,allemagne,,,,,,
+Q76357,philosophie,european,encyclopaedia-britannica,Jürgen Habermas ; lieu principal : Frankfurt (AV-E-1-005),Q1794,allemagne,,Jürgen Habermas,,,,
+Q19504,cinema,european,encyclopaedia-britannica,Fritz Lang ; lieu principal : Berlin (AV-E-1-005),Q64,allemagne,,,,,,
+Q4612,cinema,european,encyclopaedia-britannica,Marlene Dietrich ; lieu principal : Berlin (AV-E-1-005),Q64,allemagne,Marlene Dietrich,Marlene Dietrich,,,,
+Q44131,cinema,european,encyclopaedia-britannica,Werner Herzog ; lieu principal : Munich (AV-E-1-005),Q1726,allemagne,,,,,,
+Q44426,cinema,european,encyclopaedia-britannica,Rainer Werner Fassbinder ; lieu principal : Munich (AV-E-1-005),Q1726,allemagne,,,,,,
+Q78469,cinema,european,encyclopaedia-britannica,Romy Schneider ; lieu principal : Berlin (AV-E-1-005),Q64,allemagne,,,,,,
+Q55004,musique,european,new-grove-music,Kurt Weill ; lieu principal : Dessau (AV-E-1-005),Q487070,republique-de-weimar,,,,,,
+Q159099,musique,european,new-grove-music,Nina Hagen ; lieu principal : Berlin (AV-E-1-005),Q64,allemagne,,,,,,
+Q154556,musique,european,new-grove-music,Karlheinz Stockhausen ; lieu principal : Kürten (AV-E-1-005),Q245542,allemagne,,,,,,
+Q153965,arts,european,dictionary-of-art,Joseph Beuys ; lieu principal : Düsseldorf (AV-E-1-005),Q1718,allemagne,,,,"sculpteur, artiste de performance","sculptor, performance artist",نحات وفنان أداء
+Q164351,arts,european,dictionary-of-art,Gerhard Richter ; lieu principal : Cologne (AV-E-1-005),Q365,allemagne,,,,,,
+Q142472,arts,european,dictionary-of-art,Käthe Kollwitz ; lieu principal : Berlin (AV-E-1-005),Q64,republique-de-weimar,,,,,,
+Q61071,arts,european,dictionary-of-art,Walter Gropius ; lieu principal : Dessau (AV-E-1-005),Q487070,allemagne,,,,,,
+Q9021,sciences,european,encyclopaedia-britannica,Max Planck ; lieu principal : Berlin (AV-E-1-005),Q64,empire-allemand,,,,,,
+Q40904,sciences,european,encyclopaedia-britannica,Werner Heisenberg ; lieu principal : Göttingen (AV-E-1-005),Q3033,allemagne,,,,,,
+Q37193,medecine,european,encyclopaedia-britannica,Robert Koch ; lieu principal : Berlin (AV-E-1-005),Q64,empire-allemand,,,,,,
+Q4457,sport,european,encyclopaedia-britannica,Franz Beckenbauer ; lieu principal : Munich (AV-E-1-005),Q1726,allemagne,,,,,,
+Q11662,sport,european,encyclopaedia-britannica,Steffi Graf ; lieu principal : Brühl (AV-E-1-005),Q22962,allemagne,,,,,,
+Q9671,sport,european,encyclopaedia-britannica,Michael Schumacher ; lieu principal : Kerpen (AV-E-1-005),Q3959,allemagne,,,,pilote de Formule 1,Formula One driver,سائق فورمولا 1
+Q77102,sport,european,encyclopaedia-britannica,Max Schmeling ; lieu principal : Hamburg (AV-E-1-005),Q1055,allemagne,,,,,,
+Q76334,sport,european,encyclopaedia-britannica,Boris Becker ; lieu principal : Leimen (AV-E-1-005),Q23007,allemagne,,,,joueur de tennis,tennis player,لاعب تنس
+Q57382,lettres,european,encyclopaedia-britannica,Christa Wolf ; lieu principal : East Berlin (AV-E-1-005),Q56037,republique-democratique-allemande,,,,,,
+Q58028,sport,european,encyclopaedia-britannica,Katarina Witt ; lieu principal : Chemnitz (AV-E-1-005),Q2795,republique-democratique-allemande,,,,patineuse artistique,figure skater,متزلجة فنية
+Q57229,sciences,european,encyclopaedia-britannica,Sigmund Jähn ; lieu principal : Strausberg (AV-E-1-005),Q490521,republique-democratique-allemande,,,,cosmonaute,cosmonaut,رائد فضاء
+Q34661,arts,european,dictionary-of-art,Gustav Klimt ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche-hongrie,,,,,,
+Q44032,arts,european,dictionary-of-art,Egon Schiele ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche-hongrie,,,,,,
+Q7304,musique,european,new-grove-music,Gustav Mahler ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche-hongrie,,,,,,
+Q905,lettres,european,encyclopaedia-britannica,Franz Kafka ; lieu principal : Prague (AV-E-1-005),Q1085,autriche-hongrie,,,,,,
+Q9036,sciences,european,encyclopaedia-britannica,Nikola Tesla ; lieu principal : Gospić (AV-E-1-005),Q319276,autriche-hongrie,,,,,,
+Q78491,lettres,european,encyclopaedia-britannica,Stefan Zweig ; lieu principal : Salzburg (AV-E-1-005),Q34713,autriche,,,,,,
+Q47243,lettres,european,encyclopaedia-britannica,Elfriede Jelinek ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,,,
+Q9391,philosophie,european,encyclopaedia-britannica,Ludwig Wittgenstein ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,,,
+Q9130,sciences,european,encyclopaedia-britannica,Erwin Schrödinger ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,,,
+Q154895,musique,european,new-grove-music,Herbert von Karajan ; lieu principal : Salzburg (AV-E-1-005),Q34713,autriche,,,,,,
+Q44398,musique,european,new-grove-music,Falco ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,chanteur,singer,مغن
+Q78489,sport,european,encyclopaedia-britannica,Niki Lauda ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,Niki Lauda,Niki Lauda,,pilote de Formule 1,Formula One driver,سائق فورمولا 1
+Q84199,cinema,european,encyclopaedia-britannica,Michael Haneke ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,,,
+Q2685,cinema,european,encyclopaedia-britannica,Arnold Schwarzenegger ; lieu principal : Graz (AV-E-1-005),Q13298,autriche,,,,,,
+Q151836,arts,european,dictionary-of-art,Friedensreich Hundertwasser ; lieu principal : Vienna (AV-E-1-005),Q1741,autriche,,,,,,
+Q41532,medecine,european,encyclopaedia-britannica,Carl Jung ; lieu principal : Zürich (AV-E-1-005),Q72,suisse,,,,,,
+Q123190,sciences,european,encyclopaedia-britannica,Jean Piaget ; lieu principal : Geneva (AV-E-1-005),Q71,suisse,,,,"psychologue, biologiste","psychologist, biologist",عالم نفس وأحياء
+Q157194,arts,european,dictionary-of-art,Alberto Giacometti ; lieu principal : Borgonovo (AV-E-1-005),Q13100491,suisse,,,,,,
+Q44007,arts,european,dictionary-of-art,Paul Klee ; lieu principal : Bern (AV-E-1-005),Q70,suisse,,Paul Klee,,,,
+Q23481,lettres,european,encyclopaedia-britannica,Friedrich Dürrenmatt ; lieu principal : Neuchâtel (AV-E-1-005),Q69345,suisse,,,,,,
+Q115483,lettres,european,encyclopaedia-britannica,Max Frisch ; lieu principal : Zürich (AV-E-1-005),Q72,suisse,,,,,,
+Q53001,cinema,european,encyclopaedia-britannica,Jean-Luc Godard ; lieu principal : Rolle (AV-E-1-005),Q69570,suisse,,,,,,
+Q1426,sport,european,encyclopaedia-britannica,Roger Federer ; lieu principal : Basel (AV-E-1-005),Q78,suisse,,Roger Federer,,,,
+Q464376,voyage,european,wikipedia,Ella Maillart ; lieu principal : Geneva (AV-E-1-005),Q71,suisse,,,إيلا مايار,,,
+Q210719,sciences,european,encyclopaedia-britannica,Auguste Piccard ; lieu principal : Lausanne (AV-E-1-005),Q807,suisse,,,,,,
+Q1666,musique,european,new-grove-music,Jacques Brel ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q365567,musique,european,new-grove-music,Toots Thielemans ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,harmoniciste de jazz,jazz harmonica player,عازف هارمونيكا جاز
+Q313453,musique,european,encyclopaedia-britannica,Stromae ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q52985,arts,european,dictionary-of-art,Hergé ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,auteur de bande dessinée,comics creator,مؤلف قصص مصورة
+Q7836,arts,european,dictionary-of-art,René Magritte ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q49744,arts,european,dictionary-of-art,Victor Horta ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q128790,lettres,european,encyclopaedia-britannica,Georges Simenon ; lieu principal : Liège (AV-E-1-005),Q3992,belgique,,,,,,
+Q49747,lettres,european,encyclopaedia-britannica,Maurice Maeterlinck ; lieu principal : Ghent (AV-E-1-005),Q1296,belgique,,,,,,
+Q103756,sport,european,encyclopaedia-britannica,Eddy Merckx ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q173123,sport,european,wikipedia,Jacky Ickx ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q11682,sport,european,encyclopaedia-britannica,Justine Henin ; lieu principal : Liège (AV-E-1-005),Q3992,belgique,,,,,,
+Q12998,sciences,european,encyclopaedia-britannica,Georges Lemaître ; lieu principal : Leuven (AV-E-1-005),Q118958,belgique,,,,,,
+Q239823,cinema,european,encyclopaedia-britannica,Chantal Akerman ; lieu principal : Brussels (AV-E-1-005),Q240,belgique,,,,,,
+Q32484,criminalite,european,wikipedia,Marc Dutroux ; lieu principal : Charleroi (AV-E-1-005),Q81046,belgique,,Marc Dutroux,مارك دوترو,"criminel, condamné à perpétuité","criminal, sentenced to life",مجرم محكوم بالمؤبد
+Q151803,arts,european,dictionary-of-art,Piet Mondrian ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,,,
+Q1470,arts,european,dictionary-of-art,M. C. Escher ; lieu principal : Leeuwarden (AV-E-1-005),Q25390,pays-bas,M. C. Escher,M. C. Escher,,,,
+Q927,lettres,european,encyclopaedia-britannica,Harry Mulisch ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,,,
+Q239522,lettres,european,wikipedia,Annie M. G. Schmidt ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,Annie M. G. Schmidt,,,,
+Q17163,sport,european,encyclopaedia-britannica,Johan Cruyff ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,Johan Cruyff,Johan Cruyff,,,,
+Q483629,sport,european,encyclopaedia-britannica,Marco van Basten ; lieu principal : Utrecht (AV-E-1-005),Q803,pays-bas,,,,"footballeur, entraîneur","footballer, manager",لاعب كرة قدم ومدرب
+Q229046,sport,european,encyclopaedia-britannica,Fanny Blankers-Koen ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,,,
+Q536992,sport,european,wikipedia,Anton Geesink ; lieu principal : Utrecht (AV-E-1-005),Q803,pays-bas,,,أنطون خيسينك,judoka,judoka,لاعب جودو
+Q129079,cinema,european,encyclopaedia-britannica,Paul Verhoeven ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,,,
+Q158370,musique,european,new-grove-music,Bernard Haitink ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,,,
+Q107609,medecine,european,encyclopaedia-britannica,Christiaan Eijkman ; lieu principal : Utrecht (AV-E-1-005),Q803,pays-bas,,,,,,
+Q456399,criminalite,european,wikipedia,Willem Holleeder ; lieu principal : Amsterdam (AV-E-1-005),Q727,pays-bas,,,,criminel,criminal,مجرم
+Q15983,sport,european,wikipedia,Charly Gaul ; lieu principal : Luxembourg City (AV-E-1-005),Q1842,luxembourg,,,,,,
+Q313899,arts,european,dictionary-of-art,Edward Steichen ; lieu principal : Bivange (AV-E-1-005),Q879165,luxembourg,,,,,,
+Q133232,sciences,european,encyclopaedia-britannica,Gabriel Lippmann ; lieu principal : Luxembourg City (AV-E-1-005),Q1842,luxembourg,,,,,,
+Q3925,cinema,european,encyclopaedia-britannica,Grace Kelly ; lieu principal : Monaco (AV-E-1-005),Q235,monaco,,,,,,
+Q17541912,sport,european,encyclopaedia-britannica,Charles Leclerc ; lieu principal : Monaco (AV-E-1-005),Q235,monaco,,Charles Leclerc,,,,
+Q6882,lettres,european,encyclopaedia-britannica,James Joyce ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,,,
+Q37327,lettres,european,encyclopaedia-britannica,Samuel Beckett ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,,,
+Q40213,lettres,european,encyclopaedia-britannica,W. B. Yeats ; lieu principal : Sligo (AV-E-1-005),Q190002,eire,,W. B. Yeats,,,,
+Q193982,musique,european,encyclopaedia-britannica,Sinéad O'Connor ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,,,
+Q834621,musique,european,encyclopaedia-britannica,Bono ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,,,
+Q229276,cinema,european,encyclopaedia-britannica,Maureen O'Hara ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,,,
+Q262699,sport,european,wikipedia,Katie Taylor ; lieu principal : Bray (AV-E-1-005),Q652000,eire,,,,,,
+Q237541,criminalite,european,encyclopaedia-britannica,Veronica Guerin ; lieu principal : Dublin (AV-E-1-005),Q1761,eire,,,,journaliste d'investigation,investigative journalist,صحفية استقصائية
+Q7085,sciences,european,encyclopaedia-britannica,Niels Bohr ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,physicien,physicist,فيزيائي
+Q182804,lettres,european,encyclopaedia-britannica,Karen Blixen ; lieu principal : Rungsted (AV-E-1-005),Q946886,danemark,,,,"romancière, nouvelliste","novelist, short story writer",روائية وقاصة
+Q6512,philosophie,european,encyclopaedia-britannica,Søren Kierkegaard ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,,,
+Q5673,lettres,european,encyclopaedia-britannica,Hans Christian Andersen ; lieu principal : Odense (AV-E-1-005),Q25331,danemark,,,,"écrivain, conteur","writer, storyteller",كاتب حكايات
+Q205139,musique,european,new-grove-music,Carl Nielsen ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,compositeur,composer,ملحن
+Q273572,arts,european,dictionary-of-art,Arne Jacobsen ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,,,
+Q133730,cinema,european,encyclopaedia-britannica,Lars von Trier ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,,,
+Q51127,cinema,european,encyclopaedia-britannica,Carl Theodor Dreyer ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,,,
+Q188720,sport,european,encyclopaedia-britannica,Michael Laudrup ; lieu principal : Copenhagen (AV-E-1-005),Q1748,danemark,,,,,,
+Q41406,arts,european,dictionary-of-art,Edvard Munch ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,,,
+Q36661,lettres,european,encyclopaedia-britannica,Henrik Ibsen ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,,,
+Q80621,musique,european,new-grove-music,Edvard Grieg ; lieu principal : Bergen (AV-E-1-005),Q26793,norvege,,,,,,
+Q926,voyage,european,encyclopaedia-britannica,Roald Amundsen ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,,,
+Q72292,voyage,european,encyclopaedia-britannica,Fridtjof Nansen ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,"explorateur polaire, diplomate","polar explorer, diplomat",مستكشف قطبي ودبلوماسي
+Q133622,voyage,european,encyclopaedia-britannica,Thor Heyerdahl ; lieu principal : Larvik (AV-E-1-005),Q2284798,norvege,,,,,,
+Q80889,lettres,european,encyclopaedia-britannica,Sigrid Undset ; lieu principal : Lillehammer (AV-E-1-005),Q101341,norvege,,,,,,
+Q191064,cinema,european,encyclopaedia-britannica,Liv Ullmann ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,,,
+Q204205,sport,european,encyclopaedia-britannica,Sonja Henie ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,"patineuse artistique, actrice","figure skater, actress",متزلجة فنية وممثلة
+Q106807,sport,european,encyclopaedia-britannica,Magnus Carlsen ; lieu principal : Oslo (AV-E-1-005),Q585,norvege,,,,,,
+Q23810,sciences,european,encyclopaedia-britannica,Alfred Nobel ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,,,
+Q55767,lettres,european,encyclopaedia-britannica,Astrid Lindgren ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,,,
+Q7724,lettres,european,encyclopaedia-britannica,August Strindberg ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,August Strindberg,,,,
+Q44519,lettres,european,encyclopaedia-britannica,Selma Lagerlöf ; lieu principal : Sunne (AV-E-1-005),Q1886476,suede,,,,,,
+Q7546,cinema,european,encyclopaedia-britannica,Ingmar Bergman ; lieu principal : Fårö (AV-E-1-005),Q1004693,suede,,,,,,
+Q5443,cinema,european,encyclopaedia-britannica,Greta Garbo ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,,,
+Q43247,cinema,european,encyclopaedia-britannica,Ingrid Bergman ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,,,
+Q104506,sport,european,encyclopaedia-britannica,Björn Borg ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,,,
+Q46896,sport,european,encyclopaedia-britannica,Zlatan Ibrahimović ; lieu principal : Malmö (AV-E-1-005),Q2211,suede,,,,footballeur,footballer,لاعب كرة قدم
+Q173144,musique,european,new-grove-music,Agnetha Fältskog ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,,,chanteuse (ABBA),singer (ABBA),مغنية (آبا)
+Q505476,musique,european,encyclopaedia-britannica,Avicii ; lieu principal : Stockholm (AV-E-1-005),Q1754,suede,,Avicii,,"producteur de musique, DJ","music producer, DJ",منتج موسيقي ودي جي
+Q45682,musique,european,new-grove-music,Jean Sibelius ; lieu principal : Järvenpää (AV-E-1-005),Q208293,finlande,,,,,,
+Q82840,arts,european,dictionary-of-art,Alvar Aalto ; lieu principal : Helsinki (AV-E-1-005),Q1757,finlande,,,,,,
+Q102071,lettres,european,encyclopaedia-britannica,Tove Jansson ; lieu principal : Helsinki (AV-E-1-005),Q1757,finlande,,,,"écrivaine, illustratrice","writer, illustrator",كاتبة ورسامة
+Q101942,sport,european,encyclopaedia-britannica,Paavo Nurmi ; lieu principal : Turku (AV-E-1-005),Q38511,finlande,,,,,,
+Q172842,sport,european,encyclopaedia-britannica,Mika Häkkinen ; lieu principal : Vantaa (AV-E-1-005),Q127623,finlande,,,,,,
+Q276186,cinema,european,encyclopaedia-britannica,Aki Kaurismäki ; lieu principal : Helsinki (AV-E-1-005),Q1757,finlande,,,,,,
+Q34253,sciences,european,encyclopaedia-britannica,Linus Torvalds ; lieu principal : Helsinki (AV-E-1-005),Q1757,finlande,,,,"informaticien, créateur de Linux","software engineer, creator of Linux",مهندس برمجيات ومبتكر لينكس
+Q185489,resistance,european,encyclopaedia-britannica,Simo Häyhä ; lieu principal : Rautjärvi (AV-E-1-005),Q1009607,finlande,,,,,,
+Q80321,lettres,european,encyclopaedia-britannica,Halldór Laxness ; lieu principal : Reykjavík (AV-E-1-005),Q1764,islande,,,,,,
+Q42455,musique,european,encyclopaedia-britannica,Björk ; lieu principal : Reykjavík (AV-E-1-005),Q1764,islande,,,,,,
+Q189797,politique,european,encyclopaedia-britannica,Vigdís Finnbogadóttir ; lieu principal : Reykjavík (AV-E-1-005),Q1764,islande,,,,,,
+Q187396,sport,european,encyclopaedia-britannica,Eiður Guðjohnsen ; lieu principal : Reykjavík (AV-E-1-005),Q1764,islande,Eiður Guðjohnsen,Eiður Guðjohnsen,,,,
+Q42552,lettres,european,encyclopaedia-britannica,Wisława Szymborska ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,,,,,,
+Q45970,lettres,european,encyclopaedia-britannica,Czesław Miłosz ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,,,,,,
+Q6530,lettres,european,encyclopaedia-britannica,Stanisław Lem ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,,Stanisław Lem,,écrivain de science-fiction,science fiction writer,كاتب خيال علمي
+Q254032,lettres,european,encyclopaedia-britannica,Olga Tokarczuk ; lieu principal : Wrocław (AV-E-1-005),Q1799,pologne,,,,,,
+Q106685,cinema,european,encyclopaedia-britannica,Andrzej Wajda ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,,,,,,
+Q55165,cinema,european,encyclopaedia-britannica,Krzysztof Kieślowski ; lieu principal : Warsaw (AV-E-1-005),Q270,pologne,,,,,,
+Q153469,musique,european,new-grove-music,Krzysztof Penderecki ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,,,,,,
+Q183182,musique,european,new-grove-music,Arthur Rubinstein ; lieu principal : Łódź (AV-E-1-005),Q580,pologne,,,,,,
+Q989,droit,european,encyclopaedia-britannica,Pope John Paul II ; lieu principal : Kraków (AV-E-1-005),Q31487,pologne,Jean-Paul II,Pope John Paul II,,pape de 1978 à 2005,pope from 1978 to 2005,بابا الكنيسة الكاثوليكية (1978-2005)
+Q444,politique,european,encyclopaedia-britannica,Lech Wałęsa ; lieu principal : Gdańsk (AV-E-1-005),Q1792,pologne,,,,,,
+Q151269,sport,european,encyclopaedia-britannica,Robert Lewandowski ; lieu principal : Warsaw (AV-E-1-005),Q270,pologne,,,,,,
+Q229424,sport,european,encyclopaedia-britannica,Irena Szewińska ; lieu principal : Warsaw (AV-E-1-005),Q270,pologne,,,,,,
+Q152441,resistance,european,encyclopaedia-britannica,Janusz Korczak ; lieu principal : Warsaw (AV-E-1-005),Q270,pologne,,Janusz Korczak,,,,
+Q151932,resistance,european,encyclopaedia-britannica,Irena Sendler ; lieu principal : Warsaw (AV-E-1-005),Q270,pologne,,,,"infirmière, résistante","nurse, resistance member",ممرضة ومقاومة
+Q93166,lettres,european,encyclopaedia-britannica,Milan Kundera ; lieu principal : Brno (AV-E-1-005),Q14960,tchequie,,,,,,
+Q242130,lettres,european,encyclopaedia-britannica,Bohumil Hrabal ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,,,,
+Q155855,lettres,european,encyclopaedia-britannica,Karel Čapek ; lieu principal : Prague (AV-E-1-005),Q1085,tchecoslovaquie,,,,,,
+Q146691,arts,european,dictionary-of-art,Alphonse Mucha ; lieu principal : Prague (AV-E-1-005),Q1085,tchecoslovaquie,,,,"peintre, affichiste","painter, poster artist",رسام ومصمم ملصقات
+Q7298,musique,european,new-grove-music,Antonín Dvořák ; lieu principal : Prague (AV-E-1-005),Q1085,autriche-hongrie,,,,compositeur,composer,ملحن
+Q184933,musique,european,new-grove-music,Leoš Janáček ; lieu principal : Brno (AV-E-1-005),Q14960,tchecoslovaquie,,,,,,
+Q51525,cinema,european,encyclopaedia-britannica,Miloš Forman ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,,,,
+Q333187,musique,european,new-grove-music,Karel Gott ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,,,,
+Q52589,sport,european,encyclopaedia-britannica,Emil Zátopek ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,,coureur de fond,long-distance runner,عداء مسافات طويلة
+Q54545,sport,european,encyclopaedia-britannica,Martina Navratilova ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,,joueuse de tennis,tennis player,لاعبة تنس
+Q295345,sport,european,encyclopaedia-britannica,Jaromír Jágr ; lieu principal : Kladno (AV-E-1-005),Q155993,tchequie,,,يارومير ياغر,,,
+Q730128,sciences,european,wikipedia,Otto Wichterle ; lieu principal : Prague (AV-E-1-005),Q1085,tchequie,,,أوتو فيشترله,,,
+Q150543,politique,european,encyclopaedia-britannica,Alexander Dubček ; lieu principal : Bratislava (AV-E-1-005),Q1780,tchecoslovaquie,,,,,,
+Q715455,cinema,european,wikipedia,Ján Kadár ; lieu principal : Bratislava (AV-E-1-005),Q1780,tchecoslovaquie,,,,,,
+Q309911,sport,european,encyclopaedia-britannica,Peter Sagan ; lieu principal : Žilina (AV-E-1-005),Q25797,slovaquie,,,,,,
+Q312642,sport,european,wikipedia,Marián Hossa ; lieu principal : Trenčín (AV-E-1-005),Q145002,slovaquie,,,ماريان هوسا,,,
+Q83326,musique,european,new-grove-music,Béla Bartók ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q153008,musique,european,new-grove-music,Zoltán Kodály ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,"compositeur, pédagogue","composer, educator",ملحن ومربّ
+Q47755,lettres,european,encyclopaedia-britannica,Imre Kertész ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q36951,lettres,european,encyclopaedia-britannica,Sándor Márai ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q512062,lettres,european,encyclopaedia-britannica,László Krasznahorkai ; lieu principal : Gyula (AV-E-1-005),Q214938,hongrie,,,,,,
+Q482931,sport,european,encyclopaedia-britannica,Ferenc Puskás ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q183250,sport,european,encyclopaedia-britannica,Judit Polgár ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,joueuse d'échecs,chess player,لاعبة شطرنج
+Q186089,sciences,european,encyclopaedia-britannica,Ernő Rubik ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,"inventeur, architecte","inventor, architect",مخترع ومعماري
+Q88608397,medecine,european,encyclopaedia-britannica,Katalin Karikó ; lieu principal : Szeged (AV-E-1-005),Q81581,hongrie,,,,,,
+Q312944,cinema,european,encyclopaedia-britannica,Béla Tarr ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q152524,arts,european,dictionary-of-art,Robert Capa ; lieu principal : Budapest (AV-E-1-005),Q1781,hongrie,,,,,,
+Q153048,arts,european,dictionary-of-art,Constantin Brâncuși ; lieu principal : Târgu Jiu (AV-E-1-005),Q202357,roumanie,,,,,,
+Q193405,philosophie,european,encyclopaedia-britannica,Emil Cioran ; lieu principal : Sibiu (AV-E-1-005),Q83324,roumanie,,,,"philosophe, essayiste","philosopher, essayist",فيلسوف وكاتب مقالات
+Q41590,philosophie,european,encyclopaedia-britannica,Mircea Eliade ; lieu principal : Bucharest (AV-E-1-005),Q19660,roumanie,,,,historien des religions,historian of religions,مؤرخ أديان
+Q77177,musique,european,new-grove-music,George Enescu ; lieu principal : Bucharest (AV-E-1-005),Q19660,roumanie,,George Enescu,,,,
+Q46706,lettres,european,encyclopaedia-britannica,Eugène Ionesco ; lieu principal : Slatina (AV-E-1-005),Q207074,roumanie,,,,,,
+Q38049,lettres,european,encyclopaedia-britannica,Herta Müller ; lieu principal : Timișoara (AV-E-1-005),Q83404,roumanie,,,,,,
+Q33228,sport,european,encyclopaedia-britannica,Nadia Comăneci ; lieu principal : Onești (AV-E-1-005),Q543436,roumanie,,,,gymnaste,gymnast,لاعبة جمباز
+Q189892,sport,european,encyclopaedia-britannica,Gheorghe Hagi ; lieu principal : Constanța (AV-E-1-005),Q79808,roumanie,,,,,,
+Q328760,sciences,european,wikipedia,Henri Coandă ; lieu principal : Bucharest (AV-E-1-005),Q19660,roumanie,,,,,,
+Q314353,cinema,european,encyclopaedia-britannica,Cristian Mungiu ; lieu principal : Iași (AV-E-1-005),Q46852,roumanie,,,,,,
+Q80064,lettres,european,encyclopaedia-britannica,Elias Canetti ; lieu principal : Ruse (AV-E-1-005),Q160173,bulgarie,,,,,,
+Q310630,lettres,european,encyclopaedia-britannica,Ivan Vazov ; lieu principal : Sofia (AV-E-1-005),Q472,bulgarie,,,,,,
+Q187125,sport,european,encyclopaedia-britannica,Hristo Stoichkov ; lieu principal : Plovdiv (AV-E-1-005),Q459,bulgarie,,,,,,
+Q232008,sport,european,encyclopaedia-britannica,Stefka Kostadinova ; lieu principal : Plovdiv (AV-E-1-005),Q459,bulgarie,,,,,,
+Q1509177,lettres,european,wikipedia,Georgi Gospodinov ; lieu principal : Sofia (AV-E-1-005),Q472,bulgarie,Guéorgui Gospodinov,Georgi Gospodinov,,,,
+Q469033,musique,european,wikipedia,Valya Balkanska ; lieu principal : Arda (AV-E-1-005),Q2653130,bulgarie,,,فاليا بالكانسكا,,,
+Q214622,lettres,european,encyclopaedia-britannica,Nikos Kazantzakis ; lieu principal : Heraklion (AV-E-1-005),Q160544,royaume-de-grece,Nikos Kazantzakis,Nikos Kazantzakis,,,,
+Q165823,lettres,european,encyclopaedia-britannica,Giorgos Seferis ; lieu principal : Athens (AV-E-1-005),Q1524,royaume-de-grece,,,,,,
+Q160478,lettres,european,encyclopaedia-britannica,Odysseas Elytis ; lieu principal : Athens (AV-E-1-005),Q1524,troisieme-republique-hellenique,Odysséas Elytis,Odysseas Elytis,,,,
+Q216980,lettres,european,encyclopaedia-britannica,Constantine P. Cavafy ; lieu principal : Alexandria (AV-E-1-005),Q87,royaume-de-grece,,Constantine P. Cavafy,,,,
+Q151976,musique,european,new-grove-music,Mikis Theodorakis ; lieu principal : Athens (AV-E-1-005),Q1524,troisieme-republique-hellenique,Mikis Theodorakis,Mikis Theodorakis,,,,
+Q153172,musique,european,new-grove-music,Vangelis ; lieu principal : Volos (AV-E-1-005),Q200036,troisieme-republique-hellenique,,,,,,
+Q228611,cinema,european,encyclopaedia-britannica,Melina Mercouri ; lieu principal : Athens (AV-E-1-005),Q1524,troisieme-republique-hellenique,,,,,,
+Q55168,cinema,european,encyclopaedia-britannica,Theodoros Angelopoulos ; lieu principal : Athens (AV-E-1-005),Q1524,troisieme-republique-hellenique,,Theodoros Angelopoulos,,,,
+Q8991894,sport,european,encyclopaedia-britannica,Giannis Antetokounmpo ; lieu principal : Athens (AV-E-1-005),Q1524,troisieme-republique-hellenique,Giánnis Antetokoúnmpo,Giannis Antetokounmpo,,,,
+Q202424,sport,european,encyclopaedia-britannica,Spyridon Louis ; lieu principal : Marousi (AV-E-1-005),Q992348,royaume-de-grece,Spyridon Louis,Spyridon Louis,,,,
+Q319321,medecine,european,encyclopaedia-britannica,Georgios Papanikolaou ; lieu principal : Kymi (AV-E-1-005),Q1235455,royaume-de-grece,,,,,,
+Q5812,sport,european,encyclopaedia-britannica,Novak Djokovic ; lieu principal : Belgrade (AV-E-1-005),Q3711,serbie,,Novak Djokovic,,,,
+Q17281073,sport,european,encyclopaedia-britannica,Nikola Jokić ; lieu principal : Sombor (AV-E-1-005),Q204475,serbie,,Nikola Jokić,,,,
+Q89054,sciences,european,encyclopaedia-britannica,Milutin Milanković ; lieu principal : Belgrade (AV-E-1-005),Q3711,royaume-de-yougoslavie,,,,,,
+Q196287,sciences,european,wikipedia,Mihajlo Pupin ; lieu principal : Idvor (AV-E-1-005),Q280980,royaume-de-yougoslavie,Mihajlo Pupin,Mihajlo Pupin,,"physicien, inventeur","physicist, inventor",فيزيائي ومخترع
+Q310562,lettres,european,encyclopaedia-britannica,Danilo Kiš ; lieu principal : Belgrade (AV-E-1-005),Q3711,republique-federative-socialiste-de-yougoslavie,,,دانيلو كيش,,,
+Q47496,arts,european,encyclopaedia-britannica,Marina Abramović ; lieu principal : Belgrade (AV-E-1-005),Q3711,serbie,,,,artiste de performance,performance artist,فنانة أداء
+Q209982,sport,european,encyclopaedia-britannica,Dražen Petrović ; lieu principal : Šibenik (AV-E-1-005),Q3549,republique-federative-socialiste-de-yougoslavie,,,,,,
+Q483837,sport,european,encyclopaedia-britannica,Luka Modrić ; lieu principal : Zadar (AV-E-1-005),Q3370,croatie,,,,,,
+Q313828,arts,european,dictionary-of-art,Ivan Meštrović ; lieu principal : Split (AV-E-1-005),Q1663,royaume-de-yougoslavie,,,,,,
+Q325428,lettres,european,wikipedia,Miroslav Krleža ; lieu principal : Zagreb (AV-E-1-005),Q1435,republique-federative-socialiste-de-yougoslavie,,,,,,
+Q47561,lettres,european,encyclopaedia-britannica,Ivo Andrić ; lieu principal : Višegrad (AV-E-1-005),Q239266,republique-federative-socialiste-de-yougoslavie,,,,,,
+Q315677,lettres,european,wikipedia,Meša Selimović ; lieu principal : Sarajevo (AV-E-1-005),Q11194,republique-federative-socialiste-de-yougoslavie,,,,,,
+Q313497,cinema,european,wikipedia,Danis Tanović ; lieu principal : Zenica (AV-E-1-005),Q184046,bosnie-herzegovine,,,,,,
+Q153786,sport,european,encyclopaedia-britannica,Edin Džeko ; lieu principal : Sarajevo (AV-E-1-005),Q11194,bosnie-herzegovine,,,,,,
+Q193273,musique,european,new-grove-music,Goran Bregović ; lieu principal : Sarajevo (AV-E-1-005),Q11194,bosnie-herzegovine,,,,,,
+Q314886,arts,european,dictionary-of-art,Jože Plečnik ; lieu principal : Ljubljana (AV-E-1-005),Q437,royaume-de-yougoslavie,,,يوجه بليتشنيك,,,
+Q184750,philosophie,european,encyclopaedia-britannica,Slavoj Žižek ; lieu principal : Ljubljana (AV-E-1-005),Q437,slovenie,,,,,,
+Q378747,lettres,european,wikipedia,Boris Pahor ; lieu principal : Trieste (AV-E-1-005),Q546,slovenie,,,,,,
+Q19844712,sport,european,encyclopaedia-britannica,Luka Dončić ; lieu principal : Ljubljana (AV-E-1-005),Q437,slovenie,,,,,,
+Q26904312,sport,european,encyclopaedia-britannica,Tadej Pogačar ; lieu principal : Komenda (AV-E-1-005),Q2917822,slovenie,,,,,,
+Q30547,droit,european,encyclopaedia-britannica,Mother Teresa ; lieu principal : Skopje (AV-E-1-005),Q384,macedoine-du-nord,Mère Teresa,Mother Teresa,,"religieuse catholique, missionnaire","Catholic nun, missionary",راهبة ومبشرة كاثوليكية
+Q220645,musique,european,encyclopaedia-britannica,Toše Proeski ; lieu principal : Kruševo (AV-E-1-005),Q157034,macedoine-du-nord,,,توشه برويسكي,,,
+Q311362,sport,european,wikipedia,Darko Pančev ; lieu principal : Skopje (AV-E-1-005),Q384,macedoine-du-nord,,,,,,
+Q558481,cinema,european,wikipedia,Milčo Mančevski ; lieu principal : Skopje (AV-E-1-005),Q384,macedoine-du-nord,,Milčo Mančevski,ميلتشو مانشيفسكي,,,
+Q153909,politique,european,encyclopaedia-britannica,Milovan Đilas ; lieu principal : Podbišće (AV-E-1-005),Q3393015,republique-federative-socialiste-de-yougoslavie,,,ميلوفان دجيلاس,,,
+Q237964,sport,european,encyclopaedia-britannica,Predrag Mijatović ; lieu principal : Podgorica (AV-E-1-005),Q23564,montenegro,,,,,,
+Q1260743,arts,european,wikipedia,Petar Lubarda ; lieu principal : Cetinje (AV-E-1-005),Q173338,republique-federative-socialiste-de-yougoslavie,,,بيتار لوباردا,,,
+Q179695,lettres,european,encyclopaedia-britannica,Ismail Kadare ; lieu principal : Gjirokastër (AV-E-1-005),Q173690,albanie,,,,,,
+Q115455,lettres,european,wikipedia,Gjergj Fishta ; lieu principal : Shkodër (AV-E-1-005),Q131638,albanie,,,جيرج فيشتا,,,
+Q258299,musique,european,wikipedia,Inva Mula ; lieu principal : Tirana (AV-E-1-005),Q19689,albanie,,,,,,
+Q192138,politique,european,encyclopaedia-britannica,Ibrahim Rugova ; lieu principal : Pristina (AV-E-1-005),Q25270,kosovo,,,,,,
+Q1820096,sport,european,encyclopaedia-britannica,Majlinda Kelmendi ; lieu principal : Peja (AV-E-1-005),Q112657,kosovo,,,,,,
+Q21914464,musique,european,encyclopaedia-britannica,Dua Lipa ; lieu principal : Pristina (AV-E-1-005),Q25270,kosovo,,Dua Lipa,,,,
+Q189534,musique,european,new-grove-music,Arvo Pärt ; lieu principal : Tallinn (AV-E-1-005),Q1770,estonie,,,,,,
+Q207727,sport,european,encyclopaedia-britannica,Paul Keres ; lieu principal : Tallinn (AV-E-1-005),Q1770,estonie,,,,,,
+Q161842,lettres,european,wikipedia,Jaan Kross ; lieu principal : Tallinn (AV-E-1-005),Q1770,estonie,,,,,,
+Q348001,lettres,european,wikipedia,Rainis ; lieu principal : Riga (AV-E-1-005),Q1773,lettonie,,,راينيس,,,
+Q102664,sport,european,encyclopaedia-britannica,Mikhail Tal ; lieu principal : Riga (AV-E-1-005),Q1773,lettonie,,,,joueur d'échecs,chess player,لاعب شطرنج
+Q160149,arts,european,dictionary-of-art,Mark Rothko ; lieu principal : Daugavpils (AV-E-1-005),Q80021,lettonie,,,,,,
+Q158340,musique,european,new-grove-music,Mariss Jansons ; lieu principal : Riga (AV-E-1-005),Q1773,lettonie,,,,,,
+Q295420,arts,european,encyclopaedia-britannica,Mikhail Baryshnikov ; lieu principal : Riga (AV-E-1-005),Q1773,lettonie,,,,,,
+Q297137,arts,european,dictionary-of-art,Mikalojus Konstantinas Čiurlionis ; lieu principal : Druskininkai (AV-E-1-005),Q1261509,empire-russe,,,,,,
+Q297750,sport,european,encyclopaedia-britannica,Arvydas Sabonis ; lieu principal : Kaunas (AV-E-1-005),Q4115712,lituanie,,,,,,
+Q153034,philosophie,european,encyclopaedia-britannica,Emmanuel Levinas ; lieu principal : Kaunas (AV-E-1-005),Q4115712,lituanie,,,,,,
+Q221084,histoire,european,encyclopaedia-britannica,Marija Gimbutas ; lieu principal : Vilnius (AV-E-1-005),Q216,lituanie,,,,,,
+Q699702,cinema,european,wikipedia,Jonas Mekas ; lieu principal : Biržai (AV-E-1-005),Q804035,lituanie,,,,,,
+Q298033,lettres,european,encyclopaedia-britannica,Lesya Ukrainka ; lieu principal : Kyiv (AV-E-1-005),Q1899,empire-russe,,,,,,
+Q55198,cinema,european,encyclopaedia-britannica,Oleksandr Dovzhenko ; lieu principal : Kyiv (AV-E-1-005),Q1899,union-sovietique,,,,,,
+Q41244,sport,european,encyclopaedia-britannica,Andriy Shevchenko ; lieu principal : Kyiv (AV-E-1-005),Q1899,ukraine,,,,,,
+Q184556,sport,european,encyclopaedia-britannica,Sergey Bubka ; lieu principal : Donetsk (AV-E-1-005),Q43070,ukraine,,Sergey Bubka,,perchiste,pole vaulter,لاعب القفز بالزانة
+Q786521,musique,european,wikipedia,Volodymyr Ivasyuk ; lieu principal : Lviv (AV-E-1-005),Q36036,union-sovietique,,,فولوديمير إيفاسيوك,,,
+Q458209,lettres,european,encyclopaedia-britannica,Serhiy Zhadan ; lieu principal : Kharkiv (AV-E-1-005),Q42308,ukraine,,,,,,
+Q2639482,arts,european,dictionary-of-art,Maria Prymachenko ; lieu principal : Kyiv (AV-E-1-005),Q1899,ukraine,,,,,,
+Q93284,arts,european,dictionary-of-art,Marc Chagall ; lieu principal : Vitebsk (AV-E-1-005),Q102217,empire-russe,,,,,,
+Q274334,lettres,european,encyclopaedia-britannica,Svetlana Alexievich ; lieu principal : Minsk (AV-E-1-005),Q2280,bielorussie,,,,,,
+Q335794,lettres,european,wikipedia,Vasil Bykaŭ ; lieu principal : Minsk (AV-E-1-005),Q2280,bielorussie,,,,,,
+Q10118,sport,european,encyclopaedia-britannica,Victoria Azarenka ; lieu principal : Minsk (AV-E-1-005),Q2280,bielorussie,,,,,,
+Q221575,sport,european,encyclopaedia-britannica,Olga Korbut ; lieu principal : Grodno (AV-E-1-005),Q181376,bielorussie,,,,gymnaste,gymnast,لاعبة جمباز
+Q263629,musique,european,new-grove-music,Maria Cebotari ; lieu principal : Chișinău (AV-E-1-005),Q21197,royaume-de-roumanie,,,ماريا تشيبوتاري,,,
+Q2632350,musique,european,wikipedia,Eugen Doga ; lieu principal : Chișinău (AV-E-1-005),Q21197,moldavie,,,يوجين دوغا,,,
+Q684808,lettres,european,wikipedia,Grigore Vieru ; lieu principal : Chișinău (AV-E-1-005),Q21197,moldavie,,,غريغوري فييرو,,,
+Q5685,lettres,european,encyclopaedia-britannica,Anton Chekhov ; lieu principal : Taganrog (AV-E-1-005),Q170513,empire-russe,,,,,,
+Q80440,lettres,european,encyclopaedia-britannica,Anna Akhmatova ; lieu principal : Saint Petersburg (AV-E-1-005),Q656,union-sovietique,Anna Akhmatova,Anna Akhmatova,,,,
+Q835,lettres,european,encyclopaedia-britannica,Mikhail Bulgakov ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q41223,lettres,european,encyclopaedia-britannica,Boris Pasternak ; lieu principal : Peredelkino (AV-E-1-005),Q593888,union-sovietique,,,,,,
+Q34474,lettres,european,encyclopaedia-britannica,Aleksandr Solzhenitsyn ; lieu principal : Moscow (AV-E-1-005),Q649,russie,,,,,,
+Q7315,musique,european,new-grove-music,Pyotr Ilyich Tchaikovsky ; lieu principal : Saint Petersburg (AV-E-1-005),Q656,empire-russe,,,,,,
+Q80135,musique,european,new-grove-music,Dmitri Shostakovich ; lieu principal : Saint Petersburg (AV-E-1-005),Q656,union-sovietique,,,,"compositeur, pianiste","composer, pianist",ملحن وعازف بيانو
+Q512,musique,european,new-grove-music,Vladimir Vysotsky ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q61064,arts,european,dictionary-of-art,Wassily Kandinsky ; lieu principal : Moscow (AV-E-1-005),Q649,russie,,,,,,
+Q130777,arts,european,dictionary-of-art,Kazimir Malevich ; lieu principal : Saint Petersburg (AV-E-1-005),Q656,union-sovietique,,,,,,
+Q11666,sport,european,encyclopaedia-britannica,Maria Sharapova ; lieu principal : Sochi (AV-E-1-005),Q39420,russie,,,,joueuse de tennis,tennis player,لاعبة تنس
+Q84217,arts,european,encyclopaedia-britannica,Rudolf Nureyev ; lieu principal : Saint Petersburg (AV-E-1-005),Q656,russie,,,,,,
+Q853,cinema,european,encyclopaedia-britannica,Andrei Tarkovsky ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q44496,criminalite,european,encyclopaedia-britannica,Andrei Chikatilo ; lieu principal : Rostov-on-Don (AV-E-1-005),Q908,russie,,Andrei Chikatilo,,tueur en série,serial killer,قاتل متسلسل
+Q7327,sciences,european,encyclopaedia-britannica,Yuri Gagarin ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,cosmonaute,cosmonaut,رائد فضاء
+Q44371,sciences,european,encyclopaedia-britannica,Valentina Tereshkova ; lieu principal : Yaroslavl (AV-E-1-005),Q2423,union-sovietique,,,,cosmonaute,cosmonaut,رائدة فضاء
+Q170842,sciences,european,encyclopaedia-britannica,Sergei Korolev ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q997,sciences,european,encyclopaedia-britannica,Andrei Sakharov ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q8003,cinema,european,encyclopaedia-britannica,Sergei Eisenstein ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q28614,sport,european,encyclopaedia-britannica,Garry Kasparov ; lieu principal : Baku (AV-E-1-005),Q9248,union-sovietique,,,,,,
+Q167828,sport,european,encyclopaedia-britannica,Lev Yashin ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,"footballeur, gardien de but","footballer, goalkeeper",حارس مرمى
+Q460756,arts,european,dictionary-of-art,Maya Plisetskaya ; lieu principal : Moscow (AV-E-1-005),Q649,union-sovietique,,,,,,
+Q311311,cinema,european,encyclopaedia-britannica,Sergei Parajanov ; lieu principal : Tbilisi (AV-E-1-005),Q994,union-sovietique,,,,,,
+Q310896,arts,european,dictionary-of-art,Niko Pirosmani ; lieu principal : Tbilisi (AV-E-1-005),Q994,empire-russe,,,,,,
+Q231630,sport,european,encyclopaedia-britannica,Nona Gaprindashvili ; lieu principal : Zugdidi (AV-E-1-005),Q185336,georgie,,,,,,
+Q253952,arts,european,wikipedia,Nina Ananiashvili ; lieu principal : Tbilisi (AV-E-1-005),Q994,georgie,,,نينا أنانياشفيلي,danseuse étoile,prima ballerina,راقصة باليه
+Q348652,musique,european,new-grove-music,Giya Kancheli ; lieu principal : Tbilisi (AV-E-1-005),Q994,georgie,,,,,,
+Q152293,musique,european,new-grove-music,Aram Khachaturian ; lieu principal : Yerevan (AV-E-1-005),Q1953,union-sovietique,,,,compositeur,composer,ملحن
+Q718409,arts,european,dictionary-of-art,Martiros Saryan ; lieu principal : Yerevan (AV-E-1-005),Q1953,union-sovietique,,,مارتيروس ساريان,,,
+Q180636,sport,european,encyclopaedia-britannica,Tigran Petrosian ; lieu principal : Yerevan (AV-E-1-005),Q1953,union-sovietique,,,,joueur d'échecs,chess player,لاعب شطرنج
+Q196219,sport,european,encyclopaedia-britannica,Henrikh Mkhitaryan ; lieu principal : Yerevan (AV-E-1-005),Q1953,armenie,,,,,,
+Q351670,musique,european,new-grove-music,Komitas ; lieu principal : Vagharshapat (AV-E-1-005),Q183394,empire-russe,,,,,,
+Q536328,musique,european,wikipedia,Joseph Calleja ; lieu principal : Attard (AV-E-1-005),Q44557,malte,,,,,,
+Q167307,politique,european,wikipedia,Dom Mintoff ; lieu principal : Cospicua (AV-E-1-005),Q757225,malte,,,,,,
+Q19646809,criminalite,european,encyclopaedia-britannica,Daphne Caruana Galizia ; lieu principal : Bidnija (AV-E-1-005),Q794641,malte,,,,,,
