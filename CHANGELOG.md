@@ -4,6 +4,42 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.8.0] — 2026-12-21 — Nouvelle page d'accueil
+
+### En bref
+
+La page d'accueil devient une carte du monde où l'on choisit un atlas par région ou par religion. Chaque atlas a maintenant son emblème et son écriture, les personnages ont leur portrait sur la carte, et une page en français ne montre plus de texte arabe.
+
+### Comment tester
+
+- `/fr` : survoler l'Europe, puis choisir « Par religion ».
+- `/fr/design` : l'emblème, la police et les couleurs de chaque atlas.
+- `/fr/ameriques?annee=1530` : activer « Personnages célèbres », cliquer sur Francisco Pizarro, puis sur « Dynastie : Empire espagnol » pour la galerie de portraits.
+- `/fr/ameriques/dynasties/empire-azteque` : huit portraits, d'Itzcoatl à Cuauhtémoc.
+- `/fr/europeen` : reculer au maximum, la carte s'arrête à l'Europe.
+
+### Limites connues
+
+- **Portraits** : plus d'un tiers des personnages célèbres du monde musulman n'en ont pas encore.
+- **Atlas mondial** : il attend que les périodes des atlas soient harmonisées (ticket 89).
+- **Arabe** : quelques noms et textes restent en caractères latins, faute de traduction sur Wikidata et Wikipédia.
+- **Pays actuels** : peu de personnalités modernes (ticket 93).
+
+### Détails
+
+#### Nouveautés
+
+- **Portail** : carte du monde avec les frontières actuelles, régions qui grandissent au survol, encart de présentation, classement par région ou par religion. Le Moyen-Orient est en Asie, l'Anatolie et le Caucase en Europe.
+- **Identité des atlas** : un emblème et une police de titres par atlas ; l'étoile à huit branches ne sert plus qu'au monde musulman.
+- **Bouton « Accueil »** dans l'en-tête ; le titre de l'atlas n'est plus un lien.
+- **Portraits** dans l'infobulle, la fiche d'un personnage et celle d'un État, avec leur crédit.
+- **Page `/design`** : identité des atlas, boutons, portraits et carte du portail.
+
+#### Changements
+
+- Un atlas régional ne recule plus au-delà de sa zone ; seul l'atlas mondial montrera toute la carte.
+- Une seule langue à l'écran : les noms secondaires en arabe disparaissent des pages françaises et anglaises. La recherche les trouve toujours.
+
 ## [0.7.2] — 2026-12-21 — Images des Compagnons
 
 ### En bref
@@ -454,7 +490,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.2...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.8.0
 [0.7.2]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.2
 [0.7.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.1
 [0.7.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.0
