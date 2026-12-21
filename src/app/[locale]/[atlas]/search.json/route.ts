@@ -1,4 +1,5 @@
 import { routing } from "@/i18n/routing";
+import { lifeText } from "@/lib/life";
 import { buildSearchIndex, type SearchSource } from "@/lib/search";
 import { ENTITY_ATLASES, battles, cities, famous, figures, polities } from "../data";
 
@@ -46,7 +47,7 @@ export async function GET(_request: Request, ctx: RouteContext<"/[locale]/[atlas
       kind: "figures",
       id: f.id,
       label: f.n,
-      detail: years(f.life[0], f.life[1]),
+      detail: f.life[0] === null && f.life[1] === null ? "" : lifeText(f.life),
       names: [...(figureNames.get(f.id) ?? []), famousRecords[f.id]?.ar],
       weight: f.r + (f.f ? 300 : 0),
     });

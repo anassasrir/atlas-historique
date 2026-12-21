@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { aliveIn, famousByDomain, type FamousFigure } from "@/lib/famous";
+import { lifeText } from "@/lib/life";
 import type { FigureRecord } from "@/lib/map-layers";
 import { PanelShell } from "./PanelShell";
 
@@ -85,7 +86,7 @@ export function FamousList({ figures, year, onOpen, ref, titleRef, ...p }: Famou
                       )}
                     </span>
                     <span className="text-muted shrink-0 text-xs" dir="ltr">
-                      {f.life[0] ?? "?"} – {f.life[1] ?? "?"}
+                      {lifeText(f.life)}
                     </span>
                   </button>
                 </li>
