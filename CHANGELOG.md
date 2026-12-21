@@ -4,6 +4,45 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.0.0] — 2026-12-21 — Trois atlas : monde musulman, Europe, Amériques
+
+### En bref
+
+L'atlas européen est complet selon son plan : territoires, peuples, vassaux, zones contestées, fiches, monuments et routes. Il rejoint l'atlas du monde musulman et celui des Amériques. La version arabe est aussi bien plus complète : les États ont tous un nom arabe, et beaucoup de batailles aussi.
+
+### Comment tester
+
+- `/fr` : l'accueil et ses trois atlas ouverts.
+- `/ar/europeen?annee=1400` : les comtés et duchés ont leur nom arabe.
+- `/ar/ameriques?annee=1500&calques=monuments` : les monuments aussi.
+
+### Limites connues
+
+- **Atlas mondial, africain et asiatique** : à venir.
+- **Batailles** : celles dont le lieu n'a pas de nom arabe gardent leur nom anglais (AV-E-5-002).
+- **Zones rondes** : l'étendue des peuples sans carte connue est approximative.
+- **Données à vérifier** : voir `docs/a-verifier/`.
+
+### Détails
+
+#### Nouveautés
+
+- Nom arabe pour 107 États et 145 villes, monuments et personnages (AV-E-5-001).
+- Nom arabe de 1 611 batailles, déduit du lieu : « Siege of Raqqa » donne « حصار الرقة ».
+
+#### Corrections
+
+- Au bout de la frise (2025 et après), la carte n'est plus vide : elle garde les territoires de 2024, dernière année des données, et la légende le dit.
+
+#### Modifications
+
+- « Testament de Boleslas III » devient « Pologne morcelée (testament de Boleslas III) ».
+
+#### Technique
+
+- Tests d'accessibilité sur les atlas européen et des Amériques.
+- Colonne `name_ar` dans `entity-names.csv`.
+
 ## [0.16.0] — 2026-12-21 — Vassaux, unions et Saint-Empire
 
 ### En bref
@@ -737,7 +776,16 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.8.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.0.0
+[0.16.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.16.0
+[0.15.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.15.0
+[0.14.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.14.0
+[0.13.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.13.0
+[0.12.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.12.0
+[0.11.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.11.0
+[0.10.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.10.0
+[0.9.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.9.0
 [0.8.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.8.0
 [0.7.2]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.2
 [0.7.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.1
