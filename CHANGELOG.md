@@ -4,6 +4,37 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.9.0] — 2026-12-21 — Personnalités modernes des Amériques
+
+### En bref
+
+Les pays actuels des Amériques ont maintenant leurs personnalités modernes : 364 écrivains, artistes, musiciens, cinéastes, sportifs, scientifiques et grandes affaires criminelles, de Gabriela Sabatini à Pablo Escobar.
+
+### Comment tester
+
+- `/fr/ameriques/dynasties/colombie` : personnalités groupées par domaine, dont Shakira, Fernando Botero et Pablo Escobar.
+- `/fr/ameriques/dynasties/mexique` et `/fr/ameriques/dynasties/etats-unis`.
+- `/fr/ameriques?annee=2020` : « Personnages célèbres », avec les nouveaux domaines Musique, Cinéma, Sport, Crime et justice.
+- `/fr/ameriques/figures/al-capone` : le vrai gangster qui a inspiré « Scarface ».
+
+### Limites connues
+
+- **Europe et monde musulman** : leurs personnalités modernes viendront ensuite.
+- **Jamaïque, Porto Rico et Bahamas** : leurs personnalités sont sur la carte, mais ces pays n'ont pas encore de fiche.
+- **Choix** : la liste est subjective et reste ouverte aux ajouts (AV-A-1-010).
+
+### Détails
+
+#### Nouveautés
+
+- **Domaines** : musique, cinéma, sport, crime et justice.
+- **Fiche d'un pays** : cinq personnalités aux domaines variés, puis « Toutes les personnalités ».
+- **Page d'un pays** : personnalités groupées par domaine.
+
+#### Corrections
+
+- Une personne vivante reste affichée jusqu'à aujourd'hui, et ses dates s'écrivent « 1977 – » au lieu de « 1977 – ? ».
+
 ## [0.8.0] — 2026-12-21 — Nouvelle page d'accueil
 
 ### En bref
