@@ -4,6 +4,37 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.11.0] — 2026-12-21 — Culture
+
+### En bref
+
+La page d'un pays montre maintenant autre chose que la politique et les guerres : 493 films, livres et musiques marquants, dans une centaine de pays, avec leurs auteurs, leurs prix et, quand elle est libre, une affiche ou une image.
+
+### Comment tester
+
+- `/fr/europeen/dynasties/italie#culture` : _La Dolce Vita_, _Le Nom de la rose_, _La traviata_.
+- `/fr/musulman/dynasties/maroc#culture` et `/fr/musulman/dynasties/egypte#culture`.
+- `/fr/ameriques/dynasties/colombie#culture` : _Cent Ans de solitude_, avec un lien vers la fiche de Gabriel García Márquez.
+- Sur la carte, la fiche d'un pays actuel a un lien « Films, livres et musiques ».
+
+### Limites connues
+
+- **Choix** : une sélection subjective, pas un classement (AV-C-1-001).
+- **Affiches** : seulement celles qui sont libres de droits, donc surtout des films anciens.
+- **En arabe** : le titre anglais s'affiche quand Wikidata n'a pas de titre arabe.
+
+### Détails
+
+#### Nouveautés
+
+- **Rubrique « Culture »** : films, livres, musiques et danses, rattachés au pays actuel.
+- **Raison du choix** affichée pour chaque œuvre : grand prix, patrimoine de l'UNESCO ou nombre de langues sur Wikipédia.
+- **Page `/design`** : nouveau composant `WorkCard`.
+
+#### Corrections
+
+- 27 dirigeants et artistes étaient rattachés au pays où ils sont morts (Ben Ali en Arabie saoudite, Musharraf aux Émirats) : ils sont dans leur propre pays (AV-6-012).
+
 ## [0.10.0] — 2026-12-21 — Personnalités modernes d'Europe et du monde musulman
 
 ### En bref
