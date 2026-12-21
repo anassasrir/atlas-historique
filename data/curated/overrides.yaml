@@ -1716,3 +1716,453 @@ names:
     en: "Thule culture"
     ar: "ثقافة ثول"
     source: friesen-mason-arctic
+  - wikidata_id: Q117133
+    name: "Comanches (Comanchería)"
+    fr: "Comanches (Comanchería)"
+    en: "Comanche (Comanchería)"
+    ar: "الكومانشي"
+    source: hamalainen-comanche-empire
+  - wikidata_id: Q333049
+    name: "Lakotas"
+    fr: "Lakotas"
+    en: "Lakota"
+    ar: "اللاكوتا"
+    source: hamalainen-lakota-america
+  - wikidata_id: Q16148367
+    name: "Dakotas (Sioux de l'Est)"
+    fr: "Dakotas (Sioux de l'Est)"
+    en: "Dakota (Eastern Sioux)"
+    ar: "الداكوتا"
+    source: sturtevant-handbook
+  - wikidata_id: Q102090
+    name: "Apaches"
+    fr: "Apaches"
+    en: "Apache"
+    ar: "الأباتشي"
+    source: sturtevant-handbook
+  - wikidata_id: Q108266
+    name: "Navajos (Diné)"
+    fr: "Navajos (Diné)"
+    en: "Navajo (Diné)"
+    ar: "النافاجو"
+    source: sturtevant-handbook
+  - wikidata_id: Q117255
+    name: "Hopis"
+    fr: "Hopis"
+    en: "Hopi"
+    ar: "الهوبي"
+    source: sturtevant-handbook
+  - wikidata_id: Q852431
+    name: "Pueblos révoltés"
+    fr: "Pueblos révoltés"
+    en: "Pueblos in revolt"
+    ar: "شعوب البويبلو"
+    source: sturtevant-handbook
+  - wikidata_id: Q322951
+    name: "Cheyennes"
+    fr: "Cheyennes"
+    en: "Cheyenne"
+    ar: "الشايان"
+    source: sturtevant-handbook
+  - wikidata_id: Q626136
+    name: "Arapahos"
+    fr: "Arapahos"
+    en: "Arapaho"
+    ar: "الأراباهو"
+    source: sturtevant-handbook
+  - wikidata_id: Q117100
+    name: "Kiowas"
+    fr: "Kiowas"
+    en: "Kiowa"
+    ar: "الكايوا"
+    source: sturtevant-handbook
+  - wikidata_id: Q331789
+    name: "Crows (Apsáalooke)"
+    fr: "Crows (Apsáalooke)"
+    en: "Crow (Apsáalooke)"
+    ar: "شعب الكرو"
+    source: sturtevant-handbook
+  - wikidata_id: Q388264
+    name: "Confédération des Pieds-Noirs"
+    fr: "Confédération des Pieds-Noirs"
+    en: "Blackfoot Confederacy"
+    ar: "اتحاد بلاكفوت"
+    source: sturtevant-handbook
+  - wikidata_id: Q117191
+    name: "Cris"
+    fr: "Cris"
+    en: "Cree"
+    ar: "الكري"
+    source: sturtevant-handbook
+  - wikidata_id: Q682808
+    name: "Assiniboines"
+    fr: "Assiniboines"
+    en: "Assiniboine"
+    ar: "الأسينيبوان"
+    source: sturtevant-handbook
+  - wikidata_id: Q255872
+    name: "Ojibwés"
+    fr: "Ojibwés"
+    en: "Ojibwe"
+    ar: "الأوجيبوي"
+    source: sturtevant-handbook
+  - wikidata_id: Q510048
+    name: "Mandans"
+    fr: "Mandans"
+    en: "Mandan"
+    ar: "الماندان"
+    source: sturtevant-handbook
+  - wikidata_id: Q750947
+    name: "Pawnees"
+    fr: "Pawnees"
+    en: "Pawnee"
+    ar: "الباوني"
+    source: sturtevant-handbook
+  - wikidata_id: Q947650
+    name: "Osages"
+    fr: "Osages"
+    en: "Osage"
+    ar: "الأوساج"
+    source: sturtevant-handbook
+  - wikidata_id: Q105405
+    name: "Cherokees"
+    fr: "Cherokees"
+    en: "Cherokee"
+    ar: "الشيروكي"
+    source: sturtevant-handbook
+  - wikidata_id: Q51705
+    name: "Creeks (Muscogees)"
+    fr: "Creeks (Muscogees)"
+    en: "Creek (Muscogee)"
+    ar: "الكريك (المسكوكي)"
+    source: sturtevant-handbook
+  - wikidata_id: Q622728
+    name: "Chicachas (Chickasaws)"
+    fr: "Chicachas (Chickasaws)"
+    en: "Chickasaw"
+    ar: "التشيكاساو"
+    source: sturtevant-handbook
+  - wikidata_id: Q324516
+    name: "Chactas (Choctaws)"
+    fr: "Chactas (Choctaws)"
+    en: "Choctaw"
+    ar: "التشوكتاو"
+    source: sturtevant-handbook
+  - wikidata_id: Q474202
+    name: "Séminoles"
+    fr: "Séminoles"
+    en: "Seminole"
+    ar: "السيمينول"
+    source: sturtevant-handbook
+  - wikidata_id: Q253436
+    name: "Shawnees"
+    fr: "Shawnees"
+    en: "Shawnee"
+    ar: "الشاوني"
+    source: sturtevant-handbook
+  - wikidata_id: Q956264
+    name: "Miamis (Myaamia)"
+    fr: "Miamis (Myaamia)"
+    en: "Miami (Myaamia)"
+    ar: "الميامي"
+    source: sturtevant-handbook
+  - wikidata_id: Q1543791
+    name: "Confédération des Illinois"
+    fr: "Confédération des Illinois"
+    en: "Illinois Confederation"
+    ar: "اتحاد إلينوي"
+    source: sturtevant-handbook
+  - wikidata_id: Q213396
+    name: "Hurons-Wendats"
+    fr: "Hurons-Wendats"
+    en: "Wendat (Huron)"
+    ar: "الهورون (الويندات)"
+    source: trigger-aataentsic
+  - wikidata_id: Q135863
+    name: "Algonquins"
+    fr: "Algonquins"
+    en: "Algonquin"
+    ar: "الألغونكين"
+    source: trigger-aataentsic
+  - wikidata_id: Q497568
+    name: "Innus"
+    fr: "Innus"
+    en: "Innu"
+    ar: "الإينو"
+    source: sturtevant-handbook
+  - wikidata_id: Q495751
+    name: "Micmacs (Mi'kmaq)"
+    fr: "Micmacs (Mi'kmaq)"
+    en: "Mi'kmaq"
+    ar: "الميكماك"
+    source: sturtevant-handbook
+  - wikidata_id: Q318806
+    name: "Abénaquis"
+    fr: "Abénaquis"
+    en: "Abenaki"
+    ar: "الأبيناكي"
+    source: sturtevant-handbook
+  - wikidata_id: Q1047264
+    name: "Wampanoags"
+    fr: "Wampanoags"
+    en: "Wampanoag"
+    ar: "الوامبانواغ"
+    source: sturtevant-handbook
+  - wikidata_id: Q49291
+    name: "Confédération powhatan"
+    fr: "Confédération powhatan"
+    en: "Powhatan Confederacy"
+    ar: "اتحاد بوهاتان"
+    source: sturtevant-handbook
+  - wikidata_id: Q82048
+    name: "Lenapes (Delawares)"
+    fr: "Lenapes (Delawares)"
+    en: "Lenape (Delaware)"
+    ar: "اللينابي (ديلاوير)"
+    source: sturtevant-handbook
+  - wikidata_id: Q661423
+    name: "Béothuks"
+    fr: "Béothuks"
+    en: "Beothuk"
+    ar: "البيوثوك"
+    source: sturtevant-handbook
+  - wikidata_id: Q56168
+    name: "Timucuas"
+    fr: "Timucuas"
+    en: "Timucua"
+    ar: "التيموكوا"
+    source: sturtevant-handbook
+  - wikidata_id: Q51782
+    name: "Calusas"
+    fr: "Calusas"
+    en: "Calusa"
+    ar: "الكالوسا"
+    source: sturtevant-handbook
+  - wikidata_id: Q56389
+    name: "Natchez"
+    fr: "Natchez"
+    en: "Natchez"
+    ar: "الناتشيز"
+    source: sturtevant-handbook
+  - wikidata_id: Q35170
+    name: "Caddos"
+    fr: "Caddos"
+    en: "Caddo"
+    ar: "الكادو"
+    source: sturtevant-handbook
+  - wikidata_id: Q26774
+    name: "Shoshones"
+    fr: "Shoshones"
+    en: "Shoshone"
+    ar: "الشوشوني"
+    source: sturtevant-handbook
+  - wikidata_id: Q1253290
+    name: "Utes"
+    fr: "Utes"
+    en: "Ute"
+    ar: "اليوت"
+    source: sturtevant-handbook
+  - wikidata_id: Q1123923
+    name: "Nez-Percés (Nimíipuu)"
+    fr: "Nez-Percés (Nimíipuu)"
+    en: "Nez Perce (Nimíipuu)"
+    ar: "النيز بيرس"
+    source: sturtevant-handbook
+  - wikidata_id: Q12642162
+    name: "Paiutes du Nord"
+    fr: "Paiutes du Nord"
+    en: "Northern Paiute"
+    ar: "البايوت الشماليون"
+    source: sturtevant-handbook
+  - wikidata_id: Q24251468
+    name: "Chumash"
+    fr: "Chumash"
+    en: "Chumash"
+    ar: "التشوماش"
+    source: sturtevant-handbook
+  - wikidata_id: Q2585783
+    name: "Yokuts"
+    fr: "Yokuts"
+    en: "Yokuts"
+    ar: "اليوكوت"
+    source: sturtevant-handbook
+  - wikidata_id: Q1074448
+    name: "Chinooks"
+    fr: "Chinooks"
+    en: "Chinook"
+    ar: "الشينوك"
+    source: sturtevant-handbook
+  - wikidata_id: Q1755154
+    name: "Salish de la côte"
+    fr: "Salish de la côte"
+    en: "Coast Salish"
+    ar: "ساليش الساحل"
+    source: sturtevant-handbook
+  - wikidata_id: Q210332
+    name: "Haïdas"
+    fr: "Haïdas"
+    en: "Haida"
+    ar: "الهايدا"
+    source: sturtevant-handbook
+  - wikidata_id: Q56490
+    name: "Tsimshians"
+    fr: "Tsimshians"
+    en: "Tsimshian"
+    ar: "التسيمشيان"
+    source: sturtevant-handbook
+  - wikidata_id: Q1137355
+    name: "Kwakwaka'wakw"
+    fr: "Kwakwaka'wakw"
+    en: "Kwakwaka'wakw"
+    ar: "الكواكواكاواكو"
+    source: sturtevant-handbook
+  - wikidata_id: Q536129
+    name: "Tlingits"
+    fr: "Tlingits"
+    en: "Tlingit"
+    ar: "التلينغيت"
+    source: sturtevant-handbook
+  - wikidata_id: Q4770873
+    name: "Dénés"
+    fr: "Dénés"
+    en: "Dene"
+    ar: "الديني"
+    source: sturtevant-handbook
+  - wikidata_id: Q3906610
+    name: "Yupiks"
+    fr: "Yupiks"
+    en: "Yup'ik"
+    ar: "اليوبيك"
+    source: sturtevant-handbook
+  - wikidata_id: Q189975
+    name: "Inuits"
+    fr: "Inuits"
+    en: "Inuit"
+    ar: "الإنويت"
+    source: sturtevant-handbook
+  - wikidata_id: Q1072137
+    name: "Chichimèques"
+    fr: "Chichimèques"
+    en: "Chichimeca"
+    ar: "التشيتشيميكا"
+    source: adams-macleod-native-peoples
+  - wikidata_id: Q428575
+    name: "Yaquis (Yoeme)"
+    fr: "Yaquis (Yoeme)"
+    en: "Yaqui (Yoeme)"
+    ar: "الياكي"
+    source: adams-macleod-native-peoples
+  - wikidata_id: Q429921
+    name: "Tarahumaras (Rarámuri)"
+    fr: "Tarahumaras (Rarámuri)"
+    en: "Tarahumara (Rarámuri)"
+    ar: "التاراهومارا"
+    source: adams-macleod-native-peoples
+  - wikidata_id: Q1263088
+    name: "Seris (Comcaac)"
+    fr: "Seris (Comcaac)"
+    en: "Seri (Comcaac)"
+    ar: "السيري"
+    source: adams-macleod-native-peoples
+  - wikidata_id: Q852425
+    name: "Tehuelches"
+    fr: "Tehuelches"
+    en: "Tehuelche"
+    ar: "التيهويلتشي"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1349118
+    name: "Selknams (Onas)"
+    fr: "Selknams (Onas)"
+    en: "Selk'nam (Ona)"
+    ar: "السيلكنام"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q3419023
+    name: "Ranqueles"
+    fr: "Ranqueles"
+    en: "Ranquel"
+    ar: "الرانكيل"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q2667106
+    name: "Querandíes"
+    fr: "Querandíes"
+    en: "Querandí"
+    ar: "الكيراندي"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q527478
+    name: "Charrúas"
+    fr: "Charrúas"
+    en: "Charrúa"
+    ar: "التشاروا"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1552954
+    name: "Guaicurus (Mbayás)"
+    fr: "Guaicurus (Mbayás)"
+    en: "Guaycuru (Mbayá)"
+    ar: "الغوايكورو"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1542227
+    name: "Tobas (Qom)"
+    fr: "Tobas (Qom)"
+    en: "Toba (Qom)"
+    ar: "التوبا (قوم)"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1074714
+    name: "Chiriguanos (Ava Guaranis)"
+    fr: "Chiriguanos (Ava Guaranis)"
+    en: "Chiriguano (Ava Guaraní)"
+    ar: "التشيريغوانو"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q891077
+    name: "Wayuu"
+    fr: "Wayuu"
+    en: "Wayuu"
+    ar: "الوايو"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1296766
+    name: "Shuars"
+    fr: "Shuars"
+    en: "Shuar"
+    ar: "الشوار"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q726665
+    name: "Asháninkas"
+    fr: "Asháninkas"
+    en: "Asháninka"
+    ar: "الأشانينكا"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1483997
+    name: "Omaguas"
+    fr: "Omaguas"
+    en: "Omagua"
+    ar: "الأوماغوا"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q3258734
+    name: "Lokonos (Arawaks)"
+    fr: "Lokonos (Arawaks)"
+    en: "Lokono (Arawak)"
+    ar: "اللوكونو (الأراواك)"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q34188
+    name: "Yanomamis"
+    fr: "Yanomamis"
+    en: "Yanomami"
+    ar: "اليانومامي"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q1028240
+    name: "Kayapós"
+    fr: "Kayapós"
+    en: "Kayapó"
+    ar: "الكايابو"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q978982
+    name: "Xavantes"
+    fr: "Xavantes"
+    en: "Xavante"
+    ar: "الشافانتي"
+    source: salomon-schwartz-native-peoples
+  - wikidata_id: Q894756
+    name: "Botocudos (Aimorés)"
+    fr: "Botocudos (Aimorés)"
+    en: "Botocudo (Aimoré)"
+    ar: "البوتوكودو"
+    source: salomon-schwartz-native-peoples

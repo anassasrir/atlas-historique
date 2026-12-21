@@ -488,3 +488,45 @@
     en: The Oxford Handbook of the Prehistoric Arctic
   original_date: "2016"
   edition: Oxford University Press
+- slug: hamalainen-comanche-empire
+  kind: etude_moderne
+  author: Pekka Hämäläinen
+  title:
+    en: The Comanche Empire
+  original_date: "2008"
+  edition: Yale University Press
+- slug: hamalainen-lakota-america
+  kind: etude_moderne
+  author: Pekka Hämäläinen
+  title:
+    en: "Lakota America: A New History of Indigenous Power"
+  original_date: "2019"
+  edition: Yale University Press
+- slug: sturtevant-handbook
+  kind: etude_moderne
+  author: William C. Sturtevant (dir.)
+  title:
+    en: Handbook of North American Indians
+  original_date: "1978-2022"
+  edition: Smithsonian Institution
+- slug: trigger-aataentsic
+  kind: etude_moderne
+  author: Bruce G. Trigger
+  title:
+    en: "The Children of Aataentsic: A History of the Huron People to 1660"
+  original_date: "1976"
+  edition: McGill-Queen's University Press
+- slug: adams-macleod-native-peoples
+  kind: etude_moderne
+  author: Richard E. W. Adams et Murdo J. MacLeod (dir.)
+  title:
+    en: "The Cambridge History of the Native Peoples of the Americas, vol. II: Mesoamerica"
+  original_date: "2000"
+  edition: Cambridge University Press
+- slug: salomon-schwartz-native-peoples
+  kind: etude_moderne
+  author: Frank Salomon et Stuart B. Schwartz (dir.)
+  title:
+    en: "The Cambridge History of the Native Peoples of the Americas, vol. III: South America"
+  original_date: "1999"
+  edition: Cambridge University Press
