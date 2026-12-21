@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Atlas } from "../../../src/atlases/config";
-import { clampYears, scopeAtlas } from "./scope";
+import { clampYears, inAtlasExtent, scopeAtlas } from "./scope";
 
 const atlas = { slug: "europeen", spheres: ["european"], minYear: 476 } as unknown as Atlas;
 const data = {
@@ -164,5 +164,18 @@ describe("clampYears", () => {
       { from: 610, to: 700 },
       { from: 650, to: 700 },
     ]);
+  });
+});
+
+describe("inAtlasExtent", () => {
+  it("garde les repères et les zones qui ont un siège dans la zone de l'atlas", () => {
+    const points = [
+      { slug: "maghraouas", lon: -5, lat: 34 },
+      { slug: "comanches", lon: -101.5, lat: 34 },
+    ];
+    const zones = points.map(({ slug }) => ({ properties: { slug } }));
+    const local = inAtlasExtent(points, zones, [-20, -15, 142, 74]);
+    expect(local.points.map((p) => p.slug)).toEqual(["maghraouas"]);
+    expect(local.zones.map((z) => z.properties.slug)).toEqual(["maghraouas"]);
   });
 });
