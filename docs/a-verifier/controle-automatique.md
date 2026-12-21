@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 909, souverains : 6317, batailles et sièges : 6295, lieux : 4809
-- Dates disputées : 455
+- Dynasties : 952, souverains : 6317, batailles et sièges : 6302, lieux : 4822
+- Dates disputées : 462
 - Dynasties aux formes prolongées après leur date de fin : 238
-- Sans résumé Wikipédia : 1446 entités (FR 4984, EN 1938, AR 8274)
-- Sans nom français : 263 souverains, 2545 batailles, 594 lieux
-- Sans nom arabe : 1265 souverains, 4607 batailles, 1728 lieux
-- Sans position : 467 batailles et lieux
+- Sans résumé Wikipédia : 1453 entités (FR 5003, EN 1945, AR 8314)
+- Sans nom français : 263 souverains, 2551 batailles, 597 lieux
+- Sans nom arabe : 1265 souverains, 4614 batailles, 1736 lieux
+- Sans position : 469 batailles et lieux
 - Images introuvables sur Commons : 2
 
 ## Dynasties
@@ -928,6 +928,49 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | grenade |  | 1 | 1 | oui | oui | oui |  |
 | aruba |  | 1 | 1 | oui | oui | oui |  |
 | saint-martin |  | 1 | 2 | oui | oui | oui |  |
+| nazca |  | **0** | **0** | oui | oui | oui |  |
+| moche |  | **0** | **0** | oui | oui | oui |  |
+| culture-lima |  | **0** | **0** | oui | oui | **non** |  |
+| recuay |  | **0** | **0** | oui | oui | oui |  |
+| tiwanaku |  | **0** | **0** | oui | oui | oui |  |
+| wari |  | **0** | **0** | **non** | oui | oui |  |
+| sican |  | **0** | **0** | oui | oui | oui |  |
+| chachapoyas |  | **0** | **0** | oui | oui | **non** |  |
+| chancay |  | **0** | **0** | oui | oui | **non** |  |
+| chincha |  | **0** | **0** | oui | oui | **non** |  |
+| royaumes-aymaras |  | **0** | **0** | **non** | oui | **non** |  |
+| muiscas |  | **0** | **0** | oui | oui | oui |  |
+| taironas |  | **0** | **0** | oui | oui | **non** |  |
+| quimbayas |  | **0** | **0** | oui | oui | oui |  |
+| san-agustin |  | **0** | **0** | **non** | oui | **non** |  |
+| canaris |  | **0** | **0** | oui | oui | oui |  |
+| mantenos |  | **0** | **0** | oui | oui | **non** |  |
+| marajoara |  | **0** | **0** | oui | oui | **non** |  |
+| tapajos |  | **0** | **0** | oui | oui | **non** |  |
+| mapuches |  | **0** | **0** | oui | oui | oui |  |
+| guaranis |  | **0** | **0** | oui | oui | oui |  |
+| tupinambas |  | **0** | **0** | oui | oui | **non** |  |
+| diaguitas |  | **0** | **0** | oui | oui | **non** |  |
+| tainos |  | **0** | **0** | oui | oui | oui |  |
+| kalinagos |  | **0** | **0** | oui | oui | **non** |  |
+| culture-mississippienne |  | **0** | **0** | oui | oui | oui |  |
+| hopewell |  | **0** | **0** | oui | oui | oui |  |
+| fremont |  | **0** | **0** | oui | oui | **non** |  |
+| hohokam |  | **0** | **0** | oui | oui | oui |  |
+| mogollon |  | **0** | **0** | oui | oui | oui |  |
+| paquime |  | **0** | **0** | oui | oui | **non** |  |
+| huasteques |  | **0** | **0** | **non** | oui | **non** |  |
+| mixteques |  | **0** | **0** | **non** | oui | oui |  |
+| totonaques |  | **0** | **0** | **non** | oui | **non** |  |
+| xochicalco |  | **0** | **0** | oui | oui | oui |  |
+| tlaxcala |  | **0** | **0** | **non** | oui | **non** |  |
+| teuchitlan |  | **0** | **0** | oui | oui | oui |  |
+| lencas |  | **0** | **0** | oui | oui | **non** |  |
+| nicaraos |  | **0** | **0** | **non** | oui | **non** |  |
+| grand-cocle |  | **0** | **0** | **non** | oui | **non** |  |
+| diquis |  | **0** | **0** | oui | oui | **non** |  |
+| dorset |  | **0** | **0** | oui | oui | **non** |  |
+| thule |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -1366,7 +1409,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | argentine ([Q414](https://www.wikidata.org/wiki/Q414)) | start_year | 1816 (wikidata), 1861 (cliopatria) | Les formes de Cliopatria commencent en 1861. |
 | mexique ([Q96](https://www.wikidata.org/wiki/Q96)) | start_year | 1810 (wikidata), 1868 (cliopatria) | Les formes de Cliopatria commencent en 1868. |
 | empire-inca ([Q28573](https://www.wikidata.org/wiki/Q28573)) | end_year | 1533 (wikidata), 1571 (cliopatria) | Les formes de Cliopatria finissent en 1571. |
-| provinces-unies-de-nouvelle-grenade ([Q2249661](https://www.wikidata.org/wiki/Q2249661)) | start_year | 181 (wikidata), 1811 (cliopatria) | Les formes de Cliopatria commencent en 1811. |
+| provinces-unies-de-nouvelle-grenade ([Q2249661](https://www.wikidata.org/wiki/Q2249661)) | start_year | 1811 (cambridge-latin-america), 181 (wikidata) | Wikidata donne l'an 181, une faute de frappe pour 1811 (AV-A-2-002). |
 | colombie ([Q739](https://www.wikidata.org/wiki/Q739)) | start_year | 1810 (wikidata), 1866 (cliopatria) | Les formes de Cliopatria commencent en 1866. |
 | venezuela ([Q717](https://www.wikidata.org/wiki/Q717)) | start_year | 1811 (wikidata), 1845 (wikidata) |  |
 | cites-etats-mayas ([Q28567](https://www.wikidata.org/wiki/Q28567)) | start_year | -2000 (wikidata), -247 (cliopatria) | Les formes de Cliopatria commencent en -247. |
@@ -1390,6 +1433,13 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | barbade ([Q244](https://www.wikidata.org/wiki/Q244)) | start_year | 1623 (wikidata), 1967 (cliopatria) | Les formes de Cliopatria commencent en 1967. |
 | sainte-lucie ([Q760](https://www.wikidata.org/wiki/Q760)) | start_year | 1967 (wikidata), 1979 (wikidata) |  |
 | aruba ([Q21203](https://www.wikidata.org/wiki/Q21203)) | start_year | 1986 (wikidata), 2014 (cliopatria) | Les formes de Cliopatria commencent en 2014. |
+| tiwanaku ([Q1307407](https://www.wikidata.org/wiki/Q1307407)) | start_year | 500 (silverman-isbell-south-america), 300 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| tiwanaku ([Q1307407](https://www.wikidata.org/wiki/Q1307407)) | end_year | 1000 (silverman-isbell-south-america), 1150 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| wari ([Q923516](https://www.wikidata.org/wiki/Q923516)) | end_year | 1000 (silverman-isbell-south-america), 1100 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| chachapoyas ([Q752688](https://www.wikidata.org/wiki/Q752688)) | end_year | 1470 (silverman-isbell-south-america), 1570 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| royaumes-aymaras ([Q6104778](https://www.wikidata.org/wiki/Q6104778)) | start_year | 1100 (silverman-isbell-south-america), 1200 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| royaumes-aymaras ([Q6104778](https://www.wikidata.org/wiki/Q6104778)) | end_year | 1460 (silverman-isbell-south-america), 1438 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
+| muiscas ([Q5782830](https://www.wikidata.org/wiki/Q5782830)) | end_year | 1538 (silverman-isbell-south-america), 1540 (wikidata) | Date archéologique arrondie (AV-A-2-001). |
 
 ## Formes prolongées après la date de fin
 
@@ -1980,6 +2030,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q5748699](https://www.wikidata.org/wiki/Q5748699) capture du navire à vapeur Rímac (bataille)
 - [Q39081010](https://www.wikidata.org/wiki/Q39081010) Battle of El Manzano (bataille)
 - [Q11688200](https://www.wikidata.org/wiki/Q11688200) Battle of Matalcingo (bataille)
+- [Q135643280](https://www.wikidata.org/wiki/Q135643280) Battle of Reynogüelén (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
@@ -2104,6 +2155,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q96898380](https://www.wikidata.org/wiki/Q96898380) Q96898380 (lieu)
 - [Q7685484](https://www.wikidata.org/wiki/Q7685484) Tarapacá (lieu)
 - [Q5719242](https://www.wikidata.org/wiki/Q5719242) Barahona (lieu)
+- [Q252165](https://www.wikidata.org/wiki/Q252165) Reynogüelén (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
 
 ## Images introuvables sur Commons
