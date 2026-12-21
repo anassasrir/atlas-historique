@@ -2,7 +2,7 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **v0.4.0, fiches** (carte et frise, pages des dynasties, personnages, batailles et villes, recherche) ; version de repli testée : v0.3.0. Suite : étape 4d (références académiques), vides de la carte, étape 6. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
+> État actuel : **v1.0.0**, trois atlas ouverts (monde musulman, Europe, Amériques) avec carte, frise, calques, fiches et recherche. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 

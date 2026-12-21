@@ -28,15 +28,17 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 
 ## Numéros de version
 
-| Étape                     | Version |
-| ------------------------- | ------- |
-| 0 — Cadrage               | v0.0.1  |
-| 1 — Socle                 | v0.1.0  |
-| 2 — Pipeline de données   | v0.2.0  |
-| 3 — Carte et frise        | v0.3.0  |
-| 4 — Fiches                | v0.4.0  |
-| 5 — Recherche et portail  | v0.5.0  |
-| 6 — Période contemporaine | v1.0.0  |
+| Étape                     | Version          |
+| ------------------------- | ---------------- |
+| 0 — Cadrage               | v0.0.1           |
+| 1 — Socle                 | v0.1.0           |
+| 2 — Pipeline de données   | v0.2.0           |
+| 3 — Carte et frise        | v0.3.0           |
+| 4 — Fiches                | v0.4.0           |
+| 5 — Recherche et portail  | v0.5.0           |
+| 6 — Période contemporaine | v0.5.0           |
+| Atlas européen            | v0.6.0 à v1.0.0  |
+| Atlas des Amériques       | v0.7.0 à v0.13.0 |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
