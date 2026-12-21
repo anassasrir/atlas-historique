@@ -319,8 +319,12 @@
         "mystique": "Mysticism and Sufism",
         "droit": "Law and theology",
         "arts": "Arts and architecture",
+        "musique": "Music",
+        "cinema": "Film",
+        "sport": "Sport",
         "politique": "Rulers and politics",
-        "resistance": "Resistance"
+        "resistance": "Resistance",
+        "criminalite": "Crime and justice"
       },
       "fullPage": "Full page of the figure"
     },

@@ -76,8 +76,12 @@ export const FAMOUS_DOMAINS = [
   "mystique",
   "droit",
   "arts",
+  "musique",
+  "cinema",
+  "sport",
   "politique",
   "resistance",
+  "criminalite",
 ] as const;
 export type FamousDomain = (typeof FAMOUS_DOMAINS)[number];
 
