@@ -18,6 +18,8 @@ import { useStoredFlag } from "@/lib/use-stored-flag";
 import { DragHandle, ResetPlace } from "./DragHandle";
 import { PANEL_MOVED, useDraggable } from "./use-draggable";
 import { isFamous, yearFor, type FamousFigure } from "@/lib/famous";
+import { portraitsOf } from "@/lib/portraits";
+import { constrainView, inExtent, isRegional, minZoomFor } from "@/lib/map-extent";
 import type { FamousData } from "@/lib/map-layers";
 import { FamousList } from "./FamousList";
 import type { PageImage } from "./EntityImage";
@@ -430,7 +432,7 @@ export function AtlasMap({
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [{ Map, getVersion, setWorkerUrl }, data, index, marks, zones, icons] =
+      const [{ LngLat, Map, getVersion, setWorkerUrl }, data, index, marks, zones, icons] =
         await Promise.all([
           import("maplibre-gl"),
           loadTerritories(centuryOf(year)),
@@ -454,23 +456,37 @@ export function AtlasMap({
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
       showTerritories(data);
       setPolities(index);
-      setPoints(marks);
-      setZones(zones);
+      // Repères communs aux atlas : seuls ceux de la zone sont dessinés et mis en légende.
+      const near = marks.features.filter((m) => inExtent(m.geometry.coordinates, atlas.extent));
+      const slugs = new Set(near.map((m) => m.properties.slug));
+      setPoints({ ...marks, features: near });
+      setZones({ ...zones, features: zones.features.filter((z) => slugs.has(z.properties.slug)) });
+      const size = () => ({
+        width: container.current?.clientWidth || 1,
+        height: container.current?.clientHeight || 1,
+      });
       const instance = new Map({
         container: container.current,
         style: mapStyle(THEMES[atlas.theme], "/atlas/land.json", year, {
           borders: "/atlas/borders.json",
           relief: "/atlas/relief/{z}/{x}/{y}.webp",
+          extent: isRegional(atlas.extent) ? atlas.extent : undefined,
         }),
         center: initialView?.center ?? [...atlas.view.center],
         zoom: initialView?.zoom ?? atlas.view.zoom,
-        minZoom: VIEW_ZOOM.min,
+        minZoom: minZoomFor(atlas.extent, size(), VIEW_ZOOM.min),
         maxZoom: VIEW_ZOOM.max,
+        // Un atlas régional reste sur sa zone ; seul l'atlas mondial montre le monde entier.
+        transformConstrain: ({ lng, lat }, zoom) => {
+          const view = constrainView({ lng, lat, zoom }, atlas.extent, size(), VIEW_ZOOM);
+          return { center: new LngLat(view.lng, view.lat), zoom: view.zoom };
+        },
         // Crédits détaillés (textes, images, emblèmes) sur la page des sources, pas dans les fiches.
         attributionControl: {
           compact: true,
           customAttribution: `<a href="/${locale}/sources">${t("credits")}</a>`,
         },
+        renderWorldCopies: !isRegional(atlas.extent),
         dragRotate: false,
         pitchWithRotate: false,
       });
@@ -480,6 +496,11 @@ export function AtlasMap({
       // gris. Un calque masqué n'est pas rendu, donc pas trouvé.
       const hit = (event: MapMouseEvent): Hover | null => {
         const { x, y } = event.point;
+        // Hors de la zone, tout est recouvert : rien à survoler.
+        if (!inExtent([event.lngLat.lng, event.lngLat.lat], atlas.extent)) {
+          instance.getCanvas().style.cursor = "";
+          return null;
+        }
         const onPoint =
           instance.queryRenderedFeatures(event.point, { layers: ["points"] }).length > 0;
         const marker = onPoint
@@ -534,6 +555,9 @@ export function AtlasMap({
       };
       instance.on("move", moved);
       instance.on("resize", moved);
+      instance.on("resize", () =>
+        instance.setMinZoom(minZoomFor(atlas.extent, size(), VIEW_ZOOM.min)),
+      );
       // Cadrage gardé dans l'adresse à la fin de chaque déplacement : une vue partageable.
       instance.on("moveend", () => {
         const { lng, lat } = instance.getCenter();
@@ -957,7 +981,13 @@ export function AtlasMap({
       ...[legendBox, panelBox, focusBox, bottomBox, toolbarBox].filter((b): b is Box => b !== null),
       ...markers,
     ];
-    return placeLabels(candidates, camera.width, camera.height, obstacles);
+    const [west, south, east, north] = atlas.extent;
+    const min = projectPoint([west, north], camera);
+    const max = projectPoint([east, south], camera);
+    const inside = candidates.filter(
+      ({ x, y }) => x >= min.x && x <= max.x && y >= min.y && y <= max.y,
+    );
+    return placeLabels(inside, camera.width, camera.height, obstacles);
     // nameOf et capitalize ne dépendent que de polities et locale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -976,6 +1006,7 @@ export function AtlasMap({
     timelineBox,
     active,
     layerData,
+    atlas.extent,
   ]);
 
   // États encore en place : pas de date de fin sur Wikidata (« depuis 1962 »).

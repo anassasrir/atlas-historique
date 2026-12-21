@@ -2,6 +2,7 @@
  * Style de la carte d'un atlas (MapLibre). Aucun service tiers : fond Natural Earth et territoires
  * servis en GeoJSON statique depuis `public/atlas/` (docs/specs/2026-12-11-carte.md).
  */
+import { extentEdge, outsideExtent, type Extent } from "./map-extent";
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "@/theme/themes";
 import { battleFilter, monumentFilter, spanFilter, type LayerKey } from "@/lib/map-layers";
@@ -206,6 +207,8 @@ export interface Basemap {
   borders?: string;
   /** Tuiles du relief ombré (`…/{z}/{x}/{y}.webp`) : ombres et lumières sur les couleurs. */
   relief?: string;
+  /** Zone d'un atlas régional : le reste du monde est recouvert. */
+  extent?: Extent;
 }
 
 /** Dernier zoom des tuiles du relief ; au-delà, la carte les agrandit. */
@@ -295,6 +298,12 @@ export function mapStyle(
               maxzoom: RELIEF_MAX_ZOOM,
               attribution: "Natural Earth",
             },
+          }
+        : {}),
+      ...(basemap.extent
+        ? {
+            outside: { type: "geojson" as const, data: outsideExtent(basemap.extent) },
+            edge: { type: "geojson" as const, data: extentEdge(basemap.extent) },
           }
         : {}),
       contested: {
@@ -545,6 +554,23 @@ export function mapStyle(
           "circle-stroke-width": 1.5,
         },
       },
+      // En dernier : rien ne dépasse de la zone de l'atlas.
+      ...(basemap.extent
+        ? [
+            {
+              id: "outside",
+              type: "fill" as const,
+              source: "outside",
+              paint: { "fill-color": theme.sea ?? theme.bg, "fill-antialias": false },
+            },
+            {
+              id: "outside-edge",
+              type: "line" as const,
+              source: "edge",
+              paint: { "line-color": theme.accent, "line-opacity": 0.35, "line-width": 1 },
+            },
+          ]
+        : []),
     ],
   };
 }
