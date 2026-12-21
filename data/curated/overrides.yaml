@@ -2532,3 +2532,645 @@ names:
     en: "Serbs"
     ar: "الصرب"
     source: barford-early-slavs
+  - wikidata_id: Q2477776
+    name: "Khanat kimek"
+    fr: "Khanat kimek"
+    en: "Kimek Khanate"
+    ar: "خانية الكيماك"
+    source: wikidata
+  - wikidata_id: Q1275225
+    name: "âge de Vendel"
+    fr: "âge de Vendel"
+    en: "Vendel era"
+    ar: "عصر فيندل"
+    source: wikidata
+  - wikidata_id: Q680472
+    name: "Principauté de Volhynie"
+    fr: "Principauté de Volhynie"
+    en: "Principality of Volhynia"
+    ar: "إمارة فولينيا"
+    source: wikidata
+  - wikidata_id: Q2899771
+    name: "grande-principauté de Hongrie"
+    fr: "grande-principauté de Hongrie"
+    en: "Principality of Hungary"
+    ar: "إمارة المجر الكبرى"
+    source: wikidata
+  - wikidata_id: Q33242
+    name: "Royaume de Provence"
+    fr: "Royaume de Provence"
+    en: "Lower Burgundy"
+    ar: "مملكة بروفنس"
+    source: wikidata
+  - wikidata_id: Q33235
+    name: "Royaume de Haute-Bourgogne"
+    fr: "Royaume de Haute-Bourgogne"
+    en: "Upper Burgundy"
+    ar: "مملكة بورغونيا العليا"
+    source: wikidata
+  - wikidata_id: Q1483495
+    name: "principauté de Smolensk"
+    fr: "principauté de Smolensk"
+    en: "Principality of Smolensk"
+    ar: "إمارة سمولينسك"
+    source: wikidata
+  - wikidata_id: Q16933165
+    name: "Duché de Sandomierz"
+    fr: "Duché de Sandomierz"
+    en: "Duchy of Sandomierz"
+    ar: "دوقية ساندوميرز"
+    source: wikidata
+  - wikidata_id: Q4210248
+    name: "Khanat kalmouk"
+    fr: "Khanat kalmouk"
+    en: "Kalmyk Khanate"
+    ar: "خانية القلميق"
+    source: wikidata
+  - wikidata_id: Q3271735
+    name: "Royaume d'Arles"
+    fr: "Royaume d'Arles"
+    en: "Kingdom of Arles"
+    ar: "مملكة آرل"
+    source: wikidata
+  - wikidata_id: Q1297894
+    name: "comté de Ribagorce"
+    fr: "comté de Ribagorce"
+    en: "County of Ribagorza"
+    ar: "كونتية ريباغورثا"
+    source: wikidata
+  - wikidata_id: Q517333
+    name: "Principauté de Polotsk"
+    fr: "Principauté de Polotsk"
+    en: "Principality of Polotsk"
+    ar: "إمارة بولوتسك"
+    source: wikidata
+  - wikidata_id: Q1483430
+    name: "principauté de Kiev"
+    fr: "principauté de Kiev"
+    en: "Principality of Kyiv"
+    ar: "إمارة كييف"
+    source: wikidata
+  - wikidata_id: Q1515009
+    name: "duché de Grande-Pologne"
+    fr: "duché de Grande-Pologne"
+    en: "Duchy of Greater Poland"
+    ar: "دوقية بولندا الكبرى"
+    source: wikidata
+  - wikidata_id: Q568638
+    name: "duché de Silésie"
+    fr: "duché de Silésie"
+    en: "Duchy of Silesia"
+    ar: "دوقية سيليزيا"
+    source: wikidata
+  - wikidata_id: Q13048507
+    name: "Bavariens"
+    fr: "Bavariens"
+    en: "Bavarians"
+    ar: "البافاريون"
+    source: wikidata
+  - wikidata_id: Q2662372
+    name: "Principauté de Minsk"
+    fr: "Principauté de Minsk"
+    en: "Principality of Minsk"
+    ar: "إمارة مينسك"
+    source: wikidata
+  - wikidata_id: Q13590051
+    name: "royaume des Burgondes"
+    fr: "royaume des Burgondes"
+    en: "Kingdom of the Burgundians"
+    ar: "مملكة البورغنديين"
+    source: wikidata
+  - wikidata_id: Q3403551
+    name: "Principauté de Galicie"
+    fr: "Principauté de Galicie"
+    en: "Principality of Halych"
+    ar: "إمارة هاليتش"
+    source: wikidata
+  - wikidata_id: Q1261908
+    name: "Principauté de Pereïaslavl"
+    fr: "Principauté de Pereïaslavl"
+    en: "Principality of Pereyaslavl"
+    ar: "إمارة بيرياسلاف"
+    source: wikidata
+  - wikidata_id: Q661980
+    name: "duché d'Opole"
+    fr: "duché d'Opole"
+    en: "Duchy of Opole"
+    ar: "دوقية أوبولي"
+    source: wikidata
+  - wikidata_id: Q1991742
+    name: "Alba"
+    fr: "Alba"
+    en: "Kingdom of Alba"
+    ar: "مملكة ألبا"
+    source: wikidata
+  - wikidata_id: Q17765809
+    name: "Troisième République hellénique"
+    fr: "Troisième République hellénique"
+    en: "Third Hellenic Republic"
+    ar: "الجمهورية الهيلينية الثالثة"
+    source: wikidata
+  - wikidata_id: Q1358836
+    name: "Régime du 4-Août"
+    fr: "Régime du 4-Août"
+    en: "4th of August Regime"
+    ar: "نظام الرابع من أغسطس"
+    source: wikidata
+  - wikidata_id: Q2658979
+    name: "principauté albanaise"
+    fr: "principauté albanaise"
+    en: "Albanian principalities"
+    ar: "الإمارة الألبانية"
+    source: wikidata
+  - wikidata_id: Q671362
+    name: "Principauté de Tourov et Pinsk"
+    fr: "Principauté de Tourov et Pinsk"
+    en: "Principality of Turov and Pinsk"
+    ar: "إمارة توروف وبينسك"
+    source: wikidata
+  - wikidata_id: Q8272919
+    name: "république de Lituanie"
+    fr: "république de Lituanie"
+    en: "Republic of Lithuania"
+    ar: "جمهورية ليتوانيا"
+    source: wikidata
+  - wikidata_id: Q4350658
+    name: "principauté de Przemyśl"
+    fr: "principauté de Przemyśl"
+    en: "Principality of Peremyshl"
+    ar: "إمارة برزيميسل"
+    source: wikidata
+  - wikidata_id: Q7245120
+    name: "Principauté de Haute-Hongrie"
+    fr: "Principauté de Haute-Hongrie"
+    en: "Principality of Upper Hungary"
+    ar: "إمارة المجر العليا"
+    source: wikidata
+  - wikidata_id: Q269109
+    name: "principauté de Riazan"
+    fr: "principauté de Riazan"
+    en: "Principality of Ryazan"
+    ar: "إمارة ريازان"
+    source: wikidata
+  - wikidata_id: Q2984183
+    name: "Pologne morcelée (testament de Boleslas III)"
+    fr: "Pologne morcelée (testament de Boleslas III)"
+    en: "Fragmented Poland (Testament of Bolesław III)"
+    ar: "بولندا المجزأة (وصية بوليسواف الثالث)"
+    source: wikidata
+  - wikidata_id: Q771193
+    name: "Royaume de Bretagne"
+    fr: "Royaume de Bretagne"
+    en: "Kingdom of Brittany"
+    ar: "مملكة بريتاني"
+    source: wikidata
+  - wikidata_id: Q2621010
+    name: "Principauté de Vitebsk"
+    fr: "Principauté de Vitebsk"
+    en: "Principality of Vitebsk"
+    ar: "إمارة فيتيبسك"
+    source: wikidata
+  - wikidata_id: Q5311389
+    name: "Landgraviat de Thuringe"
+    fr: "Landgraviat de Thuringe"
+    en: "Duchy of Thuringia"
+    ar: "لاندغرافية تورينغن"
+    source: wikidata
+  - wikidata_id: Q19336869
+    name: "comté de Blois"
+    fr: "comté de Blois"
+    en: "County of Blois"
+    ar: "كونتية بلوا"
+    source: wikidata
+  - wikidata_id: Q156038
+    name: "duché de Courlande"
+    fr: "duché de Courlande"
+    en: "Duchy of Courland and Semigallia"
+    ar: "دوقية كورلاند"
+    source: wikidata
+  - wikidata_id: Q501754
+    name: "Carantanie"
+    fr: "Carantanie"
+    en: "Carantania"
+    ar: "كارانتانيا"
+    source: wikidata
+  - wikidata_id: Q1481436
+    name: "comté de Foix"
+    fr: "comté de Foix"
+    en: "County of Foix"
+    ar: "كونتية فوا"
+    source: wikidata
+  - wikidata_id: Q316860
+    name: "Francs rhénans"
+    fr: "Francs rhénans"
+    en: "Ripuarian Franks"
+    ar: "الفرنجة الرينانيون"
+    source: wikidata
+  - wikidata_id: Q5228183
+    name: "royaume de Vaspurakan"
+    fr: "royaume de Vaspurakan"
+    en: "Kingdom of Vaspurakan"
+    ar: "مملكة فاسبوراكان"
+    source: wikidata
+  - wikidata_id: Q199389
+    name: "principauté d'Ibérie"
+    fr: "principauté d'Ibérie"
+    en: "Principality of Iberia"
+    ar: "إمارة إيبيريا"
+    source: wikidata
+  - wikidata_id: Q688918
+    name: "grand-duché de Cracovie"
+    fr: "grand-duché de Cracovie"
+    en: "Grand Duchy of Cracow"
+    ar: "دوقية كراكوف الكبرى"
+    source: wikidata
+  - wikidata_id: Q1232887
+    name: "comté de Savoie"
+    fr: "comté de Savoie"
+    en: "County of Savoy"
+    ar: "كونتية سافوا"
+    source: wikidata
+  - wikidata_id: Q317078
+    name: "République de Pskov"
+    fr: "République de Pskov"
+    en: "Pskov Republic"
+    ar: "جمهورية بسكوف"
+    source: wikidata
+  - wikidata_id: Q927154
+    name: "Tsarat de Vidin"
+    fr: "Tsarat de Vidin"
+    en: "Tsardom of Vidin"
+    ar: "قيصرية فيدين"
+    source: wikidata
+  - wikidata_id: Q590016
+    name: "Rouergue"
+    fr: "Rouergue"
+    en: "Rouergue"
+    ar: "رويرغ"
+    source: wikidata
+  - wikidata_id: Q546266
+    name: "comté de Champagne"
+    fr: "comté de Champagne"
+    en: "County of Champagne"
+    ar: "كونتية شامبانيا"
+    source: wikidata
+  - wikidata_id: Q837326
+    name: "Principauté de Nitra"
+    fr: "Principauté de Nitra"
+    en: "Principality of Nitra"
+    ar: "إمارة نيترا"
+    source: wikidata
+  - wikidata_id: Q6412664
+    name: "Royaume de Stefan Dragutin"
+    fr: "Royaume de Stefan Dragutin"
+    en: "Realm of Stefan Dragutin"
+    ar: "مملكة ستيفان دراغوتين"
+    source: wikidata
+  - wikidata_id: Q2991374
+    name: "comté de Poitiers"
+    fr: "comté de Poitiers"
+    en: "County of Poitou"
+    ar: "كونتية بواتييه"
+    source: wikidata
+  - wikidata_id: Q1411349
+    name: "comté d'Armagnac"
+    fr: "comté d'Armagnac"
+    en: "County of Armagnac"
+    ar: "كونتية أرمانياك"
+    source: wikidata
+  - wikidata_id: Q1687929
+    name: "principauté de Jersika"
+    fr: "principauté de Jersika"
+    en: "Principality of Jersika"
+    ar: "إمارة يرسيكا"
+    source: wikidata
+  - wikidata_id: Q2991012
+    name: "comté de Desmond"
+    fr: "comté de Desmond"
+    en: "Earldom of Desmond"
+    ar: "إيرلية ديزموند"
+    source: wikidata
+  - wikidata_id: Q1054580
+    name: "duché de Toscane"
+    fr: "duché de Toscane"
+    en: "Duchy of Tuscia"
+    ar: "دوقية توسكانا"
+    source: wikidata
+  - wikidata_id: Q1794352
+    name: "électorat de Trèves"
+    fr: "électorat de Trèves"
+    en: "Electorate of Trier"
+    ar: "إمارة ترير الناخبة"
+    source: wikidata
+  - wikidata_id: Q872644
+    name: "Rugiland"
+    fr: "Rugiland"
+    en: "Rugiland"
+    ar: "روجيلاند"
+    source: wikidata
+  - wikidata_id: Q633573
+    name: "Rheged"
+    fr: "Rheged"
+    en: "Kingdom of Rheged"
+    ar: "مملكة ريغد"
+    source: wikidata
+  - wikidata_id: Q2991084
+    name: "comté d'Anjou"
+    fr: "comté d'Anjou"
+    en: "county of Anjou"
+    ar: "كونتية أنجو"
+    source: wikidata
+  - wikidata_id: Q542165
+    name: "Despotat de Dobroudja"
+    fr: "Despotat de Dobroudja"
+    en: "Despotate of Dobruja"
+    ar: "إمارة دبروجة"
+    source: wikidata
+  - wikidata_id: Q2576305
+    name: "Principauté de Dalmatie"
+    fr: "Principauté de Dalmatie"
+    en: "Duchy of Croatia"
+    ar: "إمارة دالماسيا"
+    source: wikidata
+  - wikidata_id: Q2596884
+    name: "Principauté de Droutsk"
+    fr: "Principauté de Droutsk"
+    en: "Principality of Drutsk"
+    ar: "إمارة دروتسك"
+    source: wikidata
+  - wikidata_id: Q684501
+    name: "duché de Glogau"
+    fr: "duché de Glogau"
+    en: "Duchy of Głogów"
+    ar: "دوقية غلوغوف"
+    source: wikidata
+  - wikidata_id: Q156108
+    name: "Abodrites"
+    fr: "Abodrites"
+    en: "Obotrites"
+    ar: "الأبودريت"
+    source: wikidata
+  - wikidata_id: Q2070440
+    name: "comté de Nevers"
+    fr: "comté de Nevers"
+    en: "County of Nevers"
+    ar: "كونتية نيفير"
+    source: wikidata
+  - wikidata_id: Q325725
+    name: "duché de Vratislavie"
+    fr: "duché de Vratislavie"
+    en: "Duchy of Wroclaw"
+    ar: "دوقية فروتسواف"
+    source: wikidata
+  - wikidata_id: Q100594799
+    name: "électorat de Hesse"
+    fr: "électorat de Hesse"
+    en: "Electorate of Hesse"
+    ar: "إمارة هسن الناخبة"
+    source: wikidata
+  - wikidata_id: Q1967380
+    name: "Principauté de Beloozero"
+    fr: "Principauté de Beloozero"
+    en: "Principality of Beloozero"
+    ar: "إمارة بيلوزيرو"
+    source: wikidata
+  - wikidata_id: Q2172530
+    name: "Électorat de Wurtemberg"
+    fr: "Électorat de Wurtemberg"
+    en: "Electorate of Württemberg"
+    ar: "إمارة فورتمبيرغ الناخبة"
+    source: wikidata
+  - wikidata_id: Q837136
+    name: "Royaume de Deheubarth"
+    fr: "Royaume de Deheubarth"
+    en: "Kingdom of Deheubarth"
+    ar: "مملكة ديهيوبارث"
+    source: wikidata
+  - wikidata_id: Q166919
+    name: "Thessalie"
+    fr: "Thessalie"
+    en: "Thessaly"
+    ar: "ثيساليا"
+    source: wikidata
+  - wikidata_id: Q313136
+    name: "Domnonée"
+    fr: "Domnonée"
+    en: "Kingdom of Dumnonia"
+    ar: "مملكة دومنونيا"
+    source: wikidata
+  - wikidata_id: Q2907860
+    name: "principauté de Mingrélie"
+    fr: "principauté de Mingrélie"
+    en: "Principality of Mingrelia"
+    ar: "إمارة مينغريليا"
+    source: wikidata
+  - wikidata_id: Q1760473
+    name: "principauté d'Abkhazie"
+    fr: "principauté d'Abkhazie"
+    en: "Principality of Abkhazia"
+    ar: "إمارة أبخازيا"
+    source: wikidata
+  - wikidata_id: Q19955992
+    name: "Dauphiné de Viennois"
+    fr: "Dauphiné de Viennois"
+    en: "Dauphinate of Viennois"
+    ar: "دوفينية فيينوا"
+    source: wikidata
+  - wikidata_id: Q836894
+    name: "patriarcat d'Aquilée"
+    fr: "patriarcat d'Aquilée"
+    en: "Patriarchate of Aquileia"
+    ar: "بطريركية أكويليا"
+    source: wikidata
+  - wikidata_id: Q2456191
+    name: "Seisyllwg"
+    fr: "Seisyllwg"
+    en: "Kingdom of Seisyllwg"
+    ar: "مملكة سيسيلوغ"
+    source: wikidata
+  - wikidata_id: Q1761381
+    name: "Judicat de Logudoro"
+    fr: "Judicat de Logudoro"
+    en: "Giudicato of Logudoro"
+    ar: "قضائية لوغودورو"
+    source: wikidata
+  - wikidata_id: Q637238
+    name: "Électorat de Bade"
+    fr: "Électorat de Bade"
+    en: "Electorate of Baden"
+    ar: "إمارة بادن الناخبة"
+    source: wikidata
+  - wikidata_id: Q163268
+    name: "principauté de Tver"
+    fr: "principauté de Tver"
+    en: "Principality of Tver"
+    ar: "إمارة تفير"
+    source: wikidata
+  - wikidata_id: Q463289
+    name: "République cispadane"
+    fr: "République cispadane"
+    en: "Cispadane Republic"
+    ar: "جمهورية تشيسبادانا"
+    source: wikidata
+  - wikidata_id: Q954585
+    name: "Brycheiniog"
+    fr: "Brycheiniog"
+    en: "Kingdom of Brycheiniog"
+    ar: "مملكة بريشينيوغ"
+    source: wikidata
+  - wikidata_id: Q2195101
+    name: "principauté de Gourie"
+    fr: "principauté de Gourie"
+    en: "Principality of Guria"
+    ar: "إمارة غوريا"
+    source: wikidata
+  - wikidata_id: Q639100
+    name: "principauté de Reuss branche cadette"
+    fr: "principauté de Reuss branche cadette"
+    en: "Principality of Reuss-Gera"
+    ar: "إمارة رويس (الفرع الأصغر)"
+    source: wikidata
+  - wikidata_id: Q2670639
+    name: "Powys Wenwynwyn"
+    fr: "Powys Wenwynwyn"
+    en: "Powys Wenwynwyn"
+    ar: "بويس وينوينوين"
+    source: wikidata
+  - wikidata_id: Q13131807
+    name: "royaume de Glamorgan"
+    fr: "royaume de Glamorgan"
+    en: "Kingdom of Morgannwg"
+    ar: "مملكة غلامورغان"
+    source: wikidata
+  - wikidata_id: Q646390
+    name: "Électorat de Salzbourg"
+    fr: "Électorat de Salzbourg"
+    en: "Electorate of Salzburg"
+    ar: "إمارة سالزبورغ الناخبة"
+    source: wikidata
+  - wikidata_id: Q11750543
+    name: "duché de Cujavie"
+    fr: "duché de Cujavie"
+    en: "Duchy of Kuyavia"
+    ar: "دوقية كويافيا"
+    source: wikidata
+  - wikidata_id: Q1541642
+    name: "comté de Besalú"
+    fr: "comté de Besalú"
+    en: "County of Besalú"
+    ar: "كونتية بيسالو"
+    source: wikidata
+  - wikidata_id: Q561204
+    name: "duché de Schweidnitz-Jauer"
+    fr: "duché de Schweidnitz-Jauer"
+    en: "Duchy of Jawor"
+    ar: "دوقية شفيدنيتسا وياور"
+    source: wikidata
+  - wikidata_id: Q700117
+    name: "duché de Ratibor"
+    fr: "duché de Ratibor"
+    en: "Duchy of Racibórz"
+    ar: "دوقية راتسيبوش"
+    source: wikidata
+  - wikidata_id: Q12719
+    name: "Pallars Sobirà"
+    fr: "Pallars Sobirà"
+    en: "Pallars Sobirà"
+    ar: "بايارس سوبيرا"
+    source: wikidata
+  - wikidata_id: Q950240
+    name: "Ville libre et hanséatique de Lubeck"
+    fr: "Ville libre et hanséatique de Lubeck"
+    en: "Free and Hanseatic City of Lübeck"
+    ar: "مدينة لوبيك الهانزية الحرة"
+    source: wikidata
+  - wikidata_id: Q2919545
+    name: "Principauté de Svanétie"
+    fr: "Principauté de Svanétie"
+    en: "Principality of Svaneti"
+    ar: "إمارة سفانيتي"
+    source: wikidata
+  - wikidata_id: Q1122980
+    name: "Comtat Venaissin"
+    fr: "Comtat Venaissin"
+    en: "Comtat Venaissin"
+    ar: "كونتية فينيسان"
+    source: wikidata
+  - wikidata_id: Q149846
+    name: "comté palatin de Céphalonie et Zante"
+    fr: "comté palatin de Céphalonie et Zante"
+    en: "County palatine of Cephalonia and Zakynthos"
+    ar: "كونتية كيفالونيا وزاكينثوس"
+    source: wikidata
+  - wikidata_id: Q428634
+    name: "Seigneurs terciers d'Eubée"
+    fr: "Seigneurs terciers d'Eubée"
+    en: "Lordship of Negroponte"
+    ar: "سادة وابية (نيغروبونتي)"
+    source: wikidata
+  - wikidata_id: Q16550783
+    name: "duché d'Anhalt"
+    fr: "duché d'Anhalt"
+    en: "Duchy of Anhalt"
+    ar: "دوقية أنهالت"
+    source: wikidata
+  - wikidata_id: Q501303
+    name: "Ville libre de Cracovie"
+    fr: "Ville libre de Cracovie"
+    en: "Free City of Kraków"
+    ar: "مدينة كراكوف الحرة"
+    source: wikidata
+  - wikidata_id: Q12723
+    name: "Pallars Jussà"
+    fr: "Pallars Jussà"
+    en: "Pallars Jussà"
+    ar: "بايارس جوسا"
+    source: wikidata
+  - wikidata_id: Q2594661
+    name: "Royaume de Gwent"
+    fr: "Royaume de Gwent"
+    en: "Kingdom of Gwent"
+    ar: "مملكة غوينت"
+    source: wikidata
+  - wikidata_id: Q2264840
+    name: "Dunoding"
+    fr: "Dunoding"
+    en: "Dunoding"
+    ar: "دونودينغ"
+    source: wikidata
+  - wikidata_id: Q2564694
+    name: "Powys Fadog"
+    fr: "Powys Fadog"
+    en: "Powys Fadog"
+    ar: "بويس فادوغ"
+    source: wikidata
+  - wikidata_id: Q14551680
+    name: "principauté de Lippe"
+    fr: "principauté de Lippe"
+    en: "Principality of Lippe"
+    ar: "إمارة ليبه"
+    source: wikidata
+  - wikidata_id: Q1541699
+    name: "comté d'Empúries"
+    fr: "comté d'Empúries"
+    en: "County of Empúries"
+    ar: "كونتية أمبورياس"
+    source: wikidata
+  - wikidata_id: Q1431527
+    name: "comté de Boulogne"
+    fr: "comté de Boulogne"
+    en: "County of Boulogne"
+    ar: "كونتية بولوني"
+    source: wikidata
+  - wikidata_id: Q3568009
+    name: "Wihtware"
+    fr: "Wihtware"
+    en: "Kings of the Isle of Wight"
+    ar: "ويتوارا (جزيرة وايت)"
+    source: wikidata
+  - wikidata_id: Q547629
+    name: "Principauté de Lichtenberg"
+    fr: "Principauté de Lichtenberg"
+    en: "Principality of Lichtenberg"
+    ar: "إمارة ليشتنبرغ"
+    source: wikidata
