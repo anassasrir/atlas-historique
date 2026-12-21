@@ -12,13 +12,14 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { MonumentChip } from "@/components/MonumentChip";
 import { PortalMap } from "@/components/PortalMap";
 import { PortraitStrip } from "@/components/Portraits";
+import { WorkCard } from "@/components/WorkCard";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { card, PAGE_WIDTHS, primaryButton } from "@/components/ui/styles";
 import { portraitsOf } from "@/lib/portraits";
 import { contrast } from "@/theme/color";
 import { HEADINGS, THEME_IDS, THEMES, type CssToken, type Theme } from "@/theme/themes";
-import { figures, images, monuments } from "../[atlas]/data";
+import { figures, images, monuments, works } from "../[atlas]/data";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -76,6 +77,7 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
     images("ameriques"),
     `/${locale}/ameriques`,
   );
+  const work = works("ameriques", locale)["colombie"]?.find((w) => w.image && w.authors[0]?.figure);
   const openAtlas = ATLASES.find((a) => a.status !== "coming_soon") ?? ATLASES[0]!;
 
   return (
@@ -188,6 +190,13 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
         {monument && (
           <Specimen name="MonumentChip" file="src/components/MonumentChip.tsx">
             <MonumentChip monument={monument} image={pictures[monument.id]} href="#cards" />
+          </Specimen>
+        )}
+        {work && (
+          <Specimen name="WorkCard" file="src/components/WorkCard.tsx">
+            <div className="max-w-sm">
+              <WorkCard work={work} atlas="ameriques" />
+            </div>
           </Specimen>
         )}
       </section>

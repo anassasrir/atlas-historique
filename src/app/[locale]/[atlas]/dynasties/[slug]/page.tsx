@@ -6,6 +6,7 @@ import { findAtlas, usesHijri } from "@/atlases/config";
 import { MonumentChip } from "@/components/MonumentChip";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PortraitStrip } from "@/components/Portraits";
+import { WorkCard } from "@/components/WorkCard";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { card, primaryButton } from "@/components/ui/styles";
@@ -19,6 +20,7 @@ import { lifeText } from "@/lib/life";
 import { hijriRange } from "@/lib/polity-details";
 import { figuresByDomain } from "@/lib/polity-panel";
 import { portraitsOf } from "@/lib/portraits";
+import { worksByKind } from "@/lib/works";
 import {
   ENTITY_ATLASES,
   battles as allBattles,
@@ -31,6 +33,7 @@ import {
   panels,
   polities,
   territories,
+  works,
 } from "../../data";
 
 export const dynamicParams = false;
@@ -107,6 +110,7 @@ export default async function DynastyPage({
   const battles = panel?.battles ?? [];
   const figures = panel?.figures ?? [];
   const groups = figuresByDomain(figures);
+  const culture = worksByKind(works(atlasSlug, locale)[slug] ?? []);
   const capitals = panel?.capitals ?? [];
   const battleIds = new Map(allBattles(atlasSlug, locale).map((b) => [`${b.n}|${b.y}`, b.id]));
   const cityIds = new Map(allCities(atlasSlug, locale).map((c) => [c.n, c.id]));
@@ -348,6 +352,29 @@ export default async function DynastyPage({
                           </li>
                         );
                       })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {culture.length > 0 && (
+            <section className="mt-8" aria-labelledby="culture">
+              <SectionTitle id="culture">{t("works.title")}</SectionTitle>
+              <p className="text-muted mt-1 text-sm">{t("works.intro")}</p>
+              <div className="mt-3 space-y-4" data-testid="dynasty-culture">
+                {culture.map(([kind, list]) => (
+                  <div key={kind} data-kind={kind}>
+                    <h3 className="text-accent mb-2 text-sm font-semibold">
+                      {t(`works.kinds.${kind}`)}
+                    </h3>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                      {list.map((work) => (
+                        <li key={work.id}>
+                          <WorkCard work={work} atlas={atlas.slug} />
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 ))}

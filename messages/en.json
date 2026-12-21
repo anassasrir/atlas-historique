@@ -644,5 +644,39 @@
       "illustration": "Illustration: {name}",
       "photo": "Photo: {name}"
     }
+  },
+  "works": {
+    "title": "Culture",
+    "intro": "A selection of landmark works, not a ranking. They are listed under today’s country.",
+    "kinds": {
+      "film": "Films",
+      "livre": "Books",
+      "musique": "Music and dance"
+    },
+    "unesco": "Intangible cultural heritage (UNESCO)",
+    "languages": "Article in {count} Wikipedia languages",
+    "imageAlt": "Illustration: {name}",
+    "imageCredit": "Image: {author}, {license}",
+    "panel": "Films, books and music",
+    "prizes": {
+      "palme-dor": "Palme d’Or, Cannes",
+      "lion-dor": "Golden Lion, Venice",
+      "ours-dor": "Golden Bear, Berlin",
+      "oscar-film": "Academy Award for Best Picture",
+      "oscar-international": "Academy Award for Best International Film",
+      "grand-prix-cannes": "Grand Prix, Cannes",
+      "leopard-dor": "Golden Leopard, Locarno",
+      "film-europeen": "European Film Award",
+      "cesar": "César Award for Best Film",
+      "louis-delluc": "Louis Delluc Prize",
+      "goncourt": "Prix Goncourt",
+      "pulitzer": "Pulitzer Prize",
+      "booker-international": "International Booker Prize",
+      "strega": "Strega Prize",
+      "nin": "NIN Award",
+      "dublin": "Dublin Literary Award",
+      "grammy-album": "Grammy for Album of the Year",
+      "cent-livres": "One of Le Monde’s 100 Books of the Century"
+    }
   }
 }
