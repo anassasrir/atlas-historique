@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 952, souverains : 6317, batailles et sièges : 6302, lieux : 4822
+- Dynasties : 1027, souverains : 6345, batailles et sièges : 6315, lieux : 4833
 - Dates disputées : 462
 - Dynasties aux formes prolongées après leur date de fin : 238
-- Sans résumé Wikipédia : 1453 entités (FR 5003, EN 1945, AR 8314)
-- Sans nom français : 263 souverains, 2551 batailles, 597 lieux
-- Sans nom arabe : 1265 souverains, 4614 batailles, 1736 lieux
+- Sans résumé Wikipédia : 1457 entités (FR 5022, EN 1950, AR 8384)
+- Sans nom français : 263 souverains, 2561 batailles, 598 lieux
+- Sans nom arabe : 1265 souverains, 4627 batailles, 1742 lieux
 - Sans position : 469 batailles et lieux
 - Images introuvables sur Commons : 2
 
@@ -971,6 +971,81 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | diquis |  | **0** | **0** | oui | oui | **non** |  |
 | dorset |  | **0** | **0** | oui | oui | **non** |  |
 | thule |  | **0** | **0** | oui | oui | oui |  |
+| comanches |  | **0** | **0** | oui | oui | oui |  |
+| lakotas |  | **0** | **0** | oui | oui | oui |  |
+| dakotas |  | **0** | **0** | oui | oui | oui |  |
+| apaches |  | **0** | **0** | oui | oui | oui |  |
+| navajos |  | **0** | **0** | oui | oui | oui |  |
+| hopis |  | **0** | **0** | oui | oui | oui |  |
+| pueblos |  | **0** | **0** | oui | oui | oui |  |
+| cheyennes |  | **0** | **0** | oui | oui | oui |  |
+| arapahos |  | **0** | **0** | oui | oui | oui |  |
+| kiowas |  | **0** | **0** | oui | oui | oui |  |
+| crows |  | **0** | **0** | oui | oui | oui |  |
+| pieds-noirs |  | **0** | **0** | oui | oui | **non** |  |
+| cris |  | **0** | **0** | oui | oui | oui |  |
+| assiniboines |  | **0** | **0** | oui | oui | **non** |  |
+| ojibwes |  | **0** | **0** | oui | oui | oui |  |
+| mandans |  | **0** | **0** | oui | oui | oui |  |
+| pawnees |  | **0** | **0** | oui | oui | oui |  |
+| osages |  | **0** | **0** | oui | oui | oui |  |
+| cherokees |  | **0** | **0** | oui | oui | oui |  |
+| creeks |  | **0** | **0** | oui | oui | oui |  |
+| chickasaws |  | **0** | **0** | oui | oui | oui |  |
+| choctaws |  | **0** | **0** | oui | oui | oui |  |
+| seminoles |  | **0** | **0** | oui | oui | oui |  |
+| shawnees |  | **0** | **0** | oui | oui | oui |  |
+| miamis |  | **0** | **0** | oui | oui | oui |  |
+| illinois |  | **0** | **0** | oui | oui | **non** |  |
+| hurons |  | **0** | **0** | oui | oui | oui |  |
+| algonquins |  | **0** | **0** | oui | oui | **non** |  |
+| innus |  | **0** | **0** | oui | oui | **non** |  |
+| mikmaqs |  | **0** | **0** | oui | oui | oui |  |
+| abenaquis |  | **0** | **0** | oui | oui | oui |  |
+| wampanoags |  | **0** | **0** | oui | oui | oui |  |
+| powhatans |  | **0** | **0** | oui | oui | **non** |  |
+| lenapes |  | **0** | **0** | oui | oui | oui |  |
+| beothuks |  | **0** | **0** | oui | oui | **non** |  |
+| timucuas |  | **0** | **0** | oui | oui | **non** |  |
+| calusas |  | **0** | **0** | oui | oui | **non** |  |
+| natchez |  | **0** | **0** | oui | oui | oui |  |
+| caddos |  | **0** | **0** | oui | oui | **non** |  |
+| shoshones |  | **0** | **0** | oui | oui | oui |  |
+| utes |  | **0** | **0** | oui | oui | oui |  |
+| nez-perces |  | **0** | **0** | oui | oui | oui |  |
+| paiutes |  | **0** | **0** | **non** | oui | oui |  |
+| chumash |  | **0** | **0** | oui | oui | oui |  |
+| yokuts |  | **0** | **0** | oui | oui | oui |  |
+| chinooks |  | **0** | **0** | oui | oui | oui |  |
+| salish-de-la-cote |  | **0** | **0** | oui | oui | **non** |  |
+| haidas |  | **0** | **0** | oui | oui | oui |  |
+| tsimshians |  | **0** | **0** | oui | oui | **non** |  |
+| kwakwakawakw |  | **0** | **0** | oui | oui | **non** |  |
+| tlingits |  | **0** | **0** | oui | oui | **non** |  |
+| denes |  | **0** | **0** | oui | oui | **non** |  |
+| yupiks |  | **0** | **0** | **non** | oui | **non** |  |
+| inuits |  | **0** | **0** | oui | oui | oui |  |
+| chichimeques |  | **0** | **0** | oui | oui | **non** |  |
+| yaquis |  | **0** | **0** | oui | oui | **non** |  |
+| tarahumaras |  | **0** | **0** | oui | oui | oui |  |
+| seris |  | **0** | **0** | oui | oui | oui |  |
+| tehuelches |  | **0** | **0** | oui | oui | oui |  |
+| selknams |  | **0** | **0** | oui | oui | oui |  |
+| ranqueles |  | **0** | **0** | oui | oui | **non** |  |
+| querandies |  | **0** | **0** | oui | oui | **non** |  |
+| charruas |  | **0** | **0** | oui | oui | oui |  |
+| guaicurus |  | **0** | **0** | oui | oui | **non** |  |
+| tobas |  | **0** | **0** | oui | oui | **non** |  |
+| chiriguanos |  | **0** | **0** | oui | oui | **non** |  |
+| wayuu |  | **0** | **0** | oui | oui | oui |  |
+| shuars |  | **0** | **0** | oui | oui | **non** |  |
+| ashaninkas |  | **0** | **0** | oui | oui | **non** |  |
+| omaguas |  | **0** | **0** | **non** | oui | **non** |  |
+| lokonos |  | **0** | **0** | oui | oui | **non** |  |
+| yanomamis |  | **0** | **0** | oui | oui | oui |  |
+| kayapos |  | **0** | **0** | oui | oui | oui |  |
+| xavantes |  | **0** | **0** | oui | oui | **non** |  |
+| botocudos |  | **0** | **0** | oui | oui | **non** |  |
 
 ## Dates disputées
 
