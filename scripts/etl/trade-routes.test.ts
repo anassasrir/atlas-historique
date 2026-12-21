@@ -96,6 +96,8 @@ describe("readTradeRoutes", () => {
     const overland: Record<string, string[]> = {
       "route-de-l-ocean-indien": ["Bassora", "Canton"],
       "route-de-la-mer-rouge": ["Qûs", "Fostat"],
+      // Volkhov et Neva pour Novgorod ; Lübeck – Hambourg se faisait par terre.
+      "route-de-la-hanse": ["Novgorod", "Hambourg"],
     };
     const crossings = routes
       .filter((r) => r.kind === "maritime")

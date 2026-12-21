@@ -530,3 +530,101 @@
     en: "The Cambridge History of the Native Peoples of the Americas, vol. III: South America"
   original_date: "1999"
   edition: Cambridge University Press
+- slug: lopez-commercial-revolution
+  kind: etude_moderne
+  author: Robert S. Lopez
+  title:
+    en: "'The Commercial Revolution of the Middle Ages, 950-1350'"
+  original_date: "1971"
+  edition: "Prentice-Hall"
+- slug: dollinger-hanse
+  kind: etude_moderne
+  author: Philippe Dollinger
+  title:
+    fr: "La Hanse (XIIe-XVIIe siècles)"
+  original_date: "1964"
+  edition: "Aubier"
+- slug: spufford-power-profit
+  kind: etude_moderne
+  author: Peter Spufford
+  title:
+    en: "'Power and Profit: The Merchant in Medieval Europe'"
+  original_date: "2002"
+  edition: "Thames & Hudson"
+- slug: lane-venice
+  kind: etude_moderne
+  author: Frederic C. Lane
+  title:
+    en: "'Venice: A Maritime Republic'"
+  original_date: "1973"
+  edition: "Johns Hopkins University Press"
+- slug: franklin-shepard-rus
+  kind: etude_moderne
+  author: Simon Franklin et Jonathan Shepard
+  title:
+    en: "The Emergence of Rus 750-1200"
+  original_date: "1996"
+  edition: "Longman"
+- slug: birch-pilgrimage-rome
+  kind: etude_moderne
+  author: Debra J. Birch
+  title:
+    en: "Pilgrimage to Rome in the Middle Ages"
+  original_date: "1998"
+  edition: "Boydell Press"
+- slug: sigal-marcheurs-de-dieu
+  kind: etude_moderne
+  author: Pierre André Sigal
+  title:
+    fr: "Les marcheurs de Dieu"
+  original_date: "1974"
+  edition: "Armand Colin"
+- slug: willan-russia-company
+  kind: etude_moderne
+  author: T. S. Willan
+  title:
+    en: "The Early History of the Russia Company 1553-1603"
+  original_date: "1956"
+  edition: "Manchester University Press"
+- slug: parry-spanish-seaborne-empire
+  kind: etude_moderne
+  author: J. H. Parry
+  title:
+    en: "The Spanish Seaborne Empire"
+  original_date: "1966"
+  edition: "Hutchinson"
+- slug: schurz-manila-galleon
+  kind: etude_moderne
+  author: William Lytle Schurz
+  title:
+    en: "The Manila Galleon"
+  original_date: "1939"
+  edition: "E. P. Dutton"
+- slug: eltis-richardson-slave-trade
+  kind: etude_moderne
+  author: David Eltis et David Richardson
+  title:
+    en: "Atlas of the Transatlantic Slave Trade"
+  original_date: "2010"
+  edition: "Yale University Press"
+- slug: innis-fur-trade
+  kind: etude_moderne
+  author: Harold A. Innis
+  title:
+    en: "The Fur Trade in Canada"
+  original_date: "1930"
+  edition: "Yale University Press"
+- slug: hyslop-inka-road
+  kind: etude_moderne
+  author: John Hyslop
+  title:
+    en: "The Inka Road System"
+  original_date: "1984"
+  edition: "Academic Press"
+- slug: moorhead-royal-road
+  kind: etude_moderne
+  author: Max L. Moorhead
+  title:
+    en: "New Mexico's Royal Road"
+  original_date: "1958"
+  edition: "University of Oklahoma Press"

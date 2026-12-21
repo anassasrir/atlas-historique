@@ -591,3 +591,605 @@
     - [-12.6, 20.3]
     - { at: [-10.41, 17.43], fr: Aoudaghost, en: Awdaghust, ar: أودغست }
     - { at: [-7.99, 15.77], fr: Koumbi Saleh, en: Koumbi Saleh, ar: كومبي صالح }
+
+# Atlas européen et des Amériques (AV-E-2-002). `spheres` : atlas qui montrent la route.
+
+- slug: route-de-la-hanse
+  kind: maritime
+  from: 1250
+  to: 1600
+  spheres: european
+  name: { fr: Route de la Hanse, en: Hanseatic route, ar: طريق الرابطة الهانزية }
+  sources: [dollinger-hanse, spufford-power-profit]
+  goods: [fourrures, cire, cereales, poisson, sel, textiles, bois]
+  path:
+    - { at: [31.27, 58.52], fr: Novgorod, en: Novgorod, ar: نوفغورود }
+    - { at: [24.75, 59.44], fr: Reval (Tallinn), en: Reval (Tallinn), ar: ريفال (تالين) }
+    - [24.3, 59.6]
+    - [22.8, 59.45]
+    - [21.4, 59.2]
+    - [20, 58.2]
+    - [19.2, 57.9]
+    - { at: [18.3, 57.64], fr: Visby, en: Visby, ar: فيسبي }
+    - [17.6, 57.1]
+    - [16.3, 55.4]
+    - [15.6, 54.8]
+    - [14.4, 54.75]
+    - [12.3, 54.6]
+    - [11.2, 54.15]
+    - { at: [10.69, 53.87], fr: Lübeck, en: Lübeck, ar: لوبيك }
+    - { at: [9.99, 53.55], fr: Hambourg, en: Hamburg, ar: هامبورغ }
+    - [8.2, 54.1]
+    - [4.3, 53.3]
+    - { at: [3.22, 51.21], fr: Bruges, en: Bruges, ar: بروج }
+    - [2.2, 51.6]
+    - [1.3, 51.6]
+    - [0.65, 51.5]
+    - { at: [-0.09, 51.51], fr: Londres, en: London, ar: لندن }
+
+- slug: route-lubeck-bergen
+  kind: maritime
+  from: 1350
+  to: 1600
+  spheres: european
+  name: { fr: Lübeck – Bergen, en: Lübeck – Bergen, ar: لوبيك – برغن }
+  sources: [dollinger-hanse]
+  goods: [poisson, cereales, bois]
+  path:
+    - { at: [10.69, 53.87], fr: "Lübeck", en: "Lübeck", ar: لوبيك }
+    - [11.1, 54.2]
+    - [10.9, 54.5]
+    - [11, 55.3]
+    - [10.8, 55.7]
+    - [11.4, 56.4]
+    - [11.4, 57.3]
+    - [10.4, 58.1]
+    - [9.4, 58.1]
+    - [9, 57.9]
+    - [6, 57.8]
+    - [4.7, 59.2]
+    - [4.7, 60.3]
+    - [4.9, 60.5]
+    - { at: [5.32, 60.39], fr: "Bergen", en: "Bergen", ar: برغن }
+
+- slug: route-varegues-grecs
+  kind: terrestre
+  from: 850
+  to: 1200
+  spheres: european
+  name:
+    {
+      fr: Route des Varègues aux Grecs,
+      en: Route from the Varangians to the Greeks,
+      ar: الطريق من الفارانجيين إلى الإغريق,
+    }
+  sources: [franklin-shepard-rus]
+  goods: [fourrures, esclaves, cire, miel, soie, vin]
+  path:
+    - { at: [17.55, 59.34], fr: Birka, en: Birka, ar: بيركا }
+    - [20.5, 59.5]
+    - [26.5, 59.95]
+    - { at: [32.3, 60.0], fr: Staraïa Ladoga, en: Staraya Ladoga, ar: ستارايا لادوغا }
+    - { at: [31.27, 58.52], fr: Novgorod, en: Novgorod, ar: نوفغورود }
+    - { at: [31.79, 54.78], fr: Smolensk, en: Smolensk, ar: سمولينسك }
+    - { at: [30.52, 50.45], fr: Kiev, en: Kyiv, ar: كييف }
+    - [35.1, 47.85]
+    - { at: [32.6, 46.63], fr: Bouches du Dniepr, en: Mouth of the Dnieper, ar: مصب دنيبر }
+    - [30.6, 45.3]
+    - [28.9, 43.2]
+    - [29.2, 41.4]
+    - { at: [28.98, 41.01], fr: Constantinople, en: Constantinople, ar: القسطنطينية }
+
+- slug: route-venise-levant
+  kind: maritime
+  from: 1000
+  to: 1570
+  name: { fr: Venise – Levant, en: Venice – Levant, ar: البندقية – بلاد الشام }
+  spheres: european;muslim
+  sources: [lane-venice, lopez-commercial-revolution]
+  goods: [epices, soie, coton, bois, argent, verre]
+  path:
+    - { at: [12.34, 45.43], fr: "Venise", en: "Venice", ar: البندقية }
+    - [13.6, 44.6]
+    - [16, 43]
+    - { at: [18.11, 42.64], fr: "Raguse", en: "Ragusa", ar: راغوزا }
+    - [18.9, 40.8]
+    - [19.9, 38.2]
+    - { at: [21.7, 36.82], fr: "Modon", en: "Modon", ar: مودون }
+    - [22.8, 36.1]
+    - { at: [25.13, 35.34], fr: "Candie", en: "Candia", ar: قندية }
+    - [25.7, 35.8]
+    - [27, 35]
+    - [31.5, 34.4]
+    - [33.5, 34.3]
+    - [34.2, 34.9]
+    - { at: [33.95, 35.12], fr: "Famagouste", en: "Famagusta", ar: فاماغوستا }
+    - { at: [35.5, 33.9], fr: "Beyrouth", en: "Beirut", ar: بيروت }
+
+- slug: route-genes-caffa
+  kind: maritime
+  from: 1266
+  to: 1475
+  spheres: european
+  name: { fr: Gênes – Caffa, en: Genoa – Caffa, ar: جنوة – كافا }
+  sources: [lopez-commercial-revolution, spufford-power-profit]
+  goods: [soie, esclaves, cereales, fourrures, epices]
+  path:
+    - { at: [8.93, 44.41], fr: "Gênes", en: "Genoa", ar: جنوة }
+    - [10, 42.4]
+    - [12.5, 39.8]
+    - { at: [15.55, 38.19], fr: "Messine", en: "Messina", ar: مسينة }
+    - [18, 37]
+    - [22.8, 36.1]
+    - { at: [26.14, 38.37], fr: "Chios", en: "Chios", ar: خيوس }
+    - [26.2, 38.6]
+    - [26, 38.8]
+    - [25.9, 38.8]
+    - [25.5, 39.2]
+    - [25.6, 39.3]
+    - [25.6, 40.2]
+    - [25.9, 40.5]
+    - [26.1, 40.5]
+    - [26.2, 40.6]
+    - [26.7, 40.6]
+    - [26.8, 40.5]
+    - [27.4, 40.5]
+    - [27.7, 40.7]
+    - [28.8, 40.7]
+    - [29, 40.9]
+    - { at: [28.97, 41.02], fr: "Péra", en: "Pera", ar: بيرا }
+    - [29.3, 41.5]
+    - [33, 43.7]
+    - { at: [35.38, 45.03], fr: "Caffa", en: "Caffa", ar: كافا }
+
+- slug: galeres-de-flandre
+  kind: maritime
+  from: 1290
+  to: 1530
+  spheres: european
+  name: { fr: Galères de Flandre, en: Flanders galleys, ar: سفن فلاندرز }
+  sources: [lane-venice, spufford-power-profit]
+  goods: [epices, soie, laine, textiles, etain, vin]
+  path:
+    - { at: [12.34, 45.43], fr: "Venise", en: "Venice", ar: البندقية }
+    - [13.6, 44.6]
+    - [16.5, 42.5]
+    - [18.9, 40.2]
+    - [18, 37.6]
+    - [15.3, 36.3]
+    - [11.6, 37.9]
+    - [6.3, 37.9]
+    - [4.2, 38.9]
+    - [2.8, 38.9]
+    - { at: [2.65, 39.57], fr: "Majorque", en: "Majorca", ar: ميورقة }
+    - [1.7, 38.4]
+    - [-1.5, 36.6]
+    - [-2.1, 36.3]
+    - [-4.4, 36.3]
+    - [-6, 35.9]
+    - [-6.5, 36.2]
+    - { at: [-6.29, 36.53], fr: "Cadix", en: "Cádiz", ar: قادس }
+    - [-9.4, 36.8]
+    - { at: [-9.14, 38.71], fr: "Lisbonne", en: "Lisbon", ar: لشبونة }
+    - [-9.9, 39.5]
+    - [-9.7, 43.5]
+    - [-5.6, 48.6]
+    - [-1.5, 50.2]
+    - { at: [-1.4, 50.9], fr: "Southampton", en: "Southampton", ar: ساوثهامبتون }
+    - [-0.6, 50.3]
+    - [0.8, 50.3]
+    - [2.2, 51.7]
+    - [3, 51.7]
+    - { at: [3.22, 51.21], fr: "Bruges", en: "Bruges", ar: بروج }
+
+- slug: route-foires-de-champagne
+  kind: terrestre
+  from: 1150
+  to: 1320
+  spheres: european
+  name: { fr: Route des foires de Champagne, en: Champagne fairs route, ar: طريق معارض شامبانيا }
+  sources: [lopez-commercial-revolution, spufford-power-profit]
+  goods: [textiles, epices, soie, cuir, argent]
+  path:
+    - { at: [3.22, 51.21], fr: Bruges, en: Bruges, ar: بروج }
+    - { at: [2.78, 50.29], fr: Arras, en: Arras, ar: أراس }
+    - { at: [4.03, 49.26], fr: Reims, en: Reims, ar: ريمس }
+    - { at: [4.08, 48.3], fr: Troyes, en: Troyes, ar: تروا }
+    - { at: [6.02, 47.24], fr: Besançon, en: Besançon, ar: بيزانسون }
+    - { at: [7.17, 45.87], fr: Grand-Saint-Bernard, en: Great St Bernard, ar: سان برنار الكبير }
+    - { at: [9.19, 45.46], fr: Milan, en: Milan, ar: ميلانو }
+    - { at: [8.93, 44.41], fr: Gênes, en: Genoa, ar: جنوة }
+
+- slug: via-francigena
+  kind: terrestre
+  from: 990
+  to: 1500
+  spheres: european
+  name:
+    {
+      fr: Via Francigena (pèlerinage de Rome),
+      en: Via Francigena (pilgrimage to Rome),
+      ar: طريق فرانشيجينا (الحج إلى روما),
+    }
+  sources: [birch-pilgrimage-rome, sigal-marcheurs-de-dieu]
+  goods: [pelerins, textiles, livres]
+  path:
+    - { at: [1.08, 51.28], fr: Canterbury, en: Canterbury, ar: كانتربري }
+    - { at: [1.86, 50.95], fr: Calais, en: Calais, ar: كاليه }
+    - { at: [2.78, 50.29], fr: Arras, en: Arras, ar: أراس }
+    - { at: [4.03, 49.26], fr: Reims, en: Reims, ar: ريمس }
+    - { at: [6.02, 47.24], fr: Besançon, en: Besançon, ar: بيزانسون }
+    - { at: [6.63, 46.52], fr: Lausanne, en: Lausanne, ar: لوزان }
+    - { at: [7.17, 45.87], fr: Grand-Saint-Bernard, en: Great St Bernard, ar: سان برنار الكبير }
+    - { at: [9.16, 45.19], fr: Pavie, en: Pavia, ar: بافيا }
+    - { at: [10.5, 43.84], fr: Lucques, en: Lucca, ar: لوكا }
+    - { at: [11.33, 43.32], fr: Sienne, en: Siena, ar: سيينا }
+    - { at: [12.45, 41.9], fr: Rome, en: Rome, ar: روما }
+
+- slug: chemin-de-compostelle
+  kind: terrestre
+  from: 950
+  to: 1550
+  spheres: european
+  name: { fr: Chemin de Saint-Jacques-de-Compostelle, en: Way of St James, ar: طريق القديس يعقوب }
+  sources: [sigal-marcheurs-de-dieu]
+  goods: [pelerins, textiles, livres]
+  path:
+    - { at: [2.35, 48.85], fr: Paris, en: Paris, ar: باريس }
+    - { at: [0.69, 47.39], fr: Tours, en: Tours, ar: تور }
+    - { at: [0.34, 46.58], fr: Poitiers, en: Poitiers, ar: بواتييه }
+    - { at: [-0.58, 44.84], fr: Bordeaux, en: Bordeaux, ar: بوردو }
+    - { at: [-1.32, 43.01], fr: Roncevaux, en: Roncesvalles, ar: رونسفال }
+    - { at: [-1.64, 42.82], fr: Pampelune, en: Pamplona, ar: بنبلونة }
+    - { at: [-3.7, 42.34], fr: Burgos, en: Burgos, ar: برغش }
+    - { at: [-5.57, 42.6], fr: León, en: León, ar: ليون }
+    - {
+        at: [-8.54, 42.88],
+        fr: Saint-Jacques-de-Compostelle,
+        en: Santiago de Compostela,
+        ar: سانتياغو دي كومبوستيلا,
+      }
+
+- slug: route-londres-arkhangelsk
+  kind: maritime
+  from: 1553
+  to: 1700
+  spheres: european
+  name: { fr: Londres – Arkhangelsk, en: London – Archangel, ar: لندن – أرخانغيلسك }
+  sources: [willan-russia-company]
+  goods: [fourrures, bois, cire, textiles, armes]
+  path:
+    - { at: [-0.09, 51.51], fr: "Londres", en: "London", ar: لندن }
+    - [-0.1, 50.7]
+    - [0.7, 50.4]
+    - [1.7, 51.2]
+    - [2, 52.2]
+    - [2.5, 58]
+    - [4, 62.5]
+    - [11, 67.5]
+    - [19, 70.8]
+    - [26, 71.5]
+    - [29.8, 71.5]
+    - [33, 70]
+    - [36.2, 69.9]
+    - [36.7, 69.4]
+    - [40.9, 68.2]
+    - [41.8, 67]
+    - [39.3, 65.5]
+    - { at: [40.52, 64.54], fr: "Arkhangelsk", en: "Archangel", ar: أرخانغيلسك }
+
+- slug: route-de-la-turquoise
+  kind: terrestre
+  from: 900
+  to: 1450
+  spheres: americas
+  name: { fr: Route de la turquoise, en: Turquoise route, ar: طريق الفيروز }
+  sources: [pauketat-north-america, carrasco-mesoamerican]
+  goods: [turquoise, plumes, cacao, cuivre, ceramique]
+  path:
+    - { at: [-107.96, 36.06], fr: Chaco Canyon, en: Chaco Canyon, ar: وادي تشاكو }
+    - { at: [-107.95, 30.37], fr: Paquimé, en: Paquimé, ar: باكيمي }
+    - {
+        at: [-103.95, 23.45],
+        fr: La Quemada et Alta Vista,
+        en: La Quemada and Alta Vista,
+        ar: لا كيمادا وألتا فيستا,
+      }
+    - { at: [-99.34, 20.06], fr: Tula, en: Tula, ar: تولا }
+
+- slug: route-des-pochtecas
+  kind: terrestre
+  from: 1430
+  to: 1521
+  spheres: americas
+  name:
+    {
+      fr: Route des marchands aztèques (pochtecas),
+      en: Aztec merchants' route (pochteca),
+      ar: طريق التجار الأزتيك (البوتشتيكا),
+    }
+  sources: [carrasco-mesoamerican]
+  goods: [cacao, plumes, coton, obsidienne, esclaves, or]
+  path:
+    - { at: [-99.13, 19.43], fr: Tenochtitlan, en: Tenochtitlan, ar: تينوتشتيتلان }
+    - { at: [-98.3, 19.06], fr: Cholula, en: Cholula, ar: تشولولا }
+    - { at: [-96.12, 18.09], fr: Tochtepec, en: Tochtepec, ar: توتشتيبيك }
+    - { at: [-95.1, 16.35], fr: Tehuantepec, en: Tehuantepec, ar: تيهوانتيبيك }
+    - { at: [-92.6, 15.1], fr: Xoconochco, en: Xoconochco, ar: شوكونوتشكو }
+
+- slug: route-maya-du-sel-et-du-cacao
+  kind: maritime
+  from: 800
+  to: 1520
+  spheres: americas
+  name:
+    {
+      fr: Route maya du sel et du cacao,
+      en: Maya salt and cacao route,
+      ar: طريق المايا للملح والكاكاو,
+    }
+  sources: [carrasco-mesoamerican, adams-macleod-native-peoples]
+  goods: [sel, cacao, obsidienne, coton, miel, plumes]
+  path:
+    - { at: [-91.8, 18.62], fr: "Xicalango", en: "Xicalango", ar: شيكالانغو }
+    - [-90.9, 19.9]
+    - [-90.9, 20.8]
+    - [-90.2, 21.6]
+    - [-88.2, 22]
+    - { at: [-88.15, 21.55], fr: "Isla Cerritos", en: "Isla Cerritos", ar: إيسلا سيريتوس }
+    - [-87.9, 22]
+    - [-87, 22]
+    - [-86.4, 21.4]
+    - [-86.5, 20.5]
+    - { at: [-86.95, 20.42], fr: "Cozumel", en: "Cozumel", ar: كوزوميل }
+    - [-87.8, 17.3]
+    - { at: [-88.6, 15.75], fr: "Nito", en: "Nito", ar: نيتو }
+
+- slug: qhapaq-nan
+  kind: terrestre
+  from: 1450
+  to: 1533
+  spheres: americas
+  name:
+    { fr: Qhapaq Ñan (route des Incas), en: Qhapaq Ñan (Inca road), ar: كاباك نيان (طريق الإنكا) }
+  sources: [hyslop-inka-road]
+  goods: [coca, textiles, laine, cuivre, plumes, cereales]
+  path:
+    - { at: [-78.52, -0.22], fr: Quito, en: Quito, ar: كيتو }
+    - { at: [-79.0, -2.9], fr: Tumebamba, en: Tumebamba, ar: توميبامبا }
+    - { at: [-78.52, -7.16], fr: Cajamarca, en: Cajamarca, ar: كاخاماركا }
+    - { at: [-76.82, -9.88], fr: Huánuco Pampa, en: Huánuco Pampa, ar: وانوكو بامبا }
+    - { at: [-75.48, -11.78], fr: Jauja, en: Jauja, ar: خاوخا }
+    - { at: [-73.97, -13.61], fr: Vilcashuamán, en: Vilcashuamán, ar: فيلكاسوامان }
+    - { at: [-71.98, -13.52], fr: Cuzco, en: Cusco, ar: كوسكو }
+    - { at: [-70.02, -15.84], fr: Chucuito, en: Chucuito, ar: تشوكويتو }
+    - { at: [-66.97, -18.0], fr: Paria, en: Paria, ar: باريا }
+    - { at: [-65.6, -23.2], fr: Humahuaca, en: Humahuaca, ar: أوماواكا }
+    - { at: [-68.87, -32.9], fr: Mendoza, en: Mendoza, ar: مندوزا }
+    - {
+        at: [-70.65, -33.45],
+        fr: Mapocho (Santiago),
+        en: Mapocho (Santiago),
+        ar: مابوتشو (سانتياغو),
+      }
+
+- slug: flotte-des-indes
+  kind: maritime
+  from: 1566
+  to: 1776
+  spheres: americas;european
+  name:
+    {
+      fr: Flotte des Indes (Séville – Amériques),
+      en: Spanish treasure fleet (Seville – Americas),
+      ar: أسطول الهند (إشبيلية – الأمريكتان),
+    }
+  sources: [parry-spanish-seaborne-empire, cambridge-latin-america]
+  goods: [argent, or, cacao, tabac, textiles, vin]
+  path:
+    - { at: [-5.99, 37.39], fr: "Séville", en: "Seville", ar: إشبيلية }
+    - [-6.6, 36.6]
+    - { at: [-15.4, 28.4], fr: "Canaries", en: "Canary Islands", ar: جزر الكناري }
+    - [-40, 17]
+    - { at: [-61.2, 15.6], fr: "Dominique", en: "Dominica", ar: دومينيكا }
+    - [-68, 13.6]
+    - [-71.2, 13.5]
+    - [-73.2, 11.8]
+    - [-75.2, 11.3]
+    - [-75.8, 10.7]
+    - { at: [-75.55, 10.4], fr: "Carthagène", en: "Cartagena", ar: قرطاجنة }
+    - [-79.5, 10]
+    - { at: [-79.65, 9.55], fr: "Portobelo", en: "Portobelo", ar: بورتوبيلو }
+    - [-81.5, 13.5]
+    - [-85.6, 21.7]
+    - [-83.9, 23.2]
+    - [-82.5, 23.5]
+    - { at: [-82.35, 23.16], fr: "La Havane", en: "Havana", ar: هافانا }
+    - [-79.8, 25.5]
+    - [-78, 30.5]
+    - [-60, 36]
+    - [-49.7, 36]
+    - [-47.9, 37.8]
+    - [-28.7, 37.9]
+    - { at: [-27.2, 38.65], fr: "Açores", en: "Azores", ar: الأزور }
+    - [-10.5, 36.8]
+    - [-6.6, 36.6]
+
+- slug: flotte-de-nouvelle-espagne
+  kind: maritime
+  from: 1566
+  to: 1778
+  spheres: americas
+  name:
+    {
+      fr: Flotte de Nouvelle-Espagne (Veracruz – La Havane),
+      en: New Spain fleet (Veracruz – Havana),
+      ar: أسطول إسبانيا الجديدة (فيراكروز – هافانا),
+    }
+  sources: [parry-spanish-seaborne-empire]
+  goods: [argent, cacao, porcelaine, soie, indigo]
+  path:
+    - { at: [-96.13, 19.2], fr: Veracruz, en: Veracruz, ar: فيراكروز }
+    - [-93.0, 22.5]
+    - [-86.0, 24.3]
+    - { at: [-82.35, 23.16], fr: La Havane, en: Havana, ar: هافانا }
+
+- slug: galion-de-manille
+  kind: maritime
+  from: 1571
+  to: 1815
+  spheres: americas
+  name:
+    {
+      fr: "Galion de Manille (Acapulco – Manille)",
+      en: "Manila galleon (Acapulco – Manila)",
+      ar: "غاليون مانيلا (أكابولكو – مانيلا)",
+    }
+  sources: [schurz-manila-galleon]
+  goods: [argent, soie, porcelaine, epices, coton]
+  path:
+    - { at: [-99.9, 16.85], fr: Acapulco, en: Acapulco, ar: أكابولكو }
+    - [-110.0, 14.0]
+    - [-140.0, 12.5]
+    - { at: [-178, 13], fr: Vers Manille, en: To Manila, ar: نحو مانيلا }
+
+- slug: route-de-l-argent-de-potosi
+  kind: terrestre
+  from: 1575
+  to: 1800
+  spheres: americas
+  name: { fr: Route de l'argent de Potosí, en: Potosí silver route, ar: طريق فضة بوتوسي }
+  sources: [parry-spanish-seaborne-empire, cambridge-latin-america]
+  goods: [argent, coca, textiles, cereales]
+  path:
+    - { at: [-65.75, -19.58], fr: Potosí, en: Potosí, ar: بوتوسي }
+    - { at: [-68.15, -16.5], fr: La Paz, en: La Paz, ar: لاباز }
+    - { at: [-71.98, -13.52], fr: Cuzco, en: Cusco, ar: كوسكو }
+    - { at: [-74.97, -12.78], fr: Huancavelica, en: Huancavelica, ar: وانكافيليكا }
+    - { at: [-77.03, -12.05], fr: Lima, en: Lima, ar: ليما }
+    - [-78.5, -10.5]
+    - [-81.6, -5.5]
+    - [-81.2, -1.0]
+    - [-80.0, 5.0]
+    - { at: [-79.53, 8.95], fr: Panama, en: Panama, ar: بنما }
+    - { at: [-79.65, 9.55], fr: Portobelo, en: Portobelo, ar: بورتوبيلو }
+
+- slug: route-potosi-buenos-aires
+  kind: terrestre
+  from: 1600
+  to: 1810
+  spheres: americas
+  name: { fr: Potosí – Buenos Aires, en: Potosí – Buenos Aires, ar: بوتوسي – بوينس آيرس }
+  sources: [cambridge-latin-america]
+  goods: [argent, esclaves, cuir, textiles]
+  path:
+    - { at: [-65.75, -19.58], fr: Potosí, en: Potosí, ar: بوتوسي }
+    - { at: [-65.41, -24.79], fr: Salta, en: Salta, ar: سالتا }
+    - { at: [-65.21, -26.82], fr: Tucumán, en: Tucumán, ar: توكومان }
+    - { at: [-64.18, -31.42], fr: Córdoba, en: Córdoba, ar: قرطبة (الأرجنتين) }
+    - { at: [-58.38, -34.6], fr: Buenos Aires, en: Buenos Aires, ar: بوينس آيرس }
+
+- slug: camino-real-de-tierra-adentro
+  kind: terrestre
+  from: 1598
+  to: 1880
+  spheres: americas
+  name:
+    {
+      fr: Camino Real de Tierra Adentro,
+      en: Camino Real de Tierra Adentro,
+      ar: الطريق الملكي إلى الداخل,
+    }
+  sources: [moorhead-royal-road]
+  goods: [argent, textiles, laine, sel]
+  path:
+    - { at: [-99.13, 19.43], fr: Mexico, en: Mexico City, ar: مكسيكو }
+    - { at: [-100.39, 20.59], fr: Querétaro, en: Querétaro, ar: كيريتارو }
+    - { at: [-102.57, 22.77], fr: Zacatecas, en: Zacatecas, ar: زاكاتيكاس }
+    - { at: [-104.67, 24.02], fr: Durango, en: Durango, ar: دورانغو }
+    - { at: [-106.09, 28.63], fr: Chihuahua, en: Chihuahua, ar: تشيواوا }
+    - { at: [-106.49, 31.74], fr: El Paso, en: El Paso, ar: إل باسو }
+    - { at: [-105.94, 35.69], fr: Santa Fe, en: Santa Fe, ar: سانتا في }
+
+- slug: piste-de-santa-fe
+  kind: terrestre
+  from: 1821
+  to: 1880
+  spheres: americas
+  name: { fr: Piste de Santa Fe, en: Santa Fe Trail, ar: درب سانتا في }
+  sources: [moorhead-royal-road]
+  goods: [textiles, argent, fourrures, laine]
+  path:
+    - { at: [-94.42, 39.09], fr: Independence, en: Independence, ar: إندبندنس }
+    - { at: [-98.86, 38.36], fr: Great Bend, en: Great Bend, ar: غريت بند }
+    - { at: [-103.43, 38.04], fr: Bent's Fort, en: Bent's Fort, ar: حصن بنت }
+    - { at: [-105.94, 35.69], fr: Santa Fe, en: Santa Fe, ar: سانتا في }
+
+- slug: route-des-fourrures
+  kind: terrestre
+  from: 1670
+  to: 1821
+  spheres: americas
+  name: { fr: Route des fourrures, en: Fur trade route, ar: طريق الفراء }
+  sources: [innis-fur-trade]
+  goods: [fourrures, armes, textiles, tabac]
+  path:
+    - { at: [-73.55, 45.51], fr: Montréal, en: Montreal, ar: مونتريال }
+    - { at: [-79.46, 46.31], fr: Lac Nipissing, en: Lake Nipissing, ar: بحيرة نيبيسينغ }
+    - { at: [-84.63, 45.86], fr: Michillimakinac, en: Michilimackinac, ar: ميشيليماكيناك }
+    - [-84.6, 46.6]
+    - [-87.5, 47.8]
+    - { at: [-89.68, 47.96], fr: Grand Portage, en: Grand Portage, ar: غراند بورتاج }
+    - { at: [-94.5, 49.0], fr: Lac des Bois, en: Lake of the Woods, ar: بحيرة الغابات }
+    - { at: [-97.14, 49.9], fr: Rivière Rouge, en: Red River, ar: النهر الأحمر }
+
+- slug: traite-atlantique-antilles
+  kind: maritime
+  from: 1640
+  to: 1807
+  spheres: americas
+  name:
+    {
+      fr: Traite atlantique vers les Antilles,
+      en: Atlantic slave trade to the Caribbean,
+      ar: تجارة الرقيق الأطلسية إلى جزر الكاريبي,
+    }
+  sources: [eltis-richardson-slave-trade]
+  goods: [esclaves, sucre, armes, textiles]
+  path:
+    - { at: [2.09, 6.32], fr: "Ouidah", en: "Ouidah", ar: ويدة }
+    - [0, 3.5]
+    - [-20, 4]
+    - [-45, 10]
+    - { at: [-59.62, 13.1], fr: "Barbade", en: "Barbados", ar: باربادوس }
+    - [-62.2, 14.1]
+    - [-64, 15.8]
+    - [-70.5, 17]
+    - {
+        at: [-76.84, 17.94],
+        fr: "Port Royal (Jamaïque)",
+        en: "Port Royal (Jamaica)",
+        ar: بورت رويال (جامايكا),
+      }
+
+- slug: traite-atlantique-bresil
+  kind: maritime
+  from: 1575
+  to: 1850
+  spheres: americas
+  name:
+    {
+      fr: Traite atlantique vers le Brésil,
+      en: Atlantic slave trade to Brazil,
+      ar: تجارة الرقيق الأطلسية إلى البرازيل,
+    }
+  sources: [eltis-richardson-slave-trade]
+  goods: [esclaves, sucre, tabac, or]
+  path:
+    - { at: [13.23, -8.84], fr: Luanda, en: Luanda, ar: لواندا }
+    - [0.0, -13.0]
+    - [-25.0, -15.0]
+    - { at: [-38.5, -12.97], fr: Salvador de Bahia, en: Salvador, ar: سالفادور }
+    - [-37.8, -18.0]
+    - [-40.5, -23.2]
+    - { at: [-43.17, -22.95], fr: Rio de Janeiro, en: Rio de Janeiro, ar: ريو دي جانيرو }
