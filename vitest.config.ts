@@ -15,6 +15,7 @@ export default defineConfig({
         "src/atlases/**/*.ts",
         "src/theme/**/*.ts",
         "src/i18n/**/*.ts",
+        "scripts/maps/area.ts",
         "scripts/maps/project.ts",
         "scripts/etl/**/*.ts",
       ],

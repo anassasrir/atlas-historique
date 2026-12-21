@@ -61,6 +61,30 @@ export function ringPath(ring: Ring, p: Projection): string {
   return points.length < 3 ? "" : `M${points.join("L")}Z`;
 }
 
+/** Retire les points à moins de `step` pixels du précédent gardé ; les extrémités restent. */
+export function thin(line: Ring, p: Projection, step: number): Ring {
+  let last: [number, number] | undefined;
+  return line.filter(([lon = 0, lat = 0], i) => {
+    const point = p.project(lon, lat);
+    const near = last && Math.hypot(point[0] - last[0], point[1] - last[1]) < step;
+    if (near && i < line.length - 1) return false;
+    last = point;
+    return true;
+  });
+}
+
+/** Chemin SVG d'une ligne ouverte (frontière), points arrondis au dixième. */
+export function linePath(line: Ring, p: Projection): string {
+  const points = line.map(([lon = 0, lat = 0]) =>
+    p
+      .project(lon, lat)
+      .map((n) => round(n))
+      .join(","),
+  );
+  const kept = points.filter((point, i) => point !== points[i - 1]);
+  return kept.length < 2 ? "" : `M${kept.join("L")}`;
+}
+
 /** Méridiens et parallèles tous les `step` degrés, à l'intérieur de l'emprise. */
 export function graticulePath(frame: Frame, p: Projection, step: number): string {
   const [west, south, east, north] = frame;
