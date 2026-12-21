@@ -87,3 +87,18 @@ test.describe("Personnalités modernes des Amériques (ticket 93)", () => {
     );
   });
 });
+
+test.describe("Personnalités modernes d'Europe et du monde musulman (ticket 93)", () => {
+  for (const [path, domain, name] of [
+    ["musulman/dynasties/maroc", "sport", "Hicham El Guerrouj"],
+    ["musulman/dynasties/liban", "musique", "Fairuz"],
+    ["europeen/dynasties/italie", "criminalite", "juge antimafia"],
+    ["europeen/dynasties/cinquieme-republique-francaise", "sport", "Zidane"],
+  ] as const) {
+    test(`${path} : ${name}`, async ({ page }) => {
+      await page.goto(`/fr/${path}`);
+      const figures = page.getByTestId("dynasty-figures");
+      await expect(figures.locator(`[data-domain=${domain}]`)).toContainText(name);
+    });
+  }
+});
