@@ -92,7 +92,7 @@ export function oneLanguage<T>(data: T, locale: Locale): T {
   return clean(data) as T;
 }
 
-/** Noms saisis à la main (`entity-names.csv`) d'entités que Wikidata ne nomme qu'en arabe. */
+/** Noms saisis à la main (`entity-names.csv`) ; une case vide garde le nom de Wikidata. */
 export function applyEntityNames(
   entities: { wikidataId: string; name: Partial<Record<Locale, string>> }[],
   csv: string,
@@ -102,7 +102,8 @@ export function applyEntityNames(
   for (const entity of entities) {
     const row = names.get(entity.wikidataId);
     if (!row) continue;
-    entity.name = { ...entity.name, fr: row.name_fr, en: row.name_en };
+    const { name_fr: fr, name_en: en, name_ar: ar } = row;
+    entity.name = { ...entity.name, ...(fr && { fr }), ...(en && { en }), ...(ar && { ar }) };
     applied++;
   }
   return applied;
