@@ -21,6 +21,7 @@ import { hijriRange } from "@/lib/polity-details";
 import { figuresByDomain } from "@/lib/polity-panel";
 import { portraitsOf } from "@/lib/portraits";
 import { worksByKind } from "@/lib/works";
+import { yearText } from "@/lib/year-label";
 import {
   ENTITY_ATLASES,
   battles as allBattles,
@@ -86,7 +87,7 @@ export default async function DynastyPage({
   const built = monumentsOf(monuments(atlasSlug, locale), shapes, slug);
   const others = contemporaries(index, slug, maxYear());
   const name = p.name[lang];
-  const y = (year: number) => String(year);
+  const y = (year: number) => yearText(year, locale);
   const period =
     p.start === null
       ? null

@@ -60,6 +60,7 @@ import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/pol
 import type { PolityPanelData } from "@/lib/polity-panel";
 import { PolityPanel } from "@/components/PolityPanel";
 import { LayerTooltip, type LayerTarget } from "@/components/LayerTooltip";
+import { yearText } from "@/lib/year-label";
 import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   LAYERS,
@@ -1014,8 +1015,8 @@ export function AtlasMap({
     const p = polities[slug];
     if (p?.start == null) return null;
     return p.end != null
-      ? t("dates", { start: p.start, end: p.end })
-      : t("since", { start: p.start });
+      ? t("dates", { start: yearText(p.start, locale), end: yearText(p.end, locale) })
+      : t("since", { start: yearText(p.start, locale) });
   };
   // Mêmes dates en calendrier hégirien (« 447 – 542 H »), sauf avant l'Hégire.
   // Bornes de la frise des souverains : dates de la dynastie, à défaut celles des règnes.
@@ -1339,7 +1340,10 @@ export function AtlasMap({
                   </p>
                 ) : (
                   <p className="text-muted" dir="ltr">
-                    {t("dates", { start: tip.props.start, end: tip.props.end })}
+                    {t("dates", {
+                      start: yearText(tip.props.start, locale),
+                      end: yearText(tip.props.end, locale),
+                    })}
                   </p>
                 );
               })()}
@@ -1363,7 +1367,10 @@ export function AtlasMap({
                 {capitalize(tip.props[locale] || tip.props.en)}
               </p>
               <p className="text-muted" dir="ltr">
-                {t("dates", { start: tip.props.start, end: tip.props.end })}
+                {t("dates", {
+                  start: yearText(tip.props.start, locale),
+                  end: yearText(tip.props.end, locale),
+                })}
               </p>
               <p className="text-muted text-xs">{t("neighbour")}</p>
             </>

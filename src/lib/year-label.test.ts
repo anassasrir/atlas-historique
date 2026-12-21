@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isolateLtr, yearLabel } from "./year-label";
+import { isolateLtr, yearLabel, yearText } from "./year-label";
 
 describe("yearLabel", () => {
   it("1099, double calendrier : 492-493 H, XIe siècle, Ve siècle H.", () => {
@@ -35,5 +35,14 @@ describe("yearLabel", () => {
 describe("isolateLtr", () => {
   it("entoure la valeur d'un isolat gauche-à-droite (LRI … PDI)", () => {
     expect(isolateLtr("492-493")).toBe("⁦492-493⁩");
+  });
+});
+
+describe("yearText", () => {
+  it("ajoute l'ère avant notre ère seulement", () => {
+    expect(yearText(500, "fr")).toBe("500");
+    expect(yearText(-100, "fr")).toBe("100 av. J.-C.");
+    expect(yearText(-100, "en")).toBe("100 BC");
+    expect(yearText(-100, "ar")).toBe("100 ق.م");
   });
 });

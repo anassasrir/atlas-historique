@@ -44,3 +44,10 @@ const PDI = "⁩";
 export function isolateLtr(value: string): string {
   return `${LRI}${value}${PDI}`;
 }
+
+/** Année d'une période, avec l'ère quand elle est avant notre ère : « 100 av. J.-C. ». */
+export function yearText(year: number, locale: string): string {
+  if (year >= 0) return String(year);
+  const n = String(-year);
+  return locale === "ar" ? `${n} ق.م` : locale === "en" ? `${n} BC` : `${n} av. J.-C.`;
+}

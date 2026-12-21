@@ -8,7 +8,7 @@ import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { byCentury } from "@/lib/dynasty-page";
-import { centuryValuesOf } from "@/lib/year-label";
+import { centuryValuesOf, yearText } from "@/lib/year-label";
 import { ENTITY_ATLASES, polities } from "../data";
 
 export const dynamicParams = false;
@@ -68,8 +68,11 @@ export default async function DynastiesPage({ params }: PageProps<"/[locale]/[at
                       <span>{p.name[lang]}</span>
                       <span className="text-muted text-xs">
                         {p.end === null
-                          ? t("map.since", { start: String(p.start) })
-                          : t("map.dates", { start: String(p.start), end: String(p.end) })}
+                          ? t("map.since", { start: yearText(p.start ?? 0, locale) })
+                          : t("map.dates", {
+                              start: yearText(p.start ?? 0, locale),
+                              end: yearText(p.end, locale),
+                            })}
                       </span>
                     </Link>
                   </li>
