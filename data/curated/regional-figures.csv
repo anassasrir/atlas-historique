@@ -5,14 +5,14 @@ Q2623438,politique,americas,carrasco-mesoamerican,Jasaw Chan K'awiil I ; lieu pr
 Q6644671,politique,americas,carrasco-mesoamerican,Uaxaclajuun Ub'aah K'awiil ; lieu principal : Copán (AV-A-1-007),Q214827,cites-etats-mayas,,,,,,
 Q3083253,politique,americas,carrasco-mesoamerican,Yuknoom Ch'een II ; lieu principal : Calakmul (AV-A-1-007),Q272771,cites-etats-mayas,Yuknoom Ch'een II,Yuknoom Ch'een II,,,,
 Q379964,lettres,americas,carrasco-mesoamerican,"Nezahualcóyotl ; lieu principal : Texcoco, State of Mexico (AV-A-1-007)",Q1141799,tezcoco,,,,,,
-Q2341986,politique,americas,carrasco-mesoamerican,Tlacaelel/ Tlakaelel ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q318072,politique,americas,carrasco-mesoamerican,Itzcoatl ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q13702,politique,americas,carrasco-mesoamerican,Moctezuma I ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q351758,politique,americas,carrasco-mesoamerican,Ahuitzotl ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q141791,politique,americas,carrasco-mesoamerican,Moctezuma II ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q315628,resistance,americas,carrasco-mesoamerican,Cuitláhuac ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q297050,resistance,americas,carrasco-mesoamerican,Cuauhtémoc ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
-Q230314,politique,americas,carrasco-mesoamerican,La Malinche ; lieu principal : Tenochtitlan (AV-A-1-007),Q13695,empire-azteque,,,,,,
+Q2341986,politique,americas,carrasco-mesoamerican,Tlacaelel/ Tlakaelel ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,,,
+Q318072,politique,americas,carrasco-mesoamerican,Itzcoatl ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q13702,politique,americas,carrasco-mesoamerican,Moctezuma I ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q351758,politique,americas,carrasco-mesoamerican,Ahuitzotl ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q141791,politique,americas,carrasco-mesoamerican,Moctezuma II ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q315628,resistance,americas,carrasco-mesoamerican,Cuitláhuac ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q297050,resistance,americas,carrasco-mesoamerican,Cuauhtémoc ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,souverain aztèque (tlatoani),Aztec ruler (tlatoani),حاكم الأزتك
+Q230314,politique,americas,carrasco-mesoamerican,La Malinche ; lieu principal : Tenochtitlan ; aujourd'hui Mexico (AV-A-1-007),Q1489,empire-azteque,,,,,,
 Q2413702,politique,americas,carrasco-mesoamerican,Tangaxuan II ; lieu principal : Pátzcuaro ; près de Tzintzuntzan (AV-A-1-007),Q1021051,royaume-tarasque,,,,,,
 Q64554,resistance,americas,carrasco-mesoamerican,Tecum-Umán ; lieu principal : Quetzaltenango (AV-A-1-007),Q334577,cites-etats-mayas,,,,,,
 Q213758,politique,americas,cambridge-native-peoples,Pachacútec ; lieu principal : Cusco (AV-A-1-007),Q5582862,empire-inca,,,,,,
@@ -236,7 +236,7 @@ Q5683,lettres,european,oxford-dnb,Geoffrey Chaucer ; lieu principal : London (AV
 Q234816,lettres,european,new-cambridge-medieval-history,Christine de Pizan ; lieu principal : Paris (AV-A-1-007),Q90,royaume-de-france,,,,,,
 Q7226,resistance,european,new-cambridge-medieval-history,Joan of Arc ; lieu principal : Orléans (AV-A-1-007),Q6548,royaume-de-france,,,,,,
 Q8958,sciences,european,new-cambridge-medieval-history,Johannes Gutenberg ; lieu principal : Mainz (AV-A-1-007),Q1720,saint-empire-romain-germanique,,,,,,
-Q160614,resistance,european,new-cambridge-medieval-history,Skanderbeg ; lieu principal : Krujë (AV-A-1-007),Q194164,-,,,,,,
+Q160614,resistance,muslim;european,new-cambridge-medieval-history,Skanderbeg ; lieu principal : Krujë (AV-A-1-007),Q194164,-,,,,,,
 Q43715,politique,european,new-cambridge-medieval-history,Vlad the Impaler ; lieu principal : Târgoviște (AV-A-1-007),Q188673,principaute-de-valachie,,,,,,
 Q37142,politique,european,new-cambridge-medieval-history,Konstantinos XI Palaiologos ; lieu principal : Constantinople (AV-A-1-007),Q16869,empire-byzantin,,,,,,
 Q188634,politique,european,new-cambridge-medieval-history,Matthias Corvinus ; lieu principal : Budapest (AV-A-1-007),Q1781,royaume-de-hongrie-1000,,,,,,
