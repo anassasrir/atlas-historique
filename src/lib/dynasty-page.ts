@@ -188,6 +188,8 @@ export interface Monument {
   n: string;
   k: string;
   y: number;
+  /** Date approximative. */
+  circa?: true;
   w?: string;
 }
 

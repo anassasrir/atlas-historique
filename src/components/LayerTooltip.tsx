@@ -2,11 +2,12 @@
 
 import type { PageImage } from "./EntityImage";
 import { Portrait } from "./Portraits";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { hijriLabel } from "@/lib/calendar";
 import { isFamous, type FamousFigure } from "@/lib/famous";
 import { lifeText } from "@/lib/life";
 import { iconUrl, type MapIcon } from "@/lib/map-icons";
+import { yearText } from "@/lib/year-label";
 import {
   capitalOf,
   type BattleRecord,
@@ -56,6 +57,7 @@ export function LayerTooltip({
   /** Ouvre la fiche d'un personnage célèbre (infobulle épinglée). */
   onOpenFigure?: (figure: FamousFigure) => void;
 }) {
+  const locale = useLocale();
   const t = useTranslations("map.layers");
   const tf = useTranslations("map.famous");
   const tg = useTranslations("map.goods");
@@ -132,7 +134,7 @@ export function LayerTooltip({
           {title(m.n, "icon-monument")}
           <p className="text-muted text-xs">
             {t(`categories.${m.k}`)} ·{" "}
-            <span>{m.circa ? t("builtCirca", { year: m.y }) : t("built", { year: m.y })}</span>
+            <span>{t(m.circa ? "builtCirca" : "built", { year: yearText(m.y, locale) })}</span>
           </p>
           {link(m.w)}
         </div>
