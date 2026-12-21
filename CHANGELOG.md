@@ -4,6 +4,33 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.15.0] — 2026-12-21 — Peuples d'Europe et zones contestées
+
+### En bref
+
+L'Europe d'avant l'an 1000 se remplit : 61 peuples et royaumes ont maintenant une zone nommée, des Drevlianes aux Samis, des Pictes aux Circassiens. L'atlas montre aussi sept territoires contestés d'aujourd'hui, avec les termes de l'ONU : Crimée, Donbass, Kosovo, Transnistrie, Abkhazie, Ossétie du Sud.
+
+### Comment tester
+
+- `/fr/europeen?annee=850` : Slaves, Baltes et Finnois avant les États.
+- `/fr/europeen?annee=700&z=6&c=-7.5,53.5` : les royaumes d'Irlande et les Pictes.
+- `/fr/europeen?annee=1700&z=6&c=42,44` : Circassiens et Tchétchènes.
+- `/fr/europeen?annee=2020&z=6&c=34.2,46` : Crimée et Donbass, hachurés, avec leur note.
+- `/fr/europeen/dynasties/munster` : Brian Boru sur la fiche du royaume.
+
+### Limites connues
+
+- **Zones rondes et dates approximatives** (AV-E-3-001).
+- **Ukraine depuis 2022** : les territoires occupés après février 2022 ne sont pas dessinés, faute de forme datée et libre (AV-E-3-002).
+
+### Détails
+
+#### Nouveautés
+
+- **61 peuples et royaumes** : Slaves, Baltes, Finnois, Samis, peuples de la steppe et du Caucase, Saxons, Pictes, Vascons, Irlande.
+- **7 zones contestées**, avec leur statut selon l'ONU, dans les trois langues.
+- **13 personnages** : Widukind, Brian Boru, Herkus Monte, Lembitu, Cheikh Mansour… (AV-E-3-003).
+
 ## [0.14.0] — 2026-12-21 — Monuments et routes d'Europe et des Amériques
 
 ### En bref
