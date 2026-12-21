@@ -24,6 +24,7 @@ import { FAMOUS_DOMAINS, type FamousDomain } from "../../src/lib/map-layers";
 import { coordinates, refs, type GraphEntity } from "./graph";
 import { parseCsv } from "./lib/csv";
 import { slugify } from "./lib/slug";
+import { values } from "./wikidata/sparql";
 import type { WbEntity } from "./wikidata/entities";
 import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
 
@@ -52,6 +53,11 @@ export function discoveryQuery(minSitelinks = MIN_SITELINKS): string {
     ?person wdt:P140 ?islam ; wdt:P31 wd:Q5 ; wikibase:sitelinks ?n ; wdt:P569 ?born .
     FILTER(?n >= ${minSitelinks} && YEAR(?born) >= 560 && YEAR(?born) <= 1960)
   }`;
+}
+
+/** Requête de notoriété des listes manuelles : nombre d'éditions de Wikipédia de chaque personne. */
+export function notabilityQuery(ids: readonly string[]): string {
+  return `SELECT ?person ?n WHERE { ${values("person", ids)} ?person wikibase:sitelinks ?n . }`;
 }
 
 export interface CuratedFigure {

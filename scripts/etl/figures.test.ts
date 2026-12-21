@@ -9,6 +9,7 @@ import {
   mainPlace,
   majorWorks,
   mergeCurated,
+  notabilityQuery,
   readCuratedFigures,
   roleLabel,
   sitelinkCount,
@@ -61,6 +62,14 @@ describe("discoveryQuery", () => {
     expect(q).toContain(`wd:${ISLAM[0]}`);
     expect(q).toContain("YEAR(?born) >= 560 && YEAR(?born) <= 1960");
     expect(discoveryQuery(50)).toContain("?n >= 50");
+  });
+});
+
+describe("notabilityQuery", () => {
+  it("demande le nombre d'éditions des personnes données", () => {
+    const q = notabilityQuery(["Q5878", "Q41718"]);
+    expect(q).toContain("wd:Q5878 wd:Q41718");
+    expect(q).toContain("wikibase:sitelinks ?n");
   });
 });
 
