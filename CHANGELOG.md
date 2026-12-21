@@ -4,6 +4,43 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.7.1] — 2026-12-21 — Personnages et souverains
+
+### En bref
+
+Les atlas européen et des Amériques ont maintenant leurs personnages et leurs souverains : 372 personnages célèbres, de Moctezuma II et Hernán Cortés à Charlemagne et Marie Curie, et des souverains pour 200 fiches d'États au lieu de 70.
+
+### Comment tester
+
+- `/fr/ameriques/figures/moctezuma-ii` et `/fr/ameriques/figures/hernan-cortes` : portrait, rôle, lieu et biographie.
+- `/fr/ameriques/dynasties/empire-azteque` : huit souverains, d'Itzcoatl à Cuauhtémoc.
+- `/fr/europeen/dynasties/royaume-de-france` : les rois, de Philippe Auguste à Louis XVI.
+- `/fr/europeen/figures/charlemagne`.
+- `/fr/musulman/dynasties/empire-du-mali` : Soundiata Keïta, Mansa Moussa et Mansa Souleymane.
+- `/fr/ameriques/dynasties/etats-unis` : la capitale Washington « depuis 1800 ».
+
+### Limites connues
+
+- **Souverains** : la plupart des petits États n'en ont pas encore, et certaines listes ont des trous (Espagne avant 1700).
+- **Sources** : chaque personnage cite un ouvrage de référence général, sans l'article précis (AV-A-1-007, AV-A-1-008).
+- **Noms arabes** : plusieurs manquent sur Wikidata (souverains mayas, Hatuey…) ; le nom latin s'affiche.
+
+### Détails
+
+#### Nouveautés
+
+- **Personnages célèbres** : 182 pour les Amériques et 190 pour l'Europe, choisis à la main (`data/curated/regional-figures.csv`).
+- **Souverains** : fonctions de chef d'État des États européens et américains, et règnes saisis à la main quand Wikidata les rattache ailleurs (`data/curated/rulers.csv`).
+
+#### Corrections
+
+- Seules les personnes réelles comptent comme souverains : Wikidata donne aussi des présidents de fiction.
+- Les noms multilingues de Wikidata (« George Washington ») sont repris en français et en anglais.
+- Une capitale actuelle s'affiche « depuis 1800 », et non « 1800 – 1800 ».
+- Le message des souverains manquants n'accuse plus Wikidata.
+- Une introduction ne s'arrête plus sur une phrase qui annonce une liste absente.
+- Une douzaine de pages de l'atlas musulman retrouvent leur illustration, perdue en v0.7.0.
+
 ## [0.7.0] — 2026-12-18 — Atlas des Amériques
 
 ### En bref
@@ -396,7 +433,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.1
 [0.7.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.0
 [0.6.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.6.0
 [0.5.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.5.0
