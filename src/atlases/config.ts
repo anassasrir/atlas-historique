@@ -9,6 +9,19 @@ import type { ThemeId } from "@/theme/themes";
 export type AtlasStatus = "active" | "coming_soon";
 export type Sphere = "muslim" | "european" | "asian" | "americas" | "african";
 
+/** Atlas sur la carte du portail (maquette 08) : région, ou repère d'une religion. */
+export interface PortalRegion {
+  /** Rectangle de la région, plus serré que l'illustration ; absent pour une religion. */
+  frame?: Frame;
+  /** Contour (longitude, latitude) dans ce rectangle, quand la région n'en remplit pas les coins. */
+  outline?: Outline;
+  /** Place de l'étiquette et de l'encart. */
+  label: Anchor;
+  panel: Anchor;
+  /** Teintes relevées sur la maquette ; l'accent sert aux titres et au bouton. */
+  colors: { land: string; sea: string; line: string; accent: string };
+}
+
 export interface Atlas {
   /** Segment d'URL : `/[locale]/<slug>`. */
   slug: string;
@@ -26,6 +39,8 @@ export interface Atlas {
   extent: Extent;
   /** Emprise de l'illustration (portail, aperçu) : ouest, sud, est, nord en degrés. */
   frame: readonly [number, number, number, number];
+  /** Région de la carte du portail (absent pour l'atlas mondial). */
+  portal?: PortalRegion;
   /** Calendriers affichés dans la frise. */
   calendars: readonly ("gregorian" | "hijri")[];
 }
@@ -53,6 +68,11 @@ export const ATLASES: readonly Atlas[] = [
     view: { center: [30, 30], zoom: 3 },
     extent: [-20, -15, 142, 74],
     frame: [-20, 0, 100, 50],
+    portal: {
+      label: { at: [-14, 27], corner: "top-left" },
+      panel: { at: [-20, 50], corner: "top-right" },
+      colors: { land: "#8f6a3c", sea: "#0b131a", line: "#cca55c", accent: "#d9b26a" },
+    },
     calendars: ["gregorian", "hijri"],
   },
   {
@@ -65,6 +85,26 @@ export const ATLASES: readonly Atlas[] = [
     view: { center: [18, 4], zoom: 2.6 },
     extent: [-26, -37, 60, 40],
     frame: [-20, -36, 55, 38],
+    portal: {
+      frame: [-19, -36, 53, 37],
+      // Isthme de Suez, mer Rouge, golfe d'Aden : l'Arabie est en Asie.
+      outline: [
+        [-19, 37],
+        [32.4, 37],
+        [32.4, 30],
+        [34.7, 27.4],
+        [38.6, 20.5],
+        [42.6, 13.6],
+        [43.4, 12.4],
+        [45, 11.8],
+        [53, 12.4],
+        [53, -36],
+        [-19, -36],
+      ],
+      label: { at: [-19, -36], corner: "bottom-left" },
+      panel: { at: [-22, -36], corner: "bottom-right" },
+      colors: { land: "#5e4c3b", sea: "#25211e", line: "#8a6c50", accent: "#e0b48a" },
+    },
     calendars: ["gregorian"],
   },
   {
@@ -78,6 +118,30 @@ export const ATLASES: readonly Atlas[] = [
     view: { center: [12, 48], zoom: 3.5 },
     extent: [-27, 32, 62, 72],
     frame: [-25, 34, 45, 71],
+    portal: {
+      frame: [-12, 35, 50.6, 71],
+      // Anatolie et Caucase compris, comme dans l'atlas ; la Syrie et l'Irak sont en Asie.
+      outline: [
+        [-12, 71],
+        [42, 71],
+        [42, 43.6],
+        [48.6, 41.9],
+        [50.6, 40.4],
+        [49, 38.4],
+        [48, 39.5],
+        [46.5, 38.8],
+        [44.8, 39.7],
+        [44.8, 37.2],
+        [42.4, 37.1],
+        [36.7, 36.8],
+        [36, 35.8],
+        [36, 35],
+        [-12, 35],
+      ],
+      label: { at: [-12, 71], corner: "top-left" },
+      panel: { at: [-14, 71], corner: "top-right" },
+      colors: { land: "#537392", sea: "#1b2939", line: "#94b2cf", accent: "#c9dff3" },
+    },
     calendars: ["gregorian"],
   },
   {
@@ -90,6 +154,36 @@ export const ATLASES: readonly Atlas[] = [
     view: { center: [100, 30], zoom: 3 },
     extent: [25, -13, 150, 60],
     frame: [60, -12, 150, 55],
+    portal: {
+      frame: [32.4, -11, 147, 54],
+      // Du Levant et de l'Arabie au Japon.
+      outline: [
+        [50.6, 54],
+        [147, 54],
+        [147, -11],
+        [66, -11],
+        [58, 12.4],
+        [45, 11.8],
+        [43.4, 12.4],
+        [42.6, 13.6],
+        [38.6, 20.5],
+        [34.7, 27.4],
+        [32.4, 30],
+        [32.4, 32.5],
+        [36, 35.8],
+        [36.7, 36.8],
+        [42.4, 37.1],
+        [44.8, 37.2],
+        [44.8, 39.7],
+        [46.5, 38.8],
+        [48, 39.5],
+        [49, 38.4],
+        [50.6, 40.4],
+      ],
+      label: { at: [66, -11], corner: "bottom-left" },
+      panel: { at: [165, -50], corner: "bottom-right" },
+      colors: { land: "#633731", sea: "#211d1e", line: "#a2564e", accent: "#e0958a" },
+    },
     calendars: ["gregorian"],
   },
   {
@@ -102,7 +196,72 @@ export const ATLASES: readonly Atlas[] = [
     view: { center: [-80, 10], zoom: 2.5 },
     extent: [-170, -58, -28, 76],
     frame: [-170, -56, -30, 72],
+    portal: {
+      frame: [-138, -56, -33, 71],
+      label: { at: [-138, -56], corner: "bottom-left" },
+      panel: { at: [-178, -56], corner: "bottom-left" },
+      colors: { land: "#2e6464", sea: "#13272c", line: "#4b8685", accent: "#8fd8d2" },
+    },
     calendars: ["gregorian"],
+  },
+];
+
+/** Entrée de la carte du portail. */
+export interface PortalEntry {
+  slug: string;
+  status: AtlasStatus;
+  portal: PortalRegion;
+}
+
+/** Vue « Par région » : les atlas qui ont un rectangle. */
+export const REGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(({ slug, status, portal }) =>
+  portal?.frame ? [{ slug, status, portal }] : [],
+);
+
+/**
+ * Vue « Par religion ». Seul le monde musulman a un atlas, et une aire tirée de ses données. Les
+ * autres ont un simple repère, sans territoire : Rome, Jérusalem, Bénarès et Luoyang (premier
+ * temple bouddhique de Chine).
+ */
+export const RELIGION_ENTRIES: readonly PortalEntry[] = [
+  ...ATLASES.flatMap(({ slug, status, portal }) =>
+    portal && !portal.frame ? [{ slug, status, portal }] : [],
+  ),
+  {
+    slug: "chretien",
+    status: "coming_soon",
+    portal: {
+      label: { at: [12.5, 41.9], corner: "bottom-right" },
+      panel: { at: [-30, 60], corner: "top-right" },
+      colors: { land: "#537392", sea: "#1b2939", line: "#94b2cf", accent: "#c9dff3" },
+    },
+  },
+  {
+    slug: "juif",
+    status: "coming_soon",
+    portal: {
+      label: { at: [35.2, 31.8], corner: "bottom-left" },
+      panel: { at: [35, 28], corner: "top-left" },
+      colors: { land: "#5b4f7d", sea: "#1f1d2b", line: "#8f80bd", accent: "#c4b8ea" },
+    },
+  },
+  {
+    slug: "hindou",
+    status: "coming_soon",
+    portal: {
+      label: { at: [83, 25.3], corner: "top-left" },
+      panel: { at: [80, 5], corner: "top-left" },
+      colors: { land: "#7d5230", sea: "#251d18", line: "#b57f4e", accent: "#f0b27c" },
+    },
+  },
+  {
+    slug: "bouddhiste",
+    status: "coming_soon",
+    portal: {
+      label: { at: [112.5, 34.7], corner: "bottom-left" },
+      panel: { at: [108, 32], corner: "top-left" },
+      colors: { land: "#633731", sea: "#211d1e", line: "#a2564e", accent: "#e0958a" },
+    },
   },
 ];
 

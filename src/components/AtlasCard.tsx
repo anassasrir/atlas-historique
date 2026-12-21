@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import type { Atlas } from "@/atlases/config";
 import { Link } from "@/i18n/navigation";
+import { AtlasTitle } from "./AtlasTitle";
 import { MapArt } from "./MapArt";
+import { primaryButton } from "./ui/styles";
 
-/** Carte d'un atlas sur le portail : illustration de sa région, puis active (lien) ou « Bientôt ». */
+/** Carte d'un atlas sur le portail : illustration de sa région, puis un lien, ou « Bientôt ». */
 export async function AtlasCard({ atlas }: { atlas: Atlas }) {
   const t = await getTranslations();
   const active = atlas.status === "active";
@@ -28,22 +30,16 @@ export async function AtlasCard({ atlas }: { atlas: Atlas }) {
         )}
       </div>
       <div className="flex flex-1 flex-col p-6">
-        <h2 className="font-heading text-accent text-2xl">{t(`atlases.${atlas.slug}.name`)}</h2>
+        <AtlasTitle as="h2" atlas={atlas.slug} />
         <p className="text-accent mt-1 text-sm">{t(`atlases.${atlas.slug}.tagline`)}</p>
         <p className="text-text mt-4 flex-1">{t(`atlases.${atlas.slug}.description`)}</p>
-        {active ? (
+        {active && (
           <Link
             href={`/${atlas.slug}`}
-            className="bg-accent text-on-accent mt-6 inline-flex items-center justify-center gap-2 self-start rounded-md px-5 py-2 font-semibold hover:opacity-90"
+            prefetch={false}
+            className={`${primaryButton} mt-6 self-start`}
           >
             {t("portal.explore")} <span className="rtl:rotate-180">→</span>
-          </Link>
-        ) : (
-          <Link
-            href={`/${atlas.slug}`}
-            className="border-line text-muted hover:text-text mt-6 self-start rounded-md border px-5 py-2"
-          >
-            {t("portal.soon")}
           </Link>
         )}
       </div>
