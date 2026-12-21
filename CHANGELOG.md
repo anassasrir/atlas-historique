@@ -4,6 +4,27 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.7.2] — 2026-12-21 — Images des Compagnons
+
+### En bref
+
+Sept personnages de l'époque du Prophète et la bataille de Kerbala n'ont plus d'image : l'atlas ne représente ni les prophètes, ni les Compagnons, ni les Ahl al-Bayt, et cette règle leur avait échappé.
+
+### Comment tester
+
+- `/fr/musulman/figures/fatima-zahra`, `/fr/musulman/figures/salman-le-perse` et `/fr/musulman/figures/al-hansa` : le bandeau orné remplace l'image.
+- `/fr/musulman/figures/saladin` : le portrait est toujours là.
+
+### Limites connues
+
+- Les imams alides postérieurs à al-Hussein gardent leur image, selon la portée retenue pour « Ahl al-Bayt » (AV-2-035).
+
+### Détails
+
+#### Corrections
+
+- Tous les Compagnons et proches du Prophète présents dans l'atlas sont inscrits à la liste des personnes sans image, y compris ceux qui n'en avaient pas encore (AV-2-040).
+
 ## [0.7.1] — 2026-12-21 — Personnages et souverains
 
 ### En bref
@@ -433,7 +454,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.1...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.2
 [0.7.1]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.1
 [0.7.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.7.0
 [0.6.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.6.0
