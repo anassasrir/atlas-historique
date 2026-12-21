@@ -21,7 +21,7 @@ import { mapContested, readContestedZones } from "./map/contested";
 import { mapImages } from "./map/images";
 import { applyEntityNames, oneLanguage } from "./map/one-language";
 import { mapLayers } from "./map/layers";
-import { fillFrenchNames } from "./map/names";
+import { fillArabicNames, fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
 import { mapWorks, markCulture, type BuiltWork } from "./map/works";
 import { etlAtlases, inAtlas } from "./lib/atlases";
@@ -77,11 +77,13 @@ async function main() {
   const { media, texts, participants } = JSON.parse(
     readFileSync("data/build/wikipedia.json", "utf8"),
   );
-  // Entités que Wikidata ne nomme qu'en arabe : noms français et anglais saisis à la main.
+  // Noms que Wikidata n'a pas dans une des langues, saisis à la main.
   const named = readFileSync("data/curated/entity-names.csv", "utf8");
   console.info(`noms saisis à la main : ${applyEntityNames(built.graph.entities, named)}`);
   // Batailles nommées seulement en anglais : nom français par règles fixes (« Siège de… »).
   console.info(`noms français déduits de l'anglais : ${fillFrenchNames(built.graph.entities)}`);
+  // Et en arabe, quand le lieu a un nom arabe (« Siege of Raqqa » → « حصار الرقة »).
+  console.info(`noms arabes déduits de l'anglais : ${fillArabicNames(built.graph.entities)}`);
   const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
   const routes = readTradeRoutes(
     readFileSync("data/curated/trade-routes.yaml", "utf8"),

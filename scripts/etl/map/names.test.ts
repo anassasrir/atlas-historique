@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillFrenchNames, frenchName } from "./names";
+import { arabicName, fillArabicNames, fillFrenchNames, frenchName } from "./names";
 
 describe("frenchName", () => {
   it("batailles, ordinales et navales, élision devant une voyelle", () => {
@@ -45,6 +45,51 @@ describe("fillFrenchNames", () => {
       "Bataille de Hattin",
       undefined,
       undefined,
+      undefined,
+    ]);
+  });
+});
+
+describe("arabicName", () => {
+  const places = new Map([
+    ["raqqa", "الرقة"],
+    ["tripoli", "طرابلس"],
+  ]);
+
+  it("batailles et sièges d'un lieu nommé en arabe, ordinal accordé, année gardée", () => {
+    expect(arabicName("Siege of Raqqa", places)).toBe("حصار الرقة");
+    expect(arabicName("First Siege of Raqqa", places)).toBe("حصار الرقة الأول");
+    expect(arabicName("Battle of Raqqa (1104)", places)).toBe("معركة الرقة (1104)");
+    expect(arabicName("Second Naval Battle of Tripoli", places)).toBe(
+      "معركة طرابلس البحرية الثانية",
+    );
+    expect(arabicName("Capture of Tripoli", places)).toBe("الاستيلاء على طرابلس");
+    expect(arabicName("Action of 2 July 1518", places)).toBe("اشتباك 2 يوليو 1518");
+  });
+
+  it("lieu sans nom arabe ou tournure inconnue : aucun nom", () => {
+    expect(arabicName("Battle of Nowhere", places)).toBeUndefined();
+    expect(arabicName("Raqqa campaign", places)).toBeUndefined();
+    expect(arabicName("Action of 2 Julember 1518", places)).toBeUndefined();
+  });
+});
+
+describe("fillArabicNames", () => {
+  it("complète par le nom du lieu, sans sa précision ; un homonyme est écarté", () => {
+    const entities: Parameters<typeof fillArabicNames>[0] = [
+      { kind: "place", name: { en: "Verona", ar: "فيرونا، إيطاليا" } },
+      { kind: "place", name: { en: "Santiago", ar: "سانتياغو" } },
+      { kind: "place", name: { en: "Santiago", ar: "شنت ياقب" } },
+      { kind: "event", name: { en: "Battle of Verona" } },
+      { kind: "event", name: { en: "Battle of Santiago" } },
+      { kind: "event", name: { en: "Battle of Verona", ar: "معركة قديمة" } },
+      { kind: "event", name: { fr: "Bataille" } },
+    ];
+    expect(fillArabicNames(entities)).toBe(1);
+    expect(entities.slice(3).map((e) => e.name.ar)).toEqual([
+      "معركة فيرونا",
+      undefined,
+      "معركة قديمة",
       undefined,
     ]);
   });
