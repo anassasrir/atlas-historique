@@ -4,6 +4,37 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.14.0] — 2026-12-21 — Monuments et routes d'Europe et des Amériques
+
+### En bref
+
+Les boutons « Monuments » et « Routes commerciales » montrent enfin quelque chose dans les atlas européen et des Amériques : 182 monuments, de Tikal à la tour Eiffel, et 24 routes, de la Hanse au Qhapaq Ñan des Incas.
+
+### Comment tester
+
+- `/fr/europeen?annee=1400&calques=monuments,routes` : cathédrales, châteaux, route de la Hanse, Via Francigena, Venise – Levant.
+- `/fr/ameriques?annee=1500&calques=monuments,routes` : pyramides, Machu Picchu, Qhapaq Ñan, route des marchands aztèques.
+- `/fr/ameriques?annee=1700&calques=routes` : flotte des Indes, route de l'argent de Potosí, route des fourrures, traite atlantique.
+- `/fr/europeen/dynasties/royaume-de-france` : la rubrique « Monuments ».
+
+### Limites connues
+
+- **Choix subjectif** des monuments (AV-E-2-001).
+- **Tracés indicatifs** des routes : étapes principales, dates arrondies (AV-E-2-002).
+
+### Détails
+
+#### Nouveautés
+
+- **182 monuments** et 11 nouvelles catégories (église, monastère, pyramide, site archéologique…).
+- **24 routes commerciales**, 8 nouveaux échanges (cacao, coca, tabac, turquoise…).
+- **Dates approximatives** affichées « vers 732 ».
+- 12 monuments de l'atlas musulman (Alhambra, Sainte-Sophie…) sont aussi dans l'atlas européen.
+
+#### Technique
+
+- Champ `spheres` des monuments et des routes : atlas qui les montrent.
+
 ## [0.13.0] — 2026-12-21 — Nations autochtones
 
 ### En bref
