@@ -98,14 +98,10 @@ export function mapDetails(
     if (r.predicate !== "rules" || r.startYear === null || r.endYear === null) continue;
     const label = labelOf(r.subject);
     if (!label) continue;
-    const arabicName = nameOf.get(r.subject)?.ar;
     const list = rulersOf.get(r.object) ?? [];
     // Un même règne peut venir de plusieurs fonctions Wikidata (sultan, calife…).
-    if (!list.some(([n, from, to]) => n === label && from === r.startYear && to === r.endYear)) {
-      // Nom arabe en plus, sur les pages en français et en anglais (infobulle, maquette 02).
-      const arabic = locale !== "ar" && arabicName !== label ? arabicName : undefined;
-      list.push(arabic ? [label, r.startYear, r.endYear, arabic] : [label, r.startYear, r.endYear]);
-    }
+    if (!list.some(([n, from, to]) => n === label && from === r.startYear && to === r.endYear))
+      list.push([label, r.startYear, r.endYear]);
     rulersOf.set(r.object, list);
   }
   const out: Record<string, PolityDetail> = {};

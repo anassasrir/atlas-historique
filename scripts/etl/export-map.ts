@@ -19,6 +19,7 @@ import { linkFigures } from "./map/figures";
 import { mapFamous, readContemporaries } from "./map/famous";
 import { mapContested, readContestedZones } from "./map/contested";
 import { mapImages } from "./map/images";
+import { applyEntityNames, oneLanguage } from "./map/one-language";
 import { mapLayers } from "./map/layers";
 import { fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
@@ -75,6 +76,9 @@ async function main() {
   const { media, texts, participants } = JSON.parse(
     readFileSync("data/build/wikipedia.json", "utf8"),
   );
+  // Entités que Wikidata ne nomme qu'en arabe : noms français et anglais saisis à la main.
+  const named = readFileSync("data/curated/entity-names.csv", "utf8");
+  console.info(`noms saisis à la main : ${applyEntityNames(built.graph.entities, named)}`);
   // Batailles nommées seulement en anglais : nom français par règles fixes (« Siège de… »).
   console.info(`noms français déduits de l'anglais : ${fillFrenchNames(built.graph.entities)}`);
   const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
@@ -146,12 +150,18 @@ async function main() {
     console.info(`${atlas.slug} : personnages situés : ${figureLinks.size}`);
     // Infobulle : résumé court, lien Wikipédia et souverains, un fichier par langue (3.3).
     for (const locale of LOCALES)
-      write(`${base}/details.${locale}.json`, mapDetails(polities, texts, graph, locale));
+      write(
+        `${base}/details.${locale}.json`,
+        oneLanguage(mapDetails(polities, texts, graph, locale), locale),
+      );
     // Panneau latéral : introduction, capitales et batailles, chargé au premier clic (3.6b).
     for (const locale of LOCALES)
       write(
         `${base}/panel.${locale}.json`,
-        mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
+        oneLanguage(
+          mapPanel(polities, texts, graph, locale, media, participants, figureLinks),
+          locale,
+        ),
       );
     // Calques : batailles, capitales, monuments et routes commerciales (3.4).
     // Routes commerciales du cadre de l'atlas (une étape au moins dedans) : les routes de
@@ -170,7 +180,7 @@ async function main() {
     };
     const published = new Set<string>();
     for (const locale of LOCALES) {
-      const data = mapLayers(layers, locale);
+      const data = oneLanguage(mapLayers(layers, locale), locale);
       for (const list of [data.figures, data.battles, data.cities, data.monuments])
         for (const item of list) published.add(item.id);
       write(`${base}/layers.${locale}.json`, data);
@@ -181,7 +191,7 @@ async function main() {
     for (const locale of LOCALES)
       write(
         `${base}/famous.${locale}.json`,
-        mapFamous(graph.entities, intros, contemporaries, locale),
+        oneLanguage(mapFamous(graph.entities, intros, contemporaries, locale), locale),
       );
     // Nom corrigé de la dynastie sur son repère (AV-3-029).
     const polityNames = new Map(
