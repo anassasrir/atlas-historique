@@ -41,10 +41,16 @@ const fileOf = (url: string) =>
     .replace(/^File:/, "")
     .replace(/_/g, " ");
 
-/** L'image convient-elle à une page ? */
-export function acceptable(m: ImageMedia): boolean {
+/**
+ * L'image convient-elle à une page ? `png` : portrait PNG accepté, pour un personnage hors du monde
+ * musulman (Moctezuma II). Ailleurs ce format reste exclu : il porte beaucoup de portraits
+ * imaginés de Compagnons, que la décision 0005 écarte.
+ */
+export function acceptable(m: ImageMedia, png = false): boolean {
   if (!m.allowed) return false;
   const file = fileOf(m.sourceUrl ?? m.url);
+  if (png && m.kind === "portrait" && /(?<!\.svg)\.png$/i.test(file))
+    return !SACRED.test(file) && !NOT_ARTWORK.test(file);
   if (m.kind === "calligraphie") return !SACRED.test(file) && !NOT_ARTWORK.test(file);
   return isArtwork(file.replace(/^\d+px-/, "").replace(/\.(jpe?g|tiff?)\.\w+$/i, ".$1"));
 }
@@ -54,7 +60,12 @@ export function acceptable(m: ImageMedia): boolean {
  * `entities` : entités du graphe (type, identifiant Wikidata, slug) ; `keep` : slugs publiés.
  */
 export function mapImages(
-  entities: readonly { kind: string; wikidataId: string; slug: string }[],
+  entities: readonly {
+    kind: string;
+    wikidataId: string;
+    slug: string;
+    spheres?: readonly string[];
+  }[],
   media: readonly ImageMedia[],
   keep: ReadonlySet<string>,
 ): Record<string, PageImage> {
@@ -65,7 +76,8 @@ export function mapImages(
     if (!keep.has(e.slug)) continue;
     const kinds = PREFERRED[e.kind];
     if (!kinds) continue;
-    const candidates = (byId.get(e.wikidataId) ?? []).filter(acceptable);
+    const png = !!e.spheres?.length && !e.spheres.includes("muslim");
+    const candidates = (byId.get(e.wikidataId) ?? []).filter((m) => acceptable(m, png));
     const best = kinds.map((k) => candidates.find((m) => m.kind === k)).find(Boolean);
     if (!best) continue;
     out[e.slug] = [

@@ -70,3 +70,32 @@ describe("mapImages", () => {
     expect(Object.keys(images).sort()).toEqual(["ibn-khaldoun", "marrakech", "soliman"]);
   });
 });
+
+describe("portraits PNG", () => {
+  it("acceptés hors du monde musulman seulement (décision 0005)", () => {
+    const png = [
+      media("Q1", "portrait", "Moctezuma_Xocoyotzin.png"),
+      media("Q2", "portrait", "Companion.png"),
+      media("Q3", "portrait", "Name.svg.png"),
+      media("Q4", "portrait", "Masque.png", false),
+    ];
+    const figure = (wikidataId: string, slug: string, spheres?: string[]) => ({
+      kind: "figure",
+      wikidataId,
+      slug,
+      spheres,
+    });
+    const images = mapImages(
+      [
+        figure("Q1", "moctezuma-ii", ["americas"]),
+        figure("Q2", "compagnon", ["muslim", "european"]),
+        figure("Q3", "vectoriel", ["americas"]),
+        figure("Q4", "masque", ["americas"]),
+        figure("Q2", "sans-sphere"),
+      ],
+      png,
+      new Set(["moctezuma-ii", "compagnon", "vectoriel", "masque", "sans-sphere"]),
+    );
+    expect(Object.keys(images)).toEqual(["moctezuma-ii"]);
+  });
+});
