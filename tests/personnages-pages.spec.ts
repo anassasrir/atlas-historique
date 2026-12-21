@@ -55,3 +55,35 @@ test.describe("Pages des personnages (étape 4b)", () => {
     await expect(page.getByTestId("figure-page-title")).toContainText("ابن خلدون");
   });
 });
+
+test.describe("Personnalités modernes des Amériques (ticket 93)", () => {
+  test.use({ viewport: { width: 1600, height: 900 } });
+
+  test("page d'un pays : personnalités groupées par domaine", async ({ page }) => {
+    await page.goto("/fr/ameriques/dynasties/colombie");
+    const figures = page.getByTestId("dynasty-figures");
+    await expect(figures.locator("[data-domain=musique]")).toContainText("Shakira");
+    await expect(figures.locator("[data-domain=arts]")).toContainText("Fernando Botero");
+    await expect(figures.locator("[data-domain=criminalite]")).toContainText("Pablo Escobar");
+    // Personne vivante : pas de « ? » à la place de la mort.
+    await expect(figures.locator("[data-domain=musique]")).toContainText("1977 –chanteuse");
+    await figures.getByRole("link", { name: "Shakira" }).click();
+    await expect(page).toHaveURL("/fr/ameriques/figures/shakira");
+  });
+
+  test("fiche d'un pays sur la carte : domaines variés et lien vers la liste", async ({ page }) => {
+    await page.goto("/fr/ameriques?annee=2000&z=5&c=-73,4");
+    const map = page.getByTestId("atlas-map");
+    await expect(map).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
+    const box = (await map.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    const panel = page.getByTestId("polity-panel");
+    await expect(panel).toHaveAttribute("data-slug", "colombie");
+    await expect(panel.getByTestId("panel-person")).toHaveCount(5);
+    await expect(panel.getByTestId("panel-people")).toContainText("Shakira");
+    await expect(panel.getByTestId("panel-people-all")).toHaveAttribute(
+      "href",
+      "/fr/ameriques/dynasties/colombie#figures",
+    );
+  });
+});
