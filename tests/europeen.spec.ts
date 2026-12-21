@@ -50,3 +50,27 @@ test.describe("Personnages et souverains européens", () => {
     await expect(page.getByTestId("dynasty-rulers")).toContainText("Louis XIV");
   });
 });
+
+test.describe("Peuples et royaumes en territoires nommés (AV-E-3-001)", () => {
+  for (const [place, year, lng, lat, name] of [
+    ["Forêt des Drevlianes", 850, 28.5, 51.0, "Drevlianes"],
+    ["Prusse", 1000, 20.9, 54.2, "Prussiens baltes"],
+    ["Grande-Pologne", 800, 17.5, 52.4, "Polanes"],
+    ["Estonie", 1000, 25.7, 58.7, "Estes"],
+    ["Laponie", 1000, 25.0, 68.5, "Samis"],
+    ["Saxe", 700, 9.5, 52.6, "Saxons continentaux"],
+    ["Munster", 1000, -8.8, 52.3, "Royaume de Munster"],
+    ["Adyguée", 1700, 39.3, 44.5, "Circassiens"],
+  ] as const) {
+    test(`${place} en ${year} : ${name}`, async ({ page }) => {
+      const tooltip = await hoverAt(page, year, lng, lat);
+      await expect(tooltip).toContainText(name, { timeout: 10_000 });
+    });
+  }
+
+  test("Brian Boru est sur la fiche du royaume de Munster", async ({ page }) => {
+    await page.goto("/fr/europeen/dynasties/munster");
+    await expect(page.getByTestId("dynasty-title")).toHaveText("Royaume de Munster");
+    await expect(page.getByText("Brian Boru").first()).toBeVisible();
+  });
+});
