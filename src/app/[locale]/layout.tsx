@@ -1,28 +1,13 @@
 import type { Metadata } from "next";
-import { Amiri, Cinzel, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/SiteFooter";
 import { direction, routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
+import { fontVariables } from "@/theme/fonts";
 import { themeCss } from "@/theme/themes";
 import "../globals.css";
-
-const cinzel = Cinzel({ subsets: ["latin"], variable: "--font-cinzel", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const amiri = Amiri({
-  subsets: ["arabic"],
-  weight: ["400", "700"],
-  variable: "--font-amiri",
-  display: "swap",
-});
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-arabic",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -45,11 +30,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   setRequestLocale(locale);
 
   return (
-    <html
-      lang={locale}
-      dir={direction(locale)}
-      className={`${cinzel.variable} ${inter.variable} ${amiri.variable} ${plexArabic.variable}`}
-    >
+    <html lang={locale} dir={direction(locale)} className={fontVariables}>
       <head>
         {/* Jetons de couleur de tous les thèmes, générés depuis src/theme/themes.ts. */}
         <style>{themeCss()}</style>

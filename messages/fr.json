@@ -11,7 +11,8 @@
   "header": {
     "title": "Atlas historique",
     "languages": "Langue",
-    "backToPortal": "Retour au portail"
+    "backToPortal": "Retour au portail",
+    "home": "Accueil"
   },
   "portal": {
     "heading": "Atlas historique",

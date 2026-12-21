@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { StarMark } from "./StarMark";
+import { AtlasEmblem } from "./AtlasEmblem";
 
 /** Image publiée d'une entité : [vignette, auteur, licence, page Commons, type]. */
 export type PageImage = [src: string, author: string, license: string, page: string, kind: string];
@@ -13,11 +13,14 @@ export async function EntityImage({
   image,
   name,
   variant,
+  atlas,
 }: {
   image: PageImage | undefined;
   name: string;
   /** `portrait` : médaillon vertical ; `banner` : bandeau large. */
   variant: "portrait" | "banner";
+  /** Atlas de la page : son emblème orne le bandeau sans image. */
+  atlas?: string;
 }) {
   const t = await getTranslations("entityImage");
   const frame =
@@ -29,7 +32,7 @@ export async function EntityImage({
         data-testid="entity-image-placeholder"
         className={`${frame} border-line bg-bg flex items-center justify-center rounded-lg border bg-[radial-gradient(circle_at_center,var(--color-surface),transparent_70%)]`}
       >
-        <StarMark className="text-accent/30 size-16" />
+        <AtlasEmblem atlas={atlas} className="text-accent/30 size-16" />
       </div>
     );
   const [src, author, license, page, kind] = image;

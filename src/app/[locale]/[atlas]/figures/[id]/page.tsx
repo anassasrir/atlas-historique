@@ -7,7 +7,7 @@ import { EntityImage } from "@/components/EntityImage";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
-import { card } from "@/components/ui/styles";
+import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
@@ -78,7 +78,12 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)_15rem]">
         <aside className="space-y-4" data-testid="figure-identity">
-          <EntityImage image={images(atlasSlug)[id]} name={f.n} variant="portrait" />
+          <EntityImage
+            image={images(atlasSlug)[id]}
+            name={f.n}
+            variant="portrait"
+            atlas={atlasSlug}
+          />
           <dl className={`${card} space-y-2 p-4 text-sm`}>
             {f.f && (
               <div>
@@ -124,7 +129,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
           <Link
             href={`/${atlas.slug}?${figureQuery(f)}`}
             data-testid="figure-page-locate"
-            className="bg-accent text-on-accent flex min-h-11 items-center justify-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
+            className={`${primaryButton} w-full`}
           >
             {t("dynasty.locate")}
           </Link>

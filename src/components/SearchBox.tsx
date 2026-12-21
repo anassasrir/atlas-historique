@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { entryHref, search, SEARCH_KINDS, type SearchEntry } from "@/lib/search";
+import { control } from "./ui/styles";
 
 function SearchIcon() {
   return (
@@ -93,7 +94,9 @@ export function SearchBox({ atlas }: { atlas: string }) {
             : "relative hidden md:block"
         }
       >
-        <label className="border-line bg-bg/60 text-muted focus-within:border-accent flex flex-1 items-center gap-2 rounded-md border px-3 py-1.5 text-sm">
+        <label
+          className={`${control} text-muted focus-within:border-accent flex flex-1 items-center gap-2 px-3 py-1.5`}
+        >
           <SearchIcon />
           <span className="sr-only">{t("label")}</span>
           <input

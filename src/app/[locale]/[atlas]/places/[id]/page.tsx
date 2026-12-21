@@ -8,7 +8,7 @@ import { EntityImage } from "@/components/EntityImage";
 import { MonumentChip } from "@/components/MonumentChip";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
-import { card } from "@/components/ui/styles";
+import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { holders, nearby } from "@/lib/place-page";
@@ -94,7 +94,12 @@ export default async function PlacePage({ params }: PageProps<"/[locale]/[atlas]
         <article className={`${card} min-w-0 p-5 md:p-8`}>
           <PageTitle testId="place-title">{c.n}</PageTitle>
           <div className="mt-5">
-            <EntityImage image={images(atlasSlug)[c.id]} name={c.n} variant="banner" />
+            <EntityImage
+              image={images(atlasSlug)[c.id]}
+              name={c.n}
+              variant="banner"
+              atlas={atlasSlug}
+            />
           </div>
           {c.c.length > 0 && (
             <section className="mt-5" aria-labelledby="capitale">
@@ -160,7 +165,7 @@ export default async function PlacePage({ params }: PageProps<"/[locale]/[atlas]
             <Link
               href={`/${atlas.slug}?${first === null ? "" : `annee=${first}&`}z=8&c=${c.at[0]},${c.at[1]}`}
               data-testid="place-locate"
-              className="bg-accent text-on-accent inline-flex min-h-11 items-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
+              className={primaryButton}
             >
               {t("dynasty.locate")}
             </Link>

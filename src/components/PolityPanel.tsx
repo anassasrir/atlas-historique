@@ -12,12 +12,15 @@ import {
   type PolityPanelData,
 } from "@/lib/polity-panel";
 import { yearStep } from "@/lib/year-keys";
+import { AtlasEmblem, EmblemShape } from "./AtlasEmblem";
 import { PanelShell } from "./PanelShell";
 import { PortraitStrip, type PortraitItem } from "./Portraits";
 
 type Emblem = { src: string; author: string; license: string };
 
 export interface PolityPanelProps {
+  /** Atlas affiché : son emblème orne le bandeau sans illustration. */
+  atlas: string;
   slug: string;
   year: number;
   name: string;
@@ -90,10 +93,20 @@ function PersonIcon() {
 }
 
 /**
- * Bandeau orné quand la dynastie n'a pas d'illustration : étoiles à huit branches (motif
- * géométrique islamique, dessiné ici), teinté de la couleur de la dynastie, avec son emblème.
+ * Bandeau orné quand la dynastie n'a pas d'illustration : semis de l'emblème de l'atlas, teinté
+ * de la couleur de la dynastie, avec le drapeau ou les armoiries de celle-ci.
  */
-function Ornament({ color, emblem, label }: { color: string; emblem?: Emblem; label: string }) {
+function Ornament({
+  atlas,
+  color,
+  emblem,
+  label,
+}: {
+  atlas: string;
+  color: string;
+  emblem?: Emblem;
+  label: string;
+}) {
   const id = "panel-ornament";
   return (
     <div
@@ -106,12 +119,14 @@ function Ornament({ color, emblem, label }: { color: string; emblem?: Emblem; la
       <svg aria-hidden="true" className="absolute inset-0 size-full opacity-35">
         <defs>
           <pattern id={id} width="40" height="40" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="var(--at-accent)" strokeWidth="0.8">
-              <rect x="10" y="10" width="20" height="20" />
-              <rect x="10" y="10" width="20" height="20" transform="rotate(45 20 20)" />
-              <circle cx="20" cy="20" r="4" />
-              <path d="M0 0l10 10M40 0L30 10M0 40l10-10M40 40L30 30" />
+            <g className="text-accent" transform="translate(8 8) scale(0.75)">
+              <EmblemShape atlas={atlas} />
             </g>
+            <path
+              d="M0 0l7 7M40 0l-7 7M0 40l7-7M40 40l-7-7"
+              stroke="var(--at-accent)"
+              strokeWidth="0.8"
+            />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill={`url(#${id})`} />
@@ -130,9 +145,9 @@ function Ornament({ color, emblem, label }: { color: string; emblem?: Emblem; la
       ) : (
         <span
           aria-hidden="true"
-          className="border-accent/70 bg-bg/70 relative flex size-20 rotate-45 items-center justify-center border"
+          className="border-accent/70 bg-bg/70 relative flex size-20 items-center justify-center rounded-full border"
         >
-          <span className="border-accent/70 size-12 -rotate-45 border" />
+          <AtlasEmblem atlas={atlas} className="text-accent size-12" />
         </span>
       )}
     </div>
@@ -203,7 +218,12 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
               referrerPolicy="no-referrer"
             />
           ) : (
-            <Ornament color={p.color} emblem={p.emblem} label={tm("emblemAlt", { name: p.name })} />
+            <Ornament
+              atlas={p.atlas}
+              color={p.color}
+              emblem={p.emblem}
+              label={tm("emblemAlt", { name: p.name })}
+            />
           )}
         </div>
       </figure>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { contrast, luminance } from "./color";
-import { THEME_IDS, THEMES, themeCss, themeVars } from "./themes";
+import { readFileSync } from "node:fs";
+import { HEADINGS, THEME_IDS, THEMES, themeCss, themeVars } from "./themes";
 
 describe("contrast", () => {
   it("noir sur blanc = 21", () => {
@@ -46,5 +47,12 @@ describe("variables CSS", () => {
     const css = themeCss();
     expect(css.startsWith(":root{--at-bg:#0f1419;")).toBe(true);
     for (const id of THEME_IDS) expect(css).toContain(`[data-theme="${id}"]{`);
+  });
+
+  it.each(THEME_IDS)("police des titres du thème %s : déclarée et chargée", (id) => {
+    const { variable, weight } = HEADINGS[id];
+    const css = `--at-heading:var(${variable});--at-heading-weight:${weight};`;
+    expect(themeCss()).toContain(`[data-heading="${id}"]{${css}}`);
+    expect(readFileSync("src/theme/fonts.ts", "utf8")).toContain(`variable: "${variable}"`);
   });
 });

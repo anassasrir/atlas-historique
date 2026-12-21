@@ -7,7 +7,7 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { EntityImage } from "@/components/EntityImage";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
-import { card } from "@/components/ui/styles";
+import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { hijriLabel } from "@/lib/calendar";
@@ -73,7 +73,12 @@ export default async function BattlePage({ params }: PageProps<"/[locale]/[atlas
           </p>
           <PageTitle testId="battle-title">{b.n}</PageTitle>
           <div className="mt-5">
-            <EntityImage image={images(atlasSlug)[b.id]} name={b.n} variant="banner" />
+            <EntityImage
+              image={images(atlasSlug)[b.id]}
+              name={b.n}
+              variant="banner"
+              atlas={atlasSlug}
+            />
           </div>
           <dl className="mt-5 space-y-2" data-testid="battle-facts">
             <div>
@@ -114,7 +119,7 @@ export default async function BattlePage({ params }: PageProps<"/[locale]/[atlas
             <Link
               href={`/${atlas.slug}?annee=${b.y}&z=7&c=${b.at[0]},${b.at[1]}`}
               data-testid="battle-locate"
-              className="bg-accent text-on-accent inline-flex min-h-11 items-center rounded-md px-4 py-2 font-semibold hover:opacity-90"
+              className={primaryButton}
             >
               {t("dynasty.locate")}
             </Link>
