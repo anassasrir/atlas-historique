@@ -242,6 +242,25 @@ function draft(kind: GraphKind, entity: WbEntity, siege = false): Draft {
   };
 }
 
+/** Règne saisi à la main : personne et dynastie (identifiants Wikidata), années. */
+export interface CuratedRuler {
+  person: string;
+  polity: string;
+  start: number;
+  end: number;
+}
+
+/** Être humain (P31). */
+const HUMAN = "Q5";
+/**
+ * Personne réelle : Wikidata donne aussi des fonctions de chef d'État à des personnages de
+ * fiction, à des juntes et à des pages de listes. Sans aucun type : gardée.
+ */
+export function isHuman(entity: WbEntity): boolean {
+  const types = refs(entity, "P31");
+  return types.length === 0 || types.includes(HUMAN);
+}
+
 export interface GraphInput {
   polities: readonly PolityRef[];
   /** Entités Wikidata des dynasties (pour P35 et P36). */
@@ -256,6 +275,8 @@ export interface GraphInput {
   events: ReadonlyMap<string, { polities: string[]; siege: boolean }>;
   /** Toutes les entités téléchargées (personnes, événements, lieux). */
   entities: ReadonlyMap<string, WbEntity>;
+  /** Règnes saisis à la main (data/curated/rulers.csv), que Wikidata rattache ailleurs. */
+  curatedRulers?: readonly CuratedRuler[];
   /** Première année gardée pour les événements (période des atlas). */
   minYear: number;
   /**
@@ -337,7 +358,7 @@ export function buildGraph(input: GraphInput): {
   };
   for (const person of input.holders) {
     const entity = get(person);
-    if (!entity) continue;
+    if (!entity || !isHuman(entity)) continue;
     const inFamily = new Set(refs(entity, "P53").flatMap((f) => input.families.get(f) ?? []));
     const lifetime = {
       start: pickYear(entity, "P569", "earliest")?.year ?? null,
@@ -357,12 +378,19 @@ export function buildGraph(input: GraphInput): {
     }
     if (ruled.has(person) && !drafts.has(person)) drafts.set(person, draft("figure", entity));
   }
+  for (const r of input.curatedRulers ?? []) {
+    const polity = polityById.get(r.polity);
+    const entity = get(r.person);
+    if (!polity || !entity) continue;
+    addRule(r.person, polity, r.start, r.end, "rulers.csv");
+    if (!drafts.has(r.person)) drafts.set(r.person, draft("figure", entity));
+  }
   for (const polity of input.polities) {
     const polityEntity = input.polityEntities.get(polity.wikidataId);
     if (!polityEntity) continue;
     for (const h of headsOfState(polityEntity)) {
       const entity = get(h.person);
-      if (!entity) continue;
+      if (!entity || !isHuman(entity)) continue;
       addRule(h.person, polity, h.start, h.end, "P35");
       if (!drafts.has(h.person)) drafts.set(h.person, draft("figure", entity));
     }

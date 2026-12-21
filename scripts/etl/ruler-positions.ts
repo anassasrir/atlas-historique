@@ -8,6 +8,7 @@
  * - `data/curated/ruler-families.csv` : familles régnantes (P53 « famille » des personnes). Un membre
  *   de la famille qui porte un titre générique (sultan, émir, imam…) compte comme souverain.
  */
+import type { CuratedRuler } from "./graph";
 import { parseCsv } from "./lib/csv";
 
 /** Identifiant Wikidata (colonne `column`) → identifiants Wikidata des dynasties (colonne `slug`). */
@@ -40,6 +41,30 @@ export function readRulerPositions(csv: string, wikidataBySlug: ReadonlyMap<stri
 /** Famille régnante → dynasties. */
 export function readRulerFamilies(csv: string, wikidataBySlug: ReadonlyMap<string, string>) {
   return readSlugMap(csv, "ruler-families.csv", "family_id", wikidataBySlug);
+}
+
+/**
+ * Règnes saisis à la main (`rulers.csv`) : quand Wikidata rattache un souverain à une autre entité
+ * (tlatoani de Tenochtitlan pour l'Empire aztèque) ou sans date exploitable.
+ */
+export function readRulers(
+  csv: string,
+  wikidataBySlug: ReadonlyMap<string, string>,
+  sources: ReadonlySet<string>,
+): CuratedRuler[] {
+  return parseCsv(csv).map((row, i) => {
+    const where = `rulers.csv ligne ${i + 2}`;
+    const person = row.wikidata_id ?? "";
+    if (!/^Q\d+$/.test(person)) throw new Error(`${where} : identifiant « ${person} »`);
+    const polity = wikidataBySlug.get(row.slug ?? "");
+    if (!polity) throw new Error(`${where} : slug ${row.slug} absent de polities.csv`);
+    const start = Number(row.start);
+    const end = Number(row.end);
+    if (!row.start || !row.end || !Number.isInteger(start) || !Number.isInteger(end) || end < start)
+      throw new Error(`${where} : années « ${row.start} », « ${row.end} »`);
+    if (!sources.has(row.source ?? "")) throw new Error(`${where} : source « ${row.source} »`);
+    return { person, polity, start, end };
+  });
 }
 
 /**
