@@ -129,3 +129,19 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-18-a
 - **Action :** noms français et anglais saisis à la main. Les noms d'usage sont sûrs ; ceux des princes sont des translittérations simples.
 - **Ce qui trancherait :** pour les Uyunides, les Jabrides et les Banu Khalid, la graphie d'un ouvrage de référence.
 - **Statut :** à vérifier
+
+### AV-A-1-010 — Personnalités modernes des Amériques
+
+- **Entité :** 364 lignes de `data/curated/regional-figures.csv` (pays actuels des Amériques, de 1850 à aujourd'hui)
+- **Constat :** les fiches des pays actuels ne montraient presque aucune personnalité moderne : ni musique, ni cinéma, ni sport.
+- **Méthode :** candidats classés par nombre d'éditions de Wikipédia (Wikidata, nationalité et naissance après 1850), puis choix à la main pour varier les domaines. Les petits pays gardent des personnes moins connues ailleurs.
+- **Règle du domaine « Crime et justice » :** une ou deux personnes par pays, trois ou quatre pour les plus grands, seulement mortes ou condamnées définitivement, et celles qui les ont combattues (Kiki Camarena, Luis Carlos Galán, Eliot Ness). Aucun personnage de fiction.
+- **Rattachements à confirmer :**
+  - lieu principal imposé, souvent la ville liée à l'œuvre ou à la carrière, sinon la ville natale ;
+  - Carlos Gardel placé à Buenos Aires et rattaché à l'Uruguay, alors que son lieu de naissance (Toulouse ou Tacuarembó) est discuté ;
+  - Luis Buñuel et Chavela Vargas rattachés au Mexique, où ils ont fait leur carrière ;
+  - Jamaïque, Porto Rico et Bahamas : aucune fiche de pays dans l'atlas, donc aucun rattachement.
+- **Sources :** ouvrage de référence général pour les plus connus, Wikipédia pour les autres ; l'article précis n'a pas été relu.
+- **Rôles et noms arabes :** 80 rôles et une cinquantaine de noms arabes saisis à la main (rôles de Wikidata trompeurs, noms absents).
+- **Ce qui trancherait :** une relecture par pays, et l'article de chaque personne dans l'ouvrage cité.
+- **Statut :** à vérifier
