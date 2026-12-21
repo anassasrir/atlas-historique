@@ -4,7 +4,7 @@ import type { Graph, GraphEntity } from "./graph";
 import { addMonuments, readMonuments } from "./monuments";
 import type { WbClaim, WbEntity } from "./wikidata/entities";
 
-const header = "wikidata_id,slug,category,from,note\n";
+const header = "wikidata_id,slug,category,from,spheres,note\n";
 const year = (y: number): WbClaim => ({
   rank: "normal",
   mainsnak: {
@@ -32,20 +32,45 @@ describe("readMonuments", () => {
   it("lit la liste, année facultative", () => {
     expect(
       readMonuments(
-        `${header}Q172077,dome-du-rocher,sanctuaire,,\nQ12506,sainte-sophie,mosquee,1453,Église de 537\n`,
+        `${header}Q172077,dome-du-rocher,sanctuaire,,muslim,\nQ12506,sainte-sophie,mosquee,1453,muslim;european,Église de 537\nQ29238,pyramide-du-soleil,pyramide,~200,americas,\n`,
       ),
     ).toEqual([
-      { wikidataId: "Q172077", slug: "dome-du-rocher", category: "sanctuaire", from: null },
-      { wikidataId: "Q12506", slug: "sainte-sophie", category: "mosquee", from: 1453 },
+      {
+        wikidataId: "Q172077",
+        slug: "dome-du-rocher",
+        category: "sanctuaire",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q12506",
+        slug: "sainte-sophie",
+        category: "mosquee",
+        from: 1453,
+        circa: false,
+        spheres: ["muslim", "european"],
+      },
+      {
+        wikidataId: "Q29238",
+        slug: "pyramide-du-soleil",
+        category: "pyramide",
+        from: 200,
+        circa: true,
+        spheres: ["americas"],
+      },
     ]);
   });
 
   it("rejette identifiant, slug, catégorie, année et doublons invalides", () => {
-    expect(() => readMonuments(`${header}172077,a,mosquee,,\n`)).toThrow(/identifiant/);
-    expect(() => readMonuments(`${header}Q1,A B,mosquee,,\n`)).toThrow(/slug/);
-    expect(() => readMonuments(`${header}Q1,a,eglise,,\n`)).toThrow(/catégorie/);
-    expect(() => readMonuments(`${header}Q1,a,mosquee,vers 700,\n`)).toThrow(/année/);
-    expect(() => readMonuments(`${header}Q1,a,mosquee,,\nQ1,b,mosquee,,\n`)).toThrow(/double/);
+    expect(() => readMonuments(`${header}172077,a,mosquee,,muslim,\n`)).toThrow(/identifiant/);
+    expect(() => readMonuments(`${header}Q1,A B,mosquee,,muslim,\n`)).toThrow(/slug/);
+    expect(() => readMonuments(`${header}Q1,a,kiosque,,muslim,\n`)).toThrow(/catégorie/);
+    expect(() => readMonuments(`${header}Q1,a,mosquee,vers 700,muslim,\n`)).toThrow(/année/);
+    expect(() => readMonuments(`${header}Q1,a,mosquee,,muslim,\nQ1,b,mosquee,,muslim,\n`)).toThrow(
+      /double/,
+    );
+    expect(() => readMonuments(`${header}Q1,a,mosquee,,mars,\n`)).toThrow(/sphères/);
   });
 
   it("la liste versionnée est valide", () => {
@@ -97,12 +122,54 @@ describe("addMonuments", () => {
   const { graph: out, dropped } = addMonuments(
     graph,
     [
-      { wikidataId: "Q47476", slug: "alhambra-x", category: "palais", from: null },
-      { wikidataId: "Q172077", slug: "dome-du-rocher", category: "sanctuaire", from: null },
-      { wikidataId: "Q12506", slug: "sainte-sophie", category: "mosquee", from: 1453 },
-      { wikidataId: "Q2", slug: "sans-date", category: "palais", from: null },
-      { wikidataId: "Q3", slug: "sans-position", category: "palais", from: null },
-      { wikidataId: "Q4", slug: "introuvable", category: "palais", from: null },
+      {
+        wikidataId: "Q47476",
+        slug: "alhambra-x",
+        category: "palais",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q172077",
+        slug: "dome-du-rocher",
+        category: "sanctuaire",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q12506",
+        slug: "sainte-sophie",
+        category: "mosquee",
+        from: 1453,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q2",
+        slug: "sans-date",
+        category: "palais",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q3",
+        slug: "sans-position",
+        category: "palais",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
+      {
+        wikidataId: "Q4",
+        slug: "introuvable",
+        category: "palais",
+        from: null,
+        circa: false,
+        spheres: ["muslim"],
+      },
     ],
     entities,
   );

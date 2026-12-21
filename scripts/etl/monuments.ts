@@ -5,7 +5,9 @@
  */
 import { searchText } from "../../src/lib/normalize";
 import { coordinates, type Graph, type GraphEntity } from "./graph";
+import type { Sphere } from "../../src/atlases/config";
 import { parseCsv } from "./lib/csv";
+import { readSpheres } from "./polities";
 import type { WbEntity } from "./wikidata/entities";
 import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
 
@@ -18,6 +20,17 @@ export const MONUMENT_CATEGORIES = [
   "palais",
   "citadelle",
   "observatoire",
+  "eglise",
+  "abbaye",
+  "synagogue",
+  "temple",
+  "pyramide",
+  "site",
+  "theatre",
+  "tour",
+  "pont",
+  "memorial",
+  "ouvrage",
 ] as const;
 export type MonumentCategory = (typeof MONUMENT_CATEGORIES)[number];
 
@@ -27,6 +40,10 @@ export interface CuratedMonument {
   category: MonumentCategory;
   /** Année saisie quand Wikidata n'en donne pas ou qu'elle ne convient pas (Sainte-Sophie, 1453). */
   from: number | null;
+  /** Année saisie approximative (« ~600 » dans la liste), affichée « vers 600 ». */
+  circa: boolean;
+  /** Atlas qui le montrent. */
+  spheres: Sphere[];
 }
 
 export function readMonuments(csv: string): CuratedMonument[] {
@@ -48,10 +65,12 @@ export function readMonuments(csv: string): CuratedMonument[] {
     const category = row.category as MonumentCategory;
     if (!MONUMENT_CATEGORIES.includes(category))
       throw new Error(`${file} ligne ${line} : catégorie « ${row.category} »`);
-    const from = row.from ? Number(row.from) : null;
+    const circa = row.from?.startsWith("~") ?? false;
+    const from = row.from ? Number(row.from.replace(/^~/, "")) : null;
     if (from !== null && !Number.isInteger(from))
       throw new Error(`${file} ligne ${line} : année « ${row.from} »`);
-    return { wikidataId, slug, category, from };
+    const spheres = readSpheres(row.spheres, `${file} ligne ${line}`);
+    return { wikidataId, slug, category, from, circa, spheres };
   });
 }
 
@@ -91,11 +110,11 @@ export function addMonuments(
       altNames: alt,
       startYear: start,
       // Date Wikidata au siècle ou à la décennie près : affichée « vers ».
-      startPrecision: m.from === null ? picked!.precision : "year",
+      startPrecision: m.from === null ? picked!.precision : m.circa ? "circa" : "year",
       endYear: null,
       endPrecision: "year",
       location,
-      spheres: known?.spheres.length ? known.spheres : ["muslim"],
+      spheres: [...new Set([...(known?.spheres ?? []), ...m.spheres])],
       searchText: searchText([name.fr, name.en, name.ar, ...alt]),
       wikipedia: wikipediaTitles(entity),
     };
