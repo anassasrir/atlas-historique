@@ -133,6 +133,15 @@ describe("scopeAtlas : bataille placée par sa sphère et le cadre de l'atlas", 
         startYear: 1529,
         location: [16.4, 48.2],
       },
+      // Mont-Cassin : monument lié à une bataille des États-Unis, hors du cadre des Amériques.
+      {
+        wikidataId: "Q4",
+        spheres: ["americas"],
+        kind: "place",
+        subtype: "monument",
+        startYear: 530,
+        location: [13.8, 41.5],
+      },
     ],
     relations: [],
   };
@@ -147,7 +156,7 @@ describe("scopeAtlas : bataille placée par sa sphère et le cadre de l'atlas", 
       regions[slug],
     ).graph.entities.map((e) => e.wikidataId);
 
-  it("une bataille hors du cadre d'un atlas n'y figure pas, même avec sa sphère", () => {
+  it("une bataille ou un monument hors du cadre d'un atlas n'y figure pas, même avec sa sphère", () => {
     expect(ids("musulman")).toEqual(["Q3"]);
     expect(ids("ameriques")).toEqual(["Q2"]);
   });

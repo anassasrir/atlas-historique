@@ -23,6 +23,7 @@ export function scopeAtlas<
     wikidataId: string;
     spheres?: readonly string[];
     kind?: string;
+    subtype?: string;
     startYear?: number | null;
     endYear?: number | null;
     location?: readonly number[] | null;
@@ -55,10 +56,15 @@ export function scopeAtlas<
   const inRegion = ([x, y]: readonly number[], [west, south, east, north] = region!) =>
     x! >= west && x! <= east && y! >= south && y! <= north;
   // Bataille : sphère de l'atlas et lieu dans son cadre. L'Empire britannique est dans l'atlas
-  // européen, ses batailles en Inde n'y sont pas.
+  // européen, ses batailles en Inde n'y sont pas. De même pour un monument : le Mont-Cassin, où
+  // des Américains ont combattu, n'est pas dans l'atlas des Amériques.
   const placed = (e: E) =>
     inAtlas(e.spheres, atlas) &&
-    (e.kind !== "event" || !region || !e.location || !e.spheres?.length || inRegion(e.location));
+    ((e.kind !== "event" && e.subtype !== "monument") ||
+      !region ||
+      !e.location ||
+      !e.spheres?.length ||
+      inRegion(e.location));
   const entities = data.graph.entities.filter((e) => placed(e) && inPeriod(e));
   const kept = new Set(entities.map((e) => e.wikidataId));
   // Relation gardée si ses deux bouts sont connus : entité de l'atlas ou dynastie (de tout atlas,
