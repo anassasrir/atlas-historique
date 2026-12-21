@@ -332,6 +332,89 @@
   original_date: "2010"
   url: https://doi.org/10.4000/encyclopedieberbere.409
   license: CC BY-NC-ND 4.0
+- slug: carrasco-mesoamerican
+  kind: encyclopedie
+  author: Davíd Carrasco (dir.)
+  title:
+    en: The Oxford Encyclopedia of Mesoamerican Cultures
+  original_date: "2001"
+  edition: Oxford University Press
+- slug: cambridge-native-peoples
+  kind: etude_moderne
+  author: Bruce G. Trigger, Wilcomb E. Washburn, Richard E. W. Adams, Murdo J. MacLeod, Frank Salomon et Stuart B. Schwartz (dir.)
+  title:
+    en: The Cambridge History of the Native Peoples of the Americas
+  original_date: "1996-2000"
+  edition: Cambridge University Press
+- slug: cambridge-latin-america
+  kind: etude_moderne
+  author: Leslie Bethell (dir.)
+  title:
+    en: The Cambridge History of Latin America
+  original_date: "1984-2008"
+  edition: Cambridge University Press
+- slug: american-national-biography
+  kind: encyclopedie
+  author: John A. Garraty et Mark C. Carnes (dir.)
+  title:
+    en: American National Biography
+  original_date: "1999"
+  edition: Oxford University Press
+- slug: dictionary-canadian-biography
+  kind: encyclopedie
+  author: Université de Toronto et Université Laval
+  title:
+    fr: Dictionnaire biographique du Canada
+    en: Dictionary of Canadian Biography
+  original_date: "depuis 1966"
+  edition: University of Toronto Press / Presses de l'Université Laval
+- slug: new-cambridge-medieval-history
+  kind: etude_moderne
+  author: Rosamond McKitterick, Paul Fouracre, Timothy Reuter et autres (dir.)
+  title:
+    en: The New Cambridge Medieval History
+  original_date: "1995-2005"
+  edition: Cambridge University Press
+- slug: new-cambridge-modern-history
+  kind: etude_moderne
+  author: George N. Clark et autres (dir.)
+  title:
+    en: The New Cambridge Modern History
+  original_date: "1957-1979"
+  edition: Cambridge University Press
+- slug: oxford-dnb
+  kind: encyclopedie
+  author: H. C. G. Matthew et Brian Harrison (dir.)
+  title:
+    en: Oxford Dictionary of National Biography
+  original_date: "2004"
+  edition: Oxford University Press
+- slug: dictionary-of-scientific-biography
+  kind: encyclopedie
+  author: Charles C. Gillispie (dir.)
+  title:
+    en: Dictionary of Scientific Biography
+  original_date: "1970-1980"
+  edition: Charles Scribner's Sons
+- slug: dictionary-of-art
+  kind: encyclopedie
+  author: Jane Turner (dir.)
+  title:
+    en: The Dictionary of Art
+  original_date: "1996"
+  edition: Grove
+- slug: new-grove-music
+  kind: encyclopedie
+  author: Stanley Sadie et John Tyrrell (dir.)
+  title:
+    en: The New Grove Dictionary of Music and Musicians
+  original_date: "2001"
+  edition: Grove
+- slug: encyclopaedia-britannica
+  kind: encyclopedie
+  title:
+    en: Encyclopaedia Britannica
+  url: https://www.britannica.com
 - slug: wikipedia
   kind: encyclopedie
   title:
