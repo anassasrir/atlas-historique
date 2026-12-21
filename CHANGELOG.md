@@ -4,6 +4,35 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.10.0] — 2026-12-21 — Personnalités modernes d'Europe et du monde musulman
+
+### En bref
+
+Les pays d'Europe et du monde musulman ont à leur tour leurs personnalités modernes : 716 écrivains, artistes, musiciens, cinéastes, sportifs et scientifiques, d'Assia Djebar et Fairuz à Zinedine Zidane, Agatha Christie et Giovanni Falcone.
+
+### Comment tester
+
+- `/fr/musulman/dynasties/maroc` : Fatema Mernissi, Hicham El Guerrouj, Tahar Ben Jelloun…
+- `/fr/musulman/dynasties/egypte` et `/fr/musulman/dynasties/liban`.
+- `/fr/europeen/dynasties/italie` : Fellini, Pavarotti, Totò Riina et le juge Falcone.
+- `/fr/europeen/dynasties/cinquieme-republique-francaise`.
+
+### Limites connues
+
+- **Un seul rattachement par personne**, à l'État de son époque : Marc Chagall est dans l'Empire russe, pas en Biélorussie (AV-E-1-005, AV-6-011).
+- **Choix** : la liste est subjective et reste ouverte aux ajouts.
+
+### Détails
+
+#### Nouveautés
+
+- **Europe** : 437 personnalités (`data/curated/regional-figures.csv`).
+- **Monde musulman** : 279 personnalités (`data/curated/famous-figures.csv`), choisies selon leur pays et non leur religion.
+
+#### Corrections
+
+- **Métiers** : ceux du domaine de la personne passent en premier. Un compositeur n'est plus présenté d'abord comme pianiste ou professeur.
+
 ## [0.9.0] — 2026-12-21 — Personnalités modernes des Amériques
 
 ### En bref
