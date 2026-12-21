@@ -49,6 +49,8 @@ export interface PolityPanelData {
   /** Nombre total de personnages liés. */
   figureCount?: number;
   image?: PanelImage;
+  /** Le pays a une rubrique « Culture » (films, livres, musiques) sur sa page. */
+  culture?: true;
 }
 
 /** Position (%) d'une année sur la frise, bornée à la frise. */
