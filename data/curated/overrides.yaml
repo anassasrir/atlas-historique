@@ -530,6 +530,307 @@ dates:
     source: culture-gouv-nul-lamta
     note: "Occupation attestée jusqu'au XIIIe siècle ; borne conventionnelle, aucune date d'abandon connue (AV-3-044)."
 
+  - wikidata_id: Q210570
+    name: "Culture nazca"
+    field: end_year
+    value: 700
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q208188
+    name: "Culture moche"
+    field: start_year
+    value: 100
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q208188
+    name: "Culture moche"
+    field: end_year
+    value: 800
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2658710
+    name: "Culture recuay"
+    field: start_year
+    value: 1
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2658710
+    name: "Culture recuay"
+    field: end_year
+    value: 700
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1307407
+    name: "Tiwanaku"
+    field: start_year
+    value: 500
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1307407
+    name: "Tiwanaku"
+    field: end_year
+    value: 1000
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q923516
+    name: "Empire wari"
+    field: start_year
+    value: 600
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q923516
+    name: "Empire wari"
+    field: end_year
+    value: 1000
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q175801
+    name: "Culture sicán (Lambayeque)"
+    field: start_year
+    value: 800
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q175801
+    name: "Culture sicán (Lambayeque)"
+    field: end_year
+    value: 1375
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q752688
+    name: "Chachapoyas"
+    field: start_year
+    value: 800
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q752688
+    name: "Chachapoyas"
+    field: end_year
+    value: 1470
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1061632
+    name: "Culture chancay"
+    field: start_year
+    value: 1000
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1061632
+    name: "Culture chancay"
+    field: end_year
+    value: 1470
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2460357
+    name: "Royaume de Chincha"
+    field: start_year
+    value: 900
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2460357
+    name: "Royaume de Chincha"
+    field: end_year
+    value: 1476
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q6104778
+    name: "Royaumes aymaras"
+    field: start_year
+    value: 1100
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q6104778
+    name: "Royaumes aymaras"
+    field: end_year
+    value: 1460
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q5782830
+    name: "Confédération muisca"
+    field: start_year
+    value: 800
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q5782830
+    name: "Confédération muisca"
+    field: end_year
+    value: 1538
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1932509
+    name: "Culture de San Agustín"
+    field: start_year
+    value: 1
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1932509
+    name: "Culture de San Agustín"
+    field: end_year
+    value: 900
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q961245
+    name: "Culture manteño-huancavilca"
+    field: start_year
+    value: 850
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q961245
+    name: "Culture manteño-huancavilca"
+    field: end_year
+    value: 1534
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2624476
+    name: "Culture marajoara"
+    field: start_year
+    value: 400
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2624476
+    name: "Culture marajoara"
+    field: end_year
+    value: 1400
+    source: silverman-isbell-south-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1052095
+    name: "Culture mississippienne"
+    field: start_year
+    value: 800
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1052095
+    name: "Culture mississippienne"
+    field: end_year
+    value: 1600
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1305793
+    name: "Tradition hopewell"
+    field: start_year
+    value: -100
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1305793
+    name: "Tradition hopewell"
+    field: end_year
+    value: 500
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1455209
+    name: "Culture fremont"
+    field: start_year
+    value: 400
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1455209
+    name: "Culture fremont"
+    field: end_year
+    value: 1300
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1255768
+    name: "Hohokams"
+    field: start_year
+    value: 300
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1255768
+    name: "Hohokams"
+    field: end_year
+    value: 1450
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1500702
+    name: "Culture mogollon"
+    field: start_year
+    value: 200
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q1500702
+    name: "Culture mogollon"
+    field: end_year
+    value: 1450
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q853265
+    name: "Paquimé (Casas Grandes)"
+    field: start_year
+    value: 1200
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q853265
+    name: "Paquimé (Casas Grandes)"
+    field: end_year
+    value: 1450
+    source: pauketat-north-america
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q16481729
+    name: "Royaumes mixtèques"
+    field: start_year
+    value: 900
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q16481729
+    name: "Royaumes mixtèques"
+    field: end_year
+    value: 1521
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q797120
+    name: "Xochicalco"
+    field: start_year
+    value: 700
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q797120
+    name: "Xochicalco"
+    field: end_year
+    value: 900
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q2987432
+    name: "Culture de Teuchitlán"
+    field: end_year
+    value: 450
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q5280144
+    name: "Culture diquís"
+    field: start_year
+    value: 700
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q5280144
+    name: "Culture diquís"
+    field: end_year
+    value: 1530
+    source: carrasco-mesoamerican
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q603749
+    name: "Culture de Dorset"
+    field: start_year
+    value: -500
+    source: friesen-mason-arctic
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q603749
+    name: "Culture de Dorset"
+    field: end_year
+    value: 1300
+    source: friesen-mason-arctic
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q72813
+    name: "Culture de Thulé"
+    field: start_year
+    value: 1000
+    source: friesen-mason-arctic
+    note: Date archéologique arrondie (AV-A-2-001).
+  - wikidata_id: Q72813
+    name: "Culture de Thulé"
+    field: end_year
+    value: 1600
+    source: friesen-mason-arctic
+    note: Date archéologique arrondie (AV-A-2-001).
+
 names:
   - wikidata_id: Q4155828
     name: Banou Lam
@@ -1151,3 +1452,261 @@ names:
     en: "Mosquito Kingdom"
     ar: "مملكة الموسكيتو"
     source: cliopatria
+  - wikidata_id: Q210570
+    name: "Culture nazca"
+    fr: "Culture nazca"
+    en: "Nazca culture"
+    ar: "ثقافة نازكا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q208188
+    name: "Culture moche"
+    fr: "Culture moche"
+    en: "Moche culture"
+    ar: "ثقافة موتشي"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q2460861
+    name: "Culture lima"
+    fr: "Culture lima"
+    en: "Lima culture"
+    ar: "ثقافة ليما"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q2658710
+    name: "Culture recuay"
+    fr: "Culture recuay"
+    en: "Recuay culture"
+    ar: "ثقافة ريكواي"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1307407
+    name: "Tiwanaku"
+    fr: "Tiwanaku"
+    en: "Tiwanaku"
+    ar: "تيواناكو"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q923516
+    name: "Empire wari"
+    fr: "Empire wari"
+    en: "Wari Empire"
+    ar: "إمبراطورية واري"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q175801
+    name: "Culture sicán (Lambayeque)"
+    fr: "Culture sicán (Lambayeque)"
+    en: "Sicán culture (Lambayeque)"
+    ar: "ثقافة سيكان"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q752688
+    name: "Chachapoyas"
+    fr: "Chachapoyas"
+    en: "Chachapoya"
+    ar: "تشاتشابويا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1061632
+    name: "Culture chancay"
+    fr: "Culture chancay"
+    en: "Chancay culture"
+    ar: "ثقافة تشانكاي"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q2460357
+    name: "Royaume de Chincha"
+    fr: "Royaume de Chincha"
+    en: "Chincha kingdom"
+    ar: "مملكة تشينتشا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q6104778
+    name: "Royaumes aymaras"
+    fr: "Royaumes aymaras"
+    en: "Aymara kingdoms"
+    ar: "ممالك الأيمارا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q5782830
+    name: "Confédération muisca"
+    fr: "Confédération muisca"
+    en: "Muisca Confederation"
+    ar: "اتحاد مويسكا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1645057
+    name: "Taironas"
+    fr: "Taironas"
+    en: "Tairona"
+    ar: "تايرونا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q958351
+    name: "Quimbayas"
+    fr: "Quimbayas"
+    en: "Quimbaya"
+    ar: "كيمبايا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1932509
+    name: "Culture de San Agustín"
+    fr: "Culture de San Agustín"
+    en: "San Agustín culture"
+    ar: "ثقافة سان أغوستين"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1122582
+    name: "Cañaris"
+    fr: "Cañaris"
+    en: "Cañari"
+    ar: "كانياري"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q961245
+    name: "Culture manteño-huancavilca"
+    fr: "Culture manteño-huancavilca"
+    en: "Manteño-Huancavilca culture"
+    ar: "ثقافة مانتينيو"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q2624476
+    name: "Culture marajoara"
+    fr: "Culture marajoara"
+    en: "Marajoara culture"
+    ar: "ثقافة ماراجوارا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q3515431
+    name: "Tapajós"
+    fr: "Tapajós"
+    en: "Tapajó"
+    ar: "تاباجوس"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q178484
+    name: "Mapuches"
+    fr: "Mapuches"
+    en: "Mapuche"
+    ar: "المابوتشي"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q46429
+    name: "Guaranis"
+    fr: "Guaranis"
+    en: "Guaraní"
+    ar: "الغواراني"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q1757881
+    name: "Tupinambas"
+    fr: "Tupinambas"
+    en: "Tupinambá"
+    ar: "توبينامبا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q278944
+    name: "Diaguitas"
+    fr: "Diaguitas"
+    en: "Diaguita"
+    ar: "دياغيتا"
+    source: silverman-isbell-south-america
+  - wikidata_id: Q210623
+    name: "Taïnos"
+    fr: "Taïnos"
+    en: "Taíno"
+    ar: "التاينو"
+    source: keegan-caribbean
+  - wikidata_id: Q27106
+    name: "Kalinagos (Caraïbes)"
+    fr: "Kalinagos (Caraïbes)"
+    en: "Kalinago (Caribs)"
+    ar: "كاليناغو"
+    source: keegan-caribbean
+  - wikidata_id: Q1052095
+    name: "Culture mississippienne"
+    fr: "Culture mississippienne"
+    en: "Mississippian culture"
+    ar: "حضارة المسيسيبي"
+    source: pauketat-north-america
+  - wikidata_id: Q1305793
+    name: "Tradition hopewell"
+    fr: "Tradition hopewell"
+    en: "Hopewell tradition"
+    ar: "تقليد هوبويل"
+    source: pauketat-north-america
+  - wikidata_id: Q1455209
+    name: "Culture fremont"
+    fr: "Culture fremont"
+    en: "Fremont culture"
+    ar: "ثقافة فريمونت"
+    source: pauketat-north-america
+  - wikidata_id: Q1255768
+    name: "Hohokams"
+    fr: "Hohokams"
+    en: "Hohokam"
+    ar: "هوهوكام"
+    source: pauketat-north-america
+  - wikidata_id: Q1500702
+    name: "Culture mogollon"
+    fr: "Culture mogollon"
+    en: "Mogollon culture"
+    ar: "ثقافة موغويون"
+    source: pauketat-north-america
+  - wikidata_id: Q853265
+    name: "Paquimé (Casas Grandes)"
+    fr: "Paquimé (Casas Grandes)"
+    en: "Paquimé (Casas Grandes)"
+    ar: "باكيمي"
+    source: pauketat-north-america
+  - wikidata_id: Q5794608
+    name: "Huastèques"
+    fr: "Huastèques"
+    en: "Huastec"
+    ar: "الهواستك"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q16481729
+    name: "Royaumes mixtèques"
+    fr: "Royaumes mixtèques"
+    en: "Mixtec kingdoms"
+    ar: "ممالك المكستك"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q16554429
+    name: "Totonaques"
+    fr: "Totonaques"
+    en: "Totonac"
+    ar: "التوتوناك"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q797120
+    name: "Xochicalco"
+    fr: "Xochicalco"
+    en: "Xochicalco"
+    ar: "شوتشيكالكو"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q614072
+    name: "Tlaxcala"
+    fr: "Tlaxcala"
+    en: "Tlaxcala"
+    ar: "تلاكسكالا"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q2987432
+    name: "Culture de Teuchitlán"
+    fr: "Culture de Teuchitlán"
+    en: "Teuchitlán culture"
+    ar: "ثقافة تيوتشيتلان"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q1257826
+    name: "Lencas"
+    fr: "Lencas"
+    en: "Lenca"
+    ar: "لينكا"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q12638334
+    name: "Nicaraos"
+    fr: "Nicaraos"
+    en: "Nicarao"
+    ar: "نيكاراو"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q2590372
+    name: "Gran Coclé"
+    fr: "Gran Coclé"
+    en: "Gran Coclé"
+    ar: "كوكلي الكبرى"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q5280144
+    name: "Culture diquís"
+    fr: "Culture diquís"
+    en: "Diquís culture"
+    ar: "ثقافة ديكيس"
+    source: carrasco-mesoamerican
+  - wikidata_id: Q603749
+    name: "Culture de Dorset"
+    fr: "Culture de Dorset"
+    en: "Dorset culture"
+    ar: "ثقافة دورست"
+    source: friesen-mason-arctic
+  - wikidata_id: Q72813
+    name: "Culture de Thulé"
+    fr: "Culture de Thulé"
+    en: "Thule culture"
+    ar: "ثقافة ثول"
+    source: friesen-mason-arctic
