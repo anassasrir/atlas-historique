@@ -1726,7 +1726,8 @@ export function AtlasMap({
           data-testid="timeline-dock"
           style={compact ? undefined : timelineDrag.style}
           data-moved={timelineDrag.moved || undefined}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 *:pointer-events-auto"
+          // Bureau : à la marge des panneaux déplaçables, sinon la frise saute au chargement.
+          className={`pointer-events-none absolute inset-x-0 z-20 *:pointer-events-auto ${compact ? "bottom-0" : "bottom-2"}`}
         >
           {!compact && (
             <span className="border-line bg-surface/95 absolute start-3 bottom-full mb-1 flex items-center gap-1 rounded-t-lg border border-b-0 px-1.5 py-0.5 shadow-xl backdrop-blur">
