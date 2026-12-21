@@ -151,7 +151,7 @@ describe("fetchEntities", () => {
   it("construit l'URL de l'API (langues, liens Wikipédia, maxlag)", () => {
     const url = new URL(entitiesUrl(["Q1", "Q2"]));
     expect(url.searchParams.get("ids")).toBe("Q1|Q2");
-    expect(url.searchParams.get("languages")).toBe("fr|en|ar");
+    expect(url.searchParams.get("languages")).toBe("fr|en|ar|mul");
     expect(url.searchParams.get("sitefilter")).toBe("frwiki|enwiki|arwiki");
     expect(url.searchParams.get("maxlag")).toBe("5");
   });
@@ -195,5 +195,23 @@ describe("fetchEntities", () => {
     await expect(
       fetchEntities(["Q9"], { getJson: getJson as never, cache: memoryCache() }),
     ).rejects.toThrow("réponse vide");
+  });
+});
+
+describe("labels", () => {
+  it("nom multilingue (mul) en repli pour le français et l'anglais, pas pour l'arabe", () => {
+    const entity = {
+      id: "Q23",
+      labels: { mul: { value: "George Washington" }, ar: { value: "جورج واشنطن" } },
+    } as WbEntity;
+    expect(labels(entity)).toEqual({
+      fr: "George Washington",
+      en: "George Washington",
+      ar: "جورج واشنطن",
+    });
+    expect(labels({ id: "Q1", labels: { mul: { value: "Hatuey" } } } as WbEntity)).toEqual({
+      fr: "Hatuey",
+      en: "Hatuey",
+    });
   });
 });

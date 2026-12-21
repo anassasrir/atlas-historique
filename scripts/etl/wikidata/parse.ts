@@ -71,7 +71,9 @@ export function pickYear(
 export function labels(entity: WbEntity): Localized {
   const out: Localized = {};
   for (const lang of LANGS) {
-    const value = entity.labels?.[lang]?.value;
+    // Nom multilingue (`mul`), en caractères latins : pour le français et l'anglais seulement.
+    const value =
+      entity.labels?.[lang]?.value ?? (lang === "ar" ? undefined : entity.labels?.mul?.value);
     if (value) out[lang] = value;
   }
   return out;

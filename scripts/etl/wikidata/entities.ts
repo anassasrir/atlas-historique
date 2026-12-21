@@ -30,7 +30,7 @@ export interface WbClaim {
 export interface WbEntity {
   id: string;
   missing?: string;
-  labels?: Partial<Record<Lang, { value: string }>>;
+  labels?: Partial<Record<Lang | "mul", { value: string }>>;
   aliases?: Partial<Record<Lang, { value: string }[]>>;
   claims?: Record<string, WbClaim[]>;
   sitelinks?: Partial<Record<`${Lang}wiki`, { title: string }>>;
@@ -46,7 +46,8 @@ export function entitiesUrl(ids: readonly string[]): string {
     maxlag: "5",
     ids: ids.join("|"),
     props: "labels|aliases|claims|sitelinks",
-    languages: LANGS.join("|"),
+    // `mul` : nom valable dans toutes les langues (« George Washington »), voir `labels`.
+    languages: [...LANGS, "mul"].join("|"),
     sitefilter: LANGS.map((l) => `${l}wiki`).join("|"),
   });
   return `${API}?${params}`;
