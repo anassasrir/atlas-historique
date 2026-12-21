@@ -483,11 +483,14 @@
     "kicker": "Catalogue des composants",
     "toc": "Sommaire",
     "sections": {
+      "identity": "Identité des atlas",
+      "header": "En-tête et boutons",
       "layout": "Gabarit",
       "titles": "Titres",
       "cards": "Cartes et étiquettes",
       "images": "Images",
       "atlasCard": "Carte d’atlas",
+      "portalMap": "Carte du portail",
       "themes": "Thèmes et contrastes",
       "typography": "Typographie"
     },
@@ -505,8 +508,11 @@
       "section": "Titre de section",
       "sectionSmall": "Titre de colonne latérale",
       "card": "Encadré : informations, listes, légendes.",
-      "cardLink": "Encadré cliquable : la bordure prend la couleur d’accent au survol."
-    }
+      "cardLink": "Encadré cliquable : la bordure prend la couleur d’accent au survol.",
+      "button": "Bouton principal"
+    },
+    "identityText": "Chaque atlas a son emblème, sa police de titres et ses couleurs. Couleurs et police se règlent dans src/theme, l’emblème dans AtlasEmblem ; AtlasTitle les assemble partout.",
+    "portalMapMobile": "La carte du portail s’affiche à partir d’un écran de tablette."
   },
   "notFound": {
     "title": "Page introuvable",
