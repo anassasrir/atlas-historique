@@ -5,7 +5,8 @@
  * Pour chaque siège et chaque période où rien ne change autour de lui :
  *   cercle du rayon saisi ∩ terres
  *   ∩ cellule de Voronoï du siège parmi les sièges des autres dynasties actifs (limite à mi-chemin)
- *   − formes connues de la même période (Cliopatria : dynasties de l'atlas et voisins).
+ *   − formes connues de la même période (Cliopatria : dynasties de l'atlas et voisins), sauf pour
+ *     une nation restée maîtresse de son pays sous une simple revendication (`overClaims`).
  * Les zones d'une même dynastie sont réunies. Aucune limite n'est tracée à la main.
  */
 import type { PGlite } from "@electric-sql/pglite";
@@ -21,6 +22,8 @@ export interface ZoneSeat {
   from: number;
   to: number;
   radiusKm: number;
+  /** Zone gardée entière sur les formes connues : territoire revendiqué, pas tenu. */
+  overClaims?: boolean;
 }
 
 export interface DatedShape {
@@ -119,7 +122,11 @@ export async function computeZones(
   for (const seat of seats) {
     const box = seatExtent(seat);
     const near = [...shapeIds.keys()].filter(
-      (s) => s.from <= seat.to && s.to >= seat.from && overlaps(extent(s.geometry), box),
+      (s) =>
+        !seat.overClaims &&
+        s.from <= seat.to &&
+        s.to >= seat.from &&
+        overlaps(extent(s.geometry), box),
     );
     const others = seats.filter(
       (o) =>

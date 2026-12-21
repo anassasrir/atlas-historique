@@ -37,7 +37,7 @@ const land = (read(landPath).features as { geometry: Area }[]).map((f) => f.geom
  * Chaque siège est calculé dans le premier atlas construit qui le contient, contre les formes de
  * cet atlas : ses territoires et ses voisins (déjà simplifiés et découpés). Les formes d'un autre
  * atlas, comme les empires coloniaux du monde entier à pleine résolution, n'y entrent pas : une
- * zone ne couvre aucune forme connue de la carte où elle est dessinée.
+ * zone ne couvre aucune forme connue de la carte où elle est dessinée, sauf `over_claims`.
  */
 const done = new Set<string>();
 const zones: Zone[] = [];
@@ -45,7 +45,17 @@ const db = await createPglite();
 for (const { atlas } of etlAtlases()) {
   const seats: ZoneSeat[] = points.flatMap((p) =>
     p.radiusKm && !done.has(p.slug) && inAtlas(spheres.get(p.slug), atlas)
-      ? [{ slug: p.slug, lon: p.lon, lat: p.lat, from: p.from, to: p.to, radiusKm: p.radiusKm }]
+      ? [
+          {
+            slug: p.slug,
+            lon: p.lon,
+            lat: p.lat,
+            from: p.from,
+            to: p.to,
+            radiusKm: p.radiusKm,
+            overClaims: p.overClaims,
+          },
+        ]
       : [],
   );
   if (seats.length === 0) continue;
