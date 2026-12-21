@@ -46,14 +46,19 @@ export function readContemporaries(csv: string): Contemporary[] {
   });
 }
 
-/** Repère dont la vie recouvre le plus celle du personnage ; le plus ancien à égalité. */
+/**
+ * Repère dont la vie recouvre le plus celle du personnage ; le plus ancien à égalité. `self` :
+ * identifiant du personnage, qui n'est pas son propre contemporain (Charlemagne est un repère).
+ */
 export function contemporaryOf(
   life: [number, number],
   list: readonly Contemporary[],
+  self?: string,
 ): Contemporary | undefined {
   let best: Contemporary | undefined;
   let bestOverlap = MIN_OVERLAP - 1;
   for (const c of list) {
+    if (c.wikidataId === self) continue;
     const overlap = Math.min(life[1], c.died) - Math.max(life[0], c.born);
     if (overlap > bestOverlap) {
       best = c;
@@ -92,7 +97,7 @@ export function mapFamous(
       .filter((w): w is string => !!w);
     if (works.length > 0) record.works = works;
     const life = lifeSpan(e);
-    const con = life && contemporaryOf(life, contemporaries);
+    const con = life && contemporaryOf(life, contemporaries, e.wikidataId);
     if (con) record.con = [con.name[pick(con.name)!]!, con.born, con.died];
     out[e.slug] = record;
   }

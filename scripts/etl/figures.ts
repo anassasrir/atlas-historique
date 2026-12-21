@@ -10,12 +10,15 @@
  *
  * - `data/curated/famous-figures.csv` : personnages célèbres (modèle de la page Lumni), mêmes
  *   colonnes plus leur domaine (`FAMOUS_DOMAINS`) ; fiche détaillée avec biographie, œuvres
- *   majeures (P800) et contemporain européen.
+ *   majeures (P800) et contemporain européen ;
+ * - `data/curated/regional-figures.csv` : personnages célèbres des autres atlas (Europe, Amériques),
+ *   mêmes colonnes plus leurs sphères (`spheres`, séparées par « ; »).
  *
  * Chaque personnage entre dans le graphe comme une figure de sous-type `personnage`, placée à son
  * lieu principal : lieu d'activité (P937), sinon de mort (P20), sinon de naissance (P19).
  */
 import { searchText } from "../../src/lib/normalize";
+import type { Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { FAMOUS_DOMAINS, type FamousDomain } from "../../src/lib/map-layers";
 import { coordinates, refs, type GraphEntity } from "./graph";
@@ -64,7 +67,12 @@ export interface CuratedFigure {
   role?: Localized;
   /** Personnage célèbre : domaine (famous-figures.csv). */
   domain?: FamousDomain;
+  /** Sphères (regional-figures.csv) ; monde musulman si absentes. */
+  spheres?: Sphere[];
 }
+
+/** Sphères acceptées dans regional-figures.csv. */
+const SPHERES: readonly Sphere[] = ["muslim", "african", "european", "asian", "americas"];
 
 /** Valeurs par langue des colonnes `<prefixe>_fr`, `_en`, `_ar` ; undefined si toutes vides. */
 function localized(row: Record<string, string | undefined>, prefix: string): Localized | undefined {
@@ -84,7 +92,7 @@ export function readCuratedFigures(
   csv: string,
   sources: ReadonlySet<string>,
   slugs?: ReadonlySet<string>,
-  file = "figures.csv",
+  file: string = "figures.csv",
 ): CuratedFigure[] {
   const seen = new Set<string>();
   return parseCsv(csv).map((row, i) => {
@@ -106,6 +114,9 @@ export function readCuratedFigures(
     const domain = row.domain?.trim();
     if (domain !== undefined && !FAMOUS_DOMAINS.includes(domain as FamousDomain))
       throw new Error(`${where} : domaine « ${domain} » inconnu`);
+    const spheres = row.spheres?.split(";").map((s) => s.trim() as Sphere);
+    if (spheres && !spheres.every((s) => SPHERES.includes(s)))
+      throw new Error(`${where} : sphères « ${row.spheres} »`);
     return {
       wikidataId,
       source,
@@ -114,20 +125,20 @@ export function readCuratedFigures(
       ...(name ? { name } : {}),
       ...(role ? { role } : {}),
       ...(domain ? { domain: domain as FamousDomain } : {}),
+      ...(spheres ? { spheres } : {}),
     };
   });
 }
 
 /**
- * Réunit les deux listes manuelles ; un personnage ne peut être que dans l'une (les corrections
- * d'un personnage célèbre vont dans famous-figures.csv).
+ * Réunit les listes manuelles ; un personnage ne peut être que dans l'une (les corrections d'un
+ * personnage célèbre vont dans famous-figures.csv ou regional-figures.csv).
  */
 export function mergeCurated(...lists: readonly CuratedFigure[][]): Map<string, CuratedFigure> {
   const out = new Map<string, CuratedFigure>();
   for (const list of lists)
     for (const c of list) {
-      if (out.has(c.wikidataId))
-        throw new Error(`${c.wikidataId} dans figures.csv et famous-figures.csv`);
+      if (out.has(c.wikidataId)) throw new Error(`${c.wikidataId} dans deux listes de personnages`);
       out.set(c.wikidataId, c);
     }
   return out;
@@ -267,7 +278,7 @@ export function buildFigures(input: FiguresInput): {
       endYear: died?.year ?? null,
       endPrecision: died?.precision ?? "year",
       location,
-      spheres: ["muslim"],
+      spheres: fix?.spheres ?? ["muslim"],
       searchText: searchText([name.fr, name.en, name.ar, ...alt]),
       wikipedia: wikipediaTitles(entity),
       roles,

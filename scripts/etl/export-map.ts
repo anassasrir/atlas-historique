@@ -129,8 +129,17 @@ async function main() {
       });
     write(`${base}/polities.json`, mapPolities(polities, media));
     // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
+    // Atlas régional : lieu dans son cadre seulement (un souverain partagé enterré ailleurs, non).
+    const [west, south, east, north] = clip;
+    const inFrame = (at: [number, number] | null) =>
+      !clipTerritories ||
+      !at ||
+      (at[0] >= west && at[0] <= east && at[1] >= south && at[1] <= north);
     const figureLinks = linkFigures(
-      graph.entities.filter((e: { notability?: number }) => e.notability !== undefined),
+      graph.entities.filter(
+        (e: { notability?: number; location: [number, number] | null }) =>
+          e.notability !== undefined && inFrame(e.location),
+      ),
       territories,
       maxYear,
     );
@@ -147,7 +156,6 @@ async function main() {
     // Calques : batailles, capitales, monuments et routes commerciales (3.4).
     // Routes commerciales du cadre de l'atlas (une étape au moins dedans) : les routes de
     // l'océan Indien n'ont rien à faire dans l'atlas des Amériques.
-    const [west, south, east, north] = clip;
     const atlasRoutes = routes.filter((r) =>
       r.path.some(([x, y]) => x >= west && x <= east && y >= south && y <= north),
     );

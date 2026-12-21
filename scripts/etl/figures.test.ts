@@ -366,7 +366,7 @@ describe("personnages célèbres", () => {
     const b = { wikidataId: "Q2", source: "ei2", domain: "arts" as const };
     expect([...mergeCurated([a], [b]).keys()]).toEqual(["Q1", "Q2"]);
     expect(() => mergeCurated([a], [{ ...a, domain: "arts" }])).toThrow(
-      "Q1 dans figures.csv et famous-figures.csv",
+      "Q1 dans deux listes de personnages",
     );
   });
 
@@ -433,5 +433,17 @@ describe("personnages célèbres", () => {
     >[0];
     enrich(ruler, { ...known[0]!, works: [{ fr: "Lettres" }] });
     expect(ruler).toMatchObject({ famous: "politique", works: [{ fr: "Lettres" }] });
+  });
+});
+
+describe("regional-figures.csv", () => {
+  const head = "wikidata_id,domain,spheres,source,note,place,polity\n";
+  const read = (row: string) =>
+    readCuratedFigures(head + row, new Set(["src"]), undefined, "regional-figures.csv");
+
+  it("lit les sphères et les donne au personnage", () => {
+    const [cortes] = read("Q7326,politique,european;americas,src,n,Q1489,-\n");
+    expect(cortes!.spheres).toEqual(["european", "americas"]);
+    expect(() => read("Q7326,politique,mars,src,n,,\n")).toThrow("sphères « mars »");
   });
 });
