@@ -4,6 +4,35 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.16.0] — 2026-12-21 — Vassaux, unions et Saint-Empire
+
+### En bref
+
+L'atlas européen dit maintenant qui dépendait de qui : la Valachie « vassal des Ottomans », Moscou « tributaire de la Horde d'or », la Bavière « membre du Saint-Empire », la Flandre « fief du royaume de France », le duché de Varsovie « État satellite de la France ».
+
+### Comment tester
+
+- `/fr/europeen?annee=1650&z=5&c=25,46` : Valachie, Moldavie et Transylvanie.
+- `/fr/europeen?annee=1400&z=5&c=10,49` : Saint-Empire et fiefs français.
+- `/fr/europeen?annee=1350&z=5&c=38,56` : les principautés russes sous la Horde d'or.
+- `/fr/europeen?annee=1811&z=5&c=14,49` : l'Europe de Napoléon.
+
+### Limites connues
+
+- **Liens simplifiés** : une seule période par lien, même quand il a été rompu puis rétabli (AV-E-4-001).
+- **Bourgogne, Flandre, Autriche, Prusse** : la mention couvre toute la forme, même les terres hors de France ou de l'Empire (AV-E-4-002, AV-E-4-003).
+
+### Détails
+
+#### Nouveautés
+
+- **106 liens de dépendance** en Europe et au Caucase.
+- **Trois nouveaux types de lien** : membre du Saint-Empire, union personnelle, État satellite.
+
+#### Corrections
+
+- Les hachures ne s'arrêtent plus au bord d'une tuile de la carte.
+
 ## [0.15.0] — 2026-12-21 — Peuples d'Europe et zones contestées
 
 ### En bref
