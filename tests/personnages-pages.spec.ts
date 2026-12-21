@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Pages des personnages (étape 4b)", () => {
-  test("Ibn Khaldoun : nom arabe, vie, contemporain, biographie, dynastie", async ({ page }) => {
+  test("Ibn Khaldoun : vie, contemporain, biographie, dynastie", async ({ page }) => {
     await page.goto("/fr/musulman/figures/ibn-khaldoun");
     const title = page.getByTestId("figure-page-title");
     await expect(title).toContainText("Ibn Khaldoun");
-    await expect(title).toContainText("ابن خلدون");
+    await expect(title).not.toContainText(/\p{Script=Arabic}/u);
     await expect(page.getByTestId("figure-page-life")).toContainText("1332");
     await expect(page.getByTestId("figure-page-life")).toContainText("1406");
     await expect(page.getByTestId("figure-page-contemporary")).toContainText("Chaucer");

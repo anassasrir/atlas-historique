@@ -36,12 +36,13 @@ test.describe("personnages célèbres (modèle Lumni)", () => {
     const panel = page.getByTestId("figure-panel");
     await expect(panel).toContainText("Ibn Khaldoun");
     await expect(panel).toContainText("Histoire");
-    await expect(panel).toContainText("ابن خلدون");
+    await expect(panel).not.toContainText(/\p{Script=Arabic}/u);
     await expect(panel.getByTestId("figure-life")).toContainText("1332");
     await expect(panel.getByTestId("figure-bio")).toContainText("Ibn Khaldoun");
     await expect(panel.getByTestId("figure-contemporary")).toContainText(/Pétrarque|Chaucer/);
-    // Aucun crédit dans la fiche : il est sur la page des sources.
-    await expect(panel).not.toContainText("CC BY-SA");
+    // Le portrait porte son crédit ; celui des textes est sur la page des sources.
+    await expect(panel.getByTestId("figure-portrait")).toContainText("Wikimedia Commons");
+    await expect(panel.getByTestId("figure-bio")).not.toContainText("CC BY-SA");
     // Situé sur la carte, à l'année choisie (il vit en 1380).
     await expect(page.getByTestId("map-focus")).toContainText("Ibn Khaldoun");
     await expect(page).toHaveURL(/annee=1380/);
