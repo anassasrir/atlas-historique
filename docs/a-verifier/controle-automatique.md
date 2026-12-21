@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 909, souverains : 1953, batailles et sièges : 6295, lieux : 4809
+- Dynasties : 909, souverains : 5280, batailles et sièges : 6295, lieux : 4809
 - Dates disputées : 455
 - Dynasties aux formes prolongées après leur date de fin : 238
-- Sans résumé Wikipédia : 1339 entités (FR 4612, EN 1814, AR 6991)
-- Sans nom français : 161 souverains, 2545 batailles, 594 lieux
-- Sans nom arabe : 142 souverains, 4607 batailles, 1728 lieux
+- Sans résumé Wikipédia : 1446 entités (FR 4958, EN 1938, AR 8163)
+- Sans nom français : 263 souverains, 2545 batailles, 594 lieux
+- Sans nom arabe : 1265 souverains, 4607 batailles, 1728 lieux
 - Sans position : 467 batailles et lieux
 - Images introuvables sur Commons : 2
 
@@ -56,7 +56,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | moghols | oui | 52 | 20 | oui | oui | oui |  |
 | bahmanides |  | 5 | 7 | oui | oui | oui |  |
 | sultanat-du-bengale |  | 11 | 12 | oui | oui | oui |  |
-| empire-du-mali | oui | 8 | 1 | oui | oui | oui |  |
+| empire-du-mali | oui | 8 | 3 | oui | oui | oui |  |
 | songhai | oui | 9 | 1 | oui | oui | oui |  |
 | kanem-bornou |  | 12 | **0** | oui | oui | oui |  |
 | sultanat-d-adal |  | 7 | 9 | oui | oui | oui |  |
@@ -166,7 +166,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | beylicat-de-tunis |  | 4 | **0** | oui | oui | oui |  |
 | karamanli |  | 3 | **0** | oui | oui | oui |  |
 | hotaki |  | 6 | 2 | oui | oui | oui |  |
-| khanat-de-kokand |  | 12 | 1 | oui | oui | oui |  |
+| khanat-de-kokand |  | 12 | **0** | oui | oui | oui |  |
 | afcharides |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-du-bengale |  | 6 | **0** | **non** | oui | oui |  |
 | nawabs-d-awadh |  | 12 | **0** | **non** | oui | oui |  |
@@ -305,68 +305,68 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | sultanat-de-lahej |  | **0** | **0** | oui | oui | oui |  |
 | bani-yas |  | **0** | **0** | oui | oui | oui |  |
 | nul-lamta |  | **0** | **0** | oui | **non** | oui |  |
-| union-sovietique |  | 26 | 11 | oui | oui | oui |  |
-| empire-russe |  | 66 | 14 | oui | oui | oui |  |
+| union-sovietique |  | 26 | 14 | oui | oui | oui |  |
+| empire-russe |  | 66 | 15 | oui | oui | oui |  |
 | republique-russe |  | 3 | **0** | oui | oui | oui |  |
 | republiques-sovietiques |  | 1 | **0** | oui | oui | oui |  |
 | empire-mongol |  | 12 | 6 | oui | oui | oui |  |
 | tsarat-de-moscou |  | 35 | **0** | oui | oui | oui |  |
-| russie |  | 10 | 1 | oui | oui | oui |  |
+| russie |  | 10 | 4 | oui | oui | oui |  |
 | troisieme-reich |  | 8 | 3 | oui | oui | oui |  |
 | etat-russe |  | 2 | 1 | oui | oui | oui |  |
-| grande-principaute-de-moscou |  | 29 | **0** | oui | oui | oui |  |
-| republique-de-novgorod |  | 21 | **0** | oui | oui | oui | 1241-1284 |
+| grande-principaute-de-moscou |  | 29 | 14 | oui | oui | oui |  |
+| republique-de-novgorod |  | 21 | 5 | oui | oui | oui | 1241-1284 |
 | union-de-kalmar |  | 28 | **0** | oui | oui | oui |  |
 | maison-d-oldenbourg |  | 2 | 1 | oui | oui | oui |  |
 | empire-allemand |  | 12 | 3 | oui | oui | oui |  |
 | rus-de-kiev |  | 18 | **0** | oui | oui | oui |  |
 | empire-suedois |  | 19 | **0** | oui | oui | oui |  |
-| empire-byzantin |  | 133 | 1 | oui | oui | oui | 1227-1278 |
+| empire-byzantin |  | 133 | 135 | oui | oui | oui | 1227-1278 |
 | royaume-des-francs |  | 155 | **0** | oui | oui | oui |  |
 | khanat-kimek |  | 21 | **0** | oui | oui | **non** |  |
 | suede-ere-de-la-liberte |  | 5 | **0** | oui | oui | oui |  |
-| francie-occidentale |  | 45 | **0** | oui | oui | oui |  |
+| francie-occidentale |  | 45 | 12 | oui | oui | oui |  |
 | suede-periode-gustavienne |  | 6 | **0** | oui | oui | **non** |  |
 | suede-norvege |  | 2 | **0** | oui | oui | oui |  |
 | maison-jagellon |  | 26 | **0** | oui | oui | oui |  |
 | premier-empire-francais |  | 14 | 1 | oui | oui | oui |  |
-| republique-des-deux-nations |  | 44 | **0** | oui | oui | oui |  |
+| republique-des-deux-nations |  | 44 | 15 | oui | oui | oui |  |
 | suede-1523-1611 |  | 8 | **0** | oui | oui | oui |  |
 | khaganat-avar |  | 22 | **0** | oui | oui | **non** |  |
-| autriche-hongrie |  | 12 | **0** | oui | oui | oui |  |
-| saint-empire-romain-germanique |  | 259 | **0** | oui | oui | oui |  |
+| autriche-hongrie |  | 12 | 2 | oui | oui | oui |  |
+| saint-empire-romain-germanique |  | 259 | 34 | oui | oui | oui |  |
 | royaume-de-danemark-et-de-norvege |  | 25 | **0** | oui | oui | oui |  |
-| espagne |  | 50 | 1 | oui | oui | oui | 1582-1639, 1873-1975 |
-| grand-duche-de-lituanie |  | 19 | **0** | oui | oui | oui |  |
-| empire-d-autriche |  | 21 | 1 | oui | oui | oui |  |
+| espagne |  | 50 | 17 | oui | oui | oui | 1582-1639, 1873-1975 |
+| grand-duche-de-lituanie |  | 19 | 15 | oui | oui | oui |  |
+| empire-d-autriche |  | 21 | 3 | oui | oui | oui |  |
 | khazars |  | 27 | **0** | oui | oui | oui |  |
 | monarchie-de-habsbourg |  | 102 | **0** | oui | oui | oui |  |
 | royaume-de-germanie |  | 7 | **0** | oui | oui | oui |  |
-| francie-orientale |  | 15 | 7 | oui | oui | oui |  |
-| norvege |  | 32 | 1 | oui | oui | oui | 1046-1055, 1402-1813, 1815-1904 |
+| francie-orientale |  | 15 | 8 | oui | oui | oui |  |
+| norvege |  | 32 | 62 | oui | oui | oui | 1046-1055, 1402-1813, 1815-1904 |
 | union-iberique |  | 11 | 3 | oui | oui | oui |  |
-| finlande |  | 7 | 1 | oui | oui | oui |  |
+| finlande |  | 7 | 13 | oui | oui | oui |  |
 | directoire |  | 6 | **0** | oui | oui | oui |  |
-| suede |  | 5 | 1 | oui | oui | oui |  |
+| suede |  | 5 | 72 | oui | oui | oui |  |
 | royaume-des-wisigoths |  | 28 | **0** | oui | oui | oui |  |
-| consulat |  | 4 | **0** | oui | oui | oui |  |
+| consulat |  | 4 | 1 | oui | oui | oui |  |
 | aquitaine |  | 11 | **0** | oui | oui | oui | 633-660, 732-749, 768-887 |
 | quatrieme-republique |  | 11 | **0** | oui | oui | oui |  |
 | premiere-republique-francaise |  | 5 | **0** | oui | oui | oui |  |
-| ukraine |  | 2 | 1 | oui | oui | oui |  |
+| ukraine |  | 2 | 7 | oui | oui | oui |  |
 | empire-anglo-scandinave |  | 3 | **0** | oui | oui | oui |  |
-| royaume-de-france |  | 226 | **0** | oui | oui | oui |  |
+| royaume-de-france |  | 226 | 27 | oui | oui | oui |  |
 | troisieme-republique-francaise |  | 42 | **0** | oui | oui | oui |  |
 | royaume-des-ostrogoths |  | 9 | **0** | oui | oui | oui |  |
 | age-des-vikings |  | 15 | **0** | oui | oui | oui |  |
-| cinquieme-republique-francaise |  | 8 | 8 | oui | oui | oui |  |
+| cinquieme-republique-francaise |  | 8 | 10 | oui | oui | oui |  |
 | second-empire |  | 19 | 1 | oui | oui | oui |  |
 | age-de-vendel |  | 3 | **0** | oui | oui | **non** |  |
 | restauration |  | 19 | **0** | oui | oui | oui |  |
 | deuxieme-republique |  | 4 | **0** | oui | oui | oui |  |
 | maison-de-habsbourg |  | 31 | 2 | oui | oui | oui |  |
 | principaute-de-volhynie |  | 5 | **0** | oui | oui | **non** |  |
-| empire-sassanide |  | 44 | **0** | oui | oui | oui |  |
+| empire-sassanide |  | 44 | 30 | oui | oui | oui |  |
 | hetmanat |  | 1 | 1 | oui | oui | oui |  |
 | republique-de-weimar |  | 7 | 2 | oui | oui | oui |  |
 | vikings |  | 43 | **0** | oui | oui | oui |  |
@@ -376,11 +376,11 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-de-hongrie |  | 28 | **0** | **non** | oui | oui |  |
 | royaume-de-pologne |  | 54 | **0** | **non** | oui | oui | 1139-1304 |
 | restauration-bourbonienne-en-espagne |  | 15 | **0** | oui | oui | oui |  |
-| premiere-republique-espagnole |  | 2 | 5 | oui | oui | oui |  |
+| premiere-republique-espagnole |  | 2 | 6 | oui | oui | oui |  |
 | espagne-franquiste |  | 12 | 1 | oui | oui | oui |  |
 | seconde-republique-espagnole |  | 3 | **0** | oui | oui | oui |  |
 | royaume-d-espagne |  | 4 | 1 | oui | oui | oui |  |
-| royaume-de-hongrie-1000 |  | 37 | **0** | oui | oui | oui | 1305-1918 |
+| royaume-de-hongrie-1000 |  | 37 | 32 | oui | oui | oui | 1305-1918 |
 | premier-empire-bulgare |  | 33 | **0** | oui | oui | oui |  |
 | empire-plantagenet |  | 8 | **0** | oui | oui | oui |  |
 | royaume-d-italie |  | 27 | 4 | oui | oui | oui |  |
@@ -390,84 +390,84 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | ostrogoths |  | 4 | **0** | oui | oui | oui |  |
 | magyars |  | 7 | **0** | oui | oui | oui |  |
 | principaute-de-galicie-volhynie |  | 14 | **0** | oui | oui | oui | 1241-1293 |
-| royaume-de-prusse |  | 28 | 1 | oui | oui | oui | 1848-1862 |
-| allemagne |  | 2 | 1 | oui | oui | oui |  |
+| royaume-de-prusse |  | 28 | 9 | oui | oui | oui | 1848-1862 |
+| allemagne |  | 2 | 12 | oui | oui | oui |  |
 | royaume-de-grande-bretagne |  | 6 | 4 | oui | oui | oui |  |
 | khaganat-turc |  | 3 | **0** | oui | oui | oui |  |
-| royaume-d-angleterre |  | 149 | **0** | oui | oui | oui | 1018-1045 |
-| commonwealth-d-angleterre |  | 5 | **0** | oui | oui | oui |  |
-| royaume-uni-de-grande-bretagne-et-d-irlande |  | 5 | 1 | oui | oui | oui |  |
+| royaume-d-angleterre |  | 149 | 45 | oui | oui | oui | 1018-1045 |
+| commonwealth-d-angleterre |  | 5 | 2 | oui | oui | oui |  |
+| royaume-uni-de-grande-bretagne-et-d-irlande |  | 5 | 6 | oui | oui | oui |  |
 | principaute-de-vladimir-souzdal |  | 13 | **0** | oui | oui | oui | 1241-1293 |
-| pologne |  | 5 | 1 | oui | oui | oui |  |
-| couronne-de-castille |  | 25 | **0** | oui | oui | oui |  |
+| pologne |  | 5 | 18 | oui | oui | oui |  |
+| couronne-de-castille |  | 25 | 18 | oui | oui | oui |  |
 | ancienne-grande-bulgarie |  | 4 | **0** | oui | oui | oui |  |
 | gokturks |  | 22 | **0** | oui | oui | oui |  |
-| etats-unis |  | 84 | 1 | oui | oui | oui |  |
+| etats-unis |  | 84 | 45 | oui | oui | oui |  |
 | principaute-de-tchernigov |  | 3 | **0** | oui | oui | oui |  |
 | confederation-du-rhin |  | 2 | **0** | oui | oui | oui |  |
 | second-empire-bulgare |  | 23 | **0** | oui | oui | oui |  |
-| royaume-de-roumanie |  | 13 | 1 | oui | oui | oui |  |
-| grande-moravie |  | 16 | **0** | oui | oui | oui |  |
+| royaume-de-roumanie |  | 13 | **0** | oui | oui | oui |  |
+| grande-moravie |  | 16 | 3 | oui | oui | oui |  |
 | francs-saliens |  | 8 | **0** | oui | oui | oui |  |
-| royaume-uni |  | 6 | 1 | oui | oui | oui |  |
-| italie |  | 3 | 1 | oui | oui | oui |  |
+| royaume-uni |  | 6 | 5 | oui | oui | oui |  |
+| italie |  | 3 | 12 | oui | oui | oui |  |
 | royaume-de-provence |  | 14 | **0** | oui | oui | **non** | 870-879 |
 | royaume-de-yougoslavie |  | 4 | **0** | oui | oui | oui |  |
 | regime-de-vichy |  | 8 | 1 | oui | oui | oui |  |
 | principaute-de-moldavie |  | 28 | **0** | oui | oui | oui |  |
 | republique-federative-socialiste-de-yougoslavie |  | 5 | **0** | oui | oui | oui |  |
 | bielorussie |  | 1 | 1 | oui | oui | oui |  |
-| danemark |  | 11 | 1 | oui | oui | oui |  |
+| danemark |  | 11 | 48 | oui | oui | oui |  |
 | allemagne-de-l-ouest |  | 3 | **0** | oui | oui | oui |  |
 | danemark-angleterre |  | 1 | **0** | **non** | oui | **non** |  |
 | ordre-teutonique |  | 22 | **0** | oui | oui | oui |  |
-| royaume-de-castille |  | 20 | **0** | oui | oui | oui | 1028-1039, 1126-1138 |
-| couronne-d-aragon |  | 34 | **0** | oui | oui | oui |  |
+| royaume-de-castille |  | 20 | 8 | oui | oui | oui | 1028-1039, 1126-1138 |
+| couronne-d-aragon |  | 34 | 18 | oui | oui | oui |  |
 | royaume-de-haute-bourgogne |  | 9 | **0** | oui | oui | **non** |  |
 | empire-de-nicee |  | 6 | **0** | oui | oui | oui |  |
-| republique-socialiste-de-roumanie |  | 1 | 2 | oui | oui | oui |  |
-| roumanie |  | 3 | 1 | oui | oui | oui |  |
+| republique-socialiste-de-roumanie |  | 1 | **0** | oui | oui | oui |  |
+| roumanie |  | 3 | 21 | oui | oui | oui |  |
 | royaume-lombard |  | 17 | **0** | oui | oui | oui |  |
 | empire-de-samo |  | 5 | **0** | **non** | oui | **non** |  |
 | lombards |  | 10 | **0** | oui | oui | oui |  |
-| royaume-de-danemark |  | 27 | 1 | oui | oui | oui | 1018-1055 |
+| royaume-de-danemark |  | 27 | 39 | oui | oui | oui | 1018-1055 |
 | principaute-de-smolensk |  | 12 | 4 | oui | oui | **non** | 1241-1293 |
-| royaume-de-leon |  | 15 | **0** | oui | oui | oui | 1046-1065, 1072-1125, 1139-1168 |
+| royaume-de-leon |  | 15 | 17 | oui | oui | oui | 1046-1065, 1072-1125, 1139-1168 |
 | francie-mediane |  | 9 | **0** | oui | oui | oui | 900-910, 922-935 |
 | duche-de-mazovie |  | 19 | **0** | oui | oui | oui | 1188-1201 |
 | royaume-de-georgie |  | 26 | **0** | oui | oui | oui | 1241-1332 |
 | duche-de-sandomierz |  | 18 | **0** | oui | oui | **non** |  |
-| royaume-de-grece |  | 18 | 1 | oui | oui | oui | 1924-1944 |
+| royaume-de-grece |  | 18 | 7 | oui | oui | oui | 1924-1944 |
 | empire-serbe |  | 3 | **0** | oui | oui | oui |  |
 | khanat-kalmouk |  | 4 | **0** | oui | oui | **non** |  |
-| royaume-de-boheme |  | 70 | **0** | oui | oui | oui |  |
+| royaume-de-boheme |  | 70 | 34 | oui | oui | oui |  |
 | royaume-de-sardaigne |  | 17 | **0** | oui | oui | oui |  |
 | royaume-d-arles |  | 14 | **0** | oui | oui | **non** |  |
 | empire-britannique |  | 264 | **0** | oui | oui | oui |  |
-| comte-de-ribagorce |  | 10 | **0** | oui | oui | **non** |  |
-| royaume-de-bulgarie |  | 11 | 4 | oui | oui | oui |  |
+| comte-de-ribagorce |  | 10 | 23 | oui | oui | **non** |  |
+| royaume-de-bulgarie |  | 11 | 3 | oui | oui | oui |  |
 | principaute-de-polotsk |  | 4 | 4 | oui | oui | **non** | 1111-1201 |
 | brandebourg-prusse |  | 16 | **0** | oui | oui | oui |  |
 | live |  | 4 | **0** | oui | oui | oui |  |
 | etat-libre-islandais |  | 2 | **0** | oui | oui | oui |  |
 | royaume-d-islande |  | 1 | **0** | oui | oui | oui |  |
-| islande |  | 1 | 1 | oui | oui | oui |  |
+| islande |  | 1 | 7 | oui | oui | oui |  |
 | bretons-insulaires |  | 105 | **0** | oui | oui | oui |  |
 | domaine-gallo-romain |  | 3 | **0** | oui | oui | oui |  |
 | gepides |  | 4 | **0** | oui | oui | oui |  |
-| principaute-de-kiev |  | 7 | 6 | oui | oui | **non** |  |
-| serbie-et-montenegro |  | 3 | **0** | oui | oui | oui |  |
+| principaute-de-kiev |  | 7 | 44 | oui | oui | **non** |  |
+| serbie-et-montenegro |  | 3 | 2 | oui | oui | oui |  |
 | duche-de-varsovie |  | 3 | **0** | oui | oui | oui |  |
 | royaume-de-hongrie-orientale |  | 6 | **0** | oui | oui | oui |  |
 | cosaques-du-don |  | 4 | **0** | oui | oui | **non** |  |
 | duche-de-grande-pologne |  | 13 | **0** | oui | oui | **non** |  |
 | duche-d-aquitaine |  | 23 | **0** | oui | oui | oui | 1139-1205, 1363-1374 |
 | neustrie |  | 1 | **0** | oui | oui | oui |  |
-| republique-democratique-allemande |  | 4 | 7 | oui | oui | oui |  |
+| republique-democratique-allemande |  | 4 | 8 | oui | oui | oui |  |
 | tchecoslovaquie |  | 8 | 9 | oui | oui | oui |  |
 | royaume-d-armenie |  | 11 | **0** | oui | oui | oui | 260-286, 371-386, 439-450, 490-637 |
 | duche-de-silesie |  | 13 | **0** | oui | oui | **non** | 1147-1168 |
-| royaume-des-asturies |  | 10 | 1 | oui | oui | oui |  |
+| royaume-des-asturies |  | 10 | **0** | oui | oui | oui |  |
 | duche-de-boheme |  | 9 | **0** | oui | oui | oui |  |
 | bavariens |  | 22 | **0** | **non** | oui | **non** |  |
 | cosaques-zaporogues |  | 7 | **0** | oui | oui | oui |  |
@@ -477,17 +477,17 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-des-burgondes |  | 15 | 2 | oui | oui | **non** |  |
 | alemanie |  | 12 | **0** | oui | oui | oui | 500-611, 617-643 |
 | principaute-de-galicie |  | 5 | **0** | oui | oui | **non** |  |
-| royaume-d-ecosse |  | 10 | 1 | oui | oui | oui |  |
+| royaume-d-ecosse |  | 10 | 50 | oui | oui | oui |  |
 | principautes-unies-de-moldavie-et-de-valachie |  | 1 | **0** | oui | oui | oui |  |
-| archiduche-d-autriche |  | 30 | **0** | oui | oui | oui |  |
+| archiduche-d-autriche |  | 30 | 2 | oui | oui | oui |  |
 | principaute-de-transylvanie |  | 7 | **0** | oui | oui | oui |  |
-| despotat-d-epire |  | 20 | **0** | oui | oui | oui | 1344-1384 |
+| despotat-d-epire |  | 20 | 10 | oui | oui | oui | 1344-1384 |
 | royaume-de-serbie |  | 13 | **0** | **non** | oui | oui |  |
-| duche-de-baviere |  | 33 | **0** | oui | oui | oui | 1326-1351 |
+| duche-de-baviere |  | 33 | 54 | oui | oui | oui | 1326-1351 |
 | autriche |  | 4 | **0** | oui | oui | oui |  |
 | royaume-des-kartvels |  | 11 | **0** | oui | oui | oui |  |
 | republique-populaire-de-bulgarie |  | 3 | 4 | oui | oui | oui |  |
-| bulgarie |  | 2 | 1 | oui | oui | oui |  |
+| bulgarie |  | 2 | 8 | oui | oui | oui |  |
 | principaute-de-bulgarie |  | 2 | 3 | oui | oui | oui |  |
 | ukraine-slobodienne |  | 3 | **0** | oui | oui | **non** |  |
 | principaute-de-pereiaslavl |  | 3 | **0** | oui | oui | **non** |  |
@@ -498,43 +498,43 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | alba |  | 10 | **0** | oui | oui | **non** |  |
 | marche-de-brandebourg |  | 19 | **0** | oui | oui | oui | 1352-1384 |
 | normands-scandinaves |  | 4 | **0** | **non** | oui | oui |  |
-| lettonie |  | 4 | 1 | oui | oui | oui | 1940-1991 |
+| lettonie |  | 4 | 12 | oui | oui | oui | 1940-1991 |
 | estado-novo |  | 13 | **0** | oui | oui | oui |  |
 | premiere-republique-portugaise |  | 6 | **0** | oui | oui | oui |  |
-| royaume-de-portugal |  | 54 | 1 | oui | oui | oui | 1582-1639 |
+| royaume-de-portugal |  | 54 | 35 | oui | oui | oui | 1582-1639 |
 | dictature-des-colonels |  | 3 | **0** | oui | oui | oui |  |
 | troisieme-republique-hellenique |  | 1 | **0** | oui | oui | **non** |  |
 | deuxieme-republique-hellenique |  | 2 | **0** | oui | oui | oui |  |
 | regime-du-4-aout |  | 1 | **0** | oui | oui | **non** |  |
 | grand-duche-de-berg |  | 7 | **0** | oui | oui | oui |  |
-| portugal |  | 2 | 1 | oui | oui | oui |  |
-| hongrie |  | 5 | 1 | oui | oui | oui | 1950-1989 |
-| republique-populaire-de-hongrie |  | 3 | **0** | oui | oui | oui |  |
-| northumbrie |  | 14 | 3 | oui | oui | oui |  |
+| portugal |  | 2 | 20 | oui | oui | oui |  |
+| hongrie |  | 5 | 11 | oui | oui | oui | 1950-1989 |
+| republique-populaire-de-hongrie |  | 3 | 6 | oui | oui | oui |  |
+| northumbrie |  | 14 | 43 | oui | oui | oui |  |
 | royaume-d-italie-1805 |  | 4 | **0** | oui | oui | oui |  |
-| serbie |  | 1 | 1 | oui | oui | oui |  |
+| serbie |  | 1 | 8 | oui | oui | oui |  |
 | chevaliers-porte-glaive |  | 7 | **0** | oui | oui | oui |  |
-| royaume-d-aragon |  | 9 | 1 | oui | oui | oui | 1028-1039 |
+| royaume-d-aragon |  | 9 | 24 | oui | oui | oui | 1028-1039 |
 | wessex |  | 32 | **0** | oui | oui | oui | 741-754, 788-805 |
-| mercie |  | 29 | **0** | oui | oui | oui | 830-839 |
+| mercie |  | 29 | 28 | oui | oui | oui | 830-839 |
 | etat-independant-de-croatie |  | 2 | 2 | oui | oui | oui |  |
 | royaume-sueve |  | 8 | **0** | oui | oui | oui |  |
-| royaume-de-baviere |  | 16 | **0** | oui | oui | oui |  |
-| royaume-de-galice |  | 4 | 1 | oui | oui | oui | 922-1033, 1040-1065, 1072-1110 |
+| royaume-de-baviere |  | 16 | 6 | oui | oui | oui |  |
+| royaume-de-galice |  | 4 | 20 | oui | oui | oui | 922-1033, 1040-1065, 1072-1110 |
 | angleterre-anglo-saxonne |  | 59 | **0** | oui | oui | oui |  |
 | royaume-bagratide-d-armenie |  | 10 | **0** | oui | oui | oui |  |
-| royaume-de-naples |  | 6 | **0** | oui | oui | oui | 1502-1761 |
-| royaume-de-sicile |  | 7 | **0** | oui | oui | oui | 1285-1304 |
-| royaume-des-deux-siciles |  | 5 | **0** | oui | oui | oui |  |
-| royaume-de-naples-1806 |  | 4 | **0** | oui | oui | oui |  |
-| tchequie |  | 2 | 1 | oui | oui | oui |  |
+| royaume-de-naples |  | 6 | 2 | oui | oui | oui | 1502-1761 |
+| royaume-de-sicile |  | 7 | 13 | oui | oui | oui | 1285-1304 |
+| royaume-des-deux-siciles |  | 5 | 1 | oui | oui | oui |  |
+| royaume-de-naples-1806 |  | 4 | 1 | oui | oui | oui |  |
+| tchequie |  | 2 | 4 | oui | oui | oui |  |
 | principaute-de-serbie |  | 2 | **0** | oui | oui | oui |  |
 | despotat-de-serbie |  | 5 | **0** | oui | oui | oui |  |
 | maison-de-bourbon |  | 17 | 1 | oui | oui | oui |  |
-| georgie |  | 14 | 1 | oui | oui | oui | 577-637, 647-723, 888-1917, 1922-1991 |
+| georgie |  | 14 | 7 | oui | oui | oui | 577-637, 647-723, 888-1917, 1922-1991 |
 | principaute-albanaise |  | 4 | **0** | **non** | oui | **non** |  |
 | maison-de-valois-anjou |  | 11 | **0** | oui | oui | oui |  |
-| dal-riata |  | 9 | 3 | oui | oui | oui |  |
+| dal-riata |  | 9 | 2 | oui | oui | oui |  |
 | royaume-vandale |  | 11 | **0** | oui | oui | oui |  |
 | duche-d-apulie-et-de-calabre |  | 9 | **0** | oui | oui | **non** |  |
 | albanie-du-caucase |  | 7 | **0** | oui | oui | oui | 260-286 |
@@ -542,31 +542,31 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | etat-libre-d-irlande |  | 2 | **0** | oui | oui | oui |  |
 | balasagan |  | 2 | **0** | **non** | oui | **non** |  |
 | principaute-de-tourov-et-pinsk |  | 6 | **0** | oui | oui | **non** | 1241-1293 |
-| lituanie |  | 2 | 1 | oui | oui | oui |  |
+| lituanie |  | 2 | 6 | oui | oui | oui |  |
 | republique-de-lituanie |  | 5 | **0** | oui | oui | **non** |  |
 | principaute-de-przemysl |  | 5 | **0** | oui | oui | **non** |  |
 | maison-capetienne-d-anjou-sicile |  | 14 | 1 | oui | oui | oui |  |
 | danelaw |  | 7 | **0** | oui | oui | oui |  |
 | maison-de-hohenstaufen |  | 1 | 1 | oui | oui | oui |  |
-| suisse |  | 45 | 1 | oui | oui | oui | 1799-1814 |
+| suisse |  | 45 | **0** | oui | oui | oui | 1799-1814 |
 | empire-latin-de-constantinople |  | 8 | **0** | oui | oui | oui |  |
-| pays-bas |  | 63 | 1 | oui | oui | oui |  |
+| pays-bas |  | 63 | 7 | oui | oui | oui |  |
 | principaute-de-haute-hongrie |  | 2 | **0** | oui | oui | **non** |  |
 | principaute-de-riazan |  | 7 | **0** | oui | oui | **non** | 1241-1452 |
 | principaute-de-serbie-768 |  | 9 | **0** | **non** | oui | oui | 926-935 |
 | principaute-de-terebovlia |  | 3 | **0** | **non** | oui | **non** |  |
 | testament-de-boleslas-iii-bouche-torse |  | 22 | **0** | oui | oui | **non** |  |
 | royaume-de-kartl-kakhetie |  | 6 | **0** | oui | oui | oui |  |
-| royaume-de-bosnie |  | 13 | 1 | oui | oui | oui |  |
-| croatie |  | 2 | 1 | oui | oui | oui |  |
+| royaume-de-bosnie |  | 13 | **0** | oui | oui | oui |  |
+| croatie |  | 2 | 10 | oui | oui | oui |  |
 | banat-de-bosnie |  | 13 | **0** | oui | oui | oui |  |
-| estonie |  | 3 | 1 | oui | oui | oui | 1940-1991 |
+| estonie |  | 3 | 7 | oui | oui | oui | 1940-1991 |
 | electorat-de-brunswick-lunebourg |  | 8 | **0** | oui | oui | oui |  |
 | principaute-de-serbie-1805 |  | 7 | **0** | oui | oui | oui |  |
 | republique-helvetique |  | 7 | **0** | oui | oui | oui |  |
-| principaute-de-valachie |  | 24 | **0** | oui | oui | **non** |  |
+| principaute-de-valachie |  | 24 | 97 | oui | oui | **non** |  |
 | maison-de-savoie |  | 15 | 2 | oui | oui | oui |  |
-| republique-de-venise |  | 76 | 1 | oui | oui | oui |  |
+| republique-de-venise |  | 76 | 123 | oui | oui | oui |  |
 | comte-de-toulouse |  | 11 | **0** | oui | oui | oui |  |
 | rascie |  | 10 | **0** | oui | oui | oui | 1169-1187 |
 | dioclee |  | 5 | **0** | oui | oui | oui |  |
@@ -577,12 +577,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | republique-batave |  | 16 | **0** | oui | oui | oui |  |
 | duche-de-vasconie |  | 11 | **0** | oui | oui | oui | 825-989 |
 | bosnie-herzegovine |  | 3 | 3 | oui | oui | oui |  |
-| slovaquie |  | 1 | 1 | oui | oui | oui |  |
+| slovaquie |  | 1 | 8 | oui | oui | oui |  |
 | comte-de-portugal |  | 2 | **0** | oui | oui | oui |  |
 | republique-italienne |  | 1 | **0** | oui | oui | oui |  |
 | khanat-bulgare-de-la-volga |  | 3 | **0** | oui | oui | oui |  |
 | royaume-de-westphalie |  | 2 | 1 | oui | oui | oui |  |
-| duche-de-milan |  | 12 | 7 | oui | oui | oui | 1502-1525 |
+| duche-de-milan |  | 12 | 9 | oui | oui | oui | 1502-1525 |
 | atabegat-de-samtskhe |  | 2 | **0** | **non** | oui | oui |  |
 | bessarabie |  | 1 | **0** | oui | oui | oui |  |
 | republique-cisalpine |  | 2 | **0** | oui | oui | oui |  |
@@ -592,21 +592,21 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | comte-de-blois |  | 19 | **0** | oui | oui | **non** |  |
 | duche-de-savoie |  | 14 | **0** | oui | oui | oui |  |
 | maison-d-ascanie |  | 12 | **0** | oui | oui | oui |  |
-| duche-de-courlande |  | 2 | **0** | oui | oui | **non** |  |
+| duche-de-courlande |  | 2 | 1 | oui | oui | **non** |  |
 | republique-de-pise |  | 11 | **0** | oui | oui | oui |  |
 | groenland |  | 23 | 1 | oui | oui | oui |  |
 | provinces-unies |  | 85 | **0** | oui | oui | oui |  |
 | royaume-armenien-de-cilicie |  | 15 | **0** | oui | oui | oui |  |
 | duche-de-benevent |  | 21 | **0** | oui | oui | oui | 587-740, 750-774, 1046-1055 |
-| belgique |  | 17 | 1 | oui | oui | oui |  |
+| belgique |  | 17 | 7 | oui | oui | oui |  |
 | carantanie |  | 3 | **0** | oui | oui | **non** |  |
 | comte-de-foix |  | 23 | **0** | oui | oui | **non** |  |
 | francs-rhenans |  | 13 | **0** | oui | oui | **non** |  |
 | royaume-de-vaspurakan |  | 6 | **0** | oui | oui | **non** |  |
 | republique-democratique-d-armenie |  | 2 | **0** | oui | oui | oui |  |
-| royaume-de-hanovre |  | 5 | **0** | oui | oui | oui | 1805-1839 |
-| duche-de-bretagne |  | 18 | **0** | oui | oui | **non** | 1188-1205, 1429-1439 |
-| comte-de-flandre |  | 12 | **0** | oui | oui | oui |  |
+| royaume-de-hanovre |  | 5 | 5 | oui | oui | oui | 1805-1839 |
+| duche-de-bretagne |  | 18 | 4 | oui | oui | **non** | 1188-1205, 1429-1439 |
+| comte-de-flandre |  | 12 | 3 | oui | oui | oui |  |
 | pays-bas-unis |  | 1 | **0** | oui | oui | oui |  |
 | royaume-d-iberie |  | 3 | **0** | oui | oui | oui | 260-286 |
 | electorat-de-saxe |  | 19 | 1 | oui | oui | oui | 1429-1486, 1700-1762 |
@@ -614,8 +614,8 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-de-saxe |  | 7 | **0** | oui | oui | oui |  |
 | royaume-de-karthli |  | 11 | **0** | oui | oui | oui | 1579-1611 |
 | republique-romaine |  | 1 | **0** | oui | oui | oui |  |
-| republique-de-genes |  | 46 | **0** | oui | oui | oui |  |
-| moldavie |  | 1 | 1 | oui | oui | oui |  |
+| republique-de-genes |  | 46 | 172 | oui | oui | oui |  |
+| moldavie |  | 1 | 9 | oui | oui | oui |  |
 | grand-duche-de-cracovie |  | 2 | **0** | oui | oui | **non** |  |
 | jamtland |  | 3 | **0** | oui | oui | oui |  |
 | comte-de-savoie |  | 3 | **0** | oui | oui | **non** |  |
@@ -624,7 +624,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | tsarat-de-vidin |  | 3 | **0** | oui | oui | **non** |  |
 | indes-orientales-neerlandaises |  | 36 | 1 | oui | oui | oui |  |
 | premiere-republique-hellenique |  | 6 | **0** | oui | oui | oui |  |
-| armenie |  | 2 | 1 | oui | oui | oui |  |
+| armenie |  | 2 | 6 | oui | oui | oui |  |
 | comte-d-edesse |  | 6 | **0** | oui | oui | oui |  |
 | union-d-utrecht |  | 1 | **0** | oui | oui | oui |  |
 | royaume-de-thessalonique |  | 5 | **0** | oui | oui | oui |  |
@@ -634,7 +634,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | comte-de-champagne |  | 9 | **0** | oui | oui | **non** | 1028-1039, 1066-1093, 1126-1151 |
 | principaute-de-nitra |  | 3 | **0** | oui | oui | **non** | 840-897 |
 | judicat-d-arboree |  | 8 | **0** | oui | oui | oui |  |
-| macedoine-du-nord |  | 2 | 1 | oui | oui | oui |  |
+| macedoine-du-nord |  | 2 | 7 | oui | oui | oui |  |
 | grand-duche-de-toscane |  | 6 | **0** | oui | oui | oui | 1738-1796 |
 | royaume-de-lazique |  | 15 | **0** | oui | oui | oui | 546-637 |
 | bretons |  | 2 | **0** | oui | oui | oui |  |
@@ -649,7 +649,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | grand-duche-de-hesse |  | 11 | **0** | oui | oui | oui |  |
 | comte-de-desmond |  | 6 | **0** | oui | oui | **non** |  |
 | republique-florentine |  | 13 | **0** | oui | oui | oui |  |
-| deira |  | 5 | **0** | oui | oui | oui | 612-632 |
+| deira |  | 5 | 10 | oui | oui | oui | 612-632 |
 | maison-de-wittelsbach |  | 5 | 1 | oui | oui | oui |  |
 | grand-duche-de-bade |  | 9 | **0** | oui | oui | oui |  |
 | duche-de-lorraine |  | 17 | **0** | oui | oui | oui | 1440-1452, 1636-1647, 1673-1699, 1702-1712, 1734-1747 |
@@ -671,7 +671,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | duche-de-holstein |  | 1 | **0** | oui | oui | oui |  |
 | principaute-de-droutsk |  | 4 | **0** | oui | oui | **non** |  |
 | vermandois |  | 4 | **0** | oui | oui | oui | 1169-1187 |
-| comte-de-barcelone |  | 20 | **0** | oui | oui | oui | 1028-1039 |
+| comte-de-barcelone |  | 20 | 25 | oui | oui | oui | 1028-1039 |
 | comte-de-perigord |  | 6 | **0** | **non** | oui | **non** | 1363-1384, 1402-1439 |
 | principaute-de-salerne |  | 8 | **0** | oui | oui | oui | 980-989 |
 | royaume-du-wurtemberg |  | 5 | **0** | oui | oui | oui |  |
@@ -681,7 +681,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | royaume-de-man-et-des-iles |  | 6 | **0** | oui | oui | oui |  |
 | comte-de-nevers |  | 15 | **0** | oui | oui | **non** | 1272-1284, 1326-1406 |
 | electorat-de-hesse |  | 5 | **0** | oui | oui | oui |  |
-| montenegro |  | 1 | 1 | oui | oui | oui |  |
+| montenegro |  | 1 | 7 | oui | oui | oui |  |
 | royaume-de-majorque |  | 3 | **0** | oui | oui | oui |  |
 | duche-de-vratislavie |  | 2 | **0** | oui | **non** | **non** |  |
 | royaume-d-est-anglie |  | 4 | **0** | oui | oui | oui | 800-839 |
@@ -693,22 +693,22 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | taifa-d-albarracin |  | 5 | **0** | oui | oui | oui |  |
 | oguz-khan |  | 9 | **0** | oui | oui | oui |  |
 | royaume-de-frise |  | 7 | **0** | oui | oui | oui |  |
-| principaute-d-achaie |  | 13 | **0** | oui | oui | oui | 1279-1293, 1326-1384 |
-| slovenie |  | 1 | 1 | oui | oui | oui |  |
+| principaute-d-achaie |  | 13 | 25 | oui | oui | oui | 1279-1293, 1326-1384 |
+| slovenie |  | 1 | 5 | oui | oui | oui |  |
 | royaume-de-deheubarth |  | 2 | **0** | oui | oui | **non** |  |
 | royaume-du-montenegro |  | 3 | **0** | oui | oui | oui |  |
 | duche-de-styrie |  | 6 | **0** | oui | oui | oui |  |
-| comte-d-urgell |  | 23 | **0** | oui | oui | oui | 970-999, 1028-1039, 1236-1278 |
+| comte-d-urgell |  | 23 | 29 | oui | oui | oui | 970-999, 1028-1039, 1236-1278 |
 | thessalie |  | 2 | **0** | oui | oui | **non** |  |
 | domnonee |  | 3 | **0** | oui | oui | **non** |  |
 | maine |  | 5 | **0** | oui | oui | oui | 1056-1065, 1111-1449 |
-| principaute-de-mingrelie |  | 8 | 1 | oui | oui | **non** | 1579-1611 |
+| principaute-de-mingrelie |  | 8 | **0** | oui | oui | **non** | 1579-1611 |
 | esrefogullar |  | 2 | **0** | oui | oui | oui |  |
 | royaume-d-imerethie |  | 5 | **0** | oui | oui | oui | 1579-1611 |
 | taifa-de-carmona |  | 6 | **0** | oui | oui | oui | 1072-1146 |
 | despotat-d-arta |  | 5 | **0** | **non** | oui | **non** |  |
 | republique-corse |  | 1 | **0** | oui | oui | oui |  |
-| bernicie |  | 2 | **0** | oui | oui | oui | 612-632 |
+| bernicie |  | 2 | 11 | oui | oui | oui | 612-632 |
 | principaute-d-abkhazie |  | 10 | **0** | oui | oui | **non** | 1579-1611 |
 | duche-de-luxembourg |  | 3 | **0** | oui | oui | oui |  |
 | touraine |  | 8 | **0** | oui | oui | oui | 1305-1362 |
@@ -737,7 +737,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | brycheiniog |  | 6 | **0** | oui | oui | **non** | 1056-1065 |
 | comte-de-roussillon |  | 9 | **0** | oui | oui | oui |  |
 | hwicce |  | 2 | **0** | oui | oui | oui |  |
-| principaute-de-gourie |  | 9 | **0** | oui | oui | **non** | 1579-1611 |
+| principaute-de-gourie |  | 9 | 4 | oui | oui | **non** | 1579-1611 |
 | judicat-de-gallura |  | 3 | **0** | oui | oui | oui |  |
 | ahilik |  | 1 | **0** | oui | oui | oui |  |
 | taifa-de-saltes-et-de-huelva |  | 4 | **0** | oui | oui | oui |  |
@@ -745,30 +745,30 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | duche-de-saxe-cobourg-et-gotha |  | 6 | **0** | oui | oui | oui |  |
 | royaume-de-lindsey |  | 3 | **0** | oui | oui | oui |  |
 | royaume-de-sobrarbe |  | 1 | 7 | **non** | oui | **non** |  |
-| comte-d-aragon |  | 2 | **0** | oui | oui | oui |  |
+| comte-d-aragon |  | 2 | 11 | oui | oui | oui |  |
 | republique-ligurienne |  | 4 | **0** | oui | oui | oui |  |
 | principaute-de-reuss-branche-cadette |  | 8 | **0** | oui | oui | **non** |  |
 | powys-wenwynwyn |  | 1 | **0** | oui | oui | **non** |  |
 | royaume-de-glamorgan |  | 3 | **0** | oui | oui | **non** |  |
 | comte-d-ulster |  | 1 | **0** | **non** | oui | **non** |  |
 | principaute-de-waldeck-pyrmont |  | 5 | **0** | oui | oui | oui |  |
-| andorre |  | 8 | 2 | oui | oui | oui |  |
+| andorre |  | 8 | 115 | oui | oui | oui |  |
 | royaume-de-chypre |  | 5 | **0** | oui | oui | oui |  |
 | comte-de-hollande |  | 2 | **0** | oui | oui | oui |  |
 | electorat-de-salzbourg |  | 2 | **0** | oui | oui | **non** |  |
-| duche-d-athenes |  | 6 | 3 | oui | oui | oui |  |
+| duche-d-athenes |  | 6 | 18 | oui | oui | oui |  |
 | taifa-d-algesiras |  | 4 | **0** | oui | oui | oui |  |
 | duche-de-cujavie |  | 2 | **0** | oui | oui | **non** |  |
-| comte-de-besalu |  | 5 | **0** | oui | oui | **non** | 922-935 |
+| comte-de-besalu |  | 5 | 3 | oui | oui | **non** | 922-935 |
 | principaute-de-ratisbonne |  | 3 | **0** | oui | oui | oui |  |
 | royaume-de-sussex |  | 5 | **0** | oui | oui | oui | 692-717 |
 | crete-autonome |  | 1 | **0** | oui | oui | oui |  |
 | duche-de-liegnitz |  | 2 | **0** | oui | oui | oui |  |
 | duche-d-oldenbourg |  | 8 | **0** | oui | oui | **non** |  |
 | duche-de-brunswick |  | 5 | **0** | oui | oui | oui |  |
-| comte-de-pallars |  | 10 | **0** | oui | oui | oui |  |
+| comte-de-pallars |  | 10 | 7 | oui | oui | oui |  |
 | ville-libre-de-dantzig |  | 2 | **0** | oui | oui | oui |  |
-| royaume-de-kent |  | 4 | **0** | oui | oui | oui | 692-704 |
+| royaume-de-kent |  | 4 | 18 | oui | oui | oui | 692-704 |
 | grand-duche-de-saxe-weimar-eisenach |  | 12 | **0** | oui | oui | oui |  |
 | vexin |  | 1 | **0** | oui | oui | oui |  |
 | bearn |  | 2 | **0** | oui | oui | **non** |  |
@@ -784,7 +784,7 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | duche-de-saint-sava |  | 1 | **0** | **non** | oui | **non** |  |
 | comtat-venaissin |  | 9 | **0** | oui | oui | **non** |  |
 | comte-d-ausona |  | 5 | **0** | oui | oui | oui | 1028-1039 |
-| luxembourg |  | 9 | 1 | oui | oui | oui |  |
+| luxembourg |  | 9 | 10 | oui | oui | oui |  |
 | comte-palatin-de-cephalonie-et-zante |  | 2 | **0** | oui | oui | **non** |  |
 | principaute-de-koknese |  | 2 | **0** | **non** | oui | **non** |  |
 | seigneurs-terciers-d-eubee |  | 1 | **0** | oui | oui | **non** |  |
@@ -810,96 +810,96 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | principaute-de-hohenzollern-sigmaringen |  | 3 | **0** | oui | oui | oui |  |
 | republique-de-dantzig |  | 1 | 1 | oui | oui | oui |  |
 | duche-de-naples |  | 8 | **0** | oui | oui | oui |  |
-| ile-de-man |  | 1 | 1 | oui | oui | oui |  |
+| ile-de-man |  | 1 | 2 | oui | oui | oui |  |
 | principaute-de-lippe |  | 6 | **0** | oui | oui | **non** |  |
-| comte-d-empuries |  | 11 | **0** | oui | oui | **non** |  |
+| comte-d-empuries |  | 11 | 30 | oui | oui | **non** |  |
 | comte-de-boulogne |  | 2 | **0** | oui | oui | **non** |  |
 | ville-libre-de-breme |  | 3 | **0** | **non** | oui | **non** |  |
 | wihtware |  | 3 | **0** | oui | oui | **non** |  |
-| malte |  | 1 | 1 | oui | oui | oui |  |
+| malte |  | 1 | 12 | oui | oui | oui |  |
 | coumanie |  | 1 | **0** | oui | oui | oui |  |
-| monaco |  | 7 | 1 | oui | oui | oui | 1794-1813 |
+| monaco |  | 7 | 41 | oui | oui | oui | 1794-1813 |
 | principaute-d-orange |  | 4 | **0** | oui | oui | oui |  |
 | principaute-de-lichtenberg |  | 1 | **0** | oui | oui | **non** |  |
 | ville-libre-de-francfort |  | 1 | **0** | oui | oui | oui |  |
-| liechtenstein |  | 1 | 1 | oui | oui | oui |  |
+| liechtenstein |  | 1 | 6 | oui | oui | oui |  |
 | duche-d-amalfi |  | 1 | **0** | oui | oui | oui |  |
 | saint-marin |  | 1 | 2 | oui | oui | oui |  |
 | canada |  | 4 | 1 | oui | oui | oui |  |
 | empire-espagnol |  | 190 | **0** | oui | oui | oui |  |
-| bresil |  | 10 | 1 | oui | oui | oui |  |
-| empire-du-bresil |  | 14 | **0** | oui | oui | oui |  |
+| bresil |  | 10 | 36 | oui | oui | oui |  |
+| empire-du-bresil |  | 14 | 3 | oui | oui | oui |  |
 | empire-colonial-portugais |  | 159 | **0** | oui | oui | oui |  |
-| grande-colombie |  | 4 | 1 | oui | oui | oui |  |
+| grande-colombie |  | 4 | 3 | oui | oui | oui |  |
 | premier-empire-mexicain |  | 1 | **0** | oui | oui | oui |  |
 | premiere-republique-federale-mexicaine |  | 1 | **0** | oui | oui | oui |  |
-| argentine |  | 10 | 1 | oui | oui | oui |  |
+| argentine |  | 10 | 57 | oui | oui | oui |  |
 | confederation-peruvio-bolivienne |  | 1 | **0** | oui | oui | oui |  |
 | republique-centraliste-mexicaine |  | 3 | **0** | oui | oui | oui |  |
 | deuxieme-republique-federale-mexicaine |  | 7 | **0** | oui | oui | oui |  |
-| second-empire-mexicain |  | 2 | **0** | oui | oui | oui |  |
-| mexique |  | 7 | 1 | oui | oui | oui |  |
-| empire-inca |  | 7 | 5 | oui | oui | oui |  |
+| second-empire-mexicain |  | 2 | 1 | oui | oui | oui |  |
+| mexique |  | 7 | 64 | oui | oui | oui |  |
+| empire-inca |  | 7 | 7 | oui | oui | oui |  |
 | etats-confederes-d-amerique |  | 5 | 1 | oui | oui | oui |  |
-| bolivie |  | 13 | 1 | oui | oui | oui |  |
+| bolivie |  | 13 | 77 | oui | oui | oui |  |
 | provinces-unies-du-rio-de-la-plata |  | 8 | **0** | oui | oui | oui |  |
 | confederation-argentine |  | 6 | **0** | oui | oui | oui |  |
-| perou |  | 16 | 1 | oui | oui | oui |  |
+| perou |  | 16 | 60 | oui | oui | oui |  |
 | republique-de-nouvelle-grenade |  | 2 | **0** | oui | oui | oui |  |
 | provinces-unies-de-nouvelle-grenade |  | 6 | **0** | oui | oui | oui |  |
 | confederation-grenadine |  | 1 | **0** | oui | oui | oui |  |
-| colombie |  | 3 | 1 | oui | oui | oui |  |
+| colombie |  | 3 | 65 | oui | oui | oui |  |
 | etats-unis-de-colombie |  | 1 | **0** | oui | oui | oui |  |
-| venezuela |  | 5 | 1 | oui | oui | oui |  |
-| chili |  | 16 | 1 | oui | oui | oui |  |
+| venezuela |  | 5 | 64 | oui | oui | oui |  |
+| chili |  | 16 | 45 | oui | oui | oui |  |
 | liga-federal |  | 2 | **0** | **non** | oui | **non** |  |
 | confederation-iroquoise |  | 26 | **0** | oui | oui | oui |  |
-| republique-federale-d-amerique-centrale |  | 1 | 6 | oui | oui | oui |  |
-| republique-du-texas |  | 1 | **0** | oui | oui | oui |  |
-| paraguay |  | 11 | 1 | oui | oui | oui |  |
+| republique-federale-d-amerique-centrale |  | 1 | 10 | oui | oui | oui |  |
+| republique-du-texas |  | 1 | 4 | oui | oui | oui |  |
+| paraguay |  | 11 | 58 | oui | oui | oui |  |
 | premiere-republique-du-venezuela |  | 2 | **0** | oui | oui | oui |  |
 | cites-etats-mayas |  | 17 | **0** | oui | oui | oui |  |
 | nouvelle-neerlande |  | 13 | **0** | oui | oui | oui |  |
 | republique-du-rio-grande |  | 2 | **0** | oui | oui | oui |  |
 | republique-riograndense |  | 1 | **0** | oui | oui | **non** |  |
-| nouvelle-france |  | 35 | **0** | oui | oui | oui |  |
+| nouvelle-france |  | 35 | 32 | oui | oui | oui |  |
 | etat-de-buenos-aires |  | 2 | **0** | oui | oui | **non** |  |
 | missions-jesuites-des-guaranis |  | 6 | **0** | oui | oui | **non** |  |
-| equateur |  | 7 | 1 | oui | oui | oui |  |
-| empire-azteque |  | 11 | **0** | oui | oui | oui |  |
+| equateur |  | 7 | 44 | oui | oui | oui |  |
+| empire-azteque |  | 11 | 8 | oui | oui | oui |  |
 | empire-colonial-anglais |  | 31 | **0** | oui | oui | oui |  |
 | guyana |  | 2 | **0** | oui | oui | oui |  |
-| guyana-1973 |  | 1 | 1 | oui | oui | oui |  |
+| guyana-1973 |  | 1 | 10 | oui | oui | oui |  |
 | etat-libre-de-cundinamarca |  | 1 | **0** | oui | oui | oui |  |
-| uruguay |  | 4 | 1 | oui | oui | oui |  |
+| uruguay |  | 4 | 66 | oui | oui | oui |  |
 | republique-de-basse-californie |  | 2 | **0** | oui | oui | **non** |  |
 | antilles-neerlandaises |  | 10 | **0** | oui | oui | oui |  |
-| suriname |  | 1 | 1 | oui | oui | oui |  |
+| suriname |  | 1 | 10 | oui | oui | oui |  |
 | junte-de-guayaquil |  | 1 | **0** | oui | oui | oui |  |
-| guatemala |  | 6 | 1 | oui | oui | oui |  |
+| guatemala |  | 6 | 53 | oui | oui | oui |  |
 | louisiane |  | 2 | **0** | oui | oui | oui |  |
-| nicaragua |  | 6 | 1 | oui | oui | oui |  |
-| cuba |  | 1 | 1 | oui | oui | oui |  |
+| nicaragua |  | 6 | 96 | oui | oui | oui |  |
+| cuba |  | 1 | 27 | oui | oui | oui |  |
 | republique-de-cuba |  | 4 | **0** | oui | oui | oui |  |
-| honduras |  | 8 | 1 | oui | oui | oui |  |
+| honduras |  | 8 | 82 | oui | oui | oui |  |
 | republique-d-haiti |  | 2 | **0** | oui | oui | oui |  |
 | empire-colonial-francais |  | 8 | **0** | oui | oui | oui | 1792-1804 |
 | chimor |  | 7 | **0** | oui | oui | **non** |  |
-| panama |  | 2 | 1 | oui | oui | oui |  |
+| panama |  | 2 | 23 | oui | oui | oui |  |
 | france-libre |  | 5 | **0** | oui | oui | oui |  |
-| royaume-tarasque |  | 11 | 1 | oui | oui | oui |  |
+| royaume-tarasque |  | 11 | **0** | oui | oui | oui |  |
 | pueblos-ancestraux |  | 3 | **0** | oui | oui | oui |  |
-| republique-dominicaine |  | 3 | 1 | oui | oui | oui |  |
+| republique-dominicaine |  | 3 | 66 | oui | oui | oui |  |
 | civilisation-zapoteque |  | 3 | **0** | oui | oui | oui |  |
-| costa-rica |  | 1 | 1 | oui | oui | oui |  |
+| costa-rica |  | 1 | 46 | oui | oui | oui |  |
 | itza |  | 3 | **0** | oui | oui | oui |  |
 | republique-d-haiti-1807 |  | 2 | **0** | oui | oui | **non** |  |
-| second-empire-d-haiti |  | 1 | **0** | oui | oui | oui |  |
+| second-empire-d-haiti |  | 1 | 1 | oui | oui | oui |  |
 | republique-d-haiti-1859 |  | 4 | **0** | oui | oui | oui | 1916-1935 |
 | haiti-des-duvalier |  | 1 | 2 | oui | oui | **non** |  |
-| haiti |  | 1 | 1 | oui | oui | oui |  |
+| haiti |  | 1 | 56 | oui | oui | oui |  |
 | saint-domingue |  | 1 | **0** | oui | oui | oui |  |
-| premier-empire-d-haiti |  | 1 | **0** | oui | oui | oui |  |
+| premier-empire-d-haiti |  | 1 | 1 | oui | oui | oui |  |
 | republique-du-vermont |  | 1 | **0** | oui | oui | oui |  |
 | groenland-norrois |  | 2 | **0** | oui | oui | oui | 1272-1362 |
 | compagnie-du-nord-ouest |  | 16 | **0** | oui | oui | oui |  |
@@ -907,20 +907,20 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | los-altos |  | 2 | **0** | oui | oui | oui |  |
 | belize |  | 1 | 1 | oui | oui | oui |  |
 | colonie-de-guyane |  | 1 | **0** | oui | oui | oui |  |
-| royaume-mosquito |  | 1 | **0** | oui | oui | oui |  |
-| salvador |  | 2 | 1 | oui | oui | oui | 1979-1991 |
+| royaume-mosquito |  | 1 | 16 | oui | oui | oui |  |
+| salvador |  | 2 | 43 | oui | oui | oui | 1979-1991 |
 | culture-classique-de-veracruz |  | 3 | **0** | oui | oui | **non** |  |
 | royaume-de-cuzco |  | 3 | **0** | oui | oui | **non** |  |
 | teotihuacan |  | 2 | **0** | oui | oui | oui |  |
 | nouvelle-suede |  | 2 | **0** | oui | oui | oui |  |
 | france-antarctique |  | 3 | **0** | oui | oui | oui |  |
-| trinite-et-tobago |  | 1 | 1 | oui | oui | oui |  |
+| trinite-et-tobago |  | 1 | 7 | oui | oui | oui |  |
 | tolteques |  | 2 | **0** | oui | oui | oui |  |
 | tezcoco |  | 2 | **0** | oui | oui | **non** |  |
 | mexico-tenochtitlan |  | 1 | 11 | oui | oui | oui |  |
 | curacao |  | 1 | 1 | oui | oui | oui |  |
-| dominique |  | 1 | 1 | oui | oui | oui |  |
-| barbade |  | 1 | 1 | oui | oui | oui |  |
+| dominique |  | 1 | 12 | oui | oui | oui |  |
+| barbade |  | 1 | 2 | oui | oui | oui |  |
 | sainte-lucie |  | 1 | 1 | oui | oui | oui |  |
 | antigua-et-barbuda |  | 1 | 1 | oui | oui | oui |  |
 | saint-vincent-et-les-grenadines |  | 1 | 1 | oui | oui | oui |  |
