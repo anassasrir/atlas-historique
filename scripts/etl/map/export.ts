@@ -399,6 +399,9 @@ export interface BuiltPoint {
   source?: string | null;
 }
 
+/** Nom de lieu de Wikidata avec sa majuscule (« parc archéologique de San Agustín »). */
+const capitalized = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+
 /**
  * Repères nommés : un point par royaume sans forme connue (ou par siège attesté), mêmes propriétés
  * que les voisins, plus le siège (`pfr`, `pen`, `par`) et la source (`src`), à plat pour MapLibre.
@@ -434,7 +437,9 @@ export function mapPoints(
           to: p.to,
           start: p.start,
           end: p.end,
-          ...(place ? { pfr: place.fr, pen: place.en, par: place.ar } : {}),
+          ...(place
+            ? { pfr: capitalized(place.fr), pen: capitalized(place.en), par: place.ar }
+            : {}),
           ...(source ? { src: sourceLabel(source, "fr") } : {}),
         },
         geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
