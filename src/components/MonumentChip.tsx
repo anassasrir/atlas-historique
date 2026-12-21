@@ -1,4 +1,6 @@
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { yearText } from "@/lib/year-label";
 import type { PageImage } from "./EntityImage";
 
 /** Vignette de 120 px (largeur normalisée de Wikimedia) au lieu du bandeau de 960 px. */
@@ -8,11 +10,14 @@ export function MonumentChip({
   image,
   href,
 }: {
-  monument: { id: string; n: string; y: number };
+  monument: { id: string; n: string; y: number; circa?: true };
   image: PageImage | undefined;
   /** Lien (la carte à l'année de construction) ; sans lien, simple étiquette. */
   href?: string;
 }) {
+  const locale = useLocale();
+  // « ~ » : date approximative.
+  const year = `${monument.circa ? "~" : ""}${yearText(monument.y, locale)}`;
   const body = (
     <>
       {image && (
@@ -26,7 +31,7 @@ export function MonumentChip({
         />
       )}
       <span>
-        {monument.n} <span className="text-muted text-sm">({String(monument.y)})</span>
+        {monument.n} <span className="text-muted text-sm">({year})</span>
       </span>
     </>
   );
