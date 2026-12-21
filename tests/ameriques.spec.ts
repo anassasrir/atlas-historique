@@ -95,3 +95,30 @@ test.describe("Civilisations précolombiennes absentes de Cliopatria (AV-A-2-001
     await expect(page.getByTestId("dynasty-period").first()).toContainText("500 – 1000");
   });
 });
+
+test.describe("Nations autochtones (AV-A-3-001)", () => {
+  for (const [place, year, lng, lat, name] of [
+    ["Llano Estacado", 1780, -101.5, 34.0, "Comanches"],
+    ["Llano Estacado, revendiqué par le Mexique", 1835, -101.5, 34.0, "Comanches"],
+    ["Black Hills", 1850, -103.5, 44.0, "Lakotas"],
+    ["Appalaches", 1750, -84.0, 35.2, "Cherokees"],
+    ["Patagonie", 1800, -69.5, -47.0, "Tehuelches"],
+    ["Huronie", 1620, -79.9, 44.6, "Hurons-Wendats"],
+  ] as const) {
+    test(`${place} en ${year} : ${name}`, async ({ page }) => {
+      const tooltip = await hoverAt(page, year, lng, lat);
+      await expect(tooltip).toContainText(name, { timeout: 10_000 });
+    });
+  }
+
+  test("les chefs sont sur la fiche de leur nation", async ({ page }) => {
+    await page.goto("/fr/ameriques/dynasties/lakotas");
+    await expect(page.getByTestId("dynasty-title")).toHaveText("Lakotas");
+    await expect(page.getByText("Sitting Bull").first()).toBeVisible();
+    // Pas de forme connue : le lien mène à la zone reconstituée.
+    await expect(page.getByTestId("dynasty-locate")).toHaveAttribute(
+      "href",
+      /annee=1\d{3}&z=\d&c=-10/,
+    );
+  });
+});
