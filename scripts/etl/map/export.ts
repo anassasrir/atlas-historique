@@ -202,10 +202,11 @@ export function mapZones(
     const first = own[0];
     if (!rounded || !first) continue;
     const name = { ...first.name, ...names.get(z.slug) };
-    // Sièges actifs pendant la période de la zone.
-    const seats = own.filter((p) => p.from <= z.to && p.to >= z.from && p.place);
+    // Sièges actifs pendant la période de la zone ; sans ville nommée, un siège garde sa source.
+    const active = own.filter((p) => p.from <= z.to && p.to >= z.from);
+    const seats = active.filter((p) => p.place);
     const join = (lang: "fr" | "en" | "ar") => seats.map((p) => p.place![lang]).join(" · ");
-    const src = [...new Set(seats.flatMap((p) => (p.source ? [p.source] : [])))]
+    const src = [...new Set(active.flatMap((p) => (p.source ? [p.source] : [])))]
       .map((slug) => sourceOf.get(slug))
       .filter((s): s is Source => !!s)
       .map((s) => sourceLabel(s, "fr"));

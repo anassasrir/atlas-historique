@@ -618,6 +618,23 @@ describe("mapZones", () => {
     license: null,
   };
 
+  it("siège sans ville nommée : pas de siège affiché, mais la source reste", () => {
+    const { features } = mapZones(
+      [
+        {
+          type: "Feature",
+          properties: { slug: "maghraouas", from: 1000, to: 1056 },
+          geometry: sq(0),
+        },
+      ],
+      [{ ...point("Fès", 987, 1069), place: null }],
+      [eb],
+      [],
+    );
+    expect(features[0]!.properties).toMatchObject({ src: "A. Khelifa, Maghraoua, 2010" });
+    expect(features[0]!.properties).not.toHaveProperty("pfr");
+  });
+
   it("nom, sièges actifs, source et couleur distincte de la dynastie voisine", () => {
     const territory = {
       type: "Feature" as const,
