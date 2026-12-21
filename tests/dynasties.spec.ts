@@ -6,7 +6,7 @@ test.describe("Pages des dynasties (étape 4a)", () => {
   }) => {
     await page.goto("/fr/musulman/dynasties/almoravides");
     await expect(page.getByTestId("dynasty-title")).toContainText("Almoravides");
-    await expect(page.getByTestId("dynasty-title")).toContainText("الدولة المرابطية");
+    await expect(page.getByTestId("dynasty-identity")).not.toContainText(/\p{Script=Arabic}/u);
     await expect(page.getByTestId("dynasty-period")).toContainText("1040");
     await expect(page.getByTestId("dynasty-intro")).toContainText("berbère");
     await expect(page.getByTestId("dynasty-rulers")).toContainText("Youssef ibn Tachfine");

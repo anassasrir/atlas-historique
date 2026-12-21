@@ -1,8 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-/** Gabarit commun : même en-tête, un seul titre, mêmes largeurs et marges sur toutes les pages. */
+/** Gabarit commun : même en-tête, un seul titre, mêmes largeurs et marges sur toutes les pages, sauf le portail. */
 const PAGES = [
-  { path: "/fr", width: "wide" },
   { path: "/fr/sources", width: "text" },
   { path: "/fr/design", width: "wide" },
   { path: "/fr/musulman/dynasties", width: "text", crumbs: true },
@@ -37,7 +36,18 @@ test.describe("Gabarit commun des pages", () => {
   test("/design : catalogue vivant des composants, sommaire et ancres", async ({ page }) => {
     await page.goto("/fr/design");
     expect(await page.getByTestId("design-specimen").count()).toBeGreaterThanOrEqual(9);
-    for (const id of ["layout", "titles", "cards", "images", "atlasCard", "themes", "typography"])
+    for (const id of [
+      "identity",
+      "header",
+      "layout",
+      "titles",
+      "cards",
+      "images",
+      "atlasCard",
+      "portalMap",
+      "themes",
+      "typography",
+    ])
       await expect(page.locator(`section#${id}`)).toBeVisible();
     await page.getByRole("link", { name: "Cartes et étiquettes" }).click();
     await expect(page).toHaveURL(/#cards$/);

@@ -1,0 +1,88 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Point de la carte du portail, d'après la région des Amériques (138° O – 33° O, 56° S – 71° N). */
+async function at(page: Page, lon: number, lat: number) {
+  const box = (await page.getByTestId("portal-region-ameriques").boundingBox())!;
+  return [
+    box.x + ((lon + 138) / 105) * box.width,
+    box.y + ((71 - lat) / 127) * box.height,
+  ] as const;
+}
+
+test.describe("Portail : carte des atlas (ticket 88)", () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  test("vue « Par région » par défaut : trois atlas ouverts, deux à venir", async ({ page }) => {
+    await page.goto("/fr");
+    await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
+    const regions = page.locator("[data-testid^=portal-region-]");
+    await expect(regions).toHaveCount(4);
+    for (const slug of ["europeen", "ameriques"])
+      await expect(page.getByTestId(`portal-region-${slug}`)).toHaveAttribute(
+        "href",
+        `/fr/${slug}`,
+      );
+    for (const slug of ["africain", "asiatique"])
+      await expect(page.getByTestId(`portal-region-${slug}`)).toHaveAttribute(
+        "data-status",
+        "coming_soon",
+      );
+  });
+
+  test("survol : l'encart présente l'atlas ; clic : l'atlas s'ouvre", async ({ page }) => {
+    await page.goto("/fr");
+    await page.mouse.move(...(await at(page, 2, 47)));
+    const panel = page.getByTestId("portal-panel");
+    await expect(panel).toContainText("Atlas européen");
+    await expect(panel).toContainText("Explorer l’atlas");
+    await page.mouse.click(...(await at(page, 2, 47)));
+    await expect(page).toHaveURL(/\/fr\/europeen/);
+  });
+
+  test("le Moyen-Orient est en Asie, l'Égypte en Afrique, l'Anatolie en Europe", async ({
+    page,
+  }) => {
+    await page.goto("/fr");
+    for (const [lon, lat, name] of [
+      [46.7, 24.7, "Atlas asiatique"],
+      [44.4, 33.3, "Atlas asiatique"],
+      [31.2, 28, "Atlas du monde africain"],
+      [32.8, 39.9, "Atlas européen"],
+    ] as const) {
+      await page.mouse.move(5, 5);
+      await expect(page.getByTestId("portal-panel")).toHaveCount(0);
+      await page.mouse.move(...(await at(page, lon, lat)));
+      await expect(page.getByTestId("portal-panel")).toContainText(name);
+    }
+  });
+
+  test("vue « Par religion » : seul le monde musulman est ouvert", async ({ page }) => {
+    await page.goto("/fr");
+    await page.getByTestId("portal-view-religion").click();
+    const entries = page.locator("[data-testid^=portal-region-]");
+    await expect(entries).toHaveCount(5);
+    await expect(page.locator("[data-region][data-status=active]")).toHaveCount(1);
+    await page.getByTestId("portal-region-musulman").click();
+    await expect(page).toHaveURL(/\/fr\/musulman/);
+  });
+
+  test("clavier : le focus ouvre l'encart, Échap le ferme", async ({ page }) => {
+    await page.goto("/fr");
+    const region = page.getByTestId("portal-region-asiatique");
+    await region.focus();
+    await expect(page.getByTestId("portal-panel")).toContainText("Bientôt disponible");
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("portal-panel")).toHaveCount(0);
+    await expect(region).toBeFocused();
+  });
+
+  test("téléphone : la liste des atlas remplace la carte", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto("/fr");
+    await expect(page.getByTestId("portal-map")).toBeHidden();
+    const cards = page.getByTestId("portal-list").locator("[data-testid^=atlas-card-]");
+    await expect(cards).toHaveCount(5);
+    await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
+    await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Bientôt disponible");
+  });
+});
