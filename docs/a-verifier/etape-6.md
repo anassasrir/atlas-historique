@@ -122,3 +122,13 @@ Format et statuts : voir [README.md](README.md). Une partie de l'étape 6 a ét�
 - **Sources :** ouvrage de référence général, Wikipédia pour les moins connus ; l'article précis n'a pas été relu.
 - **Ce qui trancherait :** une relecture par pays.
 - **Statut :** à vérifier
+
+### AV-6-012 — Dirigeants rattachés au pays où ils sont morts
+
+- **Entité :** 27 lignes de `data/curated/figures.csv`
+- **Constat :** sans correction, un personnage découvert sur Wikidata est rattaché à l'État qui contient son lieu principal, souvent celui de sa mort ou de son exil. Zine el-Abidine Ben Ali était en Arabie saoudite, Pervez Musharraf aux Émirats arabes unis, Shirin Neshat au Maroc.
+- **Choix :** rattachement à l'État dirigé, ou au pays d'origine.
+- **Sans rattachement :** les dirigeants du Front Polisario (Brahim Ghali, Mohamed Abdelaziz), un dirigeant tchétchène et ceux de pays absents de l'atlas (Cameroun, Singapour).
+- **Noms arabes corrigés :** Mohamed Hussein Tantawi et Abdrabbo Mansour Hadi, faux sur Wikidata.
+- **Ce qui trancherait :** déduire le pays de la fonction exercée (P39) avant le lieu.
+- **Statut :** à vérifier
