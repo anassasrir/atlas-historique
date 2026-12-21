@@ -24,6 +24,14 @@ const feature = (slug: string, from: number, to: number) => ({
 });
 
 describe("POLITY_PALETTE", () => {
+  it("atlas régional : le reste du monde est recouvert, au-dessus de tous les calques", () => {
+    const style = mapStyle(THEMES.americas, "/atlas/land.json", 1500, {
+      extent: [-170, -58, -28, 76],
+    });
+    expect(style.sources.outside).toBeDefined();
+    expect(style.layers.slice(-2).map((l) => l.id)).toEqual(["outside", "outside-edge"]);
+  });
+
   it("douze couleurs distinctes", () => {
     expect(new Set(POLITY_PALETTE).size).toBe(12);
   });
