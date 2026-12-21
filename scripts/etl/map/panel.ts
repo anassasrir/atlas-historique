@@ -67,11 +67,14 @@ const round = (n: number | undefined) => (n === undefined ? null : Math.round(n 
 
 /**
  * Introduction : premier paragraphe, sans parenthèses, en phrases entières jusqu'à `max`
- * caractères ; une première phrase trop longue est coupée sur une fin de mot.
+ * caractères ; une première phrase trop longue est coupée sur une fin de mot, une dernière phrase
+ * qui annonce une liste (« : ») est retirée.
  */
 export function intro(text: string, max = INTRO_MAX): string {
   const flat = firstParagraph(text);
-  const sentences = flat.match(/[^.!?؟]+[.!?؟]+(?=\s|$)|[^.!?؟]+$/g) ?? [flat];
+  const all = flat.match(/[^.!?؟]+[.!?؟]+(?=\s|$)|[^.!?؟]+$/g) ?? [flat];
+  // « Selon les historiens, … : » annonce une liste absente du paragraphe : phrase retirée.
+  const sentences = all.length > 1 && /[:：]\s*$/.test(all.at(-1)!) ? all.slice(0, -1) : all;
   let out = "";
   for (const sentence of sentences) {
     const next = out ? `${out} ${sentence.trim()}` : sentence.trim();

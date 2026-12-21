@@ -10,6 +10,8 @@ describe("intro", () => {
       ),
     ).toBe("Les Almoravides sont une dynastie berbère.");
     expect(intro("Une phrase. Deux phrases.")).toBe("Une phrase. Deux phrases.");
+    expect(intro("Un royaume. Selon les historiens, sa date est liée à :")).toBe("Un royaume.");
+    expect(intro("Seule phrase :")).toBe("Seule phrase :");
     expect(intro("دولة أمازيغية. ثم")).toBe("دولة أمازيغية. ثم");
   });
 
