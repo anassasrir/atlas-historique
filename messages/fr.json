@@ -644,5 +644,39 @@
       "illustration": "Illustration : {name}",
       "photo": "Photo : {name}"
     }
+  },
+  "works": {
+    "title": "Culture",
+    "intro": "Une sélection d’œuvres marquantes, pas un classement. Elles sont rattachées au pays actuel.",
+    "kinds": {
+      "film": "Films",
+      "livre": "Livres",
+      "musique": "Musiques et danses"
+    },
+    "unesco": "Patrimoine culturel immatériel (UNESCO)",
+    "languages": "Article dans {count} langues de Wikipédia",
+    "imageAlt": "Illustration : {name}",
+    "imageCredit": "Image : {author}, {license}",
+    "panel": "Films, livres et musiques",
+    "prizes": {
+      "palme-dor": "Palme d’or à Cannes",
+      "lion-dor": "Lion d’or à Venise",
+      "ours-dor": "Ours d’or à Berlin",
+      "oscar-film": "Oscar du meilleur film",
+      "oscar-international": "Oscar du meilleur film international",
+      "grand-prix-cannes": "Grand prix à Cannes",
+      "leopard-dor": "Léopard d’or à Locarno",
+      "film-europeen": "Prix du cinéma européen",
+      "cesar": "César du meilleur film",
+      "louis-delluc": "Prix Louis-Delluc",
+      "goncourt": "Prix Goncourt",
+      "pulitzer": "Prix Pulitzer",
+      "booker-international": "Prix international Booker",
+      "strega": "Prix Strega",
+      "nin": "Prix NIN",
+      "dublin": "Prix littéraire de Dublin",
+      "grammy-album": "Grammy de l’album de l’année",
+      "cent-livres": "Un des 100 livres du siècle (Le Monde)"
+    }
   }
 }

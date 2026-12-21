@@ -6,6 +6,7 @@ import type { BattleRecord, CityRecord, FamousData, FigureRecord } from "@/lib/m
 import { centuryOf } from "@/lib/map-style";
 import type { PolityDetail } from "@/lib/polity-details";
 import type { PolityPanelData } from "@/lib/polity-panel";
+import type { Work } from "@/lib/works";
 
 /** Atlas qui ont des pages d'entités (dynasties, personnages) (données publiées dans `public/atlas/<atlas>/`). */
 export const ENTITY_ATLASES = ["musulman", "europeen", "ameriques"] as const;
@@ -46,3 +47,6 @@ export const neighbours = (atlas: string, year: number) =>
   cached<{ features: ContextFeature[] }>(atlas, `neighbours/${centuryOf(year)}.json`).features;
 /** Illustrations des pages d'entités, par slug (`images.json`, sans langue). */
 export const images = (atlas: string) => cached<Record<string, PageImage>>(atlas, "images.json");
+/** Films, livres et musiques de chaque pays (rubrique « Culture »). */
+export const works = (atlas: string, locale: string) =>
+  cached<Record<string, Work[]>>(atlas, `works.${locale}.json`);

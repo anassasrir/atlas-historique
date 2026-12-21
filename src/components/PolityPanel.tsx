@@ -171,6 +171,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
   const t = useTranslations("map.panel");
   const tm = useTranslations("map");
   const tl = useTranslations("timeline");
+  const tw = useTranslations("works");
   const rulers = p.detail?.rulers ?? [];
   const clamped = Math.min(Math.max(p.year, p.start), p.end);
   const current = rulers.filter(([, from, to]) => from <= p.year && p.year <= to);
@@ -434,6 +435,21 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
               {t("peopleAll")} <span className="rtl:inline-block rtl:rotate-180">→</span>
             </a>
           )}
+        </section>
+      )}
+
+      {p.fullHref && p.panel?.culture && (
+        <section aria-labelledby="panel-culture-title">
+          <h3 id="panel-culture-title" className="text-text mb-1 font-semibold">
+            {tw("title")}
+          </h3>
+          <a
+            href={`/${locale}${p.fullHref}#culture`}
+            data-testid="panel-culture"
+            className="text-accent text-xs font-semibold underline-offset-4 hover:underline"
+          >
+            {tw("panel")} <span className="rtl:inline-block rtl:rotate-180">→</span>
+          </a>
         </section>
       )}
 
