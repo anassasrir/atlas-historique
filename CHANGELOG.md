@@ -4,6 +4,37 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [0.12.0] — 2026-12-21 — Civilisations précolombiennes
+
+### En bref
+
+43 civilisations et peuples qui manquaient à l'atlas des Amériques sont maintenant sur la carte, avec leur fiche : Tiwanaku, Wari, Moche, Nazca, Muiscas, Taïnos, Mapuches, Cahokia et la culture mississippienne, jusqu'à Thulé dans l'Arctique.
+
+### Comment tester
+
+- `/fr/ameriques?annee=600` : Moche, Nazca, Tiwanaku et Wari dans les Andes ; Hohokams et Mogollon en Amérique du Nord.
+- `/fr/ameriques?annee=1200` : Cahokia (culture mississippienne), Sicán, Mixtèques, Totonaques.
+- `/fr/ameriques?annee=1450` : Muiscas, Taïnos, Mapuches, Guaranis, Tupinambas autour des Aztèques et des Incas.
+- `/fr/ameriques/dynasties/tiwanaku` et `/fr/ameriques/dynasties/hopewell` (« 100 av. J.-C. – 500 »).
+
+### Limites connues
+
+- **Zones, pas frontières** : le contour en pointillé montre la présence d'une culture autour de sites attestés (AV-A-2-001).
+- **Dates archéologiques**, arrondies au siècle ou au demi-siècle.
+- **Les nations autochtones des XVIIIe et XIXe siècles** (Comanches, Lakotas, Apaches) viendront à l'étape suivante.
+
+### Détails
+
+#### Nouveautés
+
+- **43 civilisations et peuples**, 56 sites, noms en français, en anglais et en arabe.
+
+#### Corrections
+
+- Les années avant notre ère s'écrivent « 100 av. J.-C. », plus « -100 ».
+- Les Provinces-Unies de Nouvelle-Grenade commencent en 1811, plus en 181 (AV-A-2-002).
+- Le nom d'un site commence toujours par une majuscule.
+
 ## [0.11.0] — 2026-12-21 — Culture
 
 ### En bref
