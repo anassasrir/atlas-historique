@@ -206,8 +206,15 @@ async function main() {
     new Set(bySlug.keys()),
     "famous-figures.csv",
   );
-  const curated = mergeCurated(curatedFigures, famousFigures);
-  curatedFigures.push(...famousFigures);
+  // Personnages célèbres des atlas européen et américain, avec leurs sphères.
+  const regionalFigures = readCuratedFigures(
+    readFileSync("data/curated/regional-figures.csv", "utf8"),
+    sources,
+    new Set(bySlug.keys()),
+    "regional-figures.csv",
+  );
+  const curated = mergeCurated(curatedFigures, famousFigures, regionalFigures);
+  curatedFigures.push(...famousFigures, ...regionalFigures);
   const figureIds = [
     ...new Set([...notability.keys(), ...curatedFigures.map((c) => c.wikidataId)]),
   ];

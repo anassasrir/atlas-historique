@@ -33,6 +33,8 @@ describe("repères mondiaux", () => {
     expect(contemporaryOf([1304, 1369], list)?.name.fr).toBe("Pétrarque");
     expect(contemporaryOf([1420, 1420 + MIN_OVERLAP - 2], list)).toBeUndefined();
     expect(contemporaryOf([700, 760], list)).toBeUndefined();
+    // Un repère n'est pas son propre contemporain.
+    expect(contemporaryOf([1304, 1374], list, "Q1401")?.name.fr).toBe("Dante");
   });
 });
 
