@@ -28,7 +28,12 @@ import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import { addMonuments, readMonuments } from "./monuments";
 import type { Polity } from "./polities";
-import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
+import {
+  readRulerFamilies,
+  readRulerPositions,
+  readRulers,
+  withSelfFamilies,
+} from "./ruler-positions";
 import { readSources } from "./sources";
 import { fetchEntities } from "./wikidata/entities";
 import { refs } from "./graph";
@@ -60,6 +65,14 @@ async function main() {
   const families = withSelfFamilies(
     readRulerFamilies(readFileSync("data/curated/ruler-families.csv", "utf8"), bySlug),
     polities.map((p) => p.wikidataId),
+  );
+  const sources = new Set(
+    readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
+  );
+  const curatedRulers = readRulers(
+    readFileSync("data/curated/rulers.csv", "utf8"),
+    bySlug,
+    sources,
   );
   const polityEntities = await fetchEntities(
     polities.map((p) => p.wikidataId),
@@ -128,7 +141,10 @@ async function main() {
   // Détail des personnes et événements, puis des lieux (capitales, lieux des événements).
   const heads = [...polityEntities.values()].flatMap((p) => headsOfState(p).map((h) => h.person));
   const entities = new Map(
-    await fetchEntities([...holders.keys(), ...events.keys(), ...heads], options),
+    await fetchEntities(
+      [...holders.keys(), ...events.keys(), ...heads, ...curatedRulers.map((r) => r.person)],
+      options,
+    ),
   );
   for (const c of curatedEvents) {
     const types = entities.get(c.wikidataId)?.claims?.P31 ?? [];
@@ -150,6 +166,7 @@ async function main() {
     polityEntities,
     positions,
     families,
+    curatedRulers,
     holders,
     events,
     entities,
@@ -177,9 +194,6 @@ async function main() {
   const notability = new Map<string, number>();
   for (const row of await runSparql(discoveryQuery(), options))
     notability.set(qid(row.person!.value), Number(row.n!.value));
-  const sources = new Set(
-    readSources(readFileSync("data/curated/sources.yaml", "utf8")).map((s) => s.slug),
-  );
   const curatedFigures = readCuratedFigures(
     readFileSync("data/curated/figures.csv", "utf8"),
     sources,
@@ -253,7 +267,7 @@ async function main() {
   );
   if (missingCurated.length > 0)
     console.warn(
-      `Personnages de figures.csv ou famous-figures.csv écartés : ${missingCurated.map((c) => c.wikidataId).join(", ")}`,
+      `Personnages des listes manuelles écartés : ${missingCurated.map((c) => c.wikidataId).join(", ")}`,
     );
   const monumentCount = graph.entities.filter((e) => e.subtype === "monument").length;
   console.info(`${monumentCount} monuments sur ${monuments.length}.`);

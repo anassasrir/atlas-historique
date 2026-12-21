@@ -5,6 +5,7 @@ import {
   capitals,
   coordinates,
   headsOfState,
+  isHuman,
   qualifierYears,
   reigns,
   refs,
@@ -12,7 +13,12 @@ import {
 } from "./graph";
 import type { Cache } from "./lib/cache";
 import { assignSlugs, readSlugLock, slugify } from "./lib/slug";
-import { readRulerFamilies, readRulerPositions, withSelfFamilies } from "./ruler-positions";
+import {
+  readRulerFamilies,
+  readRulerPositions,
+  readRulers,
+  withSelfFamilies,
+} from "./ruler-positions";
 import type { WbClaim, WbEntity, WbSnak } from "./wikidata/entities";
 import { qid, runSparql, sparqlUrl, values } from "./wikidata/sparql";
 
@@ -577,5 +583,45 @@ describe("buildGraph", () => {
       entities: new Map([battle("Q301", 1300), battle("Q302", 1600)]),
     });
     expect(g.relations.map((r) => `${r.subject} ${r.object}`)).toEqual(["Q282428 Q301"]);
+  });
+});
+
+describe("souverains réels et règnes saisis à la main", () => {
+  it("écarte personnages de fiction et juntes", () => {
+    const typed = (...types: string[]) =>
+      ({ id: "Q1", claims: { P31: types.map((t) => item(t)) } }) as WbEntity;
+    expect(isHuman(typed("Q5"))).toBe(true);
+    expect(isHuman(typed("Q15632617", "Q15773317"))).toBe(false);
+    expect(isHuman({ id: "Q1" } as WbEntity)).toBe(true);
+  });
+
+  it("rulers.csv : lecture, contrôle et relation", () => {
+    const head = "wikidata_id,slug,start,end,source,note\n";
+    const slugs = new Map([["empire-azteque", "Q2608489"]]);
+    const read = (row: string) => readRulers(head + row, slugs, new Set(["src"]));
+    const curatedRulers = read("Q318072,empire-azteque,1427,1440,src,n\n");
+    expect(curatedRulers).toEqual([
+      { person: "Q318072", polity: "Q2608489", start: 1427, end: 1440 },
+    ]);
+    expect(() => read("X,empire-azteque,1,2,src,n\n")).toThrow("identifiant « X »");
+    expect(() => read("Q1,inconnu,1,2,src,n\n")).toThrow("absent de polities.csv");
+    expect(() => read("Q1,empire-azteque,3,2,src,n\n")).toThrow("années « 3 », « 2 »");
+    expect(() => read("Q1,empire-azteque,1,2,x,n\n")).toThrow("source « x »");
+
+    const { graph } = buildGraph({
+      polities: [{ wikidataId: "Q2608489", startYear: 1325, endYear: 1521, spheres: ["americas"] }],
+      polityEntities: new Map(),
+      positions: new Map(),
+      families: new Map(),
+      holders: new Set(),
+      events: new Map(),
+      entities: new Map([
+        ["Q318072", { id: "Q318072", labels: { fr: { value: "Itzcoatl" } } } as WbEntity],
+      ]),
+      curatedRulers: [...curatedRulers, { person: "Q9", polity: "Q404", start: 1, end: 2 }],
+      minYear: 250,
+    });
+    expect(graph.entities.map((e) => e.slug)).toEqual(["itzcoatl"]);
+    expect(graph.relations).toMatchObject([{ predicate: "rules", startYear: 1427, endYear: 1440 }]);
   });
 });
