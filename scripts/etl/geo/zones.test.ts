@@ -5,6 +5,7 @@ import {
   computeZones,
   extent,
   periods,
+  seatDistance,
   seatExtent,
   type Area,
   type ZoneSeat,
@@ -37,6 +38,12 @@ describe("géométrie simple", () => {
     expect(extent(square(1, 2, 3, 4))).toEqual([1, 2, 3, 4]);
     const [w, s, e, n] = seatExtent(seat("a", 10, 0, 1, 111));
     expect([w, s, e, n].map((v) => Math.round(v))).toEqual([9, -1, 11, 1]);
+  });
+
+  it("distance entre sièges : la longitude compte moitié moins à 60° de latitude", () => {
+    const at = (lon: number, lat: number) => ({ ...seat("a", lon, 0, 1), lat });
+    expect(seatDistance(at(0, 0), at(2, 0))).toBeCloseTo(222, 0);
+    expect(seatDistance(at(0, 60), at(2, 60))).toBeCloseTo(111, 0);
   });
 
   it("périodes : coupées aux débuts et lendemains de fin des formes et sièges voisins", () => {

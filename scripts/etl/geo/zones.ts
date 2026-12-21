@@ -65,6 +65,12 @@ export function seatExtent(seat: ZoneSeat): [number, number, number, number] {
   return [seat.lon - dx, seat.lat - d, seat.lon + dx, seat.lat + d];
 }
 
+/** Distance approchée entre deux sièges (km) : un degré de longitude raccourcit avec la latitude. */
+export function seatDistance(a: ZoneSeat, b: ZoneSeat): number {
+  const shrink = Math.cos((((a.lat + b.lat) / 2) * Math.PI) / 180);
+  return Math.hypot((a.lon - b.lon) * shrink, a.lat - b.lat) / DEG_PER_KM;
+}
+
 const overlaps = (a: number[], b: number[]) =>
   a[0]! <= b[2]! && b[0]! <= a[2]! && a[1]! <= b[3]! && b[1]! <= a[3]!;
 
@@ -133,7 +139,7 @@ export async function computeZones(
         o.slug !== seat.slug &&
         o.from <= seat.to &&
         o.to >= seat.from &&
-        Math.hypot(o.lon - seat.lon, o.lat - seat.lat) * 111 < seat.radiusKm + o.radiusKm,
+        seatDistance(o, seat) < seat.radiusKm + o.radiusKm,
     );
     const lands = [...landIds].filter(([g]) => overlaps(extent(g), box)).map(([, id]) => id);
     if (lands.length === 0) continue;
