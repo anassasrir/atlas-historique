@@ -25,6 +25,9 @@ const cached = <T>(atlas: string, name: string): T => {
 export const polities = (atlas: string) => cached<PolityIndex>(atlas, "polities.json");
 export const territories = (atlas: string) =>
   cached<{ features: TerritoryFeature[] }>(atlas, "territories.json").features;
+/** Zones reconstituées (décision 0006), quand l'entité n'a pas de forme connue. */
+export const zones = (atlas: string) =>
+  cached<{ features: TerritoryFeature[] }>(atlas, "zones.json").features;
 export const details = (atlas: string, locale: string) =>
   cached<Record<string, PolityDetail>>(atlas, `details.${locale}.json`);
 export const panels = (atlas: string, locale: string) =>
