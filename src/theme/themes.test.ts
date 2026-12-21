@@ -45,7 +45,7 @@ describe("variables CSS", () => {
 
   it("une règle par thème, le portail par défaut sur :root", () => {
     const css = themeCss();
-    expect(css.startsWith(":root{--at-bg:#0f1419;")).toBe(true);
+    expect(css.startsWith(":root{--at-bg:#0b131a;")).toBe(true);
     for (const id of THEME_IDS) expect(css).toContain(`[data-theme="${id}"]{`);
   });
 

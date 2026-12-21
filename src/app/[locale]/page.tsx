@@ -1,31 +1,51 @@
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ATLASES } from "@/atlases/config";
+import { ATLASES, RELIGION_ENTRIES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
 import { MapArt } from "@/components/MapArt";
-import { PageLayout } from "@/components/ui/PageLayout";
+import { PortalHeader } from "@/components/PortalHeader";
+import { PortalMap } from "@/components/PortalMap";
 
-/** Portail : présentation et choix d'un atlas (maquette 01). */
+/**
+ * Portail (maquette 08) : choix d'un atlas sur une carte du monde plein écran. Sur téléphone, les
+ * régions seraient trop petites à toucher : petite carte en tête, puis la liste des atlas.
+ */
 export default async function PortalPage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
-  const t = await getTranslations("portal");
+  const t = await getTranslations();
+  const religions = new Set(RELIGION_ENTRIES.map((r) => r.slug));
+  const groups = {
+    region: ATLASES.filter((a) => a.portal && !religions.has(a.slug)),
+    religion: ATLASES.filter((a) => religions.has(a.slug)),
+  };
+  const soon = RELIGION_ENTRIES.filter((r) => r.status === "coming_soon");
 
   return (
-    <PageLayout>
-      <section className="relative py-6 text-center">
-        <MapArt slug="mondial" fit="contain" className="absolute inset-0 -z-10 opacity-15" />
-        <h1 className="font-heading text-accent text-4xl tracking-wide uppercase sm:text-6xl">
-          {t("heading")}
-        </h1>
-        <p className="text-text mt-6 text-xl">{t("lead")}</p>
-        <p className="text-muted mt-2">{t("sublead")}</p>
-      </section>
-      <section className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {ATLASES.map((atlas) => (
-          <AtlasCard key={atlas.slug} atlas={atlas} />
-        ))}
-      </section>
-    </PageLayout>
+    <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col">
+      <PortalHeader />
+      <main className="flex flex-1 flex-col">
+        <div className="hidden flex-1 flex-col md:flex">
+          <PortalMap />
+        </div>
+        <div className="px-4 pb-8 md:hidden" data-testid="portal-list">
+          <MapArt slug="mondial" fit="contain" className="aspect-[2.56] w-full opacity-40" />
+          {(["region", "religion"] as const).map((view) => (
+            <section key={view} className="mt-6">
+              <h2 className="font-heading text-accent text-xl">{t(`portal.viewLabel.${view}`)}</h2>
+              <div className="mt-3 grid gap-6">
+                {groups[view].map((atlas) => (
+                  <AtlasCard key={atlas.slug} atlas={atlas} />
+                ))}
+              </div>
+            </section>
+          ))}
+          <p className="text-muted mt-6 text-sm">
+            {t("portal.comingSoon")} :{" "}
+            {soon.map((r) => t(`portal.regions.${r.slug}.name`)).join(", ")}
+          </p>
+        </div>
+      </main>
+    </div>
   );
 }

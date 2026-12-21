@@ -17,11 +17,56 @@
   "portal": {
     "heading": "Historical Atlas",
     "lead": "Explore how civilizations evolved across time and space.",
-    "sublead": "A cartographic and chronological journey through eras, empires and key figures.",
     "explore": "Explore the atlas",
     "comingSoon": "Coming soon",
-    "soon": "Coming soon",
-    "available": "Available"
+    "hint": "Hover over a name or an area to discover its atlas, click to explore it.",
+    "regions": {
+      "musulman": {
+        "name": "Muslim world",
+        "period": "610 – today"
+      },
+      "africain": {
+        "name": "African world",
+        "period": "Antiquity – today"
+      },
+      "europeen": {
+        "name": "Europe",
+        "period": "476 – today"
+      },
+      "asiatique": {
+        "name": "Asia",
+        "period": "2000 BC – today"
+      },
+      "ameriques": {
+        "name": "Americas",
+        "period": "250 – today"
+      },
+      "chretien": {
+        "name": "Christian world",
+        "period": "1st century – today"
+      },
+      "juif": {
+        "name": "Jewish world",
+        "period": "Antiquity – today"
+      },
+      "hindou": {
+        "name": "Hindu world",
+        "period": "Antiquity – today"
+      },
+      "bouddhiste": {
+        "name": "Buddhist world",
+        "period": "5th century BC – today"
+      }
+    },
+    "sortBy": "Sort the atlases",
+    "view": {
+      "region": "By region",
+      "religion": "By religion"
+    },
+    "viewLabel": {
+      "region": "Atlases by region",
+      "religion": "Atlases by religion"
+    }
   },
   "atlases": {
     "mondial": {
@@ -46,13 +91,33 @@
     },
     "asiatique": {
       "name": "Asian Atlas",
-      "tagline": "Empires, dynasties and silk roads",
-      "description": "From imperial China to the kingdoms of India and Southeast Asia."
+      "tagline": "2000 BC – today · Empires, dynasties and silk roads",
+      "description": "From the Levant, Arabia and Persia to India, China and Japan."
     },
     "ameriques": {
       "name": "Atlas of the Americas",
       "tagline": "250 – today · Pre-Columbian civilisations and the New World",
       "description": "From the Maya cities, Teotihuacan and the Aztec and Inca empires to today’s nations, from Alaska to Tierra del Fuego."
+    },
+    "chretien": {
+      "name": "Atlas of the Christian World",
+      "tagline": "1st century – today · Churches, kingdoms and missions",
+      "description": "From the first communities to the Catholic, Orthodox and Protestant Churches."
+    },
+    "juif": {
+      "name": "Atlas of the Jewish World",
+      "tagline": "Antiquity – today · Kingdoms, communities and diasporas",
+      "description": "From the ancient kingdoms to scattered communities, their cities and migrations."
+    },
+    "hindou": {
+      "name": "Atlas of the Hindu World",
+      "tagline": "Antiquity – today · Kingdoms, temples and pilgrimage sites",
+      "description": "From the kingdoms of India to those of Southeast Asia."
+    },
+    "bouddhiste": {
+      "name": "Atlas of the Buddhist World",
+      "tagline": "5th century BC – today · Kingdoms, monasteries and roads",
+      "description": "From the Ganges plain to Tibet, China, Japan and Southeast Asia."
     }
   },
   "atlas": {

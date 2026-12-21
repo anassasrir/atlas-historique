@@ -26,15 +26,15 @@ export interface Theme {
 }
 
 export const THEMES = {
-  /** Portail : noir ardoise et or antique. */
+  /** Portail : bleu nuit et or, teintes de la maquette 08. */
   portal: {
-    bg: "#0f1419",
-    surface: "#18202a",
-    line: "#2c3644",
-    text: "#ece6d6",
-    muted: "#a8a296",
-    accent: "#d4a84b",
-    onAccent: "#1a1408",
+    bg: "#0b131a",
+    surface: "#181f2a",
+    line: "#283442",
+    text: "#e8edf2",
+    muted: "#abb5c1",
+    accent: "#d4a95a",
+    onAccent: "#0b131a",
   },
   /** Monde musulman : bleu ardoise et or pâle des maquettes (choix de l'utilisateur). */
   muslim: {

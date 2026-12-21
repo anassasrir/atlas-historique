@@ -17,11 +17,56 @@
   "portal": {
     "heading": "Atlas historique",
     "lead": "Explorez l’évolution des civilisations à travers le temps et l’espace.",
-    "sublead": "Un voyage cartographique et chronologique à travers les époques, les empires et les figures marquantes.",
     "explore": "Explorer l’atlas",
     "comingSoon": "Bientôt disponible",
-    "soon": "Prochainement",
-    "available": "Disponible"
+    "hint": "Survolez un nom ou une zone pour découvrir son atlas, cliquez pour l’explorer.",
+    "regions": {
+      "musulman": {
+        "name": "Monde musulman",
+        "period": "610 – aujourd’hui"
+      },
+      "africain": {
+        "name": "Monde africain",
+        "period": "Antiquité – aujourd’hui"
+      },
+      "europeen": {
+        "name": "Europe",
+        "period": "476 – aujourd’hui"
+      },
+      "asiatique": {
+        "name": "Asie",
+        "period": "2000 av. J.-C. – aujourd’hui"
+      },
+      "ameriques": {
+        "name": "Amériques",
+        "period": "250 – aujourd’hui"
+      },
+      "chretien": {
+        "name": "Monde chrétien",
+        "period": "Ier siècle – aujourd’hui"
+      },
+      "juif": {
+        "name": "Monde juif",
+        "period": "Antiquité – aujourd’hui"
+      },
+      "hindou": {
+        "name": "Monde hindou",
+        "period": "Antiquité – aujourd’hui"
+      },
+      "bouddhiste": {
+        "name": "Monde bouddhiste",
+        "period": "Ve siècle av. J.-C. – aujourd’hui"
+      }
+    },
+    "sortBy": "Classer les atlas",
+    "view": {
+      "region": "Par région",
+      "religion": "Par religion"
+    },
+    "viewLabel": {
+      "region": "Atlas par région",
+      "religion": "Atlas par religion"
+    }
   },
   "atlases": {
     "mondial": {
@@ -46,13 +91,33 @@
     },
     "asiatique": {
       "name": "Atlas asiatique",
-      "tagline": "Empires, dynasties et routes de la soie",
-      "description": "De la Chine impériale aux royaumes de l’Inde et d’Asie du Sud-Est."
+      "tagline": "2000 av. J.-C. – aujourd’hui · Empires, dynasties et routes de la soie",
+      "description": "Du Levant, de l’Arabie et de la Perse à l’Inde, à la Chine et au Japon."
     },
     "ameriques": {
       "name": "Atlas des Amériques",
       "tagline": "250 – aujourd’hui · Civilisations précolombiennes et Nouveau Monde",
       "description": "Des cités mayas, de Teotihuacan et des empires aztèque et inca aux nations contemporaines, de l’Alaska à la Terre de Feu."
+    },
+    "chretien": {
+      "name": "Atlas du monde chrétien",
+      "tagline": "Ier siècle – aujourd’hui · Églises, royaumes et missions",
+      "description": "Des premières communautés aux Églises catholique, orthodoxes et protestantes."
+    },
+    "juif": {
+      "name": "Atlas du monde juif",
+      "tagline": "Antiquité – aujourd’hui · Royaumes, communautés et diasporas",
+      "description": "Des royaumes antiques aux communautés dispersées, leurs villes et leurs migrations."
+    },
+    "hindou": {
+      "name": "Atlas du monde hindou",
+      "tagline": "Antiquité – aujourd’hui · Royaumes, temples et lieux de pèlerinage",
+      "description": "Des royaumes de l’Inde à ceux d’Asie du Sud-Est."
+    },
+    "bouddhiste": {
+      "name": "Atlas du monde bouddhiste",
+      "tagline": "Ve siècle av. J.-C. – aujourd’hui · Royaumes, monastères et routes",
+      "description": "De la plaine du Gange au Tibet, à la Chine, au Japon et à l’Asie du Sud-Est."
     }
   },
   "atlas": {
