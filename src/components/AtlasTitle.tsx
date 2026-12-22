@@ -4,7 +4,8 @@ import { AtlasEmblem } from "./AtlasEmblem";
 
 const SIZES = {
   md: { text: "text-lg sm:text-xl", emblem: "size-7" },
-  lg: { text: "text-base sm:text-2xl", emblem: "hidden size-10 sm:block" },
+  // En-tête : une seule ligne, coupée au besoin, pour une hauteur fixe dans toutes les langues.
+  lg: { text: "truncate text-base sm:text-2xl", emblem: "hidden size-10 sm:block" },
 } as const;
 
 /**

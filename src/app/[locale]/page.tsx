@@ -2,7 +2,7 @@ import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ATLASES, findAtlas, RELIGION_ENTRIES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
-import { PortalHeader } from "@/components/PortalHeader";
+import { SiteHeader } from "@/components/SiteHeader";
 import { PortalMap } from "@/components/PortalMap";
 
 /**
@@ -22,8 +22,12 @@ export default async function PortalPage({ params }: PageProps<"/[locale]">) {
 
   return (
     <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col">
-      <PortalHeader />
+      <SiteHeader />
       <main className="flex flex-1 flex-col">
+        <div className="px-4 pt-4 pb-3 text-center">
+          <h1 className="sr-only">{t("portal.heading")}</h1>
+          <p className="text-muted text-sm">{t("portal.lead")}</p>
+        </div>
         <div className="hidden flex-1 flex-col md:flex">
           <PortalMap />
         </div>
