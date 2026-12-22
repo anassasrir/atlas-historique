@@ -1,0 +1,77 @@
+religion_qid,family,label
+Q5043,christian,christianisme
+Q1841,christian,catholicisme
+Q9592,christian,Église catholique
+Q3333484,christian,christianisme orthodoxe
+Q35032,christian,Église orthodoxe
+Q23540,christian,protestantisme
+Q75809,christian,luthéranisme
+Q101849,christian,calvinisme
+Q6423963,christian,anglicanisme
+Q7970362,christian,Église grecque orthodoxe
+Q683724,christian,Église apostolique arménienne
+Q168414,christian,nestorianisme
+Q60995,christian,Église orthodoxe russe
+Q192173,christian,Église orthodoxe géorgienne
+Q83922,christian,arianisme
+Q59778,christian,Église de Grèce
+Q188814,christian,Église orthodoxe serbe
+Q515880,christian,Église réformée néerlandaise
+Q198998,christian,Église copte orthodoxe
+Q242758,christian,Église orthodoxe bulgare
+Q1258552,christian,christianisme celtique
+Q1546359,christian,Église grecque-catholique
+Q597526,christian,Église latine
+Q842798,christian,Occident chrétien
+Q223710,christian,orthodoxes vieux-croyants
+Q170111,christian,Église protestante en Allemagne
+Q894479,christian,Église bosnienne
+Q194253,christian,évangélisme
+Q483978,christian,pentecôtisme
+Q210540,christian,Église syriaque orthodoxe
+Q49376,christian,Églises catholiques orientales
+Q55647808,christian,Folk Orthodoxy
+Q1379849,christian,Église évangélique-luthérienne de Finlande
+Q752470,christian,Église orthodoxe de Finlande
+Q13048421,christian,arianisme wisigoth
+Q2711500,christian,chalcédonisme
+Q2657460,christian,Église de Kiev et de toute la Rus'
+Q950310,christian,Église grecque-catholique hongroise
+Q921579,christian,Église réformée de Hongrie
+Q82708,christian,Église d'Angleterre
+Q181901,christian,Église orthodoxe roumaine
+Q1413245,christian,Église d'Islande
+Q3436989,christian,christianisme Anglo-Saxon
+Q51644,christian,christianisme ancien
+Q2415313,christian,Église albanienne
+Q64842,christian,Église catholique arménienne
+Q9268,jewish,judaïsme
+Q3571322,jewish,Yahwisme
+Q122221195,jewish,religion israélite antique
+Q9089,hindu,hindouisme
+Q748,buddhist,bouddhisme
+Q132265,buddhist,theravāda
+Q483889,buddhist,bouddhisme tibétain
+Q48362,buddhist,mahāyāna
+Q319218,buddhist,Gelugpa
+Q593427,buddhist,bouddhisme coréen
+Q785447,buddhist,Karma-kagyu
+Q2279088,buddhist,Shinbutsu shūgō
+Q432,muslim,islam
+Q483654,muslim,sunnisme
+Q9585,muslim,chiisme
+Q269785,muslim,chiisme duodécimain
+Q9603,muslim,soufisme
+Q137097,muslim,Alévisme
+Q467692,muslim,Bektachi
+Q32078,muslim,tariqa Naqshbandiyya
+Q12189752,muslim,Sammānīyah
+Q3142686,muslim,Idrisiyya
+Q171764,muslim,ahmadisme
+Q859563,neutral,État séculier
+Q7066,neutral,athéisme
+Q864936,neutral,athéisme d'État
+Q7882536,neutral,non confessionnel
+Q58721,neutral,irréligion
+Q216920,neutral,sécularisme
+Q9159,neutral,monothéisme
