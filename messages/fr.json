@@ -58,6 +58,10 @@
       "bouddhiste": {
         "name": "Monde bouddhiste",
         "period": "250 av. J.-C. – aujourd’hui"
+      },
+      "oceanien": {
+        "name": "Océanie",
+        "period": "Australie et Pacifique"
       }
     },
     "sortBy": "Classer les atlas",
@@ -120,6 +124,11 @@
       "name": "Atlas du monde bouddhiste",
       "tagline": "250 av. J.-C. – aujourd’hui · Royaumes et monastères",
       "description": "Les États dont le bouddhisme est la religion officielle, de Ceylan et du Tibet au Japon et à l’Asie du Sud-Est."
+    },
+    "oceanien": {
+      "name": "Atlas de l’Océanie",
+      "tagline": "Australie, Nouvelle-Zélande et Pacifique",
+      "description": "Des peuples aborigènes et de la navigation polynésienne aux États du Pacifique. Atlas en préparation."
     }
   },
   "atlas": {

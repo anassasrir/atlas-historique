@@ -1,6 +1,6 @@
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ATLASES, findAtlas, RELIGION_ENTRIES } from "@/atlases/config";
+import { ATLASES, findAtlas, REGION_ENTRIES, RELIGION_ENTRIES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PortalMap } from "@/components/PortalMap";
@@ -18,7 +18,7 @@ export default async function PortalPage({ params }: PageProps<"/[locale]">) {
     region: ATLASES.filter((a) => a.portal && !religions.has(a.slug)),
     religion: ATLASES.filter((a) => religions.has(a.slug)),
   };
-  const soon = RELIGION_ENTRIES.filter((r) => r.status === "coming_soon");
+  const soon = [...REGION_ENTRIES, ...RELIGION_ENTRIES].filter((r) => r.status === "coming_soon");
 
   return (
     <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col">
