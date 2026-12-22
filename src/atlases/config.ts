@@ -299,10 +299,36 @@ export interface PortalEntry {
   portal: PortalRegion;
 }
 
-/** Vue « Par région » : les atlas qui ont un rectangle. */
-export const REGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(({ slug, status, portal }) =>
-  portal?.frame ? [{ slug, status, portal }] : [],
-);
+/** Régions annoncées sur le portail, sans atlas ni page pour l'instant. */
+const PORTAL_SOON: readonly PortalEntry[] = [
+  {
+    slug: "oceanien",
+    status: "coming_soon",
+    portal: {
+      frame: [112, -50, 180, 0],
+      // Australie, Nouvelle-Zélande et Pacifique, à l'est de la Nouvelle-Guinée.
+      outline: [
+        [112, -11],
+        [147, -11],
+        [147, 0],
+        [180, 0],
+        [180, -50],
+        [112, -50],
+      ],
+      label: { at: [116, -36], corner: "top-left" },
+      panel: { at: [112, -12], corner: "top-right" },
+      colors: { land: "#4a5563", sea: "#141a20", line: "#7d8896", accent: "#b8c4d2" },
+    },
+  },
+];
+
+/** Vue « Par région » : les atlas qui ont une région, puis celles à venir. */
+export const REGION_ENTRIES: readonly PortalEntry[] = [
+  ...ATLASES.flatMap(({ slug, status, portal }) =>
+    portal?.frame ? [{ slug, status, portal }] : [],
+  ),
+  ...PORTAL_SOON,
+];
 
 /**
  * Vue « Par religion ». Chaque atlas religieux a une aire tirée de ses données

@@ -58,6 +58,10 @@
       "bouddhiste": {
         "name": "Buddhist world",
         "period": "250 BC – today"
+      },
+      "oceanien": {
+        "name": "Oceania",
+        "period": "Australia and the Pacific"
       }
     },
     "sortBy": "Sort the atlases",
@@ -120,6 +124,11 @@
       "name": "Atlas of the Buddhist World",
       "tagline": "250 BC – today · Kingdoms and monasteries",
       "description": "States with Buddhism as their official religion, from Ceylon and Tibet to Japan and Southeast Asia."
+    },
+    "oceanien": {
+      "name": "Atlas of Oceania",
+      "tagline": "Australia, New Zealand and the Pacific",
+      "description": "From Aboriginal peoples and Polynesian navigation to the states of the Pacific. Atlas in preparation."
     }
   },
   "atlas": {

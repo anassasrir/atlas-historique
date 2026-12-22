@@ -9,11 +9,20 @@ async function at(page: Page, lon: number, lat: number) {
 test.describe("Portail : carte des atlas (ticket 88)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("vue « Par région » par défaut : les quatre atlas régionaux ouverts", async ({ page }) => {
+  test("vue « Par région » par défaut : quatre atlas régionaux ouverts, l'Océanie à venir", async ({
+    page,
+  }) => {
     await page.goto("/fr");
     await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
     const regions = page.locator("[data-testid^=portal-region-]");
-    await expect(regions).toHaveCount(4);
+    await expect(regions).toHaveCount(5);
+    await expect(page.getByTestId("portal-region-oceanien")).toHaveAttribute(
+      "data-status",
+      "coming_soon",
+    );
+    // Survol de l'Australie : l'encart annonce l'atlas, sans lien.
+    await page.mouse.move(...(await at(page, 134, -25)));
+    await expect(page.getByTestId("portal-panel")).toContainText("Bientôt disponible");
     for (const slug of ["europeen", "ameriques", "africain", "asiatique"])
       await expect(page.getByTestId(`portal-region-${slug}`)).toHaveAttribute(
         "href",

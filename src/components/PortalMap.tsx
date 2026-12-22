@@ -410,7 +410,7 @@ export function PortalMap() {
                   style={landMask()}
                   className="pointer-events-none absolute inset-0 z-10 size-full"
                 >
-                  {AREAS.map(({ slug, path, portal }) => (
+                  {AREAS[view].map(({ slug, path, portal }) => (
                     <path
                       key={slug}
                       id={`portal-area-${slug}`}
@@ -431,7 +431,7 @@ export function PortalMap() {
                   preserveAspectRatio="none"
                   className="pointer-events-none absolute inset-0 z-[16] size-full opacity-0"
                 >
-                  {AREAS.map(({ slug }) => (
+                  {AREAS[view].map(({ slug, status }) => (
                     <use
                       key={slug}
                       href={`#portal-area-${slug}`}
@@ -443,7 +443,8 @@ export function PortalMap() {
                         touch.current = e.pointerType === "touch";
                       }}
                       onClick={() => {
-                        if (touch.current) panel.show(slug);
+                        // Au toucher, ou pour un atlas à venir, l'appui ouvre seulement l'encart.
+                        if (touch.current || status !== "active") panel.show(slug);
                         else router.push(`/${slug}`);
                         touch.current = false;
                       }}
