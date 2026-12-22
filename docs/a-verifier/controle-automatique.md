@@ -6,12 +6,12 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 1682, souverains : 6535, batailles et sièges : 6802, lieux : 5685
+- Dynasties : 1682, souverains : 6535, batailles et sièges : 6802, lieux : 5698
 - Dates disputées : 723
 - Dynasties aux formes prolongées après leur date de fin : 427
-- Sans résumé Wikipédia : 1660 entités (FR 5648, EN 2177, AR 9455)
+- Sans résumé Wikipédia : 1660 entités (FR 5648, EN 2178, AR 9461)
 - Sans nom français : 287 souverains, 2802 batailles, 692 lieux
-- Sans nom arabe : 1346 souverains, 5020 batailles, 2063 lieux
+- Sans nom arabe : 1346 souverains, 5020 batailles, 2067 lieux
 - Sans position : 590 batailles et lieux
 - Images introuvables sur Commons : 3
 
