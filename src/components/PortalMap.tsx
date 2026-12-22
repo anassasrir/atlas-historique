@@ -33,14 +33,17 @@ import { AtlasTitle } from "./AtlasTitle";
 import { primaryButton } from "./ui/styles";
 
 /**
- * Aires des atlas religieux, tirées de leurs données (terres tenues au moins deux siècles, ou
- * encore aujourd'hui). Les plus vastes d'abord : une petite aire posée sur une grande reste
- * visible et reçoit la souris.
+ * Aires des atlas, tirées de leurs données (terres tenues au moins deux siècles, ou encore
+ * aujourd'hui). Les plus vastes d'abord : une petite aire posée sur une grande reste visible et
+ * reçoit la souris.
  */
-const AREAS = RELIGION_ENTRIES.flatMap((entry) => {
-  const path = (portalAreas as Record<string, string>)[entry.slug];
-  return path ? [{ ...entry, path }] : [];
-}).sort((a, b) => b.path.length - a.path.length);
+const areasOf = (entries: readonly PortalEntry[]) =>
+  entries
+    .flatMap((entry) => {
+      const path = (portalAreas as Record<string, string>)[entry.slug];
+      return path ? [{ ...entry, path }] : [];
+    })
+    .sort((a, b) => b.path.length - a.path.length);
 /** Passer d'une région à son encart, ou l'inverse, sans qu'il se ferme ni change (ms). */
 const SWITCH_DELAY = 200;
 const CLOSE_DELAY = 300;
@@ -54,6 +57,12 @@ const MAP_RATIO =
 /** Deux façons de classer les atlas. */
 const VIEWS = { region: REGION_ENTRIES, religion: RELIGION_ENTRIES } as const;
 type View = keyof typeof VIEWS;
+/**
+ * Dessin de chaque vue : « area », les aires tirées des données (calque) ; « frame », les
+ * rectangles des régions et leur encart. Essai du 2026-12-22 : le calque dans les deux vues.
+ */
+const DRAWING: Record<View, "area" | "frame"> = { region: "area", religion: "area" };
+const AREAS = { region: areasOf(REGION_ENTRIES), religion: areasOf(RELIGION_ENTRIES) };
 /**
  * Dernière vue choisie, gardée dans le navigateur : revenir au portail depuis un atlas la
  * rouvre. Lue après l'hydratation (le rendu serveur montre la vue par région).
@@ -192,22 +201,25 @@ function RegionPanel({ atlas, panel }: { atlas: PortalEntry; panel: PanelState }
 }
 
 /**
- * Une entrée. Religion : son nom posé sur un repère. Région : une zone fixe qui reçoit la souris et le focus, et son dessin, qui grandit quand
+ * Une entrée. Dessin « area » : son nom posé sur un repère, l'aire est dessinée à part. Dessin
+ * « frame » : une zone fixe qui reçoit la souris et le focus, et son dessin, qui grandit quand
  * l'encart est ouvert. Séparés, pour que la zone sensible ne bouge pas sous le pointeur.
  */
 function RegionItem({
   atlas,
   rank,
   panel,
+  drawing,
 }: {
   atlas: PortalEntry;
   rank: number;
   panel: PanelState;
+  drawing: "area" | "frame";
 }) {
   const t = useTranslations();
   const touch = useRef(false);
   const { slug, portal } = atlas;
-  const { frame } = portal;
+  const frame = drawing === "frame" ? portal.frame : undefined;
   const active = atlas.status === "active";
   const opened = panel.open === slug;
 
@@ -381,6 +393,7 @@ export function PortalMap() {
       <div className="relative min-h-96 flex-1">
         <div className="[container-type:size] absolute inset-0 flex items-center justify-center">
           <div
+            data-testid="portal-canvas"
             className="relative shrink-0"
             style={{
               aspectRatio: MAP_RATIO,
@@ -388,7 +401,7 @@ export function PortalMap() {
             }}
           >
             <div aria-hidden="true" style={landMask()} className="bg-line absolute inset-0" />
-            {view === "religion" && (
+            {DRAWING[view] === "area" && (
               <>
                 <svg
                   aria-hidden="true"
@@ -442,7 +455,13 @@ export function PortalMap() {
             )}
             <ul key={view} aria-label={t(`portal.viewLabel.${view}`)}>
               {VIEWS[view].map((atlas, index) => (
-                <RegionItem key={atlas.slug} atlas={atlas} rank={RANKS[index] ?? 1} panel={panel} />
+                <RegionItem
+                  key={atlas.slug}
+                  atlas={atlas}
+                  rank={RANKS[index] ?? 1}
+                  panel={panel}
+                  drawing={DRAWING[view]}
+                />
               ))}
             </ul>
           </div>

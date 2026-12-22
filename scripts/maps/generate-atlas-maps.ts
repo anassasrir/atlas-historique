@@ -4,14 +4,15 @@
  *
  *   pnpm maps:generate   # télécharge Natural Earth dans data/raw/ si besoin, écrit public/maps/*.svg
  *
- * Écrit aussi src/atlases/portal-area.json : l'aire de chaque atlas religieux sur la carte du
- * portail, tirée des territoires publiés de l'atlas (à relancer après `pnpm etl:export-map`).
+ * Écrit aussi src/atlases/portal-area.json : l'aire de chaque atlas, régional ou religieux, sur la
+ * carte du portail, tirée des territoires publiés de l'atlas (à relancer après `pnpm etl:export-map`).
  *
  * Les SVG sont monochromes et servent de masque CSS : la couleur vient du thème de l'atlas.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import mapshaper from "mapshaper";
-import { ATLASES, findAtlas, RELIGION_ENTRIES } from "../../src/atlases/config";
+import { ATLASES, findAtlas, REGION_ENTRIES, RELIGION_ENTRIES } from "../../src/atlases/config";
+import { corners, type Outline } from "../../src/lib/portal-map";
 import { cellRectangles, lastingCells, worldGrid } from "./area";
 import {
   graticulePath,
@@ -107,13 +108,10 @@ function portalSvg(frame: Frame, land: Geometry[], borders: Border[]): string {
   ].join("");
 }
 
-/** Aire durable d'un atlas en un seul chemin SVG : x = longitude, y = latitude, depuis le coin nord-ouest. */
-async function areaPath(
-  slug: string,
-  frame: Frame,
-  start: number,
-  minArea = 30000,
-): Promise<string> {
+type Feature = { type: "Feature"; properties: object; geometry: Geometry };
+
+/** Terres tenues au moins deux siècles (ou encore aujourd'hui) par les États d'un atlas, en cases. */
+function lastingHoldings(slug: string, start: number): Feature[] {
   const data = JSON.parse(readFileSync(`public/atlas/${slug}/territories.json`, "utf8")) as {
     features: { properties: { from: number; to: number }; geometry: Geometry }[];
   };
@@ -125,15 +123,38 @@ async function areaPath(
   const grid = worldGrid(0.5);
   // Deux siècles : au-delà de l'étendue d'un règne ou d'une conquête sans lendemain.
   const cells = lastingCells(holdings, grid, { start, end: 2000, every: 25, minYears: 200 });
-  const features = cellRectangles(cells, grid, 0.4).map((ring) => ({
+  return cellRectangles(cells, grid, 0.4).map((ring) => ({
     type: "Feature",
     properties: {},
     geometry: { type: "Polygon", coordinates: [ring] },
   }));
+}
+
+/**
+ * Aire en un seul chemin SVG (x = longitude, y = latitude, depuis le coin nord-ouest), découpée au
+ * contour de la région du portail quand il y en a un : deux régions ne se recouvrent pas.
+ */
+async function areaPath(
+  features: Feature[],
+  frame: Frame,
+  minArea: number,
+  outline?: Outline,
+): Promise<string> {
+  const clip = outline && {
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: {},
+        geometry: { type: "Polygon", coordinates: [[...outline, outline[0]]] },
+      },
+    ],
+  };
   const output = await mapshaper.applyCommands(
-    `-i in.json -dissolve2 -filter-islands min-area=${minArea}km2 -filter-slivers min-area=${minArea}km2 ` +
+    (clip ? "-i clip.json name=clip -i in.json -clip clip " : "-i in.json ") +
+      `-dissolve2 -filter-islands min-area=${minArea}km2 -filter-slivers min-area=${minArea}km2 ` +
       "-simplify interval=70km visvalingam weighted -clean -o out.json format=geojson precision=0.1",
-    { "in.json": { type: "FeatureCollection", features } },
+    { "in.json": { type: "FeatureCollection", features }, ...(clip && { "clip.json": clip }) },
   );
   const result = JSON.parse(String(output["out.json"])) as {
     geometries?: Geometry[];
@@ -167,11 +188,18 @@ async function main() {
   writeFileSync("public/maps/portail.svg", portal);
   console.info(`public/maps/portail.svg — ${Math.round(portal.length / 1024)} Ko`);
   const areas: Record<string, string> = {};
-  for (const { slug } of RELIGION_ENTRIES) {
-    // Le monde musulman commence à l'hégire ; les autres, à leur premier État.
-    const start = slug === "musulman" ? 625 : findAtlas(slug)!.minYear;
+  const land: Feature[] = region.map((geometry) => ({ type: "Feature", properties: {}, geometry }));
+  for (const { slug, status, portal } of [...REGION_ENTRIES, ...RELIGION_ENTRIES]) {
+    const atlas = findAtlas(slug);
+    const outline = portal.frame ? (portal.outline ?? corners(portal.frame)) : undefined;
+    // Atlas à venir, sans données : les terres de sa région.
+    const features =
+      status === "active" && atlas
+        ? // Le monde musulman commence à l'hégire ; les autres, à leur premier État.
+          lastingHoldings(slug, slug === "musulman" ? 625 : atlas.minYear)
+        : land;
     // Le monde juif tient en un petit territoire : le seuil des îlots écartés est abaissé.
-    areas[slug] = await areaPath(slug, globe, start, slug === "juif" ? 3000 : 30000);
+    areas[slug] = await areaPath(features, globe, slug === "juif" ? 3000 : 30000, outline);
     console.info(`aire ${slug} — ${Math.round(areas[slug].length / 1024)} Ko`);
   }
   writeFileSync("src/atlases/portal-area.json", `${JSON.stringify(areas, null, 2)}\n`);

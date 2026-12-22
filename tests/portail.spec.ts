@@ -1,12 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
-/** Point de la carte du portail, d'après la région des Amériques (138° O – 33° O, 56° S – 71° N). */
+/** Point de la carte du portail, cadrée sur le monde (180° O – 180° E, 58° S – 80° N). */
 async function at(page: Page, lon: number, lat: number) {
-  const box = (await page.getByTestId("portal-region-ameriques").boundingBox())!;
-  return [
-    box.x + ((lon + 138) / 105) * box.width,
-    box.y + ((71 - lat) / 127) * box.height,
-  ] as const;
+  const box = (await page.getByTestId("portal-canvas").boundingBox())!;
+  return [box.x + ((lon + 180) / 360) * box.width, box.y + ((80 - lat) / 138) * box.height] as const;
 }
 
 test.describe("Portail : carte des atlas (ticket 88)", () => {
@@ -81,6 +78,8 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.getByTestId("portal-view-religion").click();
     await page.getByTestId("portal-region-juif").click();
     await expect(page).toHaveURL(/\/fr\/juif/);
+    // Le portail a aussi son bouton d'accueil : attendre que la page de l'atlas soit affichée.
+    await expect(page.getByTestId("header-title")).toHaveText("Atlas du monde juif");
     await page.getByTestId("home-button").click();
     await expect(page.getByTestId("portal-view-religion")).toHaveAttribute("aria-pressed", "true");
     await page.getByTestId("portal-view-region").click();
