@@ -73,8 +73,8 @@
   "atlases": {
     "mondial": {
       "name": "World Atlas",
-      "tagline": "Antiquity – today · Every civilization",
-      "description": "Every civilization on a single map, filtered by cultural sphere."
+      "tagline": "3000 BC – today · Every civilization",
+      "description": "Every civilization on a single map, from 3000 BC to today."
     },
     "musulman": {
       "name": "Atlas of the Muslim World",

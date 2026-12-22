@@ -73,8 +73,8 @@
   "atlases": {
     "mondial": {
       "name": "Atlas mondial",
-      "tagline": "Antiquité – aujourd’hui · Toutes les civilisations",
-      "description": "Toutes les civilisations sur une même carte, filtrables par aire culturelle."
+      "tagline": "3000 av. J.-C. – aujourd’hui · Toutes les civilisations",
+      "description": "Toutes les civilisations sur une même carte, de 3000 av. J.-C. à aujourd’hui."
     },
     "musulman": {
       "name": "Atlas du monde musulman",
