@@ -118,6 +118,13 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
       [41, 47, 60, 62],
     ],
   },
+  chretien: {
+    clip: [-180, -60, 180, 84],
+    clipTerritories: false,
+    gapArea: [-170, -56, 180, 72],
+    gapsReport: "docs/a-verifier/vides-carte-chretien.md",
+    precision: 2,
+  },
   ameriques: {
     clip: [-170, -60, -25, 84],
     clipTerritories: true,

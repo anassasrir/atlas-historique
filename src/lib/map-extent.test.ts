@@ -21,8 +21,11 @@ describe("zone d'un atlas", () => {
     expect(inExtent([2, 0], europe)).toBe(false);
   });
 
-  it("seul l'atlas mondial n'est pas régional", () => {
-    expect(ATLASES.filter((a) => !isRegional(a.extent)).map((a) => a.slug)).toEqual(["mondial"]);
+  it("atlas mondial et atlas religieux : pas régionaux", () => {
+    expect(ATLASES.filter((a) => !isRegional(a.extent)).map((a) => a.slug)).toEqual([
+      "mondial",
+      "chretien",
+    ]);
   });
 
   it("recouvre le monde sauf la zone", () => {
