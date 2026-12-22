@@ -4,6 +4,43 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.12.0] — 2026-12-22 — Portail et en-tête
+
+### En bref
+
+Retours de test sur le portail et l'en-tête. La vue « Par religion » montre l'aire de chaque religion, et non plus seulement celle du monde musulman. Le portail rouvre la dernière vue choisie. L'en-tête est le même sur toutes les pages, dans toutes les langues, avec un seul menu de langue. Un bouton masque ou réaffiche tous les calques d'un coup. Les deux vues du portail ont le même dessin : l'aire de chaque atlas, tirée de ses données, sur mer sombre, avec des étiquettes encadrées. L'Océanie est annoncée.
+
+### Comment tester
+
+- `/fr`, puis « Par religion » : cinq aires (musulmane, chrétienne, bouddhiste, hindoue, juive), chacune dans ses couleurs. Ouvrir un atlas, puis revenir par « Accueil » : la vue « Par religion » est restée.
+- `/fr`, `/ar`, `/fr/musulman`, `/ar/musulman/dynasties` : même en-tête, même hauteur ; le globe ouvre le menu des langues.
+- `/fr/musulman?annee=1099` : « Tout masquer », puis « Tout afficher », en tête de la barre des calques.
+- `/fr`, vue « Par région » : survol de l'Australie, encart « Bientôt disponible ».
+
+### Limites connues
+
+- Les aires religieuses suivent la religion officielle des États : un pays sans religion d'État (France d'aujourd'hui, Inde depuis 1947) n'y compte que par son passé.
+- Le grand nord sibérien (au nord de 62° N, à l'est de 75° E) n'appartient à aucun atlas régional : l'atlas asiatique s'arrête à 62° N.
+- L'aire du monde juif est petite (Israël et Juda, Judée, État d'Israël) : Himyar (380-525) reste sous le seuil de deux siècles.
+
+### Détails
+
+#### Nouveautés
+
+- Aire de chaque atlas religieux sur la carte du portail (`src/atlases/portal-area.json`, `pnpm maps:generate`).
+- Dernière vue du portail gardée dans le navigateur.
+- Menu de langue unique (`LanguageSwitcher`) et en-tête commun de hauteur fixe ; `PortalHeader` supprimé.
+- Bouton « Tout masquer / Tout afficher » des calques.
+
+#### Style
+
+- Portail : dans la vue « Par région », chaque atlas a son aire tirée de ses données, comme dans la vue « Par religion » (plus de rectangles), découpée à sa région : Europe jusqu'à l'Oural, Asie jusqu'à 62° N. Océanie annoncée en gris. Mêmes étiquettes encadrées dans les deux vues. Au survol, l'aire survolée prend sa couleur vive sans bouger, les autres s'atténuent, les étiquettes s'effacent, et l'encart s'ouvre à côté de l'aire sans la cacher (place calculée avec l'aire, même règle pour les deux vues). Le monde musulman passe en vert sur le portail, pour se distinguer de l'aire bouddhiste.
+- En-tête et pied de page sur toute la largeur, comme la carte.
+
+#### Corrections
+
+- Carte : un survol avant la création des calques levait une erreur (« layer 'points' does not exist »).
+
 ## [1.11.0] — 2026-12-22 — Cartes plus légères
 
 ### En bref
