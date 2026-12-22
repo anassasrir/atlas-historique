@@ -115,7 +115,7 @@ async function main() {
   const works = JSON.parse(readFileSync("data/build/works.json", "utf8")) as BuiltWork[];
   const maxYear = new Date().getUTCFullYear();
 
-  for (const { atlas, clip, clipTerritories, outside } of etlAtlases()) {
+  for (const { atlas, clip, clipTerritories, outside, precision } of etlAtlases()) {
     const base = `public/atlas/${atlas.slug}`;
     // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
     const scoped = scopeAtlas(atlas, built, clip, outside) as typeof built;
@@ -129,7 +129,7 @@ async function main() {
       : scoped.territories;
     mkdirSync(base, { recursive: true });
     // Fichier entier pour les fiches (serveur), un fichier par siècle pour la carte.
-    const mapped = mapTerritories(territories);
+    const mapped = mapTerritories(territories, precision);
     write(`${base}/territories.json`, mapped);
     const territoryChunks = byCentury(mapped.features);
     const territoryDir = `${base}/territories`;

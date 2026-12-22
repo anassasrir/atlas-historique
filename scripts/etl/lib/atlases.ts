@@ -25,6 +25,11 @@ export interface EtlAtlas {
    * rectangle autour de l'Afrique contient aussi le Levant et la Grèce (plan 2026-12-22).
    */
   outside?: readonly Box[];
+  /**
+   * Décimales des coordonnées des territoires (3 par défaut, une centaine de mètres) : l'atlas
+   * mondial s'en tient au centième, vu de loin (ticket 110).
+   */
+  precision?: number;
 }
 
 /** Lieu dans le cadre d'un atlas : dans `clip` et hors des rectangles `outside`. */
@@ -40,6 +45,14 @@ export function inRegion(
 
 /** Réglages du pipeline propres à chaque atlas construit. */
 const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
+  mondial: {
+    clip: [-180, -60, 180, 84],
+    clipTerritories: false,
+    // Terres habitées, Antarctique et Grand Nord exclus.
+    gapArea: [-170, -56, 180, 72],
+    gapsReport: "docs/a-verifier/vides-carte-mondial.md",
+    precision: 2,
+  },
   musulman: {
     clip: [-30, -40, 150, 65],
     clipTerritories: false,

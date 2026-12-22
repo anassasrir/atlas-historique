@@ -126,6 +126,23 @@ describe("mapTerritories", () => {
   });
 });
 
+describe("mapTerritories : précision", () => {
+  it("coordonnées arrondies au nombre de décimales demandé", () => {
+    const ring = [
+      [0.123456, 0.123456],
+      [1.987654, 0.123456],
+      [1.987654, 1.987654],
+      [0.123456, 0.123456],
+    ];
+    const built = { slug: "x", from: 1, to: 2, control: "direct", overlord: null };
+    const geometry = { type: "Polygon" as const, coordinates: [ring] };
+    const [three] = mapTerritories([{ type: "Feature", properties: built, geometry }]).features;
+    const [two] = mapTerritories([{ type: "Feature", properties: built, geometry }], 2).features;
+    expect((three?.geometry as typeof geometry).coordinates[0]![0]).toEqual([0.123, 0.123]);
+    expect((two?.geometry as typeof geometry).coordinates[0]![0]).toEqual([0.12, 0.12]);
+  });
+});
+
 describe("assignColors", () => {
   const at = (slug: string, from: number, to: number, x: number) => ({
     type: "Feature" as const,

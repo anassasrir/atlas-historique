@@ -14,6 +14,14 @@ describe("atlas du pipeline", () => {
     expect(() => etlAtlases([fake])).toThrow("réglages");
   });
 
+  it("atlas mondial : monde entier, formes entières, coordonnées au centième", () => {
+    const world = { ...ATLASES.find((a) => a.slug === "mondial")!, status: "active" } as Atlas;
+    const [built] = etlAtlases([world]);
+    expect(built?.clip).toEqual([-180, -60, 180, 84]);
+    expect(built?.clipTerritories).toBe(false);
+    expect(built?.precision).toBe(2);
+  });
+
   it("première année : la plus ancienne des atlas construits", () => {
     const at = (minYear: number) => ({ atlas: { minYear } }) as never;
     expect(pipelineMinYear([at(610), at(476)])).toBe(476);
