@@ -53,11 +53,11 @@
       },
       "hindou": {
         "name": "Hindu world",
-        "period": "Antiquity – today"
+        "period": "1200 BC – today"
       },
       "bouddhiste": {
         "name": "Buddhist world",
-        "period": "5th century BC – today"
+        "period": "250 BC – today"
       }
     },
     "sortBy": "Sort the atlases",
@@ -113,20 +113,20 @@
     },
     "hindou": {
       "name": "Atlas of the Hindu World",
-      "tagline": "Antiquity – today · Kingdoms, temples and pilgrimage sites",
-      "description": "From the kingdoms of India to those of Southeast Asia."
+      "tagline": "1200 BC – today · Kingdoms and temples",
+      "description": "States with Hinduism as their official religion, from Vedic India to the kingdoms of Southeast Asia."
     },
     "bouddhiste": {
       "name": "Atlas of the Buddhist World",
-      "tagline": "5th century BC – today · Kingdoms, monasteries and roads",
-      "description": "From the Ganges plain to Tibet, China, Japan and Southeast Asia."
+      "tagline": "250 BC – today · Kingdoms and monasteries",
+      "description": "States with Buddhism as their official religion, from Ceylon and Tibet to Japan and Southeast Asia."
     }
   },
   "atlas": {
     "comingSoonTitle": "Coming soon",
     "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
     "back": "Back to the portal",
-    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} chretien {The Atlas of the Christian World} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
+    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} chretien {The Atlas of the Christian World} bouddhiste {The Atlas of the Buddhist World} hindou {The Atlas of the Hindu World} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
     "dismiss": "Close"
   },
   "map": {
@@ -562,6 +562,24 @@
       "confessional": "Confessional states and missions",
       "revolutions": "Revolutions and separation of Church and state",
       "contemporary": "Contemporary Christianity"
+    },
+    "bouddhiste": {
+      "spread": "Spread: Ceylon, Central Asia, China",
+      "golden": "Golden age: Sui and Tang, Silla, Tibet, Pala",
+      "theravada": "Theravāda kingdoms and Japanese Buddhism",
+      "lamas": "Dalai Lamas and the Mekong kingdoms",
+      "colonial": "Colonization and reform",
+      "contemporary": "Contemporary Buddhism"
+    },
+    "hindou": {
+      "vedic": "Vedic period",
+      "ancient": "Early kingdoms: Magadha, Nanda, Satavahana",
+      "gupta": "Gupta age",
+      "regional": "Regional kingdoms: Pallava, Chola, Rashtrakuta, Angkor",
+      "sultanates": "Vijayanagara and the sultanates",
+      "marathas": "Marathas and southern kingdoms",
+      "colonial": "British Raj and princely states",
+      "contemporary": "Contemporary India and Nepal"
     }
   },
   "footer": {
@@ -715,6 +733,24 @@
       "reformation": "Reformations",
       "confessional": "Missions",
       "revolutions": "Revolutions",
+      "contemporary": "Today"
+    },
+    "bouddhiste": {
+      "spread": "Spread",
+      "golden": "Golden age",
+      "theravada": "Theravāda",
+      "lamas": "Lamas",
+      "colonial": "Colonies",
+      "contemporary": "Today"
+    },
+    "hindou": {
+      "vedic": "Vedic",
+      "ancient": "Early",
+      "gupta": "Gupta",
+      "regional": "Kingdoms",
+      "sultanates": "Vijayanagara",
+      "marathas": "Marathas",
+      "colonial": "Raj",
       "contemporary": "Today"
     }
   },

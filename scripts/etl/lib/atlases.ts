@@ -125,6 +125,20 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapsReport: "docs/a-verifier/vides-carte-chretien.md",
     precision: 2,
   },
+  bouddhiste: {
+    clip: [20, -15, 160, 62],
+    clipTerritories: true,
+    // De la Volga (Kalmouks) au Japon, de la Mongolie à Java.
+    gapArea: [40, -11, 146, 55],
+    gapsReport: "docs/a-verifier/vides-carte-bouddhiste.md",
+  },
+  hindou: {
+    clip: [50, -15, 140, 42],
+    clipTerritories: true,
+    // Du sous-continent indien à l'Insulinde.
+    gapArea: [60, -11, 130, 38],
+    gapsReport: "docs/a-verifier/vides-carte-hindou.md",
+  },
   ameriques: {
     clip: [-170, -60, -25, 84],
     clipTerritories: true,

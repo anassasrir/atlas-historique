@@ -53,11 +53,11 @@
       },
       "hindou": {
         "name": "Monde hindou",
-        "period": "Antiquité – aujourd’hui"
+        "period": "1200 av. J.-C. – aujourd’hui"
       },
       "bouddhiste": {
         "name": "Monde bouddhiste",
-        "period": "Ve siècle av. J.-C. – aujourd’hui"
+        "period": "250 av. J.-C. – aujourd’hui"
       }
     },
     "sortBy": "Classer les atlas",
@@ -113,20 +113,20 @@
     },
     "hindou": {
       "name": "Atlas du monde hindou",
-      "tagline": "Antiquité – aujourd’hui · Royaumes, temples et lieux de pèlerinage",
-      "description": "Des royaumes de l’Inde à ceux d’Asie du Sud-Est."
+      "tagline": "1200 av. J.-C. – aujourd’hui · Royaumes et temples",
+      "description": "Les États dont l’hindouisme est la religion officielle, de l’Inde védique aux royaumes d’Asie du Sud-Est."
     },
     "bouddhiste": {
       "name": "Atlas du monde bouddhiste",
-      "tagline": "Ve siècle av. J.-C. – aujourd’hui · Royaumes, monastères et routes",
-      "description": "De la plaine du Gange au Tibet, à la Chine, au Japon et à l’Asie du Sud-Est."
+      "tagline": "250 av. J.-C. – aujourd’hui · Royaumes et monastères",
+      "description": "Les États dont le bouddhisme est la religion officielle, de Ceylan et du Tibet au Japon et à l’Asie du Sud-Est."
     }
   },
   "atlas": {
     "comingSoonTitle": "Bientôt disponible",
     "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
     "back": "Retour au portail",
-    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} chretien {L’atlas du monde chrétien} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
+    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} chretien {L’atlas du monde chrétien} bouddhiste {L’atlas du monde bouddhiste} hindou {L’atlas du monde hindou} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
     "dismiss": "Fermer"
   },
   "map": {
@@ -562,6 +562,24 @@
       "confessional": "États confessionnels et missions",
       "revolutions": "Révolutions et séparation des Églises",
       "contemporary": "Christianisme contemporain"
+    },
+    "bouddhiste": {
+      "spread": "Diffusion : Ceylan, Asie centrale, Chine",
+      "golden": "Âge d’or : Sui et Tang, Silla, Tibet, Pala",
+      "theravada": "Royaumes theravāda et bouddhisme japonais",
+      "lamas": "Dalaï-lamas et royaumes du Mékong",
+      "colonial": "Colonisation et réformes",
+      "contemporary": "Bouddhisme contemporain"
+    },
+    "hindou": {
+      "vedic": "Époque védique",
+      "ancient": "Royaumes anciens : Magadha, Nanda, Satavahana",
+      "gupta": "Âge des Gupta",
+      "regional": "Royaumes régionaux : Pallava, Chola, Rashtrakuta, Angkor",
+      "sultanates": "Vijayanagara face aux sultanats",
+      "marathas": "Marathes et royaumes du Sud",
+      "colonial": "Raj britannique et États princiers",
+      "contemporary": "Inde et Népal contemporains"
     }
   },
   "footer": {
@@ -715,6 +733,24 @@
       "reformation": "Réformes",
       "confessional": "Missions",
       "revolutions": "Révolutions",
+      "contemporary": "Aujourd’hui"
+    },
+    "bouddhiste": {
+      "spread": "Diffusion",
+      "golden": "Âge d’or",
+      "theravada": "Theravāda",
+      "lamas": "Lamas",
+      "colonial": "Colonies",
+      "contemporary": "Aujourd’hui"
+    },
+    "hindou": {
+      "vedic": "Védique",
+      "ancient": "Anciens",
+      "gupta": "Gupta",
+      "regional": "Royaumes",
+      "sultanates": "Vijayanagara",
+      "marathas": "Marathes",
+      "colonial": "Raj",
       "contemporary": "Aujourd’hui"
     }
   },

@@ -3,7 +3,7 @@ import { THEMES } from "@/theme/themes";
 import { ATLASES, findAtlas, maxYear, usesHijri } from "./config";
 
 describe("atlas", () => {
-  it("atlas actifs : mondial, monde musulman, Afrique, Europe, Asie, Amériques et monde chrétien (plan 2026-12-22)", () => {
+  it("atlas actifs : mondial, monde musulman, Afrique, Europe, Asie, Amériques, mondes chrétien, bouddhiste et hindou (plan 2026-12-22)", () => {
     expect(ATLASES.filter((a) => a.status === "active").map((a) => a.slug)).toEqual([
       "mondial",
       "musulman",
@@ -12,6 +12,8 @@ describe("atlas", () => {
       "asiatique",
       "ameriques",
       "chretien",
+      "bouddhiste",
+      "hindou",
     ]);
   });
 
@@ -46,6 +48,8 @@ describe("atlas", () => {
       "asiatique",
       "ameriques",
       "chretien",
+      "bouddhiste",
+      "hindou",
     ]);
   });
 
