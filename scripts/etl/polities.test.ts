@@ -36,10 +36,14 @@ describe("polities.csv", () => {
       "empire-du-ghana",
       "royaume-de-koush",
       "carthage",
+      "dynastie-tang",
+      "empire-maurya",
+      "goryeo",
     ])
       expect(slugs).toContain(slug);
-    // Chaque dynastie appartient à un atlas construit (musulman, européen, africain ou des Amériques).
-    const built = ["muslim", "european", "americas", "african"];
+    // Chaque dynastie appartient à un atlas construit (musulman, européen, africain, asiatique ou des
+    // Amériques).
+    const built = ["muslim", "european", "americas", "african", "asian"];
     expect(curated.every((p) => p.spheres.some((s) => built.includes(s)))).toBe(true);
   });
 

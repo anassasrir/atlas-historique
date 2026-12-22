@@ -3290,3 +3290,281 @@ names:
     en: "Mossi Kingdoms"
     ar: "ممالك موسي"
     source: wikidata
+
+  # Atlas asiatique : nom français absent de Wikidata, ou élément qui désigne une notion (AV-S-1-001).
+  - wikidata_id: Q7313
+    name: "Dynastie Yuan"
+    fr: "Dynastie Yuan"
+    en: "Yuan dynasty"
+    ar: "سلالة يوان"
+    source: wikidata
+  - wikidata_id: Q49697
+    name: "Dynastie Liu Song"
+    fr: "Dynastie Liu Song"
+    en: "Liu Song dynasty"
+    ar: "سلالة ليو سونغ"
+    source: wikidata
+  - wikidata_id: Q521263
+    name: "Tibet"
+    fr: "Tibet"
+    en: "Tibet"
+    ar: "التبت"
+    source: wikidata
+  - wikidata_id: Q42759
+    name: "Moudjahidines afghans"
+    fr: "Moudjahidines afghans"
+    en: "Afghan mujahideen"
+    ar: "المجاهدون الأفغان"
+    source: wikidata
+  - wikidata_id: Q717809
+    name: "Coalition anti-Kuomintang"
+    fr: "Coalition anti-Kuomintang"
+    en: "Anti-Kuomintang coalition"
+    ar: "تحالف مناهضة الكومينتانغ"
+    source: wikidata
+  - wikidata_id: Q104880990
+    name: "Dynastie Varman de Kannauj"
+    fr: "Dynastie Varman de Kannauj"
+    en: "Varman dynasty of Kannauj"
+    ar: "سلالة فارمان في قنوج"
+    source: wikidata
+  - wikidata_id: Q12448145
+    name: "Dynastie Maukhari"
+    fr: "Dynastie Maukhari"
+    en: "Maukhari dynasty"
+    ar: "سلالة ماوخاري"
+    source: wikidata
+  - wikidata_id: Q12459974
+    name: "Dynastie Haryanka"
+    fr: "Dynastie Haryanka"
+    en: "Haryanka dynasty"
+    ar: "سلالة هاريانكا"
+    source: wikidata
+  - wikidata_id: Q6737189
+    name: "Dynastie Maitraka"
+    fr: "Dynastie Maitraka"
+    en: "Maitraka dynasty"
+    ar: "سلالة مايتراكا"
+    source: wikidata
+  - wikidata_id: Q5349053
+    name: "Dix-Huit Royaumes"
+    fr: "Dix-Huit Royaumes"
+    en: "Eighteen Kingdoms"
+    ar: "الممالك الثماني عشرة"
+    source: wikidata
+  - wikidata_id: Q1068371
+    name: "Dynastie Chauhan"
+    fr: "Dynastie Chauhan"
+    en: "Chauhan dynasty"
+    ar: "سلالة تشوهان"
+    source: wikidata
+  - wikidata_id: Q1617123
+    name: "Dynastie Utpala"
+    fr: "Dynastie Utpala"
+    en: "Utpala dynasty"
+    ar: "سلالة أوتبالا"
+    source: wikidata
+  - wikidata_id: Q11180205
+    name: "Royaume de Qi (209-203 av. J.-C.)"
+    fr: "Royaume de Qi (209-203 av. J.-C.)"
+    en: "Qi (209–203 BC)"
+    ar: "مملكة تشي (209–203 ق.م)"
+    source: wikidata
+  - wikidata_id: Q6201794
+    name: "Jin antérieur"
+    fr: "Jin antérieur"
+    en: "Former Jin"
+    ar: "جين السابقة"
+    source: wikidata
+  - wikidata_id: Q1149230
+    name: "Yan occidental"
+    fr: "Yan occidental"
+    en: "Western Yan"
+    ar: "يان الغربية"
+    source: wikidata
+  - wikidata_id: Q17036011
+    name: "Yan de Zang Tu"
+    fr: "Yan de Zang Tu"
+    en: "Yan (Zang Tu)"
+    ar: "يان (زانغ تو)"
+    source: wikidata
+  - wikidata_id: Q2320075
+    name: "Langkasuka"
+    fr: "Langkasuka"
+    en: "Langkasuka"
+    ar: "لانغكاسوكا"
+    source: wikidata
+  - wikidata_id: Q1319681
+    name: "Royaume de Qi"
+    fr: "Royaume de Qi"
+    en: "Qi"
+    ar: "مملكة تشي"
+    source: wikidata
+  - wikidata_id: Q15902270
+    name: "Liaodong"
+    fr: "Liaodong"
+    en: "Liaodong"
+    ar: "لياودونغ"
+    source: wikidata
+  - wikidata_id: Q6398879
+    name: "Dynastie Khadga"
+    fr: "Dynastie Khadga"
+    en: "Khadga dynasty"
+    ar: "سلالة خادغا"
+    source: wikidata
+  - wikidata_id: Q17076645
+    name: "Royaume de Gauda"
+    fr: "Royaume de Gauda"
+    en: "Gauḍa Kingdom"
+    ar: "مملكة غاودا"
+    source: wikidata
+  - wikidata_id: Q10878917
+    name: "Jiujiang"
+    fr: "Jiujiang"
+    en: "Jiujiang"
+    ar: "جيوجيانغ"
+    source: wikidata
+  - wikidata_id: Q712564
+    name: "Gao Kaidao"
+    fr: "Gao Kaidao"
+    en: "Gao Kaidao"
+    ar: "غاو كايداو"
+    source: wikidata
+  - wikidata_id: Q5032034
+    name: "Dynastie Chandra"
+    fr: "Dynastie Chandra"
+    en: "Chandra dynasty"
+    ar: "سلالة تشاندرا"
+    source: wikidata
+  - wikidata_id: Q17030053
+    name: "Han de Han Xin"
+    fr: "Han de Han Xin"
+    en: "Han (208–200 BC)"
+    ar: "هان (208–200 ق.م)"
+    source: wikidata
+  - wikidata_id: Q699871
+    name: "Taebong"
+    fr: "Taebong"
+    en: "Taebong"
+    ar: "تايبونغ"
+    source: wikidata
+  - wikidata_id: Q17059107
+    name: "Wei (208 av. J.-C.)"
+    fr: "Wei (208 av. J.-C.)"
+    en: "Wei (208 BC)"
+    ar: "وي (208 ق.م)"
+    source: wikidata
+  - wikidata_id: Q6806847
+    name: "Royaumes de Ceylan"
+    fr: "Royaumes de Ceylan"
+    en: "Ceylon kingdoms"
+    ar: "ممالك سيلان"
+    source: wikidata
+  - wikidata_id: Q11060334
+    name: "Changshan"
+    fr: "Changshan"
+    en: "Changshan"
+    ar: "تشانغشان"
+    source: wikidata
+  - wikidata_id: Q3532152
+    name: "Premiers Pandya"
+    fr: "Premiers Pandya"
+    en: "Early Pandyas"
+    ar: "البانديا الأوائل"
+    source: wikidata
+  - wikidata_id: Q3532146
+    name: "Premiers Chola"
+    fr: "Premiers Chola"
+    en: "Early Cholas"
+    ar: "التشولا الأوائل"
+    source: wikidata
+  - wikidata_id: Q698239
+    name: "Baekje postérieur"
+    fr: "Baekje postérieur"
+    en: "Later Baekje"
+    ar: "بايكجي اللاحقة"
+    source: wikidata
+  - wikidata_id: Q11125624
+    name: "Yin"
+    fr: "Yin"
+    en: "Yin"
+    ar: "يين"
+    source: wikidata
+  - wikidata_id: Q13576027
+    name: "Royaume de Prome"
+    fr: "Royaume de Prome"
+    en: "Prome Kingdom"
+    ar: "مملكة بروم"
+    source: wikidata
+  - wikidata_id: Q10931099
+    name: "Sai"
+    fr: "Sai"
+    en: "Sai"
+    ar: "ساي"
+    source: wikidata
+  - wikidata_id: Q5769444
+    name: "Sultanat de Terengganu"
+    fr: "Sultanat de Terengganu"
+    en: "Sultanate of Terengganu"
+    ar: "سلطنة ترغكانو"
+    source: wikidata
+  - wikidata_id: Q19727688
+    name: "Sultanat de Sambaliung"
+    fr: "Sultanat de Sambaliung"
+    en: "Sultanate of Sambaliung"
+    ar: "سلطنة سامباليونغ"
+    source: wikidata
+  - wikidata_id: Q7636765
+    name: "Sultanat de Selangor"
+    fr: "Sultanat de Selangor"
+    en: "Sultanate of Selangor"
+    ar: "سلطنة سلانغور"
+    source: wikidata
+  - wikidata_id: Q4202088
+    name: "Royaume de Phayao"
+    fr: "Royaume de Phayao"
+    en: "Phayao Kingdom"
+    ar: "مملكة فاياو"
+    source: wikidata
+  - wikidata_id: Q1330149
+    name: "Surasena"
+    fr: "Surasena"
+    en: "Surasena"
+    ar: "سوراسينا"
+    source: wikidata
+  - wikidata_id: Q1642472
+    name: "Tondo"
+    fr: "Tondo"
+    en: "Tondo"
+    ar: "توندو"
+    source: wikidata
+  - wikidata_id: Q124207979
+    name: "Chedi"
+    fr: "Chedi"
+    en: "Chedi"
+    ar: "تشيدي"
+    source: wikidata
+  - wikidata_id: Q6151113
+    name: "Dynastie Shunten"
+    fr: "Dynastie Shunten"
+    en: "Shunten dynasty"
+    ar: "سلالة شونتن"
+    source: wikidata
+  - wikidata_id: Q4401026
+    name: "Royaume de Namayan"
+    fr: "Royaume de Namayan"
+    en: "Kingdom of Namayan"
+    ar: "مملكة نامايان"
+    source: wikidata
+  - wikidata_id: Q5588642
+    name: "Bande de Gaza sous le Hamas"
+    fr: "Bande de Gaza sous le Hamas"
+    en: "Gaza Strip under Hamas"
+    ar: "قطاع غزة تحت حكم حماس"
+    source: wikidata
+  - wikidata_id: Q26264
+    name: "Chionites"
+    fr: "Chionites"
+    en: "Chionites"
+    ar: "الخيونيون"
+    source: wikidata
