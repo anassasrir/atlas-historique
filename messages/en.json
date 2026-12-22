@@ -12,7 +12,9 @@
     "title": "Historical Atlas",
     "languages": "Language",
     "backToPortal": "Back to the portal",
-    "home": "Home"
+    "home": "Home",
+    "sameYear": "Same year in…",
+    "otherAtlases": "Other atlases"
   },
   "portal": {
     "heading": "Historical Atlas",

@@ -12,7 +12,9 @@
     "title": "Atlas historique",
     "languages": "Langue",
     "backToPortal": "Retour au portail",
-    "home": "Accueil"
+    "home": "Accueil",
+    "sameYear": "Même année dans…",
+    "otherAtlases": "Autres atlas"
   },
   "portal": {
     "heading": "Atlas historique",

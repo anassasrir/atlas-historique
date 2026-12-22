@@ -12,7 +12,9 @@
     "title": "أطلس التاريخ",
     "languages": "اللغة",
     "backToPortal": "العودة إلى البوابة",
-    "home": "الرئيسية"
+    "home": "الرئيسية",
+    "sameYear": "السنة نفسها في…",
+    "otherAtlases": "أطالس أخرى"
   },
   "portal": {
     "heading": "أطلس التاريخ",
