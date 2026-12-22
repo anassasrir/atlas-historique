@@ -825,6 +825,9 @@
     "extentYear": "Étendue à l’apogée ({year})",
     "extentAlt": "Carte de l’étendue de {name} entre {start} et {end}",
     "locate": "Situer sur la carte interactive",
+    "onThisPage": "Sur cette page",
+    "monumentsShort": "Monuments",
+    "sourcesShort": "Sources",
     "emblemAlt": "Emblème : {name}",
     "summaryFrom": "Résumé tiré de Wikipédia",
     "noShape": "Pas de frontière connue : la carte montre un repère ou une zone approchée."

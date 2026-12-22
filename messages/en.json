@@ -825,6 +825,9 @@
     "extentYear": "Extent at its height ({year})",
     "extentAlt": "Map of the extent of {name} from {start} to {end}",
     "locate": "Show on the interactive map",
+    "onThisPage": "On this page",
+    "monumentsShort": "Monuments",
+    "sourcesShort": "Sources",
     "emblemAlt": "Emblem: {name}",
     "summaryFrom": "Summary from Wikipedia",
     "noShape": "No known border: the map shows a marker or an approximate zone."
