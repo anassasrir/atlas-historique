@@ -4,6 +4,28 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.11.0] — 2026-12-22 — Cartes plus légères
+
+### En bref
+
+Les formes de territoires chargées par la carte passent en TopoJSON : une frontière commune à deux États n'est plus écrite qu'une fois. La tranche la plus lourde (atlas mondial, 1800) pèse 0,29 Mo compressé, et le XXe siècle de l'atlas asiatique passe de 1,5 Mo à 0,24 Mo compressé (#110).
+
+### Comment tester
+
+- `/fr/asiatique?annee=1900` et `/fr/mondial?annee=1800` : la carte s'affiche plus vite, sans liseré entre États voisins.
+- Survol et clic sur un État : nom, dates et fiche comme avant.
+
+### Limites connues
+
+- Le fichier complet des territoires (`territories.json`, lu au build pour les fiches) reste en GeoJSON : il n'est pas servi au navigateur.
+
+### Détails
+
+#### Performances
+
+- Tranches de territoires écrites en TopoJSON quantifié (`*.topo.json`) par `etl:export-map`, décodées dans le navigateur (`src/lib/topology.ts`). Closes #110.
+- Données de territoires servies : 40 Mo bruts, 9 Mo compressés pour les dix atlas.
+
 ## [1.10.0] — 2026-12-22 — Atlas du monde juif
 
 ### En bref
