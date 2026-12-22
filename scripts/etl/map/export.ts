@@ -141,12 +141,18 @@ function pickColors(info: Map<string, Span>, colors: Map<string, number>) {
   return colors;
 }
 
-/** Territoires de `data/build/territories.geojson` → propriétés utiles à la carte, identifiant numérique. */
-export function mapTerritories(features: readonly Feature<BuiltTerritory>[]) {
+/**
+ * Territoires de `data/build/territories.geojson` → propriétés utiles à la carte, identifiant
+ * numérique ; coordonnées à `digits` décimales.
+ */
+export function mapTerritories(
+  features: readonly Feature<BuiltTerritory>[],
+  digits = MAP_PRECISION,
+) {
   const colors = assignColors(features);
   const out: Feature<TerritoryProps>[] = [];
   for (const { properties: p, geometry } of features) {
-    const rounded = roundGeometry(geometry);
+    const rounded = roundGeometry(geometry, digits);
     if (!rounded) continue;
     out.push({
       type: "Feature",

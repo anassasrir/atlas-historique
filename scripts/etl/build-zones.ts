@@ -43,6 +43,8 @@ const done = new Set<string>();
 const zones: Zone[] = [];
 const db = await createPglite();
 for (const { atlas } of etlAtlases()) {
+  // Atlas mondial : il reprend les zones calculées dans les atlas régionaux, contre leurs formes.
+  if (atlas.spheres.length === 0) continue;
   const seats: ZoneSeat[] = points.flatMap((p) =>
     p.radiusKm && !done.has(p.slug) && inAtlas(spheres.get(p.slug), atlas)
       ? [
