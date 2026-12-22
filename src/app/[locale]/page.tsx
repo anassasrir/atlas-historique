@@ -1,24 +1,24 @@
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ATLASES, findAtlas, REGION_ENTRIES, RELIGION_ENTRIES } from "@/atlases/config";
-import { AtlasCard } from "@/components/AtlasCard";
+import { REGION_ENTRIES, RELIGION_ENTRIES, themeOf } from "@/atlases/config";
+import { AtlasRow } from "@/components/AtlasRow";
+import { AtlasTitle } from "@/components/AtlasTitle";
+import { MapArt } from "@/components/MapArt";
+import { PortalList } from "@/components/PortalList";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PortalMap } from "@/components/PortalMap";
+import { primaryButton } from "@/components/ui/styles";
+import { Link } from "@/i18n/navigation";
 
 /**
  * Portail (maquette 08) : choix d'un atlas sur une carte du monde plein écran. Sur téléphone, les
- * régions seraient trop petites à toucher : petite carte en tête, puis la liste des atlas.
+ * régions seraient trop petites à toucher : l'atlas mondial en tête, puis une ligne par atlas de
+ * la vue choisie (par région ou par religion, comme sur la carte).
  */
 export default async function PortalPage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations();
-  const religions = new Set(RELIGION_ENTRIES.map((r) => r.slug));
-  const groups = {
-    region: ATLASES.filter((a) => a.portal && !religions.has(a.slug)),
-    religion: ATLASES.filter((a) => religions.has(a.slug)),
-  };
-  const soon = [...REGION_ENTRIES, ...RELIGION_ENTRIES].filter((r) => r.status === "coming_soon");
 
   return (
     <div className="flex min-h-[calc(100dvh-3.5rem)] flex-col">
@@ -32,25 +32,40 @@ export default async function PortalPage({ params }: PageProps<"/[locale]">) {
           <PortalMap />
         </div>
         <div className="px-4 pb-8 md:hidden" data-testid="portal-list">
-          <div className="mt-2">
-            <AtlasCard atlas={findAtlas("mondial")!} />
-          </div>
-          {(["region", "religion"] as const).map((view) => (
-            <section key={view} className="mt-6">
-              <h2 className="font-heading text-accent text-xl">{t(`portal.viewLabel.${view}`)}</h2>
-              <div className="mt-3 grid gap-6">
-                {groups[view].map((atlas) => (
-                  <AtlasCard key={atlas.slug} atlas={atlas} />
-                ))}
+          <Link
+            href="/mondial"
+            prefetch={false}
+            data-theme={themeOf("mondial")}
+            data-testid="portal-world-card"
+            className="border-accent bg-surface shadow-accent/20 block overflow-hidden rounded-lg border shadow-lg"
+          >
+            <div className="border-line bg-bg relative h-24 border-b">
+              <MapArt slug="mondial" className="absolute inset-2 opacity-70" />
+            </div>
+            <div className="flex items-center gap-3 p-4">
+              <div className="min-w-0 flex-1">
+                <AtlasTitle atlas="mondial" />
+                <p className="text-muted mt-1 text-xs">{t("atlases.mondial.tagline")}</p>
               </div>
-            </section>
-          ))}
-          {soon.length > 0 && (
-            <p className="text-muted mt-6 text-sm">
-              {t("portal.comingSoon")} :{" "}
-              {soon.map((r) => t(`portal.regions.${r.slug}.name`)).join(", ")}
-            </p>
-          )}
+              <span className={`${primaryButton} shrink-0 text-sm`}>
+                {t("portal.open")} <span className="rtl:rotate-180">→</span>
+              </span>
+            </div>
+          </Link>
+          <div className="mt-5">
+            <PortalList
+              region={REGION_ENTRIES.map((entry) => (
+                <li key={entry.slug}>
+                  <AtlasRow entry={entry} />
+                </li>
+              ))}
+              religion={RELIGION_ENTRIES.map((entry) => (
+                <li key={entry.slug}>
+                  <AtlasRow entry={entry} />
+                </li>
+              ))}
+            />
+          </div>
         </div>
       </main>
     </div>
