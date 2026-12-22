@@ -256,8 +256,9 @@ function RegionItem({
       touch.current = false;
     },
     className: !frame
-      ? `${GROW} bg-bg/75 border-accent/50 outline-accent absolute z-20 rounded border px-2 py-1 text-start whitespace-nowrap focus-visible:outline-2 ${
-          opened ? "scale-110" : ""
+      ? // Un encart ouvert porte déjà le nom et la période : toutes les étiquettes s'effacent.
+        `${GROW} bg-bg/75 border-accent/50 outline-accent absolute z-20 rounded border px-2 py-1 text-start whitespace-nowrap focus-visible:outline-2 motion-safe:transition-[opacity,transform] ${
+          panel.open ? "opacity-0 focus-visible:opacity-100" : ""
         }`
       : "peer absolute block cursor-pointer outline-none",
     style: {
@@ -417,7 +418,8 @@ export function PortalMap() {
                       d={path}
                       fillRule="evenodd"
                       fill={panel.open === slug ? portal.colors.accent : portal.colors.land}
-                      fillOpacity={panel.open === slug ? 0.9 : 0.7}
+                      // Les autres aires s'atténuent quand un encart est ouvert.
+                      fillOpacity={panel.open === slug ? 0.9 : panel.open ? 0.3 : 0.7}
                       stroke={portal.colors.line}
                       strokeWidth={0.4}
                       className={`${GROW} [transform-box:fill-box] ${panel.open === slug ? "scale-[1.05]" : ""}`}
