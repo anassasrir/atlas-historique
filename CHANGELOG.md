@@ -4,6 +4,33 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.8.0] — 2026-12-22 — Atlas du monde chrétien
+
+### En bref
+
+Premier atlas religieux : les États dont le christianisme est la religion officielle, de l'Arménie de 301 aux Églises nationales, avec leurs lieux de culte. Chaque État vient de Wikidata (religion d'État ou officielle), corrigé à la main : un État converti n'entre dans l'atlas qu'à sa conversion (Empire romain en 380, Rus' de Kiev en 988).
+
+### Comment tester
+
+- `/fr` : vue « Par religion », le monde chrétien est ouvert.
+- `/fr/chretien?annee=310` : l'Arménie, premier royaume chrétien.
+- `/fr/chretien?annee=390` puis `?annee=350` : l'Empire romain n'y est qu'après 380.
+- `/fr/chretien?annee=1100` : Byzance, royaumes d'Occident, croisades.
+
+### Limites connues
+
+- **Religion d'État, pas religion majoritaire** : les États séculiers (France depuis 1905, États-Unis) ne sont pas dans l'atlas.
+- **Conversions non datées** : Wikidata date rarement la religion d'un État ; seules les conversions corrigées à la main le sont (AV-C-1-001).
+- **Constantinople** : le point de la ville tombe hors du tracé côtier de Cliopatria (AV-C-1-003).
+
+### Détails
+
+#### Nouveautés
+
+- Sphères religieuses des États (`religions.csv`, `polity-religions.csv`), pour les atlas chrétien, juif, hindou et bouddhiste.
+- Lieux de culte rattachés à l'atlas de leur religion (P140).
+- Atlas du monde chrétien : thème, emblème, huit ères (AV-C-1-002), fiches et recherche.
+
 ## [1.7.0] — 2026-12-22 — Atlas mondial
 
 ### En bref

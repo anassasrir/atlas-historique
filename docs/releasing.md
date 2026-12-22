@@ -44,6 +44,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | Atlas asiatique           | v1.4.0 à v1.5.0  |
 | Périodes par atlas        | v1.6.0           |
 | Atlas mondial             | v1.7.0           |
+| Atlas du monde chrétien   | v1.8.0           |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
