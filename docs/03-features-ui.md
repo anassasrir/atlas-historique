@@ -77,9 +77,9 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 - **Téléphone** (< 768 px) :
   - en-tête compact (emblème masqué, bouton « Accueil » réduit à son icône) ;
   - légende dans un tiroir latéral, ouvert par le bouton « Légende » et fermé par × ou Échap ;
-  - calques derrière un seul bouton « Calques », qui ouvre un menu vertical (cibles de 44 px) ; ouvrir l'un ferme l'autre ;
+  - calques derrière un seul bouton « Calques », qui ouvre un menu vertical (cibles de 44 px), arrêté au-dessus de la frise et défilant au besoin ; ouvrir l'un ferme l'autre ;
   - pas de survol : un appui épingle l'infobulle, posée en bas au-dessus de la frise (40 % de la hauteur au plus, défilante) ; un second appui sur le même territoire, ou « Voir la fiche complète », ouvre la fiche ; un appui dans le vide ferme ;
-  - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur. Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, vers le bas la réduit puis la ferme ;
+  - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur (la frise reste utilisable). Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, par-dessus la frise ; vers le bas la réduit puis la ferme ;
   - frise sur une ligne (lecture, année, curseur de 32 px de haut), noms d'ères masqués, marge basse des zones sûres iOS (`env(safe-area-inset-bottom)`) ;
   - aucun défilement horizontal.
 - **Arabe** : propriétés logiques partout ; le tiroir s'ouvre depuis la droite.
