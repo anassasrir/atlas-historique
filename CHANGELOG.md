@@ -4,6 +4,28 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.1.0] — 2026-12-22 — Mises en ligne plus rapides
+
+### En bref
+
+Les fiches des batailles et des lieux ne sont plus fabriquées d'avance : chacune est créée à sa première visite, puis gardée. Une mise en ligne prend donc beaucoup moins de temps, ce qui prépare l'arrivée des atlas africain et asiatique.
+
+### Comment tester
+
+- `/fr/musulman/battles` : ouvrir une bataille. La fiche s'affiche comme avant.
+- `/fr/europeen/places` : ouvrir une ville.
+- `/fr/musulman/battles/Q0` : un identifiant inconnu donne la page « introuvable ».
+
+### Limites connues
+
+- **Première visite** : une fiche jamais ouverte met un peu plus de temps à s'afficher la première fois.
+
+### Détails
+
+#### Améliorations
+
+- Fiches des batailles et des lieux rendues à la demande et gardées en cache (environ 22 000 pages de moins au build).
+
 ## [1.0.0] — 2026-12-21 — Trois atlas : monde musulman, Europe, Amériques
 
 ### En bref
@@ -776,7 +798,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v1.0.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.1.0
 [1.0.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.0.0
 [0.16.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.16.0
 [0.15.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.15.0
