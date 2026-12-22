@@ -40,6 +40,13 @@ export function yearLabel(year: number, calendars: readonly Calendar[]): YearLab
   return { key: "yearLine", values: { ...values, hijri }, centuryValues, hijriCenturyValues };
 }
 
+/** Forme courte d'une ligne d'année, sans les siècles (frise sur téléphone) : « 1099 · 492-493 H ». */
+export function shortKey(key: YearLabel["key"]): "yearShortHijri" | "yearShortBce" | "yearShort" {
+  if (key === "yearLine") return "yearShortHijri";
+  if (key === "yearLineBce") return "yearShortBce";
+  return "yearShort";
+}
+
 const LRI = "⁦";
 const PDI = "⁩";
 

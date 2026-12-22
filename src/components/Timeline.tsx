@@ -14,7 +14,8 @@ import type { Atlas } from "@/atlases/config";
 import { ERAS, SPEED, eraAt, eraScale, nextYear } from "@/atlases/eras";
 import { direction, type Locale } from "@/i18n/routing";
 import { clampYear } from "@/lib/calendar";
-import { isolateLtr, yearLabel } from "@/lib/year-label";
+import { COMPACT_QUERY, useMediaQuery } from "@/lib/use-media-query";
+import { isolateLtr, shortKey, yearLabel } from "@/lib/year-label";
 import { drivesTimeline, yearStep } from "@/lib/year-keys";
 
 /**
@@ -39,6 +40,9 @@ export function Timeline({
   const tEras = useTranslations("eras");
   const tShort = useTranslations("erasShort");
   const rtl = direction(useLocale() as Locale) === "rtl";
+  // Téléphone : année courte sur une ligne, ères en puces défilantes sous le curseur.
+  const compact = useMediaQuery(COMPACT_QUERY);
+  const chips = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   // Saisie de l'année : `null` quand la ligne de l'année est affichée.
   const [draft, setDraft] = useState<string | null>(null);
@@ -79,14 +83,23 @@ export function Timeline({
   const values = rtl
     ? Object.fromEntries(Object.entries(label.values).map(([k, v]) => [k, isolateLtr(v)]))
     : label.values;
-  const line = t(label.key, {
-    ...values,
-    century: t("century", label.centuryValues),
-    ...(label.hijriCenturyValues
-      ? { hijriCentury: t("hijriCentury", label.hijriCenturyValues) }
-      : {}),
-  });
+  const line = compact
+    ? t(shortKey(label.key), values)
+    : t(label.key, {
+        ...values,
+        century: t("century", label.centuryValues),
+        ...(label.hijriCenturyValues
+          ? { hijriCentury: t("hijriCentury", label.hijriCenturyValues) }
+          : {}),
+      });
   const era = eraAt(eras, year);
+
+  // Puce de l'ère en cours ramenée dans la vue quand l'ère change.
+  useEffect(() => {
+    chips.current
+      ?.querySelector("[aria-current=true]")
+      ?.scrollIntoView?.({ inline: "center", block: "nearest" });
+  }, [era?.id, compact]);
   const position = scale.position(year) * 100;
   const count = scale.segments.length;
 
@@ -108,7 +121,11 @@ export function Timeline({
   return (
     <section
       aria-label={t("label")}
-      className="px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3 sm:pb-3"
+      className={
+        compact
+          ? "px-2 pt-2 pb-1"
+          : "px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-3 sm:pb-3"
+      }
     >
       <div className="border-line bg-surface/90 mx-auto flex max-w-7xl items-center gap-2 rounded-lg border px-2 py-1.5 shadow-xl backdrop-blur sm:gap-4 sm:px-4 sm:py-2">
         <button
@@ -242,6 +259,33 @@ export function Timeline({
               );
             })}
           </div>
+          {compact && (
+            <div
+              ref={chips}
+              data-testid="era-chips"
+              className="-mx-1 mt-1 flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-1 pb-0.5"
+            >
+              {scale.segments.map((s) => {
+                const active = s.era.id === era?.id;
+                return (
+                  <button
+                    key={s.era.id}
+                    type="button"
+                    aria-current={active}
+                    title={tEras(`${atlas.slug}.${s.era.id}`)}
+                    onClick={() => go(s.from)}
+                    className={`min-h-8 shrink-0 rounded-full px-3 text-xs whitespace-nowrap ${
+                      active
+                        ? "bg-accent text-on-accent font-semibold"
+                        : "bg-bg text-muted border-line border"
+                    }`}
+                  >
+                    {tShort(`${atlas.slug}.${s.era.id}`)}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </section>

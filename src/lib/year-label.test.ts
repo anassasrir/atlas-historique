@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { centuryKey, isolateLtr, yearLabel, yearText } from "./year-label";
+import { centuryKey, isolateLtr, shortKey, yearLabel, yearText } from "./year-label";
 
 describe("centuryKey", () => {
   it("siècle avant notre ère : phrase dédiée", () => {
@@ -64,5 +64,14 @@ describe("yearText", () => {
     expect(yearText(-100, "fr")).toBe("100 av. J.-C.");
     expect(yearText(-100, "en")).toBe("100 BC");
     expect(yearText(-100, "ar")).toBe("100 ق.م");
+  });
+});
+
+describe("shortKey", () => {
+  it("garde le calendrier de la ligne complète, sans les siècles", () => {
+    expect(shortKey("yearLine")).toBe("yearShortHijri");
+    expect(shortKey("yearLineBce")).toBe("yearShortBce");
+    expect(shortKey("yearLineGregorian")).toBe("yearShort");
+    expect(shortKey("yearLineBeforeHijra")).toBe("yearShort");
   });
 });
