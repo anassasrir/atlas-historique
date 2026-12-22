@@ -6,46 +6,46 @@ Q12192963,mosquee-al-aqsa,mosquee,,muslim,
 Q183562,grande-mosquee-des-omeyyades,mosquee,,muslim,
 Q499517,qusayr-amra,palais,,muslim,
 Q2456319,palais-de-hisham,palais,,muslim,
-Q1255269,grande-mosquee-de-kairouan,mosquee,,muslim,
-Q1291779,mosquee-zitouna,mosquee,,muslim,
+Q1255269,grande-mosquee-de-kairouan,mosquee,,muslim;african,
+Q1291779,mosquee-zitouna,mosquee,,muslim;african,
 Q33200,mosquee-de-cordoue,mosquee,,muslim;european,
-Q3430097,ribat-de-monastir,citadelle,,muslim,
+Q3430097,ribat-de-monastir,citadelle,,muslim;african,
 Q1481968,grande-mosquee-d-alep,mosquee,715,muslim,Sans date sur Wikidata ; commencée sous al-Walid Ier (AV-3-020)
 Q211252,madinat-al-zahra,palais,936,muslim;european,Wikidata au siècle près (Xe) ; fondation en 936 sous Abd al-Rahman III (AV-3-020)
 Q593115,grande-mosquee-de-samarra,mosquee,,muslim,
 Q771059,forteresse-d-oukhaidir,palais,775,muslim,Wikidata au siècle près ; date habituelle vers 775 (AV-3-020)
-Q378014,mosquee-al-quaraouiyine,mosquee,,muslim,
-Q919958,grande-mosquee-de-sousse,mosquee,,muslim,
-Q915413,mosquee-ibn-touloun,mosquee,,muslim,
+Q378014,mosquee-al-quaraouiyine,mosquee,,muslim;african,
+Q919958,grande-mosquee-de-sousse,mosquee,,muslim;african,
+Q915413,mosquee-ibn-touloun,mosquee,,muslim;african,
 Q1256501,grande-mosquee-d-ispahan,mosquee,771,muslim,Sans date sur Wikidata ; première mosquée abbasside (AV-3-020)
 Q1268850,mausolee-des-samanides,mausolee,,muslim,
-Q312342,mosquee-al-azhar,mosquee,,muslim,
+Q312342,mosquee-al-azhar,mosquee,,muslim;african,
 Q838359,mausolee-de-l-imam-ali,sanctuaire,,muslim,
 Q606763,gonbad-e-qabus,mausolee,,muslim,
-Q775838,mosquee-al-hakim,mosquee,,muslim,
+Q775838,mosquee-al-hakim,mosquee,,muslim;african,
 Q1354033,aljaferia,palais,1065,muslim;european,Sans date sur Wikidata ; palais des Banu Hud (AV-3-020)
-Q2989371,grande-mosquee-de-tlemcen,mosquee,,muslim,
+Q2989371,grande-mosquee-de-tlemcen,mosquee,,muslim;african,
 Q4294007,minaret-kalon,minaret,,muslim,
 Q671935,chah-e-zindeh,mausolee,,muslim,
-Q1137533,mosquee-koutoubia,mosquee,,muslim,
-Q12192954,mosquee-de-tinmel,mosquee,,muslim,
+Q1137533,mosquee-koutoubia,mosquee,,muslim;african,
+Q12192954,mosquee-de-tinmel,mosquee,,muslim;african,
 Q206231,citadelle-d-alep,citadelle,,muslim,
-Q1988240,citadelle-du-caire,citadelle,,muslim,
-Q579331,tour-hassan,minaret,,muslim,
+Q1988240,citadelle-du-caire,citadelle,,muslim;african,
+Q579331,tour-hassan,minaret,,muslim;african,
 Q834479,giralda,minaret,,muslim;european,
 Q192981,minaret-de-djam,minaret,,muslim,
 Q187635,qutb-minar,minaret,1199,muslim,Sans date sur Wikidata ; commencé sous Qutb ud-Din Aibak (AV-3-020)
-Q2035513,grande-mosquee-de-kilwa,mosquee,,muslim,
+Q2035513,grande-mosquee-de-kilwa,mosquee,,muslim;african,
 Q581641,grande-mosquee-de-divrigi,mosquee,,muslim;european,
 Q1791841,sanctuaire-de-l-imam-reza,sanctuaire,818,muslim,Wikidata donne 1418 (mosquée de Goharshad) ; sépulture de l'imam Reza en 818 (AV-3-020)
 Q15260416,madrasa-al-mustansiriya,madrasa,1227,muslim,Wikidata au siècle près ; fondée en 1227 sous al-Mustansir (AV-3-020)
 Q47476,alhambra,palais,,muslim;european,
-Q1237010,complexe-de-qala-oun,madrasa,,muslim,
+Q1237010,complexe-de-qala-oun,madrasa,,muslim;african,
 Q20645774,dome-de-soltaniyeh,mausolee,1302,muslim,Sans date sur Wikidata ; mausolée d'Oljeitu (AV-3-020)
-Q2480949,mosquee-djinguereber,mosquee,,muslim,
-Q1265294,medersa-de-sankore,madrasa,,muslim,
-Q29660,medersa-bou-inania,madrasa,1350,muslim,Sans date sur Wikidata ; construite de 1350 à 1355 (AV-3-020)
-Q1430119,mosquee-madrasa-du-sultan-hassan,madrasa,,muslim,
+Q2480949,mosquee-djinguereber,mosquee,,muslim;african,
+Q1265294,medersa-de-sankore,madrasa,,muslim;african,
+Q29660,medersa-bou-inania,madrasa,1350,muslim;african,Sans date sur Wikidata ; construite de 1350 à 1355 (AV-3-020)
+Q1430119,mosquee-madrasa-du-sultan-hassan,madrasa,,muslim;african,
 Q820842,grande-mosquee-de-xi-an,mosquee,1384,muslim,Bâtiments actuels de 1384 ; la fondation en 742 est traditionnelle et discutée (AV-3-020)
 Q1256223,gour-emir,mausolee,,muslim,
 Q679218,mosquee-bibi-khanym,mosquee,,muslim,
@@ -58,7 +58,7 @@ Q170495,palais-de-topkapi,palais,,muslim;european,
 Q2393693,grande-mosquee-de-demak,mosquee,,muslim,
 Q178643,mosquee-suleymaniye,mosquee,,muslim;european,
 Q189648,tombe-d-humayun,mausolee,,muslim,
-Q1560540,medersa-ben-youssef,madrasa,,muslim,
+Q1560540,medersa-ben-youssef,madrasa,,muslim;african,
 Q179046,fatehpur-sikri,palais,,muslim,
 Q184534,mosquee-selimiye,mosquee,,muslim;european,
 Q1771696,charminar,minaret,,muslim,
@@ -70,9 +70,9 @@ Q2352054,mosquee-de-wazir-khan,mosquee,,muslim,
 Q233678,jama-masjid-de-delhi,mosquee,,muslim,
 Q192295,gol-gumbaz,mausolee,,muslim,
 Q330872,mosquee-badshahi,mosquee,,muslim,
-Q652046,mosquee-mohammed-ali,mosquee,,muslim,
-Q683632,grande-mosquee-de-djenne,mosquee,,muslim,
-Q41346,mosquee-hassan-ii,mosquee,,muslim,
+Q652046,mosquee-mohammed-ali,mosquee,,muslim;african,
+Q683632,grande-mosquee-de-djenne,mosquee,,muslim;african,
+Q41346,mosquee-hassan-ii,mosquee,,muslim;african,
 Q721817,basilique-saint-vital,eglise,547,european,Année saisie à la main (AV-E-2-001)
 Q5908,cathedrale-d-aix-la-chapelle,eglise,805,european,Année saisie à la main (AV-E-2-001)
 Q651388,abbaye-du-mont-saint-michel,abbaye,966,european,Année saisie à la main (AV-E-2-001)
@@ -255,3 +255,24 @@ Q928541,ange-de-l-independance,memorial,,americas,
 Q1072510,chateau-de-chapultepec,palais,1785,americas,Année saisie à la main (AV-E-2-001)
 Q7350,canal-de-panama,ouvrage,1914,americas,Année saisie à la main (AV-E-2-001)
 Q2227269,sanctuaire-de-las-lajas,sanctuaire,,americas,
+Q37200,grande-pyramide-de-gizeh,pyramide,~-2560,african,Année saisie à la main (AV-F-2-002)
+Q522862,temple-de-karnak,temple,~-2000,african,Année saisie à la main (AV-F-2-002)
+Q133423,vallee-des-rois,site,~-1539,african,Année saisie à la main (AV-F-2-002)
+Q134140,temples-d-abou-simbel,temple,~-1264,african,Année saisie à la main (AV-F-2-002)
+Q191504,leptis-magna,site,~-650,african,Année saisie à la main (AV-F-2-002)
+Q32378,dougga,site,~-400,african,Année saisie à la main (AV-F-2-002)
+Q245062,temples-de-philae,temple,~-380,african,Année saisie à la main (AV-F-2-002)
+Q456939,pyramides-de-meroe,pyramide,~-300,african,Année saisie à la main (AV-F-2-002)
+Q391215,volubilis,site,~-300,african,Année saisie à la main (AV-F-2-002)
+Q459629,timgad,site,100,african,Année saisie à la main (AV-F-2-002)
+Q2914326,amphitheatre-d-el-jem,theatre,~238,african,Année saisie à la main (AV-F-2-002)
+Q595895,monastere-de-debre-damo,abbaye,~550,african,Année saisie à la main (AV-F-2-002)
+Q209217,grand-zimbabwe,site,~1100,african,Année saisie à la main (AV-F-2-002)
+Q642979,eglises-de-lalibela,eglise,~1200,african,Année saisie à la main (AV-F-2-002)
+Q938685,ruines-de-khami,site,~1450,african,Année saisie à la main (AV-F-2-002)
+Q55264655,chateau-d-elmina,citadelle,1482,african,Année saisie à la main (AV-F-2-002)
+Q503823,tombeau-des-askia,mausolee,1495,muslim;african,Année saisie à la main (AV-F-2-002)
+Q379080,fort-jesus,citadelle,1593,african,Année saisie à la main (AV-F-2-002)
+Q2425839,palais-royaux-d-abomey,palais,~1625,african,Année saisie à la main (AV-F-2-002)
+Q464695,fasil-ghebbi,citadelle,~1636,african,Année saisie à la main (AV-F-2-002)
+Q309426,tombeaux-de-kasubi,mausolee,1882,african,Année saisie à la main (AV-F-2-002)
