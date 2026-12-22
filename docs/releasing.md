@@ -39,6 +39,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | 6 — Période contemporaine | v0.5.0           |
 | Atlas européen            | v0.6.0 à v1.0.0  |
 | Atlas des Amériques       | v0.7.0 à v0.13.0 |
+| Fiches à la demande       | v1.1.0           |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
