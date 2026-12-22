@@ -1,75 +1,75 @@
 wikidata_id,slug,category,from,spheres,note
-Q428858,mosquee-al-haram,mosquee,610,muslim,Sans date de fondation sur Wikidata ; montrée dès le début de l'atlas (AV-3-020)
-Q486080,mosquee-du-prophete,mosquee,,muslim,
-Q172077,dome-du-rocher,sanctuaire,,muslim,
-Q12192963,mosquee-al-aqsa,mosquee,,muslim,
-Q183562,grande-mosquee-des-omeyyades,mosquee,,muslim,
-Q499517,qusayr-amra,palais,,muslim,
-Q2456319,palais-de-hisham,palais,,muslim,
+Q428858,mosquee-al-haram,mosquee,610,muslim;asian,Sans date de fondation sur Wikidata ; montrée dès le début de l'atlas (AV-3-020)
+Q486080,mosquee-du-prophete,mosquee,,muslim;asian,
+Q172077,dome-du-rocher,sanctuaire,,muslim;asian,
+Q12192963,mosquee-al-aqsa,mosquee,,muslim;asian,
+Q183562,grande-mosquee-des-omeyyades,mosquee,,muslim;asian,
+Q499517,qusayr-amra,palais,,muslim;asian,
+Q2456319,palais-de-hisham,palais,,muslim;asian,
 Q1255269,grande-mosquee-de-kairouan,mosquee,,muslim;african,
 Q1291779,mosquee-zitouna,mosquee,,muslim;african,
 Q33200,mosquee-de-cordoue,mosquee,,muslim;european,
 Q3430097,ribat-de-monastir,citadelle,,muslim;african,
-Q1481968,grande-mosquee-d-alep,mosquee,715,muslim,Sans date sur Wikidata ; commencée sous al-Walid Ier (AV-3-020)
+Q1481968,grande-mosquee-d-alep,mosquee,715,muslim;asian,Sans date sur Wikidata ; commencée sous al-Walid Ier (AV-3-020)
 Q211252,madinat-al-zahra,palais,936,muslim;european,Wikidata au siècle près (Xe) ; fondation en 936 sous Abd al-Rahman III (AV-3-020)
-Q593115,grande-mosquee-de-samarra,mosquee,,muslim,
-Q771059,forteresse-d-oukhaidir,palais,775,muslim,Wikidata au siècle près ; date habituelle vers 775 (AV-3-020)
+Q593115,grande-mosquee-de-samarra,mosquee,,muslim;asian,
+Q771059,forteresse-d-oukhaidir,palais,775,muslim;asian,Wikidata au siècle près ; date habituelle vers 775 (AV-3-020)
 Q378014,mosquee-al-quaraouiyine,mosquee,,muslim;african,
 Q919958,grande-mosquee-de-sousse,mosquee,,muslim;african,
 Q915413,mosquee-ibn-touloun,mosquee,,muslim;african,
-Q1256501,grande-mosquee-d-ispahan,mosquee,771,muslim,Sans date sur Wikidata ; première mosquée abbasside (AV-3-020)
-Q1268850,mausolee-des-samanides,mausolee,,muslim,
+Q1256501,grande-mosquee-d-ispahan,mosquee,771,muslim;asian,Sans date sur Wikidata ; première mosquée abbasside (AV-3-020)
+Q1268850,mausolee-des-samanides,mausolee,,muslim;asian,
 Q312342,mosquee-al-azhar,mosquee,,muslim;african,
-Q838359,mausolee-de-l-imam-ali,sanctuaire,,muslim,
-Q606763,gonbad-e-qabus,mausolee,,muslim,
+Q838359,mausolee-de-l-imam-ali,sanctuaire,,muslim;asian,
+Q606763,gonbad-e-qabus,mausolee,,muslim;asian,
 Q775838,mosquee-al-hakim,mosquee,,muslim;african,
 Q1354033,aljaferia,palais,1065,muslim;european,Sans date sur Wikidata ; palais des Banu Hud (AV-3-020)
 Q2989371,grande-mosquee-de-tlemcen,mosquee,,muslim;african,
-Q4294007,minaret-kalon,minaret,,muslim,
-Q671935,chah-e-zindeh,mausolee,,muslim,
+Q4294007,minaret-kalon,minaret,,muslim;asian,
+Q671935,chah-e-zindeh,mausolee,,muslim;asian,
 Q1137533,mosquee-koutoubia,mosquee,,muslim;african,
 Q12192954,mosquee-de-tinmel,mosquee,,muslim;african,
-Q206231,citadelle-d-alep,citadelle,,muslim,
+Q206231,citadelle-d-alep,citadelle,,muslim;asian,
 Q1988240,citadelle-du-caire,citadelle,,muslim;african,
 Q579331,tour-hassan,minaret,,muslim;african,
 Q834479,giralda,minaret,,muslim;european,
-Q192981,minaret-de-djam,minaret,,muslim,
-Q187635,qutb-minar,minaret,1199,muslim,Sans date sur Wikidata ; commencé sous Qutb ud-Din Aibak (AV-3-020)
+Q192981,minaret-de-djam,minaret,,muslim;asian,
+Q187635,qutb-minar,minaret,1199,muslim;asian,Sans date sur Wikidata ; commencé sous Qutb ud-Din Aibak (AV-3-020)
 Q2035513,grande-mosquee-de-kilwa,mosquee,,muslim;african,
-Q581641,grande-mosquee-de-divrigi,mosquee,,muslim;european,
-Q1791841,sanctuaire-de-l-imam-reza,sanctuaire,818,muslim,Wikidata donne 1418 (mosquée de Goharshad) ; sépulture de l'imam Reza en 818 (AV-3-020)
-Q15260416,madrasa-al-mustansiriya,madrasa,1227,muslim,Wikidata au siècle près ; fondée en 1227 sous al-Mustansir (AV-3-020)
+Q581641,grande-mosquee-de-divrigi,mosquee,,muslim;european;asian,
+Q1791841,sanctuaire-de-l-imam-reza,sanctuaire,818,muslim;asian,Wikidata donne 1418 (mosquée de Goharshad) ; sépulture de l'imam Reza en 818 (AV-3-020)
+Q15260416,madrasa-al-mustansiriya,madrasa,1227,muslim;asian,Wikidata au siècle près ; fondée en 1227 sous al-Mustansir (AV-3-020)
 Q47476,alhambra,palais,,muslim;european,
 Q1237010,complexe-de-qala-oun,madrasa,,muslim;african,
-Q20645774,dome-de-soltaniyeh,mausolee,1302,muslim,Sans date sur Wikidata ; mausolée d'Oljeitu (AV-3-020)
+Q20645774,dome-de-soltaniyeh,mausolee,1302,muslim;asian,Sans date sur Wikidata ; mausolée d'Oljeitu (AV-3-020)
 Q2480949,mosquee-djinguereber,mosquee,,muslim;african,
 Q1265294,medersa-de-sankore,madrasa,,muslim;african,
 Q29660,medersa-bou-inania,madrasa,1350,muslim;african,Sans date sur Wikidata ; construite de 1350 à 1355 (AV-3-020)
 Q1430119,mosquee-madrasa-du-sultan-hassan,madrasa,,muslim;african,
-Q820842,grande-mosquee-de-xi-an,mosquee,1384,muslim,Bâtiments actuels de 1384 ; la fondation en 742 est traditionnelle et discutée (AV-3-020)
-Q1256223,gour-emir,mausolee,,muslim,
-Q679218,mosquee-bibi-khanym,mosquee,,muslim,
-Q46069,mausolee-de-khoja-ahmed-yasavi,mausolee,1389,muslim,Wikidata vers 1400 ; commencé sur ordre de Timour en 1389 (AV-3-020)
-Q1373583,registan,madrasa,,muslim,
-Q608580,observatoire-d-ulugh-beg,observatoire,,muslim,
-Q1549086,mosquee-verte-de-brousse,mosquee,,muslim;european,
-Q12506,sainte-sophie,mosquee,1453,muslim;european,Église de 537 ; montrée comme mosquée à partir de 1453 (AV-3-020)
-Q170495,palais-de-topkapi,palais,,muslim;european,
-Q2393693,grande-mosquee-de-demak,mosquee,,muslim,
-Q178643,mosquee-suleymaniye,mosquee,,muslim;european,
-Q189648,tombe-d-humayun,mausolee,,muslim,
+Q820842,grande-mosquee-de-xi-an,mosquee,1384,muslim;asian,Bâtiments actuels de 1384 ; la fondation en 742 est traditionnelle et discutée (AV-3-020)
+Q1256223,gour-emir,mausolee,,muslim;asian,
+Q679218,mosquee-bibi-khanym,mosquee,,muslim;asian,
+Q46069,mausolee-de-khoja-ahmed-yasavi,mausolee,1389,muslim;asian,Wikidata vers 1400 ; commencé sur ordre de Timour en 1389 (AV-3-020)
+Q1373583,registan,madrasa,,muslim;asian,
+Q608580,observatoire-d-ulugh-beg,observatoire,,muslim;asian,
+Q1549086,mosquee-verte-de-brousse,mosquee,,muslim;european;asian,
+Q12506,sainte-sophie,mosquee,1453,muslim;european;asian,Église de 537 ; montrée comme mosquée à partir de 1453 (AV-3-020)
+Q170495,palais-de-topkapi,palais,,muslim;european;asian,
+Q2393693,grande-mosquee-de-demak,mosquee,,muslim;asian,
+Q178643,mosquee-suleymaniye,mosquee,,muslim;european;asian,
+Q189648,tombe-d-humayun,mausolee,,muslim;asian,
 Q1560540,medersa-ben-youssef,madrasa,,muslim;african,
-Q179046,fatehpur-sikri,palais,,muslim,
+Q179046,fatehpur-sikri,palais,,muslim;asian,
 Q184534,mosquee-selimiye,mosquee,,muslim;european,
-Q1771696,charminar,minaret,,muslim,
-Q856356,mosquee-du-cheikh-lotfallah,mosquee,,muslim,
-Q643098,mosquee-du-shah,mosquee,,muslim,
-Q80541,mosquee-bleue,mosquee,,muslim;european,
-Q9141,taj-mahal,mausolee,,muslim,
-Q2352054,mosquee-de-wazir-khan,mosquee,,muslim,
-Q233678,jama-masjid-de-delhi,mosquee,,muslim,
-Q192295,gol-gumbaz,mausolee,,muslim,
-Q330872,mosquee-badshahi,mosquee,,muslim,
+Q1771696,charminar,minaret,,muslim;asian,
+Q856356,mosquee-du-cheikh-lotfallah,mosquee,,muslim;asian,
+Q643098,mosquee-du-shah,mosquee,,muslim;asian,
+Q80541,mosquee-bleue,mosquee,,muslim;european;asian,
+Q9141,taj-mahal,mausolee,,muslim;asian,
+Q2352054,mosquee-de-wazir-khan,mosquee,,muslim;asian,
+Q233678,jama-masjid-de-delhi,mosquee,,muslim;asian,
+Q192295,gol-gumbaz,mausolee,,muslim;asian,
+Q330872,mosquee-badshahi,mosquee,,muslim;asian,
 Q652046,mosquee-mohammed-ali,mosquee,,muslim;african,
 Q683632,grande-mosquee-de-djenne,mosquee,,muslim;african,
 Q41346,mosquee-hassan-ii,mosquee,,muslim;african,
@@ -172,14 +172,14 @@ Q850042,cathedrale-d-uppsala,eglise,,european,
 Q208559,drottningholm,palais,1662,european,Année saisie à la main (AV-E-2-001)
 Q1292442,suomenlinna,citadelle,,european,
 Q136893,chateau-de-turku,citadelle,~1280,european,Année saisie à la main (AV-E-2-001)
-Q1294648,cathedrale-d-etchmiadzin,eglise,~303,european,Année saisie à la main (AV-E-2-001)
-Q2423898,monastere-de-haghpat,abbaye,976,european,Année saisie à la main (AV-E-2-001)
-Q1152972,cathedrale-de-svetitskhoveli,eglise,1010,european,Année saisie à la main (AV-E-2-001)
-Q679979,monastere-de-gelati,abbaye,,european,
-Q196161,cathedrale-d-ani,eglise,989,european,Année saisie à la main (AV-E-2-001)
-Q1419157,monastere-de-sumela,abbaye,~386,european,Année saisie à la main (AV-E-2-001)
-Q89917,murailles-de-constantinople,citadelle,413,european,Année saisie à la main (AV-E-2-001)
-Q849489,eglise-saint-sauveur-in-chora,eglise,~1077,european,Année saisie à la main (AV-E-2-001)
+Q1294648,cathedrale-d-etchmiadzin,eglise,~303,european;asian,Année saisie à la main (AV-E-2-001)
+Q2423898,monastere-de-haghpat,abbaye,976,european;asian,Année saisie à la main (AV-E-2-001)
+Q1152972,cathedrale-de-svetitskhoveli,eglise,1010,european;asian,Année saisie à la main (AV-E-2-001)
+Q679979,monastere-de-gelati,abbaye,,european;asian,
+Q196161,cathedrale-d-ani,eglise,989,european;asian,Année saisie à la main (AV-E-2-001)
+Q1419157,monastere-de-sumela,abbaye,~386,european;asian,Année saisie à la main (AV-E-2-001)
+Q89917,murailles-de-constantinople,citadelle,413,european;asian,Année saisie à la main (AV-E-2-001)
+Q849489,eglise-saint-sauveur-in-chora,eglise,~1077,european;asian,Année saisie à la main (AV-E-2-001)
 Q29238,pyramide-du-soleil,pyramide,~200,americas,Année saisie à la main (AV-E-2-001)
 Q2185890,temple-i-de-tikal,pyramide,~732,americas,Année saisie à la main (AV-E-2-001)
 Q2559153,temple-des-inscriptions,pyramide,~683,americas,Année saisie à la main (AV-E-2-001)
@@ -276,3 +276,28 @@ Q379080,fort-jesus,citadelle,1593,african,Année saisie à la main (AV-F-2-002)
 Q2425839,palais-royaux-d-abomey,palais,~1625,african,Année saisie à la main (AV-F-2-002)
 Q464695,fasil-ghebbi,citadelle,~1636,african,Année saisie à la main (AV-F-2-002)
 Q309426,tombeaux-de-kasubi,mausolee,1882,african,Année saisie à la main (AV-F-2-002)
+Q5725,mohenjo-daro,site,~-2500,asian,Année saisie à la main (AV-S-2-002)
+Q202927,ziggourat-d-our,temple,~-2100,asian,Année saisie à la main (AV-S-2-002)
+Q129072,persepolis,palais,~-518,asian,Année saisie à la main (AV-S-2-002)
+Q12501,grande-muraille,ouvrage,~-220,asian,Année saisie à la main (AV-S-2-002)
+Q910180,mausolee-de-qin-shi-huang,mausolee,~-210,asian,Année saisie à la main (AV-S-2-002)
+Q181123,stupa-de-sanchi,sanctuaire,~-250,asian,Année saisie à la main (AV-S-2-002)
+Q184427,grottes-d-ajanta,temple,~-200,asian,Année saisie à la main (AV-S-2-002)
+Q5788,petra,site,~-100,asian,Année saisie à la main (AV-S-2-002)
+Q43286,grottes-de-mogao,temple,366,asian,Année saisie à la main (AV-S-2-002)
+Q4513,temple-de-la-mahabodhi,temple,~500,asian,Année saisie à la main (AV-S-2-002)
+Q189616,grottes-d-ellora,temple,~600,asian,Année saisie à la main (AV-S-2-002)
+Q261932,horyu-ji,temple,607,asian,Année saisie à la main (AV-S-2-002)
+Q460367,todai-ji,temple,752,asian,Année saisie à la main (AV-S-2-002)
+Q408318,bulguksa,temple,774,asian,Année saisie à la main (AV-S-2-002)
+Q42798,borobudur,temple,~800,asian,Année saisie à la main (AV-S-2-002)
+Q47721,prambanan,temple,~850,asian,Année saisie à la main (AV-S-2-002)
+Q485727,temple-d-ananda,temple,1105,asian,Année saisie à la main (AV-S-2-002)
+Q43473,angkor-vat,temple,~1150,asian,Année saisie à la main (AV-S-2-002)
+Q752091,temple-du-soleil-de-konark,temple,~1250,asian,Année saisie à la main (AV-S-2-002)
+Q482485,gyeongbokgung,palais,1395,asian,Année saisie à la main (AV-S-2-002)
+Q80290,cite-interdite,palais,1420,asian,Année saisie à la main (AV-S-2-002)
+Q125445,temple-du-ciel,temple,1420,asian,Année saisie à la main (AV-S-2-002)
+Q188754,chateau-de-himeji,citadelle,1609,asian,Année saisie à la main (AV-S-2-002)
+Q71229,palais-du-potala,palais,1645,asian,Année saisie à la main (AV-S-2-002)
+Q464535,pagode-shwedagon,sanctuaire,~1400,asian,Année saisie à la main (AV-S-2-002)
