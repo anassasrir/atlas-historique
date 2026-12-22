@@ -4,6 +4,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.18.0] — 2026-12-23 — En-tête sur téléphone
+
+### En bref
+
+Sur téléphone, l'en-tête suit la maquette : une flèche ramène à la page parente (le portail depuis la carte, la carte depuis une fiche), le titre de l'atlas, un menu ⋯ qui regroupe les langues et les sources, et la loupe. Le bouton « Accueil » et le sélecteur « FR » restent sur ordinateur.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman?annee=1099` : la flèche ramène au portail ; ⋯ ouvre Français, العربية, English, puis « Sources et licences ».
+- `/fr/musulman/dynasties/almoravides` : la flèche ramène à la carte de l'atlas.
+- `/fr` : pas de flèche sur le portail.
+
+### Détails
+
+#### Interface
+
+- Flèche retour (`HomeButton`, cible donnée par `SiteHeader` : `back="map" | "portal"`).
+- Menu de l'en-tête sur téléphone (`LanguageSwitcher`) : langues, sources ; loupe sans cadre.
+
 ## [1.17.0] — 2026-12-23 — Page de dynastie sur téléphone
 
 ### En bref
