@@ -345,7 +345,9 @@
       "toggle": "Calques",
       "move": "Déplacer la barre des calques (glisser ou flèches)",
       "reset": "Replacer la barre des calques",
-      "goods": "Principaux échanges :"
+      "goods": "Principaux échanges :",
+      "showAll": "Tout afficher",
+      "hideAll": "Tout masquer"
     },
     "legendToggle": "Légende",
     "legendFold": "Replier la légende",

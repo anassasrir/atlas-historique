@@ -42,6 +42,21 @@ test.describe("calques de la carte (3.4)", () => {
     await expect(page).not.toHaveURL(/calques=/);
   });
 
+  test("un bouton masque tous les calques, puis les réaffiche", async ({ page }) => {
+    await openMap(page, "annee=1099");
+    const bar = page.getByRole("toolbar", { name: "Calques de la carte" });
+    const all = page.getByTestId("layers-all");
+    await expect(all).toHaveText(/Tout masquer/);
+    await all.click();
+    for (const key of ["cities", "monuments", "routes", "naval", "battles", "figures"])
+      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "false");
+    await expect(page).toHaveURL(/calques=(&|$)/);
+    await expect(all).toHaveText(/Tout afficher/);
+    await all.click();
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page).not.toHaveURL(/calques=/);
+  });
+
   test("siège de Jérusalem en 1099 : infobulle, puis article Wikipédia une fois épinglée", async ({
     page,
   }) => {
