@@ -58,7 +58,7 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.getByTestId("portal-view-religion").click();
     const entries = page.locator("[data-testid^=portal-region-]");
     await expect(entries).toHaveCount(5);
-    await expect(page.locator("[data-region][data-status=active]")).toHaveCount(4);
+    await expect(page.locator("[data-region][data-status=active]")).toHaveCount(5);
     await page.getByTestId("portal-region-musulman").click();
     await expect(page).toHaveURL(/\/fr\/musulman/);
     await page.goto("/fr");
@@ -82,7 +82,7 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.goto("/fr");
     await expect(page.getByTestId("portal-map")).toBeHidden();
     const cards = page.getByTestId("portal-list").locator("[data-testid^=atlas-card-]");
-    await expect(cards).toHaveCount(9);
+    await expect(cards).toHaveCount(10);
     await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
     await expect(page.getByTestId("atlas-card-mondial")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
