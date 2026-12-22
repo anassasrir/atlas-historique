@@ -67,3 +67,32 @@ test.describe("Atlas africain (étape 1)", () => {
     await expect(page.getByRole("link", { name: /Royaume de Koush/ })).toBeVisible();
   });
 });
+
+test.describe("Atlas africain (étape 2) : royaumes reconstitués", () => {
+  test("Aksoum en 500 : une seule entrée de légende, même avec forme et zone", async ({ page }) => {
+    const tooltip = await hoverAt(page, 500, 38.72, 14.13);
+    await expect(tooltip).toContainText("Royaume d'Aksoum", { timeout: 10_000 });
+    await expect(
+      page.getByTestId("map-legend").getByText("Royaume d'Aksoum", { exact: true }),
+    ).toHaveCount(1);
+  });
+
+  test("Grand Zimbabwe en 1300 : royaume du Zimbabwe", async ({ page }) => {
+    const tooltip = await hoverAt(page, 1300, 30.93, -20.27);
+    await expect(tooltip).toContainText("Royaume du Zimbabwe", { timeout: 10_000 });
+  });
+
+  test("Benin City en 1600 : royaume du Bénin", async ({ page }) => {
+    const tooltip = await hoverAt(page, 1600, 5.62, 6.34);
+    await expect(tooltip).toContainText("Royaume du Bénin", { timeout: 10_000 });
+  });
+
+  test("Lalibela dans l'index de recherche, route de la kola dans les calques", async ({
+    request,
+  }) => {
+    const index = await (await request.get("/fr/africain/search.json")).text();
+    expect(index).toContain("Lalibela");
+    const layers = await (await request.get("/atlas/africain/layers.fr.json")).text();
+    expect(layers).toContain("route-de-la-kola");
+  });
+});
