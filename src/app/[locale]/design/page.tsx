@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense, type ReactNode } from "react";
-import { ATLASES } from "@/atlases/config";
+import { ATLASES, REGION_ENTRIES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
+import { AtlasRow } from "@/components/AtlasRow";
 import { AtlasTitle } from "@/components/AtlasTitle";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { EntityImage } from "@/components/EntityImage";
@@ -230,6 +231,17 @@ export default async function DesignPage({ params }: PageProps<"/[locale]/design
         <div className="max-w-sm">
           <Specimen name="AtlasCard" file="src/components/AtlasCard.tsx">
             <AtlasCard atlas={openAtlas} />
+          </Specimen>
+        </div>
+        <div className="mt-6 max-w-sm">
+          <Specimen name="AtlasRow" file="src/components/AtlasRow.tsx">
+            <ul className="grid gap-2">
+              {[REGION_ENTRIES[0]!, REGION_ENTRIES.at(-1)!].map((entry) => (
+                <li key={entry.slug}>
+                  <AtlasRow entry={entry} />
+                </li>
+              ))}
+            </ul>
           </Specimen>
         </div>
       </section>
