@@ -16,16 +16,9 @@ import {
 } from "./map-layers";
 
 describe("calques dans l'adresse", () => {
-  it("sans paramètre, tous les calques", () => {
-    expect(parseLayers(undefined)).toEqual([
-      "cities",
-      "monuments",
-      "routes",
-      "naval",
-      "battles",
-      "figures",
-    ]);
-    expect(parseLayers(null)).toHaveLength(6);
+  it("sans paramètre, aucun calque", () => {
+    expect(parseLayers(undefined)).toEqual([]);
+    expect(parseLayers(null)).toEqual([]);
   });
 
   it("lit les clés françaises dans l'ordre des boutons, ignore les inconnues", () => {
@@ -33,12 +26,12 @@ describe("calques dans l'adresse", () => {
     expect(parseLayers("")).toEqual([]);
   });
 
-  it("écrit la liste, ou rien quand tous sont actifs", () => {
+  it("écrit la liste, ou rien quand aucun n'est actif", () => {
     expect(layersParam(["battles", "cities"])).toBe("villes,batailles");
-    expect(layersParam([])).toBe("");
-    expect(
-      layersParam(["figures", "battles", "naval", "routes", "monuments", "cities"]),
-    ).toBeNull();
+    expect(layersParam([])).toBeNull();
+    expect(layersParam(["figures", "battles", "naval", "routes", "monuments", "cities"])).toBe(
+      "villes,monuments,routes,navales,batailles,personnages",
+    );
     expect(layersParam(["figures"])).toBe("personnages");
   });
 });

@@ -23,44 +23,46 @@ async function hoverCenter(page: Page) {
 }
 
 test.describe("calques de la carte (3.4)", () => {
-  test("boutons des calques : tous actifs, l'adresse garde ceux qu'on masque", async ({ page }) => {
+  test("boutons des calques : aucun actif par défaut, l'adresse garde ceux qu'on affiche", async ({
+    page,
+  }) => {
     await openMap(page, "annee=1099");
     const bar = page.getByRole("toolbar", { name: "Calques de la carte" });
     for (const key of ["cities", "monuments", "routes", "naval", "battles", "figures"])
-      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "true");
+      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "false");
 
     await bar.getByRole("button", { name: "Monuments" }).click();
-    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
-    await expect(page).toHaveURL(/calques=villes,routes,navales,batailles,personnages/);
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/calques=monuments/);
 
     await page.reload();
     await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
       timeout: MAP_READY,
     });
-    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "true");
     await bar.getByRole("button", { name: "Monuments" }).click();
     await expect(page).not.toHaveURL(/calques=/);
   });
 
-  test("un bouton masque tous les calques, puis les réaffiche", async ({ page }) => {
+  test("un bouton affiche tous les calques, puis les masque", async ({ page }) => {
     await openMap(page, "annee=1099");
     const bar = page.getByRole("toolbar", { name: "Calques de la carte" });
     const all = page.getByTestId("layers-all");
-    await expect(all).toHaveText(/Tout masquer/);
-    await all.click();
-    for (const key of ["cities", "monuments", "routes", "naval", "battles", "figures"])
-      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "false");
-    await expect(page).toHaveURL(/calques=(&|$)/);
     await expect(all).toHaveText(/Tout afficher/);
     await all.click();
-    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "true");
+    for (const key of ["cities", "monuments", "routes", "naval", "battles", "figures"])
+      await expect(bar.locator(`[data-layer="${key}"]`)).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/calques=villes,monuments,routes,navales,batailles,personnages/);
+    await expect(all).toHaveText(/Tout masquer/);
+    await all.click();
+    await expect(bar.locator('[data-layer="monuments"]')).toHaveAttribute("aria-pressed", "false");
     await expect(page).not.toHaveURL(/calques=/);
   });
 
   test("siège de Jérusalem en 1099 : infobulle, puis article Wikipédia une fois épinglée", async ({
     page,
   }) => {
-    await openMap(page, "annee=1099&z=7&c=35.22,31.78");
+    await openMap(page, "annee=1099&z=7&c=35.22,31.78&calques=batailles");
     const tooltip = page.getByTestId("layer-tooltip");
     await expect(async () => {
       await hoverCenter(page);

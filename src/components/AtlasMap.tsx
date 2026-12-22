@@ -167,7 +167,7 @@ export function AtlasMap({
   year,
   onYear,
   overlay,
-  initialLayers = LAYERS,
+  initialLayers = [],
   initialView = null,
 }: {
   atlas: Atlas;
@@ -176,7 +176,7 @@ export function AtlasMap({
   onYear?: (year: number) => void;
   /** Bandeau posé en bas de la carte (la frise, comme la maquette 02). */
   overlay?: ReactNode;
-  /** Calques actifs au chargement (`?calques=`), tous par défaut. */
+  /** Calques actifs au chargement (`?calques=`), aucun par défaut. */
   initialLayers?: readonly LayerKey[];
   /** Cadrage au chargement (`?z=&c=`), à défaut celui de l'atlas. */
   initialView?: View | null;
