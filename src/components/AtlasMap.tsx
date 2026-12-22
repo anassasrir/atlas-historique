@@ -512,6 +512,8 @@ export function AtlasMap({
       // gris. Un calque masqué n'est pas rendu, donc pas trouvé.
       const hit = (event: MapMouseEvent): Hover | null => {
         const { x, y } = event.point;
+        // Pointeur arrivé avant la fin du chargement du style : calques pas encore créés.
+        if (!instance.getLayer("points")) return null;
         // Hors de la zone, tout est recouvert : rien à survoler.
         if (!inExtent([event.lngLat.lng, event.lngLat.lat], atlas.extent)) {
           instance.getCanvas().style.cursor = "";
