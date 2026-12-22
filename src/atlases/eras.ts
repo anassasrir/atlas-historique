@@ -117,6 +117,20 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "colonial", from: 1818, to: 1946 },
     { id: "contemporary", from: 1947, to: null },
   ],
+  // Périodisation usuelle de l'histoire juive (Barnavi, _Histoire universelle des Juifs_) :
+  // exil de Babylone (586 av. J.-C.), destruction du Second Temple (70), conquête arabe (638),
+  // fin des gueonim (1038), expulsion d'Espagne (1492), édit de tolérance (1782), État
+  // d'Israël (1948) ; repères (AV-J-1-003).
+  juif: [
+    { id: "firstTemple", from: -1050, to: -587 },
+    { id: "secondTemple", from: -586, to: 70 },
+    { id: "talmudic", from: 71, to: 637 },
+    { id: "geonic", from: 638, to: 1038 },
+    { id: "medieval", from: 1039, to: 1491 },
+    { id: "earlyModern", from: 1492, to: 1781 },
+    { id: "emancipation", from: 1782, to: 1947 },
+    { id: "contemporary", from: 1948, to: null },
+  ],
   mondial: [
     { id: "bronze", from: -3000, to: -1201 },
     { id: "iron", from: -1200, to: -501 },

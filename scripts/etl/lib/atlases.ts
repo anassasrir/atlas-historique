@@ -139,6 +139,13 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapArea: [60, -11, 130, 38],
     gapsReport: "docs/a-verifier/vides-carte-hindou.md",
   },
+  juif: {
+    clip: [-180, -60, 180, 84],
+    clipTerritories: false,
+    gapArea: [-170, -56, 180, 72],
+    gapsReport: "docs/a-verifier/vides-carte-juif.md",
+    precision: 2,
+  },
   ameriques: {
     clip: [-170, -60, -25, 84],
     clipTerritories: true,

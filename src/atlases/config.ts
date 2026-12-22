@@ -264,6 +264,25 @@ export const ATLASES: readonly Atlas[] = [
     },
     calendars: ["gregorian"],
   },
+  {
+    // Royaumes juifs (AV-J-1-001) et lieux de culte de la diaspora (AV-J-1-002) : la monarchie
+    // unifiée ouvre la frise ; le monde entier, des synagogues de Cochin à celle de Newport.
+    slug: "juif",
+    status: "active",
+    theme: "jewish",
+    spheres: ["jewish"],
+    minYear: -1050,
+    defaultYear: -900,
+    view: { center: [35, 32], zoom: 3.5 },
+    extent: [-180, -60, 180, 80],
+    frame: [-180, -58, 180, 80],
+    portal: {
+      label: { at: [35.2, 31.8], corner: "bottom-left" },
+      panel: { at: [35, 28], corner: "top-left" },
+      colors: { land: "#5b4f7d", sea: "#1f1d2b", line: "#8f80bd", accent: "#c4b8ea" },
+    },
+    calendars: ["gregorian"],
+  },
 ];
 
 /** Entrée de la carte du portail. */
@@ -281,22 +300,11 @@ export const REGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(({ slug, s
 /**
  * Vue « Par religion ». Le monde musulman a une aire tirée de ses données ; les autres religions
  * ont un simple repère, sans territoire : Rome, Jérusalem, Bénarès et Luoyang (premier temple
- * bouddhique de Chine). Un atlas religieux ouvert est dans ATLASES ; les autres sont listés ici.
+ * bouddhique de Chine). Tous sont dans ATLASES.
  */
-export const RELIGION_ENTRIES: readonly PortalEntry[] = [
-  ...ATLASES.flatMap(({ slug, status, portal }) =>
-    portal && !portal.frame ? [{ slug, status, portal }] : [],
-  ),
-  {
-    slug: "juif",
-    status: "coming_soon",
-    portal: {
-      label: { at: [35.2, 31.8], corner: "bottom-left" },
-      panel: { at: [35, 28], corner: "top-left" },
-      colors: { land: "#5b4f7d", sea: "#1f1d2b", line: "#8f80bd", accent: "#c4b8ea" },
-    },
-  },
-];
+export const RELIGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(
+  ({ slug, status, portal }) => (portal && !portal.frame ? [{ slug, status, portal }] : []),
+);
 
 export type AtlasSlug = (typeof ATLASES)[number]["slug"];
 
