@@ -4,6 +4,36 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.5.0] — 2026-12-22 — Steppes, Tibet, Tarim et monuments d'Asie
+
+### En bref
+
+L'atlas asiatique comble ses plus grands vides : 16 États absents des données de frontières (Kéraïts, Naïmans, Tatars et Merkits avant Gengis Khan, Zhang Zhung et Gugé au Tibet, Loulan, Koutcha et Gaochang dans le Tarim, Jürchens de Mandchourie, Licchavi du Népal…) y figurent en zones reconstituées, avec 25 monuments (d'Angkor au Potala) et 3 routes commerciales.
+
+### Comment tester
+
+- `/fr/asiatique?annee=1100` : Kéraïts, Naïmans, Merkits, royaume de Gugé.
+- `/fr/asiatique?annee=0` : Zhang Zhung, Loulan et la route de la soie des Han.
+- `/fr/asiatique?annee=1200` : calque des monuments (Angkor Vat, Borobudur, Tōdai-ji).
+
+### Limites connues
+
+- **Zones reconstituées** : étendues approximatives autour d'un siège attesté, à vérifier (`docs/a-verifier/asie-2.md`).
+- **Vides restants** : Arabie intérieure, Sibérie, Tibet du Qaidam, intérieur de Bornéo, en partie sans État (`docs/a-verifier/vides-carte-asiatique.md`).
+- **Poids des siècles récents** : ticket #110.
+
+### Détails
+
+#### Nouveautés
+
+- 16 États d'Asie intérieure, du Tibet, de Mandchourie et d'Inde orientale en zones reconstituées, cinq ouvrages de référence (AV-S-2-001).
+- 25 monuments asiatiques ; 53 monuments du monde musulman et de l'Europe situés en Asie aussi dans l'atlas asiatique (AV-S-2-002).
+- Routes de la soie des Han, du thé et des chevaux, des ambassades japonaises ; « thé » parmi les échanges (AV-S-2-003).
+
+#### Technique
+
+- Calcul des zones : terres découpées autour de chaque zone, unions sur une grille de 10 m (GEOS ne finissait pas certaines unions selon l'ordre des formes), pas d'union pour une forme seule. L'étape complète passe en moins d'une minute.
+
 ## [1.4.0] — 2026-12-22 — Atlas asiatique
 
 ### En bref
