@@ -1,8 +1,7 @@
 import type { Locale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ATLASES, RELIGION_ENTRIES } from "@/atlases/config";
+import { ATLASES, findAtlas, RELIGION_ENTRIES } from "@/atlases/config";
 import { AtlasCard } from "@/components/AtlasCard";
-import { MapArt } from "@/components/MapArt";
 import { PortalHeader } from "@/components/PortalHeader";
 import { PortalMap } from "@/components/PortalMap";
 
@@ -29,7 +28,9 @@ export default async function PortalPage({ params }: PageProps<"/[locale]">) {
           <PortalMap />
         </div>
         <div className="px-4 pb-8 md:hidden" data-testid="portal-list">
-          <MapArt slug="mondial" fit="contain" className="aspect-[2.56] w-full opacity-40" />
+          <div className="mt-2">
+            <AtlasCard atlas={findAtlas("mondial")!} />
+          </div>
           {(["region", "religion"] as const).map((view) => (
             <section key={view} className="mt-6">
               <h2 className="font-heading text-accent text-xl">{t(`portal.viewLabel.${view}`)}</h2>

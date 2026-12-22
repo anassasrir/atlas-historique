@@ -328,6 +328,14 @@ export function PortalMap() {
             </button>
           ))}
         </div>
+        <Link
+          href="/mondial"
+          prefetch={false}
+          data-testid="portal-world"
+          className={`${primaryButton} text-sm`}
+        >
+          {t("atlases.mondial.name")} <span className="rtl:rotate-180">→</span>
+        </Link>
       </div>
       {/* La carte prend la plus grande taille qui tient dans l'espace libre, sans déformation. */}
       <div className="relative min-h-96 flex-1">
