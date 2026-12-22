@@ -31,6 +31,7 @@ import { createCache } from "./lib/cache";
 import { createHttp } from "./lib/http";
 import { addMonuments, readMonuments } from "./monuments";
 import type { Polity } from "./polities";
+import { readReligionFamilies } from "./religions";
 import {
   readRulerFamilies,
   readRulerPositions,
@@ -188,6 +189,7 @@ async function main() {
     built.graph,
     monuments,
     monumentEntities,
+    readReligionFamilies(readFileSync("data/curated/religions.csv", "utf8")),
   );
   const { dropped } = built;
   for (const c of curatedEvents) {
