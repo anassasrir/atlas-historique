@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 1666, souverains : 6534, batailles et sièges : 6800, lieux : 5658
+- Dynasties : 1682, souverains : 6535, batailles et sièges : 6802, lieux : 5685
 - Dates disputées : 723
 - Dynasties aux formes prolongées après leur date de fin : 427
-- Sans résumé Wikipédia : 1658 entités (FR 5640, EN 2175, AR 9437)
-- Sans nom français : 287 souverains, 2801 batailles, 691 lieux
-- Sans nom arabe : 1345 souverains, 5018 batailles, 2058 lieux
-- Sans position : 589 batailles et lieux
+- Sans résumé Wikipédia : 1660 entités (FR 5648, EN 2177, AR 9455)
+- Sans nom français : 287 souverains, 2802 batailles, 692 lieux
+- Sans nom arabe : 1346 souverains, 5020 batailles, 2063 lieux
+- Sans position : 590 batailles et lieux
 - Images introuvables sur Commons : 3
 
 ## Dynasties
@@ -1685,6 +1685,22 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | katmandou |  | 4 | **0** | oui | oui | oui |  |
 | nanzan |  | 1 | **0** | oui | oui | **non** |  |
 | gaza-hamas |  | 1 | **0** | **non** | oui | oui |  |
+| keraits |  | **0** | **0** | oui | oui | oui |  |
+| naimans |  | **0** | 1 | oui | oui | oui |  |
+| confederation-tatare |  | **0** | **0** | oui | oui | **non** |  |
+| merkits |  | **0** | **0** | oui | oui | oui |  |
+| khamag-mongol |  | **0** | **0** | oui | oui | oui |  |
+| royaume-de-guge |  | **0** | **0** | oui | oui | **non** |  |
+| tsongkha |  | **0** | **0** | **non** | oui | **non** |  |
+| zhang-zhung |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-de-koutcha |  | **0** | **0** | **non** | oui | oui |  |
+| royaume-de-loulan |  | **0** | **0** | oui | oui | oui |  |
+| royaume-de-gaochang |  | **0** | **0** | **non** | **non** | **non** |  |
+| jurchens-jianzhou |  | **0** | **0** | oui | oui | **non** |  |
+| jurchens-haixi |  | **0** | **0** | oui | oui | **non** |  |
+| licchavi |  | **0** | **0** | oui | oui | **non** |  |
+| bhauma-kara |  | **0** | **0** | **non** | oui | **non** |  |
+| somavamshi |  | **0** | **0** | **non** | oui | **non** |  |
 
 ## Dates disputées
 
@@ -3258,6 +3274,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q142564234](https://www.wikidata.org/wiki/Q142564234) Timnaʿ (bataille)
 - [Q141302792](https://www.wikidata.org/wiki/Q141302792) Siege of Halzawum (bataille)
 - [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
+- [Q6399256](https://www.wikidata.org/wiki/Q6399256) bataille des sables de Qalaqaldjit (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
