@@ -125,7 +125,9 @@
   "atlas": {
     "comingSoonTitle": "Bientôt disponible",
     "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
-    "back": "Retour au portail"
+    "back": "Retour au portail",
+    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
+    "dismiss": "Fermer"
   },
   "map": {
     "label": "Carte des territoires",

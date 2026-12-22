@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Atlas } from "@/atlases/config";
 import { AtlasMap } from "@/components/AtlasMap";
+import { PeriodNotice } from "@/components/PeriodNotice";
 import { Timeline } from "@/components/Timeline";
 import type { LayerKey, View } from "@/lib/map-layers";
 
@@ -17,9 +18,12 @@ export function AtlasExplorer({
   max,
   initialLayers,
   initialView,
+  requestedYear,
 }: {
   atlas: Atlas;
   initialYear: number;
+  /** Année de l'adresse hors de la période de l'atlas, ramenée à `initialYear` (ticket 89). */
+  requestedYear?: number;
   max: number;
   /** Calques et cadrage lus dans l'adresse (`?calques=`, `?z=&c=`). */
   initialLayers?: readonly LayerKey[];
@@ -49,7 +53,14 @@ export function AtlasExplorer({
         onYear={onYear}
         initialLayers={initialLayers}
         initialView={initialView}
-        overlay={<Timeline atlas={atlas} year={year} max={max} onYear={onYear} />}
+        overlay={
+          <>
+            {requestedYear !== undefined && (
+              <PeriodNotice atlas={atlas.slug} requested={requestedYear} shown={initialYear} />
+            )}
+            <Timeline atlas={atlas} year={year} max={max} onYear={onYear} />
+          </>
+        }
       />
     </>
   );
