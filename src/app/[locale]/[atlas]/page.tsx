@@ -52,6 +52,9 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
   const { annee, calques, z, c } = await searchParams;
   const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
   const year = clampYear(first(annee), atlas.minYear, max, atlas.defaultYear);
+  // Année demandée hors de la période (lien depuis un autre atlas) : signalée sur la carte.
+  const asked = Number.parseInt(first(annee) ?? "", 10);
+  const requestedYear = Number.isFinite(asked) && asked !== year && asked !== 0 ? asked : undefined;
 
   return (
     <div
@@ -64,6 +67,7 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
         <AtlasExplorer
           atlas={atlas}
           initialYear={year}
+          requestedYear={requestedYear}
           max={max}
           initialLayers={parseLayers(first(calques))}
           initialView={parseView(first(z), first(c))}

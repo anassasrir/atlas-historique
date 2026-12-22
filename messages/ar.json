@@ -125,7 +125,9 @@
   "atlas": {
     "comingSoonTitle": "قريبًا",
     "comingSoonText": "هذا الأطلس قيد الإعداد. أطلس العالم الإسلامي متاح الآن.",
-    "back": "العودة إلى البوابة"
+    "back": "العودة إلى البوابة",
+    "outOfPeriod": "{atlas, select, musulman {أطلس العالم الإسلامي} africain {أطلس العالم الأفريقي} europeen {الأطلس الأوروبي} asiatique {الأطلس الآسيوي} ameriques {أطلس الأمريكتين} other {هذا الأطلس}} لا يغطي سنة {requested}: تعرض الخريطة سنة {shown}، وهي أقرب سنة.",
+    "dismiss": "إغلاق"
   },
   "map": {
     "label": "خريطة الأقاليم",

@@ -125,7 +125,9 @@
   "atlas": {
     "comingSoonTitle": "Coming soon",
     "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
-    "back": "Back to the portal"
+    "back": "Back to the portal",
+    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
+    "dismiss": "Close"
   },
   "map": {
     "label": "Map of territories",
