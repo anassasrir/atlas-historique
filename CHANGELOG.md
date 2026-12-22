@@ -4,6 +4,30 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.9.0] — 2026-12-22 — Atlas des mondes bouddhiste et hindou
+
+### En bref
+
+Deux nouveaux atlas religieux, sur la règle de l'atlas chrétien (religion d'État d'après Wikidata, corrigée à la main) : le monde bouddhiste, de Ceylan (vers 247 av. J.-C.) au Tibet, à la Corée, au Japon et à l'Asie du Sud-Est ; le monde hindou, de l'Inde védique à Angkor et Majapahit.
+
+### Comment tester
+
+- `/fr` : vue « Par religion », quatre atlas religieux ouverts sur cinq.
+- `/fr/bouddhiste?annee=1100` : Pagan, Goryeo, royaumes cinghalais ; `?annee=800` puis `?annee=700` : l'Empire du Tibet n'y est qu'après 779.
+- `/fr/hindou?annee=1050` : Chola ; `?annee=1500` : Vijayanagara ; `?annee=1150` : Empire khmer.
+
+### Limites connues
+
+- **Religion d'État exclusive** : la Chine des Tang et des Song, le Japon de Heian et des Tokugawa, la Corée des Joseon (religions multiples ou confucianisme) ne sont pas dans l'atlas bouddhiste (AV-B-1-001).
+- **Peu de monuments** : 4 et 2, faute de religion renseignée dans Wikidata.
+
+### Détails
+
+#### Nouveautés
+
+- Atlas des mondes bouddhiste (250 av. J.-C. – aujourd'hui) et hindou (1200 av. J.-C. – aujourd'hui) : thèmes, emblèmes (roue du dharma, lotus), ères (AV-B-1-002), fiches et recherche.
+- 11 corrections religieuses, dont 5 datées (`polity-religions.csv`).
+
 ## [1.8.0] — 2026-12-22 — Atlas du monde chrétien
 
 ### En bref
