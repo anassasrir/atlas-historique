@@ -145,16 +145,19 @@ export const LAYER_PARAM: Record<LayerKey, string> = {
   figures: "personnages",
 };
 
-/** Calques actifs d'après l'adresse ; sans paramètre, tous. Valeurs inconnues ignorées. */
+/**
+ * Calques actifs d'après l'adresse ; sans paramètre, aucun : la carte s'ouvre sur les
+ * territoires seuls, on ajoute les calques voulus. Valeurs inconnues ignorées.
+ */
 export function parseLayers(raw: string | undefined | null): LayerKey[] {
-  if (raw === undefined || raw === null) return [...LAYERS];
+  if (raw === undefined || raw === null) return [];
   const wanted = new Set(raw.split(","));
   return LAYERS.filter((key) => wanted.has(LAYER_PARAM[key]));
 }
 
-/** Valeur de `?calques=` ; `null` quand tous sont actifs (adresse plus courte). */
+/** Valeur de `?calques=` ; `null` quand aucun n'est actif, comme par défaut (adresse plus courte). */
 export function layersParam(active: readonly LayerKey[]): string | null {
-  if (LAYERS.every((key) => active.includes(key))) return null;
+  if (active.length === 0) return null;
   return LAYERS.filter((key) => active.includes(key))
     .map((key) => LAYER_PARAM[key])
     .join(",");
