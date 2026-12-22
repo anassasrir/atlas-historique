@@ -12,23 +12,18 @@ import { card, primaryButton } from "@/components/ui/styles";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { holders, nearby } from "@/lib/place-page";
-import {
-  ENTITY_ATLASES,
-  battles,
-  cities,
-  figures,
-  images,
-  monuments,
-  polities,
-  territories,
-} from "../../data";
+import { battles, cities, figures, images, monuments, polities, territories } from "../../data";
 
-export const dynamicParams = false;
+/**
+ * Fiches générées à la première visite puis gardées en cache (plan 2026-12-22) : plus de
+ * 20 000 fiches de batailles et de lieux allongeaient trop le build. Un identifiant inconnu
+ * donne une page 404 (notFound plus bas).
+ */
+export const dynamicParams = true;
+export const revalidate = false;
 
 export function generateStaticParams() {
-  return ENTITY_ATLASES.flatMap((atlas) =>
-    cities(atlas, routing.defaultLocale).map((c) => ({ atlas, id: c.id })),
-  );
+  return [];
 }
 
 export async function generateMetadata({
