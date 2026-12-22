@@ -41,10 +41,12 @@ export default async function PortalPage({ params }: PageProps<"/[locale]">) {
               </div>
             </section>
           ))}
-          <p className="text-muted mt-6 text-sm">
-            {t("portal.comingSoon")} :{" "}
-            {soon.map((r) => t(`portal.regions.${r.slug}.name`)).join(", ")}
-          </p>
+          {soon.length > 0 && (
+            <p className="text-muted mt-6 text-sm">
+              {t("portal.comingSoon")} :{" "}
+              {soon.map((r) => t(`portal.regions.${r.slug}.name`)).join(", ")}
+            </p>
+          )}
         </div>
       </main>
     </div>
