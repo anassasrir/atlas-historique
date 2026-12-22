@@ -67,6 +67,38 @@ describe("inRegion", () => {
       expect(at(lon!, lat!)).toBe(false);
   });
 
+  it("cadre de l'atlas asiatique : Jérusalem, La Mecque, Ankara et Tokyo oui, Le Caire, Athènes et Kiev non", () => {
+    const asia = etlAtlases().find((a) => a.atlas.slug === "asiatique")!;
+    const at = (lon: number, lat: number) => inRegion([lon, lat], asia.clip, asia.outside);
+    // Jérusalem, La Mecque, Aden, Ankara, Istanbul, Tbilissi, Astrakhan, Samarcande, Delhi, Tokyo, Jakarta.
+    for (const [lon, lat] of [
+      [35.2, 31.8],
+      [39.8, 21.4],
+      [45.03, 12.8],
+      [32.9, 39.9],
+      [28.98, 41.01],
+      [44.8, 41.7],
+      [48, 46.3],
+      [67, 39.6],
+      [77.2, 28.6],
+      [139.7, 35.7],
+      [106.8, -6.2],
+    ])
+      expect(at(lon!, lat!)).toBe(true);
+    // Le Caire, Aksoum, Mogadiscio, Athènes, Héraklion, Edirne, Kiev, Moscou.
+    for (const [lon, lat] of [
+      [31.2, 30],
+      [38.72, 14.13],
+      [45.3, 2],
+      [23.7, 38],
+      [25.1, 35.3],
+      [26.5, 41.7],
+      [30.5, 50.4],
+      [37.6, 55.75],
+    ])
+      expect(at(lon!, lat!)).toBe(false);
+  });
+
   it("sans rectangle exclu : le cadre seul", () => {
     expect(inRegion([5, 5], [0, 0, 10, 10])).toBe(true);
     expect(inRegion([11, 5], [0, 0, 10, 10])).toBe(false);

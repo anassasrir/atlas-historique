@@ -79,6 +79,32 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
       [-1.5, 37.4, 11.2, 42],
     ],
   },
+  asiatique: {
+    clip: [20, -15, 155, 62],
+    clipTerritories: true,
+    // Du Levant et de l'Arabie au Japon, de la Sibérie méridionale à l'Insulinde.
+    gapArea: [34, -11, 146, 55],
+    gapsReport: "docs/a-verifier/vides-carte-asiatique.md",
+    // Afrique (Égypte et Sinaï, côte africaine de la mer Rouge en escalier, Corne), Europe
+    // (Balkans, Grèce et Crète, steppes pontiques, Russie à l'ouest de l'Oural) ; l'Anatolie et
+    // le Caucase restent dans l'atlas (AV-S-1-003).
+    outside: [
+      [20, -15, 52, 12.6],
+      [20, 12.6, 43, 14.5],
+      [20, 14.5, 41.8, 16],
+      [20, 16, 41, 18],
+      [20, 18, 40, 20],
+      [20, 20, 38.6, 22],
+      [20, 22, 38, 24],
+      [20, 24, 36.7, 26],
+      [20, 26, 35.3, 29],
+      [20, 29, 34.9, 31.3],
+      [20, 31.3, 26.4, 40.6],
+      [20, 40.6, 28.9, 62],
+      [28.9, 44.5, 41, 62],
+      [41, 47, 60, 62],
+    ],
+  },
   ameriques: {
     clip: [-170, -60, -25, 84],
     clipTerritories: true,
