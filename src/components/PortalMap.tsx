@@ -17,7 +17,7 @@ import {
   type PortalEntry,
   type PortalRegion,
 } from "@/atlases/config";
-import portalArea from "@/atlases/portal-area.json";
+import portalAreas from "@/atlases/portal-area.json";
 import { Link, useRouter } from "@/i18n/navigation";
 import {
   anchorStyle,
@@ -31,8 +31,15 @@ import {
 import { AtlasTitle } from "./AtlasTitle";
 import { primaryButton } from "./ui/styles";
 
-/** Atlas dont l'aire est tirée des données, dans la vue par religion. */
-const LAYER = "musulman";
+/**
+ * Aires des atlas religieux, tirées de leurs données (terres tenues au moins deux siècles, ou
+ * encore aujourd'hui). Les plus vastes d'abord : une petite aire posée sur une grande reste
+ * visible et reçoit la souris.
+ */
+const AREAS = RELIGION_ENTRIES.flatMap((entry) => {
+  const path = (portalAreas as Record<string, string>)[entry.slug];
+  return path ? [{ ...entry, path }] : [];
+}).sort((a, b) => b.path.length - a.path.length);
 /** Passer d'une région à son encart, ou l'inverse, sans qu'il se ferme ni change (ms). */
 const SWITCH_DELAY = 200;
 const CLOSE_DELAY = 300;
@@ -296,9 +303,8 @@ export function PortalMap() {
   const router = useRouter();
   const panel = useRegionPanel();
   const touch = useRef(false);
-  const [view, setView] = useState<View>("region");
+  const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => "region" as View);
   const viewBox = `0 0 ${WORLD[2] - WORLD[0]} ${WORLD[3] - WORLD[1]}`;
-  const area = findAtlas(LAYER)!.portal!;
 
   return (
     <div data-testid="portal-map" className="flex flex-1 flex-col">
@@ -355,41 +361,48 @@ export function PortalMap() {
                   viewBox={viewBox}
                   preserveAspectRatio="none"
                   style={landMask()}
-                  className={`${GROW} pointer-events-none absolute inset-0 z-10 size-full ${
-                    panel.open === LAYER ? "scale-[1.05]" : ""
-                  }`}
+                  className="pointer-events-none absolute inset-0 z-10 size-full"
                 >
-                  <path
-                    id="portal-area"
-                    d={portalArea.path}
-                    fillRule="evenodd"
-                    fill={panel.open === LAYER ? area.colors.accent : area.colors.land}
-                    fillOpacity={0.85}
-                  />
+                  {AREAS.map(({ slug, path, portal }) => (
+                    <path
+                      key={slug}
+                      id={`portal-area-${slug}`}
+                      d={path}
+                      fillRule="evenodd"
+                      fill={panel.open === slug ? portal.colors.accent : portal.colors.land}
+                      fillOpacity={panel.open === slug ? 0.9 : 0.7}
+                      stroke={portal.colors.line}
+                      strokeWidth={0.4}
+                      className={`${GROW} [transform-box:fill-box] ${panel.open === slug ? "scale-[1.05]" : ""}`}
+                    />
+                  ))}
                 </svg>
-                {/* Zone sensible, immobile pendant que le dessin grandit. */}
+                {/* Zones sensibles, immobiles pendant que le dessin grandit. */}
                 <svg
                   aria-hidden="true"
                   viewBox={viewBox}
                   preserveAspectRatio="none"
                   className="pointer-events-none absolute inset-0 z-[16] size-full opacity-0"
                 >
-                  <use
-                    href="#portal-area"
-                    data-region={LAYER}
-                    data-testid="portal-area"
-                    onPointerEnter={(e) => panel.enter(e, LAYER)}
-                    onPointerLeave={panel.leave}
-                    onPointerDown={(e) => {
-                      touch.current = e.pointerType === "touch";
-                    }}
-                    onClick={() => {
-                      if (touch.current) panel.show(LAYER);
-                      else router.push(`/${LAYER}`);
-                      touch.current = false;
-                    }}
-                    className="pointer-events-auto cursor-pointer"
-                  />
+                  {AREAS.map(({ slug }) => (
+                    <use
+                      key={slug}
+                      href={`#portal-area-${slug}`}
+                      data-region={slug}
+                      data-testid={`portal-area-${slug}`}
+                      onPointerEnter={(e) => panel.enter(e, slug)}
+                      onPointerLeave={panel.leave}
+                      onPointerDown={(e) => {
+                        touch.current = e.pointerType === "touch";
+                      }}
+                      onClick={() => {
+                        if (touch.current) panel.show(slug);
+                        else router.push(`/${slug}`);
+                        touch.current = false;
+                      }}
+                      className="pointer-events-auto cursor-pointer"
+                    />
+                  ))}
                 </svg>
               </>
             )}
