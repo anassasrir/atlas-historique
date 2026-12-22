@@ -80,6 +80,33 @@ describe("scopeAtlas", () => {
   });
 });
 
+describe("scopeAtlas : atlas d'une religion", () => {
+  it("un État converti n'entre qu'à l'année de sa conversion", () => {
+    const christian = { slug: "chretien", spheres: ["christian"], minYear: 30 } as unknown as Atlas;
+    const scoped = scopeAtlas(christian, {
+      ...data,
+      polities: [
+        {
+          slug: "rome",
+          wikidataId: "Q3",
+          spheres: ["european", "christian"],
+          religionSince: { christian: 380 },
+        },
+        { slug: "byzance", wikidataId: "Q4", spheres: ["christian"] },
+      ],
+      territories: [
+        { properties: { slug: "rome", from: -27, to: 300 } },
+        { properties: { slug: "rome", from: 300, to: 395 } },
+        { properties: { slug: "byzance", from: 395, to: 1453 } },
+      ],
+    });
+    expect(scoped.territories.map((t) => [t.properties.slug, t.properties.from])).toEqual([
+      ["rome", 380],
+      ["byzance", 395],
+    ]);
+  });
+});
+
 describe("scopeAtlas : période de l'atlas", () => {
   it("écarte événements et personnages finis avant le début de l'atlas, garde les lieux", () => {
     const graph = {

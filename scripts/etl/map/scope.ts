@@ -10,6 +10,8 @@ import { inAtlas, inRegion, type Box } from "../lib/atlases";
 interface Scoped {
   slug: string;
   spheres?: readonly string[];
+  /** Année de conversion par religion : début de l'État dans l'atlas de cette religion. */
+  religionSince?: Partial<Record<string, number>>;
 }
 interface GraphLike<E, R> {
   entities: readonly E[];
@@ -48,6 +50,14 @@ export function scopeAtlas<
 ) {
   const polities = data.polities.filter((p) => inAtlas(p.spheres, atlas));
   const slugs = new Set(polities.map((p) => p.slug));
+  // Atlas d'une religion : un État converti n'y entre qu'à l'année de sa conversion.
+  const start = new Map(
+    polities.flatMap((p) => {
+      const years = atlas.spheres.flatMap((s) => p.religionSince?.[s] ?? []);
+      return years.length > 0 ? [[p.slug, Math.max(atlas.minYear, Math.min(...years))]] : [];
+    }),
+  );
+  const startOf = (slug: string) => start.get(slug) ?? atlas.minYear;
   const registry = new Set(data.polities.map((p) => p.slug));
   const allPolityIds = new Set(data.polities.flatMap((p) => (p.wikidataId ? [p.wikidataId] : [])));
   // Événements et personnages finis avant le début de l'atlas écartés : le pipeline commence à
@@ -75,11 +85,11 @@ export function scopeAtlas<
     // Suzerain d'un autre atlas : la mention garderait un slug sans nom ici, elle est retirée.
     // Dates ramenées au début de l'atlas : une forme de l'Ibérie caucasienne commence en 287.
     territories: data.territories
-      .filter((t) => slugs.has(t.properties.slug) && t.properties.to >= atlas.minYear)
+      .filter((t) => slugs.has(t.properties.slug) && t.properties.to >= startOf(t.properties.slug))
       .map((t) =>
-        t.properties.from >= atlas.minYear
+        t.properties.from >= startOf(t.properties.slug)
           ? t
-          : { ...t, properties: { ...t.properties, from: atlas.minYear } },
+          : { ...t, properties: { ...t.properties, from: startOf(t.properties.slug) } },
       )
       .map((t) => {
         const overlord = (t.properties as { overlord?: string | null }).overlord;
