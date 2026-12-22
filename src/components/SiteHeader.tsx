@@ -12,13 +12,15 @@ const DEFAULT_SEARCH_ATLAS = "musulman";
 const SEARCH_ATLASES: ReadonlySet<string> = new Set(ENTITY_ATLASES);
 
 /**
- * En-tête commun, d'après la maquette 02 : emblème de l'atlas et titre dans sa police, dans la langue de
- * la page seulement, précédés du bouton d'accueil ; à droite, les langues et la recherche (étape 5).
+ * En-tête de toutes les pages, portail compris, d'après la maquette 02 : bouton d'accueil, emblème
+ * et titre de l'atlas dans sa police (le nom du site hors atlas) ; à droite, les autres atlas, la
+ * langue et la recherche. Hauteur fixe et titre sur une ligne : la forme ne change ni avec la
+ * langue ni avec la page, seul le sens de lecture s'inverse en arabe.
  */
 export function SiteHeader({ atlas }: { atlas?: string }) {
   return (
     <header className="border-line bg-surface border-b">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-3">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-16 sm:px-6">
         <div className="flex min-w-0 items-center gap-2 sm:gap-4">
           <HomeButton />
           <AtlasTitle atlas={atlas} size="lg" testId="header-title" />

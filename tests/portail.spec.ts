@@ -88,6 +88,17 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("en-tête : même hauteur sur toutes les pages et dans toutes les langues", async ({
+    page,
+  }) => {
+    const heights = new Set<number>();
+    for (const url of ["/fr", "/ar", "/en/musulman", "/ar/musulman", "/ar/musulman/dynasties"]) {
+      await page.goto(url);
+      heights.add(Math.round((await page.locator("header").first().boundingBox())!.height));
+    }
+    expect([...heights]).toHaveLength(1);
+  });
+
   test("clavier : le focus ouvre l'encart, Échap le ferme", async ({ page }) => {
     await page.goto("/fr");
     const region = page.getByTestId("portal-region-asiatique");
