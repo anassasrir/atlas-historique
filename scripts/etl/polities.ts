@@ -2,7 +2,7 @@
  * Dynasties : liste de départ éditoriale (data/curated/polities.csv) et fiche construite depuis
  * Wikidata (data/build/polities.json, entrée du seed).
  */
-import type { Sphere } from "../../src/atlases/config";
+import type { Religion, Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { searchText } from "../../src/lib/normalize";
 import { parseCsv } from "./lib/csv";
@@ -47,6 +47,8 @@ export interface Polity extends CuratedPolity {
   variants: { startYears: number[]; endYears: number[] };
   wikipediaTitles: Partial<Record<Lang, string>>;
   searchText: string;
+  /** Année de conversion à une religion (polity-religions.csv) : début dans son atlas. */
+  religionSince?: Partial<Record<Religion, number>>;
   /** Dates corrigées par overrides.yaml, avec la valeur de Wikidata remplacée. */
   overrides?: (Omit<DateOverride, "wikidataId"> & { wikidataValue: number | null })[];
 }
