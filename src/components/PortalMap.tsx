@@ -293,8 +293,9 @@ function RegionItem({
           >
             <polygon
               points={points.join(" ")}
-              fill={portal.colors.sea}
-              stroke={opened ? portal.colors.accent : portal.colors.line}
+              fill={opened ? portal.colors.sea : "transparent"}
+              fillOpacity={0.6}
+              stroke={opened ? portal.colors.accent : "transparent"}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
             />
@@ -312,7 +313,7 @@ function RegionItem({
         <div
           aria-hidden="true"
           style={{ ...tint(portal.colors), ...anchorStyle(portal.label, WORLD) }}
-          className={`pointer-events-none absolute z-[17] px-2 py-1 whitespace-nowrap [text-shadow:0_1px_3px_#000] motion-safe:transition-opacity ${
+          className={`bg-bg/75 border-accent/50 pointer-events-none absolute z-[17] rounded border px-2 py-1 whitespace-nowrap motion-safe:transition-opacity ${
             opened ? "opacity-0" : ""
           }`}
         >
