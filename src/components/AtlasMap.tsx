@@ -1632,10 +1632,10 @@ export function AtlasMap({
         hidden={compact && !layersOpen}
         style={compact ? undefined : toolbarDrag.style}
         data-moved={toolbarDrag.moved || undefined}
-        className={`absolute end-3 z-20 flex gap-1.5 ${
+        className={`absolute end-3 flex gap-1.5 ${
           compact
-            ? "border-line bg-surface/95 top-16 w-56 flex-col rounded-lg border p-2 shadow-xl"
-            : "top-3 max-w-[calc(100%-18rem)] flex-wrap justify-end"
+            ? "border-line bg-surface/95 top-16 z-30 max-h-[calc(100%-4.5rem-var(--map-bottom))] w-56 flex-col overflow-y-auto rounded-lg border p-2 shadow-xl"
+            : "top-3 z-20 max-w-[calc(100%-18rem)] flex-wrap justify-end"
         }`}
       >
         {!compact && (
