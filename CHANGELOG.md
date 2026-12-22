@@ -4,6 +4,28 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.6.0] — 2026-12-22 — Même année d'un atlas à l'autre
+
+### En bref
+
+Chaque atlas garde sa période, mais l'année suit l'utilisateur : un menu « Même année dans… » de l'en-tête ouvre un autre atlas à l'année affichée, et un bandeau signale quand l'année demandée sort de la période de l'atlas (ticket #89, décision 0011 du dépôt de documentation).
+
+### Comment tester
+
+- `/fr/asiatique?annee=1000` : menu « Même année dans… », lien vers l'atlas du monde musulman en 1000.
+- `/fr/musulman?annee=400` : bandeau « ne couvre pas l'année 400 : carte de 610 », fermable.
+
+### Limites connues
+
+- **Écrans étroits** : le menu est masqué sur téléphone ; on passe par le portail.
+
+### Détails
+
+#### Nouveautés
+
+- Sélecteur d'atlas dans l'en-tête, qui conserve le paramètre `annee`.
+- Bandeau de période quand l'année de l'adresse est hors de la période de l'atlas.
+
 ## [1.5.0] — 2026-12-22 — Steppes, Tibet, Tarim et monuments d'Asie
 
 ### En bref
