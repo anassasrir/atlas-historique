@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { AtlasSwitcher } from "./AtlasSwitcher";
 import { AtlasTitle } from "./AtlasTitle";
 import { HomeButton } from "./HomeButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -25,6 +26,11 @@ export function SiteHeader({ atlas }: { atlas?: string }) {
         <div className="flex items-center gap-2 sm:gap-3">
           {/* useSearchParams impose une frontière Suspense pour le rendu statique. */}
           <Suspense>
+            {atlas && (
+              <div className="hidden sm:block">
+                <AtlasSwitcher current={atlas} />
+              </div>
+            )}
             <LanguageSwitcher />
           </Suspense>
           <SearchBox atlas={atlas && SEARCH_ATLASES.has(atlas) ? atlas : DEFAULT_SEARCH_ATLAS} />
