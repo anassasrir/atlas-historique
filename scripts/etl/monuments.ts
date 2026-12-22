@@ -10,6 +10,7 @@ import { parseCsv } from "./lib/csv";
 import { readSpheres } from "./polities";
 import type { WbEntity } from "./wikidata/entities";
 import { aliases, labels, pickYear, wikipediaTitles } from "./wikidata/parse";
+import { placeReligions, type Family } from "./religions";
 
 export const MONUMENT_CATEGORIES = [
   "mosquee",
@@ -83,6 +84,8 @@ export function addMonuments(
   graph: Graph,
   monuments: readonly CuratedMonument[],
   entities: ReadonlyMap<string, WbEntity>,
+  /** Familles des religions (religions.csv) : un lieu de culte entre dans l'atlas de sa religion. */
+  families: ReadonlyMap<string, Family> = new Map(),
 ): { graph: Graph; dropped: string[] } {
   const dropped: string[] = [];
   const byId = new Map(graph.entities.map((e) => [e.wikidataId, e]));
@@ -114,7 +117,9 @@ export function addMonuments(
       endYear: null,
       endPrecision: "year",
       location,
-      spheres: [...new Set([...(known?.spheres ?? []), ...m.spheres])],
+      spheres: [
+        ...new Set([...(known?.spheres ?? []), ...m.spheres, ...placeReligions(entity, families)]),
+      ],
       searchText: searchText([name.fr, name.en, name.ar, ...alt]),
       wikipedia: wikipediaTitles(entity),
     };
