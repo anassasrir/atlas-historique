@@ -345,7 +345,9 @@
       "toggle": "Layers",
       "move": "Move the layer bar (drag or arrow keys)",
       "reset": "Reset the layer bar position",
-      "goods": "Main goods:"
+      "goods": "Main goods:",
+      "showAll": "Show all",
+      "hideAll": "Hide all"
     },
     "legendToggle": "Legend",
     "legendFold": "Collapse the legend",

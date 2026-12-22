@@ -396,13 +396,15 @@ export function AtlasMap({
         for (const id of LAYER_IDS[key])
           instance.setLayoutProperty(id, "visibility", active.includes(key) ? "visible" : "none");
   }, [ready, active]);
-  const toggleLayer = (key: LayerKey) => {
-    const next = active.includes(key) ? active.filter((k) => k !== key) : [...active, key];
+  const showLayers = (next: readonly LayerKey[]) => {
     setActive(next);
     replaceParams({ calques: layersParam(next) });
     // Un repère épinglé d'un calque masqué disparaît avec lui.
     setPin(null);
   };
+  const toggleLayer = (key: LayerKey) =>
+    showLayers(active.includes(key) ? active.filter((k) => k !== key) : [...active, key]);
+  const allShown = LAYERS.every((key) => active.includes(key));
   const base = `/atlas/${atlas.slug}`;
   // Territoires et voisins chargés par siècle : un fichier statique par siècle, gardé une fois lu.
   const chunks = useRef(new Map<string, Promise<Collection>>());
@@ -1637,6 +1639,17 @@ export function AtlasMap({
             <ResetPlace drag={toolbarDrag} label={t("layers.reset")} testId="layers-reset" />
           </span>
         )}
+        <button
+          type="button"
+          data-testid="layers-all"
+          onClick={() => showLayers(allShown ? [] : LAYERS)}
+          className={`border-line bg-surface/95 text-text flex items-center gap-1.5 rounded-md border px-2.5 text-xs font-semibold shadow-lg backdrop-blur ${
+            compact ? "min-h-11 text-sm" : "py-1"
+          }`}
+        >
+          <span aria-hidden="true">{allShown ? "○" : "●"}</span>
+          {allShown ? t("layers.hideAll") : t("layers.showAll")}
+        </button>
         {LAYERS.map((key) => {
           const on = active.includes(key);
           const icon: MapIcon | null =
