@@ -60,6 +60,10 @@ const SHAPES: Record<ThemeId, ReactNode> = {
       <path d="M5 27h22" />
     </>
   ),
+  /** Menorah à sept branches. */
+  jewish: (
+    <path d="M16 6v20M10 27h12M12 10c0 5 1.5 8 4 8s4-3 4-8M9 10c0 7 2.5 11 7 11s7-4 7-11M6 10c0 9 3.5 14 10 14s10-5 10-14" />
+  ),
   /** Arbre de la savane. */
   african: (
     <>
