@@ -2,7 +2,7 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **v1.0.0**, trois atlas ouverts (monde musulman, Europe, Amériques) avec carte, frise, calques, fiches et recherche. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
+> État actuel : **v1.2.0**, quatre atlas ouverts (monde musulman, Afrique, Europe, Amériques) avec carte, frise, calques, fiches et recherche. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 
@@ -87,6 +87,7 @@ En local, aucune base à installer : **PGlite** est un Postgres embarqué (WebAs
 | http://localhost:3000/fr/musulman?annee=1187&calques=batailles,navales | Seules les batailles des dix dernières années ; les autres boutons de calques sont éteints |
 | http://localhost:3000/fr/europeen?annee=1000                           | Atlas européen : Empire byzantin, Saint-Empire, royaume de France ; ères européennes       |
 | http://localhost:3000/fr/ameriques?annee=1500                          | Atlas des Amériques : Empire aztèque, Empire inca ; ères américaines                       |
+| http://localhost:3000/fr/africain?annee=-1500                          | Atlas africain : Nouvel Empire égyptien, années avant notre ère                            |
 | http://localhost:3000/ar/africain                                      | Atlas africain « Bientôt disponible », en arabe                                            |
 | http://localhost:3000/fr/design                                        | Identité de chaque atlas, composants communs, palettes et contrastes                       |
 | http://localhost:3000/fr/sources                                       | Sources et licences                                                                        |
