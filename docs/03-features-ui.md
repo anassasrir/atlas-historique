@@ -9,8 +9,8 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
   - **Par région** (par défaut) : Europe, Amériques, Afrique, Asie. Le contour de chaque région (`portal.outline` dans `src/atlases/config.ts`) suit les continents : Moyen-Orient en Asie, Anatolie et Caucase en Europe.
   - **Par religion** : le monde musulman, dont l'aire est tirée des territoires de l'atlas (terres tenues au moins deux siècles, ou encore aujourd'hui) ; les autres religions ont un simple repère, « Bientôt disponible ».
 - **Interactions** : au survol ou au focus, la région grandit et un encart présente l'atlas ; un clic ouvre l'atlas. Au toucher, un appui ouvre l'encart. Échap ferme.
-- **Téléphone** : la liste des atlas (`AtlasCard`) remplace la carte.
-- L'atlas mondial n'est pas proposé tant que les périodes des atlas ne sont pas harmonisées (ticket 89).
+- **Téléphone** : la liste des atlas (`AtlasCard`) remplace la carte, l'atlas mondial en tête.
+- **Atlas mondial** : un bouton à côté du choix « Par région / Par religion » (`portal-world`). Chaque atlas garde sa période ; dans un atlas, le menu « Même année dans… » de l'en-tête ouvre un autre atlas à la même année, et un bandeau signale une année hors période (ticket 89, décision 0011 du dépôt docs).
 
 ## 2. Carte (`/[locale]/musulman?annee=1099&z=4&c=lng,lat`, état partageable dans l'URL)
 
