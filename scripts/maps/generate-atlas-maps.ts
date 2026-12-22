@@ -11,6 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import mapshaper from "mapshaper";
+import { format } from "prettier";
 import { ATLASES, findAtlas, REGION_ENTRIES, RELIGION_ENTRIES } from "../../src/atlases/config";
 import { corners, type Outline } from "../../src/lib/portal-map";
 import { cellRectangles, coveredCells, lastingCells, panelSpot, worldGrid } from "./area";
@@ -219,7 +220,11 @@ async function main() {
       `aire ${slug} — ${Math.round(areas[slug].path.length / 1024)} Ko, encart ${areas[slug].panel.join(", ")}`,
     );
   }
-  writeFileSync("src/atlases/portal-area.json", `${JSON.stringify(areas, null, 2)}\n`);
+  // Mis en forme comme le reste du dépôt : la CI vérifie Prettier.
+  writeFileSync(
+    "src/atlases/portal-area.json",
+    await format(JSON.stringify(areas), { parser: "json" }),
+  );
 }
 
 main().catch((error) => {
