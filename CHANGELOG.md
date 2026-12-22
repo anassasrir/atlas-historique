@@ -4,6 +4,29 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.13.0] — 2026-12-22 — L'Asie jusqu'à la Sibérie
+
+### En bref
+
+L'atlas asiatique couvre désormais la Sibérie jusqu'à l'océan Arctique. Elle apparaît au fil de la conquête russe : le tsarat de Moscou à partir du XVIIe siècle, puis l'Empire russe. Sur le portail, l'aire de l'Asie couvre tout le nord du continent.
+
+### Comment tester
+
+- `/fr/asiatique?annee=1900&z=3&c=120,62` : la Sibérie sous l'Empire russe, du Iénisseï au Pacifique.
+- `/fr/asiatique?annee=1500&z=3&c=120,62` : avant la conquête, la Sibérie reste sans État (peuples sans État attesté).
+- `/fr`, vue « Par région » : l'aire de l'Asie va jusqu'à l'Arctique.
+
+### Détails
+
+#### Données
+
+- Emprise de l'atlas asiatique portée de 62° N à 78° N, à l'est de l'Oural (au nord de 62° N, à l'est de 75° E).
+- Vides restants : la Sibérie avant la conquête russe, le Taïmyr, le Kamtchatka et la Tchoukotka jusqu'à leur rattachement (`docs/a-verifier/asie-3.md`, AV-S-3-001).
+
+### Limites connues
+
+- La pointe de la Tchoukotka à l'est de 180° n'est pas dessinée.
+
 ## [1.12.1] — 2026-12-22 — Corrections de la carte
 
 ### En bref
