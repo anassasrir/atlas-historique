@@ -73,6 +73,7 @@ export const GOODS = [
   "tamarin",
   "tapis",
   "textiles",
+  "the",
   "turquoise",
   "verre",
   "vin",
