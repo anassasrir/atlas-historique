@@ -546,12 +546,14 @@ export function mapStyle(
         type: "circle",
         source: "points",
         filter,
+        // Discret : la couleur de l'État (comme ses zones), petit au loin, cerclé de sombre comme
+        // un repère de carte ; plus de gros disques jaunes qui couvraient la vue du monde.
         paint: {
-          "circle-radius": 7,
-          "circle-color": ["case", ["get", "atlas"], theme.accent, theme.muted],
-          "circle-opacity": 0.85,
-          "circle-stroke-color": theme.text,
-          "circle-stroke-width": 1.5,
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 4, 4, 7, 6],
+          "circle-color": ["case", ["get", "atlas"], color, theme.muted],
+          "circle-opacity": 0.95,
+          "circle-stroke-color": theme.bg,
+          "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 1, 0.75, 5, 1.5],
         },
       },
       // En dernier : rien ne dépasse de la zone de l'atlas.
@@ -572,5 +574,29 @@ export function mapStyle(
           ]
         : []),
     ],
+  };
+}
+
+/**
+ * Couleur des repères nommés (étendue inconnue) : celle de la zone reconstituée du même État,
+ * sinon une couleur stable tirée de son identifiant. Un repère prend ainsi la teinte de son
+ * État, comme ses zones, au lieu d'un même jaune pour tous.
+ */
+export function colorPoints<F extends { properties: { slug: string } }>(
+  points: { type: "FeatureCollection"; features: F[] },
+  zones: readonly { properties: { slug: string; color?: number } }[],
+): { type: "FeatureCollection"; features: (F & { properties: { color: number } })[] } {
+  const bySlug = new Map(zones.map((z) => [z.properties.slug, z.properties.color]));
+  const hash = (slug: string) =>
+    [...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % POLITY_PALETTE.length;
+  return {
+    ...points,
+    features: points.features.map((f) => ({
+      ...f,
+      properties: {
+        ...f.properties,
+        color: bySlug.get(f.properties.slug) ?? hash(f.properties.slug),
+      },
+    })),
   };
 }

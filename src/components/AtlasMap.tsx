@@ -33,6 +33,7 @@ import {
   POLITY_PALETTE,
   TERRITORY_LAYERS,
   centuryOf,
+  colorPoints,
   highlightFilter,
   layerFilters,
   mapStyle,
@@ -448,7 +449,7 @@ export function AtlasMap({
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [{ LngLat, Map, getVersion, setWorkerUrl }, data, index, marks, zones, icons] =
+      const [{ LngLat, Map, getVersion, setWorkerUrl }, data, index, rawMarks, zones, icons] =
         await Promise.all([
           import("maplibre-gl"),
           loadTerritories(centuryOf(year)),
@@ -472,6 +473,8 @@ export function AtlasMap({
       setWorkerUrl(`/vendor/maplibre-gl-worker-${getVersion()}.mjs`);
       showTerritories(data);
       setPolities(index);
+      // Chaque repère dans la couleur de son État (celle de sa zone reconstituée).
+      const marks = colorPoints(rawMarks, zones.features);
       // Repères communs aux atlas : seuls ceux de la zone sont dessinés et mis en légende.
       const near = marks.features.filter((m) => inExtent(m.geometry.coordinates, atlas.extent));
       const slugs = new Set(near.map((m) => m.properties.slug));
