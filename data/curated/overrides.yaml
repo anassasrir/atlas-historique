@@ -3174,3 +3174,52 @@ names:
     en: "Principality of Lichtenberg"
     ar: "إمارة ليشتنبرغ"
     source: wikidata
+  # Atlas africain : éléments Wikidata de Cliopatria qui désignent un événement ou une notion, ou sans nom arabe (AV-F-1-001).
+  - wikidata_id: Q179848
+    name: "Afrique britannique"
+    fr: "Afrique britannique"
+    en: "British Africa"
+    ar: "أفريقيا البريطانية"
+    source: cliopatria
+  - wikidata_id: Q916
+    name: "Angola"
+    fr: "Angola"
+    en: "Angola"
+    ar: "أنغولا"
+    source: wikidata
+  - wikidata_id: Q148837
+    name: "Cités grecques"
+    fr: "Cités grecques"
+    en: "Greek city-states"
+    ar: "المدن الإغريقية"
+    source: cliopatria
+  - wikidata_id: Q2429397
+    name: "Carthage"
+    fr: "Carthage"
+    en: "Carthage"
+    ar: "قرطاج"
+    source: wikidata
+  - wikidata_id: Q890120
+    name: "Zimbabwe-Rhodésie"
+    fr: "Zimbabwe-Rhodésie"
+    en: "Zimbabwe Rhodesia"
+    ar: "زيمبابوي روديسيا"
+    source: wikidata
+  - wikidata_id: Q762084
+    name: "Royaume bambara de Ségou"
+    fr: "Royaume bambara de Ségou"
+    en: "Bamana Empire"
+    ar: "مملكة سيغو البمبارية"
+    source: wikidata
+  - wikidata_id: Q1796223
+    name: "Royaume lunda"
+    fr: "Royaume lunda"
+    en: "Kingdom of Lunda"
+    ar: "مملكة لوندا"
+    source: wikidata
+  - wikidata_id: Q15240191
+    name: "Colonie de Sierra Leone"
+    fr: "Colonie de Sierra Leone"
+    en: "Colony of Sierra Leone"
+    ar: "مستعمرة سيراليون"
+    source: wikidata
