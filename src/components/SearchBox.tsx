@@ -96,7 +96,7 @@ export function SearchBox({ atlas }: { atlas: string }) {
         data-testid="search-open"
         aria-label={t("open")}
         onClick={openOverlay}
-        className="border-line text-muted hover:text-text flex size-10 items-center justify-center rounded-md border md:hidden"
+        className="text-muted hover:text-text flex size-11 items-center justify-center md:hidden"
       >
         <SearchIcon />
       </button>
