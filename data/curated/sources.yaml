@@ -862,3 +862,38 @@
     en: "Antecedents to Modern Rwanda: The Nyiginya Kingdom"
   original_date: "2004"
   edition: University of Wisconsin Press
+- slug: grousset-empire-steppes
+  kind: etude_moderne
+  author: René Grousset
+  title:
+    fr: "L'Empire des steppes : Attila, Gengis-Khan, Tamerlan"
+  original_date: "1939"
+  edition: Payot
+- slug: snellgrove-richardson-tibet
+  kind: etude_moderne
+  author: David Snellgrove, Hugh Richardson
+  title:
+    en: A Cultural History of Tibet
+  original_date: "1968"
+  edition: Weidenfeld and Nicolson
+- slug: beckwith-silk-road
+  kind: etude_moderne
+  author: Christopher I. Beckwith
+  title:
+    en: "Empires of the Silk Road: A History of Central Eurasia from the Bronze Age to the Present"
+  original_date: "2009"
+  edition: Princeton University Press
+- slug: thapar-early-india
+  kind: etude_moderne
+  author: Romila Thapar
+  title:
+    en: "Early India: From the Origins to AD 1300"
+  original_date: "2002"
+  edition: University of California Press
+- slug: crossley-manchus
+  kind: etude_moderne
+  author: Pamela Kyle Crossley
+  title:
+    en: The Manchus
+  original_date: "1997"
+  edition: Blackwell
