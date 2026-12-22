@@ -74,7 +74,8 @@ export const ATLASES: readonly Atlas[] = [
     portal: {
       label: { at: [-14, 27], corner: "top-left" },
       panel: { at: [-20, 50], corner: "top-right" },
-      colors: { land: "#8f6a3c", sea: "#0b131a", line: "#cca55c", accent: "#d9b26a" },
+      // Vert sur le portail : l'or du thème se confondait avec l'aire bouddhiste.
+      colors: { land: "#2f6b4f", sea: "#0b1a14", line: "#4f9a74", accent: "#7fd1a3" },
     },
     calendars: ["gregorian", "hijri"],
   },
@@ -201,7 +202,7 @@ export const ATLASES: readonly Atlas[] = [
     frame: [-170, -56, -30, 72],
     portal: {
       frame: [-138, -56, -33, 71],
-      label: { at: [-138, -56], corner: "bottom-left" },
+      label: { at: [-132, 28], corner: "top-left" },
       panel: { at: [-178, -56], corner: "bottom-left" },
       colors: { land: "#2e6464", sea: "#13272c", line: "#4b8685", accent: "#8fd8d2" },
     },
