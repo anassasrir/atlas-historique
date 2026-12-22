@@ -135,7 +135,7 @@
     "vassal": "Vassal of {overlord}",
     "nominal": "Nominally subject to {overlord}",
     "hint": "Hover over a territory to see its dynasty; click to open its profile.",
-    "neighbour": "Outside the atlas of the Muslim world",
+    "neighbour": "Outside the {atlas, select, musulman {atlas of the Muslim world} africain {atlas of the African world} europeen {European atlas} ameriques {atlas of the Americas} asiatique {Asian atlas} other {atlas}}",
     "others": "Other states",
     "extentUnknown": "Extent unknown: marker at the attested centre",
     "seat": "Seat: {place} ({start} – {end})",

@@ -64,6 +64,7 @@ import { yearText } from "@/lib/year-label";
 import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   LAYERS,
+  LAST_MAP_YEAR,
   mapYear,
   VIEW_ZOOM,
   layersGeoJson,
@@ -405,6 +406,9 @@ export function AtlasMap({
   // Territoires et voisins chargés par siècle : un fichier statique par siècle, gardé une fois lu.
   const chunks = useRef(new Map<string, Promise<Collection>>());
   const loadChunk = (kind: "territories" | "neighbours", century: number) => {
+    // Hors de la période de l'atlas (préchargement du siècle voisin) : aucun fichier publié.
+    if (century < centuryOf(atlas.minYear) || century > centuryOf(LAST_MAP_YEAR))
+      return Promise.resolve(EMPTY);
     const key = `${kind}/${century}`;
     if (!chunks.current.has(key))
       chunks.current.set(
@@ -1359,7 +1363,9 @@ export function AtlasMap({
               <p data-testid="map-extent" className="text-muted text-xs">
                 {t(tip.props.approx ? "extentApprox" : "extentUnknown")}
               </p>
-              {!tip.props.atlas && <p className="text-muted text-xs">{t("neighbour")}</p>}
+              {!tip.props.atlas && (
+                <p className="text-muted text-xs">{t("neighbour", { atlas: atlas.slug })}</p>
+              )}
               {tip.props.src && (
                 <p data-testid="map-point-source" className="text-muted mt-1 text-xs">
                   {t("pointSource", { source: tip.props.src })}
@@ -1381,7 +1387,7 @@ export function AtlasMap({
                   end: yearText(tip.props.end, locale),
                 })}
               </p>
-              <p className="text-muted text-xs">{t("neighbour")}</p>
+              <p className="text-muted text-xs">{t("neighbour", { atlas: atlas.slug })}</p>
             </>
           )}
         </div>
