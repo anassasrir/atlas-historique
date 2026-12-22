@@ -5,7 +5,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
   type PointerEvent,
@@ -19,7 +18,9 @@ import {
   type PortalRegion,
 } from "@/atlases/config";
 import portalAreas from "@/atlases/portal-area.json";
+import { PortalViewToggle } from "./PortalViewToggle";
 import { Link, useRouter } from "@/i18n/navigation";
+import { usePortalView } from "@/lib/portal-view";
 import {
   anchorStyle,
   boxStyle,
@@ -66,38 +67,6 @@ type View = keyof typeof VIEWS;
  */
 const DRAWING: Record<View, "area" | "frame"> = { region: "area", religion: "area" };
 const AREAS = { region: areasOf(REGION_ENTRIES), religion: areasOf(RELIGION_ENTRIES) };
-/**
- * Dernière vue choisie, gardée dans le navigateur : revenir au portail depuis un atlas la
- * rouvre. Lue après l'hydratation (le rendu serveur montre la vue par région).
- */
-const VIEW_KEY = "portal-view";
-const viewListeners = new Set<() => void>();
-/** Vue de la page en cours, si le navigateur refuse le stockage. */
-let viewInMemory: View = "region";
-const viewStore = {
-  subscribe(listener: () => void) {
-    viewListeners.add(listener);
-    return () => viewListeners.delete(listener);
-  },
-  get(): View {
-    try {
-      const stored = localStorage.getItem(VIEW_KEY);
-      if (stored === "religion" || stored === "region") return stored;
-    } catch {
-      // Stockage refusé : la vue choisie sur cette page.
-    }
-    return viewInMemory;
-  },
-  set(view: View) {
-    viewInMemory = view;
-    try {
-      localStorage.setItem(VIEW_KEY, view);
-    } catch {
-      // Stockage refusé (navigation privée stricte) : la vue est gardée en mémoire.
-    }
-    viewListeners.forEach((listener) => listener());
-  },
-};
 const RANKS = stackOrder(REGION_ENTRIES.map((r) => r.portal.frame!));
 
 const regionId = (slug: string) => `portal-region-${slug}`;
@@ -371,37 +340,13 @@ export function PortalMap() {
   const router = useRouter();
   const panel = useRegionPanel();
   const touch = useRef(false);
-  const view = useSyncExternalStore(viewStore.subscribe, viewStore.get, () => "region" as View);
+  const view = usePortalView();
   const viewBox = `0 0 ${WORLD[2] - WORLD[0]} ${WORLD[3] - WORLD[1]}`;
 
   return (
     <div data-testid="portal-map" className="flex flex-1 flex-col">
       <div className="flex flex-wrap items-center justify-center gap-3 px-4 pb-3 text-sm">
-        <div
-          role="group"
-          aria-label={t("portal.sortBy")}
-          className="border-accent/60 bg-surface inline-flex rounded-md border p-1"
-        >
-          {(Object.keys(VIEWS) as View[]).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={view === id}
-              data-testid={`portal-view-${id}`}
-              onClick={() => {
-                panel.show(null);
-                viewStore.set(id);
-              }}
-              className={`rounded px-4 py-1.5 motion-safe:transition-colors ${
-                view === id
-                  ? "bg-accent text-on-accent font-semibold"
-                  : "text-muted hover:text-text"
-              }`}
-            >
-              {t(`portal.view.${id}`)}
-            </button>
-          ))}
-        </div>
+        <PortalViewToggle onChange={() => panel.show(null)} />
         <Link
           href="/mondial"
           prefetch={false}
