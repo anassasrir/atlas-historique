@@ -4,6 +4,26 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.12.1] — 2026-12-22 — Corrections de la carte
+
+### En bref
+
+Une carte plus lisible à l'ouverture : les calques (villes, monuments, routes, batailles, personnages) sont désactivés par défaut, et les États sans forme connue ne sont plus de gros disques jaunes mais de petits repères dans leur couleur. La poignée de la frise reste posée sur la frise.
+
+### Comment tester
+
+- `/fr/mondial?annee=1000` : territoires seuls ; « Tout afficher » ajoute les calques. Les repères (Samis, Vepses, Tiwanaku…) sont petits et colorés.
+- Sur un grand écran, la poignée de déplacement de la frise est sur son coin haut gauche, et la frise se déplace dans les deux sens.
+
+### Détails
+
+#### Corrections
+
+- Calques désactivés par défaut ; `?calques=` liste ceux qui sont affichés.
+- Repères nommés dans la couleur de leur État, plus petits au loin.
+- Poignée et bouton de remise en place de la frise attachés à la frise, quelle que soit la largeur de l'écran.
+- Frise déplaçable aussi de gauche à droite (elle ne se déplaçait que verticalement : l'élément déplacé occupait toute la largeur de la carte).
+
 ## [1.12.0] — 2026-12-22 — Portail et en-tête
 
 ### En bref
