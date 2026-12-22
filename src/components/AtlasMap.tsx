@@ -1086,6 +1086,7 @@ export function AtlasMap({
     <section
       aria-label={t("label")}
       data-testid="atlas-map"
+      data-map-page
       data-ready={ready}
       className="relative min-h-[28rem] flex-1"
       // Contrôles MapLibre du bas (attribution) au-dessus de la frise (globals.css).

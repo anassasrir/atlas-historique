@@ -57,9 +57,11 @@ export default async function AtlasPage({ params, searchParams }: PageProps<"/[l
   const requestedYear = Number.isFinite(asked) && asked !== year && asked !== 0 ? asked : undefined;
 
   return (
+    // Téléphone : sans pied de page, la carte occupe tout l'écran visible (barres du navigateur
+    // comprises, d'où dvh).
     <div
       data-theme={atlas.theme}
-      className="bg-bg text-text flex min-h-[calc(100vh-3.5rem)] flex-col"
+      className="bg-bg text-text flex min-h-[calc(100vh-3.5rem)] flex-col max-md:h-dvh max-md:min-h-0"
     >
       <SiteHeader atlas={atlas.slug} />
       <main className="flex flex-1 flex-col">

@@ -39,6 +39,16 @@ body {
   }
 }
 
+/*
+ * Téléphone : sur la page de carte, le pied de page laisse la place à la carte (les crédits et
+ * les sources restent derrière le bouton (i) de la carte).
+ */
+@media (max-width: 767px) {
+  body:has([data-map-page]) .site-footer {
+    display: none;
+  }
+}
+
 /* Attribution MapLibre aux couleurs du thème (fond sombre). */
 .maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib,
 .maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact {
