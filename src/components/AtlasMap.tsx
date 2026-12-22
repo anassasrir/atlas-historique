@@ -3,6 +3,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { GeoJSONSource, Map as MapLibreMap, MapMouseEvent } from "maplibre-gl";
 import { useLocale, useTranslations } from "next-intl";
+import { MapToolbar } from "./MapToolbar";
+import { OPEN_SEARCH } from "./SearchBox";
 import {
   useCallback,
   useEffect,
@@ -61,7 +63,7 @@ import { hatchPattern, hijriRange, rulersAt, type PolityDetail } from "@/lib/pol
 import type { PolityPanelData } from "@/lib/polity-panel";
 import { PolityPanel } from "@/components/PolityPanel";
 import { LayerTooltip, type LayerTarget } from "@/components/LayerTooltip";
-import { yearText } from "@/lib/year-label";
+import { isolateLtr, shortKey, yearLabel, yearText } from "@/lib/year-label";
 import { decodeTopology, type Topology } from "@/lib/topology";
 import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
@@ -182,7 +184,16 @@ export function AtlasMap({
   initialView?: View | null;
 }) {
   const t = useTranslations("map");
+  const tTimeline = useTranslations("timeline");
   const locale = useLocale() as Lang;
+  // Pastille de l'année (frise repliée sur téléphone), en forme courte : « 1099 · 492-493 H ».
+  const yearShort = yearLabel(year, atlas.calendars);
+  const shortYear = tTimeline(
+    shortKey(yearShort.key),
+    locale === "ar"
+      ? Object.fromEntries(Object.entries(yearShort.values).map(([k, v]) => [k, isolateLtr(v)]))
+      : yearShort.values,
+  );
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const [territories, setTerritories] = useState<Territories | null>(null);
@@ -200,6 +211,8 @@ export function AtlasMap({
   }, [compact]);
   const [legendOpen, setLegendOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
+  // Téléphone : la frise se replie derrière la pastille de l'année, pour laisser la carte entière.
+  const [timelineOpen, setTimelineOpen] = useState(true);
   // Bureau : légende repliable, gardée repliée d'une visite à l'autre.
   const [legendFolded, foldLegend] = useStoredFlag(LEGEND_FOLDED);
   // Bureau : légende, barre des calques et frise déplaçables par leur poignée (souris ou flèches),
@@ -644,6 +657,12 @@ export function AtlasMap({
           .catch(() => undefined);
         instance.once("idle", () => {
           moved();
+          // Téléphone : crédits repliés derrière leur bouton (i), sur une ligne au plus.
+          if (compactRef.current) {
+            const credits = instance.getContainer().querySelector("details.maplibregl-ctrl-attrib");
+            credits?.removeAttribute("open");
+            credits?.classList.remove("maplibregl-compact-show");
+          }
           setReady(true);
         });
       });
@@ -1406,23 +1425,6 @@ export function AtlasMap({
         </div>
       )}
 
-      {compact && !legendOpen && (
-        <button
-          type="button"
-          data-testid="legend-toggle"
-          aria-expanded={false}
-          onClick={() => {
-            setLegendOpen(true);
-            setLayersOpen(false);
-          }}
-          className="border-line bg-surface/95 text-text absolute start-3 top-3 z-20 flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm shadow-xl backdrop-blur"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" />
-          </svg>
-          {t("legendToggle")}
-        </button>
-      )}
       <div
         ref={legendRef}
         data-testid="legend-panel"
@@ -1600,29 +1602,6 @@ export function AtlasMap({
       </div>
 
       {/* Boutons des calques, en haut côté fin comme la maquette 02 ; la fiche s'ouvre dessous. */}
-      {compact && (
-        <button
-          type="button"
-          data-testid="layers-toggle"
-          aria-expanded={layersOpen}
-          aria-controls="map-layers"
-          onClick={() => {
-            setLayersOpen(!layersOpen);
-            setLegendOpen(false);
-          }}
-          className="border-line bg-surface/95 text-text absolute end-3 top-3 z-20 flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm shadow-xl backdrop-blur"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="none">
-            <path
-              d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-          </svg>
-          {t("layers.toggle")}
-        </button>
-      )}
       <div
         ref={toolbarRef}
         id="map-layers"
@@ -1634,7 +1613,7 @@ export function AtlasMap({
         data-moved={toolbarDrag.moved || undefined}
         className={`absolute end-3 flex gap-1.5 ${
           compact
-            ? "border-line bg-surface/95 top-16 z-30 max-h-[calc(100%-4.5rem-var(--map-bottom))] w-56 flex-col overflow-y-auto rounded-lg border p-2 shadow-xl"
+            ? "border-line bg-surface/95 bottom-[calc(var(--map-bottom)+0.5rem)] z-30 max-h-[calc(100%-1rem-var(--map-bottom))] w-56 flex-col overflow-y-auto rounded-lg border p-2 shadow-xl"
             : "top-3 z-20 max-w-[calc(100%-18rem)] flex-wrap justify-end"
         }`}
       >
@@ -1833,9 +1812,39 @@ export function AtlasMap({
                 />
               </span>
             )}
-            {overlay}
+            <div hidden={compact && !timelineOpen} data-testid="timeline-wrap">
+              {overlay}
+            </div>
+            {compact && (
+              <MapToolbar
+                timeline={timelineOpen}
+                layers={layersOpen}
+                legend={legendOpen}
+                onTimeline={() => setTimelineOpen(!timelineOpen)}
+                onLayers={() => {
+                  setLayersOpen(!layersOpen);
+                  setLegendOpen(false);
+                }}
+                onLegend={() => {
+                  setLegendOpen(!legendOpen);
+                  setLayersOpen(false);
+                }}
+                onSearch={() => window.dispatchEvent(new Event(OPEN_SEARCH))}
+              />
+            )}
           </div>
         </div>
+      )}
+      {compact && !timelineOpen && (
+        <button
+          type="button"
+          data-testid="year-pill"
+          aria-label={t("toolbar.showTimeline")}
+          onClick={() => setTimelineOpen(true)}
+          className="border-accent/60 bg-surface/95 text-accent absolute start-1/2 top-3 z-20 min-h-11 -translate-x-1/2 rounded-full border px-4 text-sm font-semibold shadow-xl backdrop-blur rtl:translate-x-1/2"
+        >
+          {shortYear}
+        </button>
       )}
     </section>
   );

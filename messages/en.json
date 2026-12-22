@@ -360,6 +360,12 @@
       "hideAll": "Hide all"
     },
     "legendToggle": "Legend",
+    "toolbar": {
+      "label": "Map tools",
+      "year": "Timeline",
+      "search": "Search",
+      "showTimeline": "Show the timeline"
+    },
     "legendFold": "Collapse the legend",
     "legendUnfold": "Expand the legend",
     "legendMove": "Move the legend (drag or arrow keys)",

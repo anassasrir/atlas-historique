@@ -360,6 +360,12 @@
       "hideAll": "Tout masquer"
     },
     "legendToggle": "Légende",
+    "toolbar": {
+      "label": "Outils de la carte",
+      "year": "Frise",
+      "search": "Recherche",
+      "showTimeline": "Afficher la frise"
+    },
     "legendFold": "Replier la légende",
     "legendUnfold": "Déplier la légende",
     "legendMove": "Déplacer la légende (glisser ou flèches)",

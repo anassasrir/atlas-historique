@@ -36,6 +36,30 @@ test.describe("téléphone", () => {
     expect(play.height).toBeGreaterThanOrEqual(44);
   });
 
+  test("barre d'outils en bas : frise repliée derrière la pastille de l'année, recherche", async ({
+    page,
+  }) => {
+    await openMorocco(page);
+    // Pied de page masqué sur la carte ; la barre d'outils est collée au bas de l'écran.
+    await expect(page.getByTestId("site-footer")).toBeHidden();
+    const bar = (await page.getByTestId("map-toolbar").boundingBox())!;
+    expect(bar.y + bar.height).toBeCloseTo(page.viewportSize()!.height, 0);
+    // Année courte sur une ligne, ères en puces.
+    await expect(page.getByTestId("year-line")).toHaveText("1099 · 492-493 H");
+    await expect(page.getByTestId("era-chips").locator("[aria-current=true]")).toBeVisible();
+    // Repli de la frise : la pastille porte l'année et la rouvre.
+    await page.getByTestId("toolbar-year").tap();
+    await expect(page.getByTestId("year-slider")).toBeHidden();
+    const pill = page.getByTestId("year-pill");
+    await expect(pill).toHaveText("1099 · 492-493 H");
+    await pill.tap();
+    await expect(page.getByTestId("year-slider")).toBeVisible();
+    await expect(pill).toHaveCount(0);
+    // Recherche depuis la barre.
+    await page.getByTestId("toolbar-search").tap();
+    await expect(page.getByTestId("search-input")).toBeFocused();
+  });
+
   test("un appui épingle l'infobulle en bas, un second ouvre la fiche en feuille", async ({
     page,
   }) => {
