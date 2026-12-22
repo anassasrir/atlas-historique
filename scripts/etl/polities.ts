@@ -2,7 +2,7 @@
  * Dynasties : liste de départ éditoriale (data/curated/polities.csv) et fiche construite depuis
  * Wikidata (data/build/polities.json, entrée du seed).
  */
-import type { Religion, Sphere } from "../../src/atlases/config";
+import { RELIGIONS, type Religion, type Sphere } from "../../src/atlases/config";
 import type { Localized } from "../../src/db/schema";
 import { searchText } from "../../src/lib/normalize";
 import { parseCsv } from "./lib/csv";
@@ -17,7 +17,15 @@ import {
   type DatePrecision,
 } from "./wikidata/parse";
 
-const SPHERES: readonly Sphere[] = ["muslim", "european", "asian", "americas", "african"];
+/** Sphères régionales, et religieuses pour un lieu de culte saisi à la main (monuments.csv). */
+const SPHERES: readonly Sphere[] = [
+  "muslim",
+  "european",
+  "asian",
+  "americas",
+  "african",
+  ...RELIGIONS,
+];
 
 /** Sphères séparées par « ; » : une au moins, toutes connues. `where` situe l'erreur. */
 export function readSpheres(text: unknown, where: string): Sphere[] {
