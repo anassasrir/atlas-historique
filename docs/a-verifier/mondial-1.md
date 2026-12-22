@@ -26,5 +26,5 @@ Format et statuts : voir [README.md](README.md). Plan : `docs/plans/2026-12-22-a
 - **Vides :** 270 relevés (`vides-carte-mondial.md`). Ce sont les vides des atlas régionaux réunis : Sahara, Amazonie, Sibérie, Grandes Plaines, Arabie intérieure, Tibet. Ils sont déjà relevés dans les rapports régionaux (`vides-carte-*.md`) et en partie justifiés (AV-3-039 pour le Sahara et le Najd, AV-S-2-001 pour l'Asie).
 - **Limites :**
   - le fichier complet des territoires (`territories.json`, lu au build pour les fiches) pèse 54 Mo ;
-  - les siècles coloniaux restent lourds (ticket #110).
+  - les siècles coloniaux étaient lourds (ticket #110) : depuis la v1.11.0, les tranches sont en TopoJSON, la plus lourde (1800) pèse 0,29 Mo compressé.
 - **Statut :** à vérifier

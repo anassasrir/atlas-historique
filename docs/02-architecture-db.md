@@ -78,7 +78,7 @@ Les deux blocs « Encyclopédies et bases ouvertes » et « Ouvrages d'historien
 ## Accès aux données
 
 - **Carte :** fichiers statiques.
-  - `public/atlas/<atlas>/territories.json`, filtré par année côté client ;
+  - `public/atlas/<atlas>/territories/<année>.topo.json`, une tranche par période en TopoJSON (frontières communes écrites une fois), décodée et filtrée par année côté client ;
   - `events-<atlas>.json` et `places-<atlas>.json`, à charger une seule fois.
 - **Données du survol :** dans les attributs des tuiles (`polity_slug`, `control`) et un index léger `polities-<atlas>.json`. Ce dernier contient le nom, les dates, le résumé et les souverains avec leurs intervalles ; il est chargé une fois.
 - **API (Route Handlers, mise en cache) :**
