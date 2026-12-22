@@ -99,6 +99,15 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     expect([...heights]).toHaveLength(1);
   });
 
+  test("langue : un seul menu, qui garde la page", async ({ page }) => {
+    await page.goto("/fr/musulman/dynasties");
+    const menu = page.getByTestId("language-switcher");
+    await expect(menu).toHaveCount(1);
+    await menu.locator("summary").click();
+    await page.getByRole("link", { name: "English", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/musulman\/dynasties/);
+  });
+
   test("clavier : le focus ouvre l'encart, Échap le ferme", async ({ page }) => {
     await page.goto("/fr");
     const region = page.getByTestId("portal-region-asiatique");
