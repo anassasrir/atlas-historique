@@ -3568,3 +3568,89 @@ names:
     en: "Chionites"
     ar: "الخيونيون"
     source: wikidata
+
+  # Atlas asiatique, zones reconstituées : nom français ou arabe absent de Wikidata, ou pluriel (AV-S-2-001).
+  - wikidata_id: Q1116691
+    name: "Kéraïts"
+    fr: "Kéraïts"
+    en: "Keraites"
+    ar: "الكيرايت"
+    source: wikidata
+  - wikidata_id: Q727307
+    name: "Naïmans"
+    fr: "Naïmans"
+    en: "Naimans"
+    ar: "النايمان"
+    source: wikidata
+  - wikidata_id: Q1059046
+    name: "Merkits"
+    fr: "Merkits"
+    en: "Merkits"
+    ar: "المركيت"
+    source: wikidata
+  - wikidata_id: Q1317268
+    name: "Confédération tatare"
+    fr: "Confédération tatare"
+    en: "Tatar confederation"
+    ar: "اتحاد التتار"
+    source: wikidata
+  - wikidata_id: Q1193554
+    name: "Royaume de Gugé"
+    fr: "Royaume de Gugé"
+    en: "Guge kingdom"
+    ar: "مملكة غوغه"
+    source: wikidata
+  - wikidata_id: Q10922467
+    name: "Tsongkha"
+    fr: "Tsongkha"
+    en: "Tsongkha"
+    ar: "تسونغكا"
+    source: wikidata
+  - wikidata_id: Q1358851
+    name: "Zhang Zhung"
+    fr: "Zhang Zhung"
+    en: "Zhangzhung"
+    ar: "تشانغ تشونغ"
+    source: wikidata
+  - wikidata_id: Q1328546
+    name: "Royaume de Koutcha"
+    fr: "Royaume de Koutcha"
+    en: "Kingdom of Kucha"
+    ar: "مملكة كوتشا"
+    source: wikidata
+  - wikidata_id: Q11175560
+    name: "Royaume de Gaochang"
+    fr: "Royaume de Gaochang"
+    en: "Gaochang Kingdom"
+    ar: "مملكة قاوتشانغ"
+    source: wikidata
+  - wikidata_id: Q1073469
+    name: "Jürchens Jianzhou"
+    fr: "Jürchens Jianzhou"
+    en: "Jianzhou Jurchens"
+    ar: "جورشن جيانتشو"
+    source: wikidata
+  - wikidata_id: Q911967
+    name: "Jürchens Haixi"
+    fr: "Jürchens Haixi"
+    en: "Haixi Jurchens"
+    ar: "جورشن هايشي"
+    source: wikidata
+  - wikidata_id: Q3242360
+    name: "Dynastie Licchavi"
+    fr: "Dynastie Licchavi"
+    en: "Licchavi dynasty"
+    ar: "سلالة ليتشافي"
+    source: wikidata
+  - wikidata_id: Q48726514
+    name: "Dynastie Bhauma-Kara"
+    fr: "Dynastie Bhauma-Kara"
+    en: "Bhauma-Kara dynasty"
+    ar: "سلالة بهاوما كارا"
+    source: wikidata
+  - wikidata_id: Q48726517
+    name: "Dynastie Somavamshi"
+    fr: "Dynastie Somavamshi"
+    en: "Somavamshi dynasty"
+    ar: "سلالة سومافامشي"
+    source: wikidata
