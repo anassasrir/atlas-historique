@@ -76,7 +76,9 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.goto("/fr");
     await expect(page.getByTestId("portal-map")).toBeHidden();
     const cards = page.getByTestId("portal-list").locator("[data-testid^=atlas-card-]");
-    await expect(cards).toHaveCount(5);
+    await expect(cards).toHaveCount(6);
+    await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
+    await expect(page.getByTestId("atlas-card-mondial")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
     await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Explorer l’atlas");
   });
