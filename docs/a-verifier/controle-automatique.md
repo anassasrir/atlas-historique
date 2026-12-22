@@ -6,13 +6,13 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 1200, souverains : 6401, batailles et sièges : 6639, lieux : 5274
-- Dates disputées : 511
+- Dynasties : 1226, souverains : 6402, batailles et sièges : 6646, lieux : 5305
+- Dates disputées : 512
 - Dynasties aux formes prolongées après leur date de fin : 266
-- Sans résumé Wikipédia : 1567 entités (FR 5321, EN 2076, AR 8877)
-- Sans nom français : 263 souverains, 2721 batailles, 624 lieux
-- Sans nom arabe : 1266 souverains, 4899 batailles, 1886 lieux
-- Sans position : 524 batailles et lieux
+- Sans résumé Wikipédia : 1567 entités (FR 5332, EN 2078, AR 8899)
+- Sans nom français : 263 souverains, 2725 batailles, 624 lieux
+- Sans nom arabe : 1266 souverains, 4906 batailles, 1892 lieux
+- Sans position : 526 batailles et lieux
 - Images introuvables sur Commons : 2
 
 ## Dynasties
@@ -1219,6 +1219,32 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | cote-de-l-or-danoise |  | 5 | **0** | oui | oui | oui |  |
 | zone-internationale-de-tanger |  | 2 | **0** | oui | oui | oui |  |
 | seychelles |  | 1 | 1 | oui | oui | oui |  |
+| royaume-de-kerma |  | **0** | **0** | **non** | oui | oui |  |
+| dmt |  | **0** | **0** | oui | oui | oui |  |
+| culture-nok |  | **0** | **0** | oui | oui | oui |  |
+| garamantes |  | **0** | **0** | oui | oui | oui |  |
+| royaume-d-aksoum |  | 8 | **0** | oui | oui | oui |  |
+| sultanat-de-kilwa |  | **0** | **0** | oui | oui | oui |  |
+| royaumes-haoussa |  | **0** | **0** | oui | oui | oui |  |
+| royaume-de-mapungubwe |  | **0** | **0** | **non** | oui | oui |  |
+| royaume-du-benin |  | **0** | **0** | oui | oui | oui |  |
+| royaume-du-zimbabwe |  | **0** | **0** | **non** | oui | **non** |  |
+| ajuran |  | **0** | **0** | oui | oui | oui |  |
+| buganda |  | **0** | **0** | oui | oui | **non** |  |
+| empire-du-jolof |  | **0** | **0** | oui | oui | oui |  |
+| royaume-de-kaffa |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-de-dagbon |  | **0** | **0** | oui | oui | oui |  |
+| royaume-du-mutapa |  | **0** | **0** | oui | oui | oui |  |
+| royaumes-mossi |  | **0** | **0** | oui | oui | oui |  |
+| royaume-du-rwanda |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-de-ndongo |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-du-cayor |  | **0** | **0** | oui | oui | oui |  |
+| royaume-de-loango |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-du-dahomey |  | **0** | 1 | oui | oui | oui |  |
+| royaume-kuba |  | **0** | **0** | oui | oui | oui |  |
+| empire-rozvi |  | **0** | **0** | oui | oui | **non** |  |
+| royaume-du-burundi |  | **0** | **0** | oui | oui | **non** |  |
+| imamat-du-fouta-djalon |  | **0** | **0** | oui | oui | oui |  |
 
 ## Dates disputées
 
@@ -1737,6 +1763,7 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | cote-de-l-or-neerlandaise ([Q770776](https://www.wikidata.org/wiki/Q770776)) | start_year | 1598 (wikidata), 1653 (cliopatria) | Les formes de Cliopatria commencent en 1653. |
 | maurice ([Q1027](https://www.wikidata.org/wiki/Q1027)) | start_year | 1968 (wikidata), 1996 (cliopatria) | Les formes de Cliopatria commencent en 1996. |
 | cameroun-allemand ([Q668294](https://www.wikidata.org/wiki/Q668294)) | end_year | 1919 (wikidata), 1870 (cliopatria) | Les formes de Cliopatria finissent en 1870. |
+| royaume-d-aksoum ([Q139377](https://www.wikidata.org/wiki/Q139377)) | start_year | -400 (wikidata), -50 (cliopatria) | Les formes de Cliopatria commencent en -50. |
 
 ## Formes prolongées après la date de fin
 
@@ -2387,6 +2414,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q60524387](https://www.wikidata.org/wiki/Q60524387) Battle of Campi Cannini (bataille)
 - [Q2888668](https://www.wikidata.org/wiki/Q2888668) bataille de Gqokli Hill (bataille)
 - [Q97654681](https://www.wikidata.org/wiki/Q97654681) 1994 killing of Belgian Blue Helmets (bataille)
+- [Q124250126](https://www.wikidata.org/wiki/Q124250126) Battle of Danki (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
@@ -2409,6 +2437,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q97232627](https://www.wikidata.org/wiki/Q97232627) Partav (lieu)
 - [Q6647173](https://www.wikidata.org/wiki/Q6647173) Visoko during the Middle Ages (lieu)
 - [Q7094482](https://www.wikidata.org/wiki/Q7094482) Onondaga (lieu)
+- [Q9672118](https://www.wikidata.org/wiki/Q9672118) Caculo Cabaça (lieu)
 - [Q12184223](https://www.wikidata.org/wiki/Q12184223) El Baten (lieu)
 - [Q3446210](https://www.wikidata.org/wiki/Q3446210) royaume de Pampelune (lieu)
 - [Q3960268](https://www.wikidata.org/wiki/Q3960268) Siffin (lieu)
