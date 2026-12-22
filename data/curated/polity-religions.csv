@@ -45,3 +45,7 @@ chalukya,hindu,add,,,"Dynastie de Badami, temples hindous d'Aihole et de Pattada
 pratihara,hindu,add,,,"Dynastie Gurjara-Pratihara, hindouisme royal."
 dynastie-jin,buddhist,remove,,,"Dynastie Jin (266-420) : bouddhisme répandu, mais pas religion d'État (cour confucéenne et taoïste)."
 confederation-de-gaya,buddhist,remove,,,"Confédération de Gaya : bouddhisme non attesté comme religion d'État."
+royaume-de-juda,jewish,add,,,"Royaume de Juda, culte de Yahvé au Temple de Jérusalem."
+judee,jewish,add,,,"Royaume hasmonéen (vers 140-37 av. J.-C.) puis royaume hérodien."
+himyar,jewish,add,380,525,"Rois himyarites ralliés au judaïsme ou à un monothéisme proche vers 380, jusqu'à la conquête aksoumite (525) ; rattachement débattu (C. Robin)."
+israel,jewish,add,,,"État à majorité juive (Pew Research Center, 2010), règle des États contemporains de la décision 0005 ; pas de religion officielle."
