@@ -1497,7 +1497,12 @@ export function AtlasMap({
                 </li>
               ))}
               {shownPoints
-                .filter((p, i) => shownPoints.findIndex((q) => q.slug === p.slug) === i)
+                // Une dynastie à la fois par forme connue et par zone (Aksoum) : une seule entrée.
+                .filter(
+                  (p, i) =>
+                    !shown.includes(p.slug) &&
+                    shownPoints.findIndex((q) => q.slug === p.slug) === i,
+                )
                 .map((p) => (
                   <li
                     key={p.slug}
