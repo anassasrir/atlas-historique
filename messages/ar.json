@@ -248,7 +248,13 @@
       "golfe-de-guinee": "خليج غينيا",
       "atlantique-afrique": "المحيط الأطلسي",
       "mozambique": "قناة موزمبيق",
-      "indien-afrique": "المحيط الهندي"
+      "indien-afrique": "المحيط الهندي",
+      "chine-meridionale": "بحر الصين الجنوبي",
+      "chine-orientale": "بحر الصين الشرقي",
+      "japon": "بحر اليابان",
+      "bengale": "خليج البنغال",
+      "java": "بحر جاوة",
+      "pacifique-asie": "المحيط الهادئ"
     },
     "panel": {
       "label": "بطاقة الدولة: {name}",
@@ -519,6 +525,18 @@
       "colonial": "التقسيم والاستعمار",
       "independence": "الاستقلال",
       "contemporary": "أفريقيا المعاصرة"
+    },
+    "asiatique": {
+      "bronze": "العصر البرونزي: السند وشانغ وبابل",
+      "zhou": "تشو وآشور وفارس الأخمينية",
+      "empires": "موريا وهان والبارثيون",
+      "classical": "الممالك الثلاث والغوبتا والساسانيون",
+      "tang": "تانغ والخلافة وشيلا",
+      "song": "سونغ وتشولا والسلاجقة",
+      "mongol": "الإمبراطورية المغولية ومينغ والتيموريون",
+      "gunpowder": "المغول الهنود وتشينغ وتوكوغاوا",
+      "colonial": "الاستعمار واليابان الإمبراطورية",
+      "contemporary": "آسيا المعاصرة"
     }
   },
   "footer": {
@@ -640,6 +658,18 @@
       "atlantic": "الرقيق",
       "colonial": "الاستعمار",
       "independence": "الاستقلال",
+      "contemporary": "اليوم"
+    },
+    "asiatique": {
+      "bronze": "البرونز",
+      "zhou": "تشو",
+      "empires": "هان",
+      "classical": "غوبتا",
+      "tang": "تانغ",
+      "song": "سونغ",
+      "mongol": "المغول",
+      "gunpowder": "المغول الهنود",
+      "colonial": "الاستعمار",
       "contemporary": "اليوم"
     }
   },

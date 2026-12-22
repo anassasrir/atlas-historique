@@ -146,14 +146,14 @@ export const ATLASES: readonly Atlas[] = [
   },
   {
     slug: "asiatique",
-    status: "coming_soon",
+    status: "active",
     theme: "asian",
     spheres: ["asian"],
     minYear: -2000,
     defaultYear: 1000,
-    view: { center: [100, 30], zoom: 3 },
-    extent: [25, -13, 150, 60],
-    frame: [60, -12, 150, 55],
+    view: { center: [80, 30], zoom: 2.8 },
+    extent: [20, -20, 155, 62],
+    frame: [26, -11, 146, 55],
     portal: {
       frame: [32.4, -11, 147, 54],
       // Du Levant et de l'Arabie au Japon.
