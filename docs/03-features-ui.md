@@ -24,11 +24,12 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
 
 ### B. Panneau des Calques (Layers) & Outils
 
-- Bouton « Tout masquer » / « Tout afficher » en tête de la barre des calques ; l'adresse garde la liste (`?calques=` vide quand tout est masqué).
+- Calques **désactivés par défaut** : la carte s'ouvre sur les territoires seuls. Bouton « Tout afficher » / « Tout masquer » en tête de la barre des calques ; l'adresse garde la liste des calques affichés (`?calques=villes,batailles`), et rien quand aucun ne l'est.
+- Repères nommés (États sans forme connue) : petit point dans la couleur de l'État (celle de sa zone reconstituée), cerclé de sombre, qui grandit avec le zoom.
 
 - Toggle **Villes & Centres intellectuels** (ex: Kairouan, Cordoue, Bagdad, Fès, Le Caire).
 - Toggle **Monuments & Architecture** (apparition à l'année de construction).
-- Toggle **Batailles & Conflits** (actif par défaut).
+- Toggle **Batailles & Conflits**.
 - **V2** — Toggle **Routes commerciales & Savoirs** (Route de la Soie, routes transsahariennes, routes du Hajj).
 - **V2** — Bouton **Mode Comparateur (Split-Screen)** : divise l'écran en deux cartes synchronisées avec deux curseurs temporels indépendants (ex: `750` vs `1250`).
 - **V2** — Bouton **Mode Récit (Storytelling)** : ouvre un tiroir de parcours historiques guidés qui animent automatiquement la carte et la frise étape par étape.
