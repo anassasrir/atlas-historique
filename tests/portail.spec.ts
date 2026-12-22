@@ -12,22 +12,16 @@ async function at(page: Page, lon: number, lat: number) {
 test.describe("Portail : carte des atlas (ticket 88)", () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  test("vue « Par région » par défaut : trois atlas régionaux ouverts, l’Asie à venir", async ({
-    page,
-  }) => {
+  test("vue « Par région » par défaut : les quatre atlas régionaux ouverts", async ({ page }) => {
     await page.goto("/fr");
     await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
     const regions = page.locator("[data-testid^=portal-region-]");
     await expect(regions).toHaveCount(4);
-    for (const slug of ["europeen", "ameriques", "africain"])
+    for (const slug of ["europeen", "ameriques", "africain", "asiatique"])
       await expect(page.getByTestId(`portal-region-${slug}`)).toHaveAttribute(
         "href",
         `/fr/${slug}`,
       );
-    await expect(page.getByTestId("portal-region-asiatique")).toHaveAttribute(
-      "data-status",
-      "coming_soon",
-    );
   });
 
   test("survol : l'encart présente l'atlas ; clic : l'atlas s'ouvre", async ({ page }) => {
@@ -71,7 +65,7 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.goto("/fr");
     const region = page.getByTestId("portal-region-asiatique");
     await region.focus();
-    await expect(page.getByTestId("portal-panel")).toContainText("Bientôt disponible");
+    await expect(page.getByTestId("portal-panel")).toContainText("Explorer l’atlas");
     await page.keyboard.press("Escape");
     await expect(page.getByTestId("portal-panel")).toHaveCount(0);
     await expect(region).toBeFocused();
@@ -84,6 +78,6 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     const cards = page.getByTestId("portal-list").locator("[data-testid^=atlas-card-]");
     await expect(cards).toHaveCount(5);
     await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
-    await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Bientôt disponible");
+    await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Explorer l’atlas");
   });
 });

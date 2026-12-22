@@ -29,4 +29,11 @@ export const SEAS = [
   { key: "atlantique-afrique", at: [-8, -18] },
   { key: "mozambique", at: [41.2, -19] },
   { key: "indien-afrique", at: [56, -30] },
+  // Atlas asiatique (plan 2026-12-22).
+  { key: "chine-meridionale", at: [114, 13] },
+  { key: "chine-orientale", at: [126, 29] },
+  { key: "japon", at: [135, 40.5] },
+  { key: "bengale", at: [89, 15] },
+  { key: "java", at: [111, -5] },
+  { key: "pacifique-asie", at: [145, 22] },
 ] as const satisfies readonly { key: string; at: readonly [number, number] }[];

@@ -248,7 +248,13 @@
       "golfe-de-guinee": "Golfe de Guinée",
       "atlantique-afrique": "Océan Atlantique",
       "mozambique": "Canal du Mozambique",
-      "indien-afrique": "Océan Indien"
+      "indien-afrique": "Océan Indien",
+      "chine-meridionale": "Mer de Chine méridionale",
+      "chine-orientale": "Mer de Chine orientale",
+      "japon": "Mer du Japon",
+      "bengale": "Golfe du Bengale",
+      "java": "Mer de Java",
+      "pacifique-asie": "Océan Pacifique"
     },
     "panel": {
       "label": "Fiche de la dynastie : {name}",
@@ -519,6 +525,18 @@
       "colonial": "Partage et colonisation",
       "independence": "Indépendances",
       "contemporary": "Afrique contemporaine"
+    },
+    "asiatique": {
+      "bronze": "Âge du bronze : Indus, Shang et Babylone",
+      "zhou": "Zhou, Assyrie et Perse achéménide",
+      "empires": "Maurya, Han et Parthes",
+      "classical": "Trois Royaumes, Gupta et Sassanides",
+      "tang": "Tang, califat et Silla",
+      "song": "Song, Chola et Seldjoukides",
+      "mongol": "Empire mongol, Ming et Timourides",
+      "gunpowder": "Moghols, Qing et Tokugawa",
+      "colonial": "Colonisation et Japon impérial",
+      "contemporary": "Asie contemporaine"
     }
   },
   "footer": {
@@ -640,6 +658,18 @@
       "atlantic": "Traites",
       "colonial": "Colonies",
       "independence": "Indépendances",
+      "contemporary": "Aujourd’hui"
+    },
+    "asiatique": {
+      "bronze": "Bronze",
+      "zhou": "Zhou",
+      "empires": "Han",
+      "classical": "Gupta",
+      "tang": "Tang",
+      "song": "Song",
+      "mongol": "Mongols",
+      "gunpowder": "Moghols",
+      "colonial": "Colonies",
       "contemporary": "Aujourd’hui"
     }
   },

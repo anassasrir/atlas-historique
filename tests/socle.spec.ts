@@ -543,8 +543,8 @@ test.describe("atlas du monde musulman", () => {
 });
 
 test.describe("atlas à venir et pages annexes", () => {
-  test("/fr/asiatique : bientôt disponible", async ({ page }) => {
-    await page.goto("/fr/asiatique");
+  test("/fr/mondial : bientôt disponible", async ({ page }) => {
+    await page.goto("/fr/mondial");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bientôt disponible");
   });
 

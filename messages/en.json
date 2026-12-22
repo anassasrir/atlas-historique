@@ -248,7 +248,13 @@
       "golfe-de-guinee": "Gulf of Guinea",
       "atlantique-afrique": "Atlantic Ocean",
       "mozambique": "Mozambique Channel",
-      "indien-afrique": "Indian Ocean"
+      "indien-afrique": "Indian Ocean",
+      "chine-meridionale": "South China Sea",
+      "chine-orientale": "East China Sea",
+      "japon": "Sea of Japan",
+      "bengale": "Bay of Bengal",
+      "java": "Java Sea",
+      "pacifique-asie": "Pacific Ocean"
     },
     "panel": {
       "label": "Dynasty profile: {name}",
@@ -519,6 +525,18 @@
       "colonial": "Partition and colonisation",
       "independence": "Independence",
       "contemporary": "Contemporary Africa"
+    },
+    "asiatique": {
+      "bronze": "Bronze Age: Indus, Shang and Babylon",
+      "zhou": "Zhou, Assyria and Achaemenid Persia",
+      "empires": "Maurya, Han and the Parthians",
+      "classical": "Three Kingdoms, Guptas and Sasanians",
+      "tang": "Tang, the Caliphate and Silla",
+      "song": "Song, Cholas and Seljuks",
+      "mongol": "Mongol Empire, Ming and Timurids",
+      "gunpowder": "Mughals, Qing and Tokugawa",
+      "colonial": "Colonisation and imperial Japan",
+      "contemporary": "Contemporary Asia"
     }
   },
   "footer": {
@@ -640,6 +658,18 @@
       "atlantic": "Trades",
       "colonial": "Colonies",
       "independence": "Independence",
+      "contemporary": "Today"
+    },
+    "asiatique": {
+      "bronze": "Bronze",
+      "zhou": "Zhou",
+      "empires": "Han",
+      "classical": "Gupta",
+      "tang": "Tang",
+      "song": "Song",
+      "mongol": "Mongols",
+      "gunpowder": "Mughals",
+      "colonial": "Colonies",
       "contemporary": "Today"
     }
   },

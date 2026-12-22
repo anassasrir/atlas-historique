@@ -51,6 +51,21 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "independence", from: 1951, to: 1993 },
     { id: "contemporary", from: 1994, to: null },
   ],
+  // Conquête de Zhou (1046 av. J.-C.), Chandragupta Maurya (321 av. J.-C.), fin des Han (220),
+  // Tang (618), Song (960), Gengis Khan (1206), Panipat (1526), guerre de l'opium (1839), fin de
+  // la guerre du Pacifique (1945) ; repères plutôt que frontières (AV-S-1-002).
+  asiatique: [
+    { id: "bronze", from: -2000, to: -1046 },
+    { id: "zhou", from: -1045, to: -322 },
+    { id: "empires", from: -321, to: 220 },
+    { id: "classical", from: 221, to: 617 },
+    { id: "tang", from: 618, to: 959 },
+    { id: "song", from: 960, to: 1205 },
+    { id: "mongol", from: 1206, to: 1525 },
+    { id: "gunpowder", from: 1526, to: 1838 },
+    { id: "colonial", from: 1839, to: 1945 },
+    { id: "contemporary", from: 1946, to: null },
+  ],
   // Chronologie mésoaméricaine et andine usuelle (classique, postclassique), puis césures de
   // 1492, 1572 (chute de Vilcabamba), 1776, 1826 et 1914 (AV-A-1-003).
   ameriques: [
