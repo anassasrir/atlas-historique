@@ -58,3 +58,23 @@ test.describe("Atlas asiatique (étape 1)", () => {
     await expect(page.getByRole("link", { name: /Dynastie Shang/ })).toBeVisible();
   });
 });
+
+test.describe("Atlas asiatique (étape 2) : États reconstitués", () => {
+  test("Tholing en 1100 : royaume de Gugé", async ({ page }) => {
+    const tooltip = await hoverAt(page, 1100, 79.8, 31.48);
+    await expect(tooltip).toContainText("Royaume de Gugé", { timeout: 10_000 });
+  });
+
+  test("vallée de la Tula en 1100 : Kéraïts", async ({ page }) => {
+    const tooltip = await hoverAt(page, 1100, 106.9, 47.9);
+    await expect(tooltip).toContainText("Kéraïts", { timeout: 10_000 });
+  });
+
+  test("Angkor Vat parmi les monuments, route du thé et des chevaux dans les calques", async ({
+    request,
+  }) => {
+    const layers = await (await request.get("/atlas/asiatique/layers.fr.json")).text();
+    expect(layers).toContain("Angkor Vat");
+    expect(layers).toContain("route-du-the-et-des-chevaux");
+  });
+});
