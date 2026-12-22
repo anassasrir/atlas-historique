@@ -87,6 +87,31 @@ describe("readReligionOverrides", () => {
   });
 });
 
+describe("readReligionOverrides : fin", () => {
+  const head = "slug,religion,action,from,to,note\n";
+  it("début et fin, fin avant le début : erreur", () => {
+    expect(readReligionOverrides(`${head}a,jewish,add,380,525,n\n`)[0]).toMatchObject({
+      from: 380,
+      to: 525,
+    });
+    expect(() => readReligionOverrides(`${head}a,jewish,add,525,380,n\n`)).toThrow("fin avant");
+    expect(() => readReligionOverrides(`${head}a,jewish,remove,,525,n\n`)).toThrow("année");
+  });
+
+  it("fin reportée sur l'État", () => {
+    const [himyar] = applyReligions(
+      [{ slug: "himyar", wikidataId: "QH", spheres: ["asian"] }],
+      new Map(),
+      new Map(),
+      readReligionOverrides(`${head}himyar,jewish,add,380,525,n\n`),
+    );
+    expect(himyar).toMatchObject({
+      religionSince: { jewish: 380 },
+      religionUntil: { jewish: 525 },
+    });
+  });
+});
+
 describe("applyReligions", () => {
   const polities = [
     { slug: "a", wikidataId: "QA", spheres: ["european"] },

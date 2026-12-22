@@ -49,6 +49,8 @@ export interface Polity extends CuratedPolity {
   searchText: string;
   /** Année de conversion à une religion (polity-religions.csv) : début dans son atlas. */
   religionSince?: Partial<Record<Religion, number>>;
+  /** Dernière année dans l'atlas d'une religion (polity-religions.csv). */
+  religionUntil?: Partial<Record<Religion, number>>;
   /** Dates corrigées par overrides.yaml, avec la valeur de Wikidata remplacée. */
   overrides?: (Omit<DateOverride, "wikidataId"> & { wikidataValue: number | null })[];
 }
