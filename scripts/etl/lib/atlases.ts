@@ -61,9 +61,18 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapArea: [-18, -35, 51, 37],
     gapsReport: "docs/a-verifier/vides-carte-africain.md",
     // Asie (Levant, Arabie, Mésopotamie, Iran), Europe du Sud et îles (Chypre, Crète, Sicile,
-    // Malte, Baléares), Espagne ; le Sinaï reste dans l'atlas.
+    // Malte, Baléares), Espagne ; le Sinaï reste dans l'atlas. L'Arabie en escalier le long de
+    // la mer Rouge : l'Érythrée, le Tigré et la côte soudanaise restent africains.
     outside: [
-      [35, 12.6, 66, 42],
+      [43, 12.6, 66, 42],
+      [41.8, 14.5, 66, 42],
+      [41, 16, 66, 42],
+      [40, 18, 66, 42],
+      [38.6, 20, 66, 42],
+      [38, 22, 66, 42],
+      [36.7, 24, 66, 42],
+      [35.3, 26, 66, 42],
+      [35, 29, 66, 42],
       [11.2, 35.6, 66, 42],
       [19, 34.6, 66, 35.6],
       [-30, 36, -1.5, 42],
