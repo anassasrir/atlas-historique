@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import mapshaper from "mapshaper";
 import { ATLASES, findAtlas, REGION_ENTRIES, RELIGION_ENTRIES } from "../../src/atlases/config";
 import { corners, type Outline } from "../../src/lib/portal-map";
-import { cellRectangles, lastingCells, worldGrid } from "./area";
+import { cellRectangles, coveredCells, lastingCells, panelSpot, worldGrid } from "./area";
 import {
   graticulePath,
   linePath,
@@ -131,6 +131,19 @@ function lastingHoldings(slug: string, start: number): Feature[] {
 }
 
 /**
+ * Taille d'un encart du portail en degrés (320 px sur une carte d'environ 1 500 px de large) :
+ * assez grande pour qu'il ne mange pas l'aire sur les écrans plus étroits.
+ */
+const PANEL_SIZE = [75, 55] as const;
+
+/** Aire d'un atlas sur le portail : son dessin et la place de son encart. */
+interface PortalArea {
+  path: string;
+  /** Coin nord-ouest de l'encart (longitude, latitude), à côté de l'aire. */
+  panel: [number, number];
+}
+
+/**
  * Aire en un seul chemin SVG (x = longitude, y = latitude, depuis le coin nord-ouest), découpée au
  * contour de la région du portail quand il y en a un : deux régions ne se recouvrent pas.
  */
@@ -139,7 +152,7 @@ async function areaPath(
   frame: Frame,
   minArea: number,
   outline?: Outline,
-): Promise<string> {
+): Promise<PortalArea> {
   const clip = outline && {
     type: "FeatureCollection",
     features: [
@@ -167,10 +180,12 @@ async function areaPath(
     height: 0,
     project: (lon: number, lat: number): [number, number] => [lon - west, north - lat],
   };
-  return area
-    .flatMap((g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat()))
-    .map((ring) => ringPath(ring, p))
-    .join("");
+  const rings = area.flatMap((g) => (g.type === "Polygon" ? g.coordinates : g.coordinates.flat()));
+  const grid = worldGrid(1);
+  return {
+    path: rings.map((ring) => ringPath(ring, p)).join(""),
+    panel: panelSpot(new Set(coveredCells(rings, grid)), grid, frame, PANEL_SIZE),
+  };
 }
 
 async function main() {
@@ -187,7 +202,7 @@ async function main() {
   const portal = portalSvg(globe, region, await features<Border>(SOURCES.borders));
   writeFileSync("public/maps/portail.svg", portal);
   console.info(`public/maps/portail.svg — ${Math.round(portal.length / 1024)} Ko`);
-  const areas: Record<string, string> = {};
+  const areas: Record<string, PortalArea> = {};
   const land: Feature[] = region.map((geometry) => ({ type: "Feature", properties: {}, geometry }));
   for (const { slug, status, portal } of [...REGION_ENTRIES, ...RELIGION_ENTRIES]) {
     const atlas = findAtlas(slug);
@@ -200,7 +215,9 @@ async function main() {
         : land;
     // Le monde juif tient en un petit territoire : le seuil des îlots écartés est abaissé.
     areas[slug] = await areaPath(features, globe, slug === "juif" ? 3000 : 30000, outline);
-    console.info(`aire ${slug} — ${Math.round(areas[slug].length / 1024)} Ko`);
+    console.info(
+      `aire ${slug} — ${Math.round(areas[slug].path.length / 1024)} Ko, encart ${areas[slug].panel.join(", ")}`,
+    );
   }
   writeFileSync("src/atlases/portal-area.json", `${JSON.stringify(areas, null, 2)}\n`);
 }
