@@ -41,6 +41,32 @@ describe("inRegion", () => {
     expect(at(-2.4, 36.8)).toBe(false);
   });
 
+  it("cadre de l'atlas africain : la mer Rouge sépare l'Afrique de l'Arabie", () => {
+    const africa = etlAtlases().find((a) => a.atlas.slug === "africain")!;
+    const at = (lon: number, lat: number) => inRegion([lon, lat], africa.clip, africa.outside);
+    // Aksoum, Massaoua, Assab, Souakin, Halaib, Quseir.
+    for (const [lon, lat] of [
+      [38.72, 14.13],
+      [39.45, 15.6],
+      [42.74, 13],
+      [37.33, 19.1],
+      [36.6, 22.2],
+      [34.3, 26.1],
+    ])
+      expect(at(lon!, lat!)).toBe(true);
+    // Moka, Hodeïda, Aden, Djeddah, Médine, Yanbu, al-Wajh.
+    for (const [lon, lat] of [
+      [43.25, 13.3],
+      [42.95, 14.8],
+      [45.03, 12.8],
+      [39.17, 21.5],
+      [39.6, 24.5],
+      [38.06, 24.09],
+      [36.45, 26.2],
+    ])
+      expect(at(lon!, lat!)).toBe(false);
+  });
+
   it("sans rectangle exclu : le cadre seul", () => {
     expect(inRegion([5, 5], [0, 0, 10, 10])).toBe(true);
     expect(inRegion([11, 5], [0, 0, 10, 10])).toBe(false);
