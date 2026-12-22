@@ -49,7 +49,7 @@
       },
       "juif": {
         "name": "Monde juif",
-        "period": "Antiquité – aujourd’hui"
+        "period": "1050 av. J.-C. – aujourd’hui"
       },
       "hindou": {
         "name": "Monde hindou",
@@ -108,8 +108,8 @@
     },
     "juif": {
       "name": "Atlas du monde juif",
-      "tagline": "Antiquité – aujourd’hui · Royaumes, communautés et diasporas",
-      "description": "Des royaumes antiques aux communautés dispersées, leurs villes et leurs migrations."
+      "tagline": "1050 av. J.-C. – aujourd’hui · Royaumes et synagogues",
+      "description": "Les royaumes d’Israël et de Juda, la Judée, Himyar et l’État d’Israël, avec les grandes synagogues de la diaspora."
     },
     "hindou": {
       "name": "Atlas du monde hindou",
@@ -126,7 +126,7 @@
     "comingSoonTitle": "Bientôt disponible",
     "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
     "back": "Retour au portail",
-    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} chretien {L’atlas du monde chrétien} bouddhiste {L’atlas du monde bouddhiste} hindou {L’atlas du monde hindou} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
+    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} chretien {L’atlas du monde chrétien} bouddhiste {L’atlas du monde bouddhiste} hindou {L’atlas du monde hindou} juif {L’atlas du monde juif} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
     "dismiss": "Fermer"
   },
   "map": {
@@ -580,6 +580,16 @@
       "marathas": "Marathes et royaumes du Sud",
       "colonial": "Raj britannique et États princiers",
       "contemporary": "Inde et Népal contemporains"
+    },
+    "juif": {
+      "firstTemple": "Premier Temple : royaumes d’Israël et de Juda",
+      "secondTemple": "Exil et Second Temple",
+      "talmudic": "Époque talmudique",
+      "geonic": "Époque des gueonim",
+      "medieval": "Sefarad et Ashkenaz",
+      "earlyModern": "Expulsions et nouvelles diasporas",
+      "emancipation": "Émancipation et Shoah",
+      "contemporary": "Israël et diaspora"
     }
   },
   "footer": {
@@ -751,6 +761,16 @@
       "sultanates": "Vijayanagara",
       "marathas": "Marathes",
       "colonial": "Raj",
+      "contemporary": "Aujourd’hui"
+    },
+    "juif": {
+      "firstTemple": "Premier Temple",
+      "secondTemple": "Second Temple",
+      "talmudic": "Talmud",
+      "geonic": "Gueonim",
+      "medieval": "Moyen Âge",
+      "earlyModern": "Diasporas",
+      "emancipation": "Émancipation",
       "contemporary": "Aujourd’hui"
     }
   },

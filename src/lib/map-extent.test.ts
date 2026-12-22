@@ -25,6 +25,7 @@ describe("zone d'un atlas", () => {
     expect(ATLASES.filter((a) => !isRegional(a.extent)).map((a) => a.slug)).toEqual([
       "mondial",
       "chretien",
+      "juif",
     ]);
   });
 

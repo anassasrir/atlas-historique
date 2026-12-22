@@ -49,7 +49,7 @@
       },
       "juif": {
         "name": "Jewish world",
-        "period": "Antiquity – today"
+        "period": "1050 BC – today"
       },
       "hindou": {
         "name": "Hindu world",
@@ -108,8 +108,8 @@
     },
     "juif": {
       "name": "Atlas of the Jewish World",
-      "tagline": "Antiquity – today · Kingdoms, communities and diasporas",
-      "description": "From the ancient kingdoms to scattered communities, their cities and migrations."
+      "tagline": "1050 BC – today · Kingdoms and synagogues",
+      "description": "The kingdoms of Israel and Judah, Judea, Himyar and the State of Israel, with the great synagogues of the diaspora."
     },
     "hindou": {
       "name": "Atlas of the Hindu World",
@@ -126,7 +126,7 @@
     "comingSoonTitle": "Coming soon",
     "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
     "back": "Back to the portal",
-    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} chretien {The Atlas of the Christian World} bouddhiste {The Atlas of the Buddhist World} hindou {The Atlas of the Hindu World} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
+    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} chretien {The Atlas of the Christian World} bouddhiste {The Atlas of the Buddhist World} hindou {The Atlas of the Hindu World} juif {The Atlas of the Jewish World} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
     "dismiss": "Close"
   },
   "map": {
@@ -580,6 +580,16 @@
       "marathas": "Marathas and southern kingdoms",
       "colonial": "British Raj and princely states",
       "contemporary": "Contemporary India and Nepal"
+    },
+    "juif": {
+      "firstTemple": "First Temple: kingdoms of Israel and Judah",
+      "secondTemple": "Exile and Second Temple",
+      "talmudic": "Talmudic era",
+      "geonic": "Geonic era",
+      "medieval": "Sepharad and Ashkenaz",
+      "earlyModern": "Expulsions and new diasporas",
+      "emancipation": "Emancipation and the Holocaust",
+      "contemporary": "Israel and the diaspora"
     }
   },
   "footer": {
@@ -751,6 +761,16 @@
       "sultanates": "Vijayanagara",
       "marathas": "Marathas",
       "colonial": "Raj",
+      "contemporary": "Today"
+    },
+    "juif": {
+      "firstTemple": "First Temple",
+      "secondTemple": "Second Temple",
+      "talmudic": "Talmud",
+      "geonic": "Geonim",
+      "medieval": "Middle Ages",
+      "earlyModern": "Diasporas",
+      "emancipation": "Emancipation",
       "contemporary": "Today"
     }
   },
