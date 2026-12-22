@@ -76,11 +76,13 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 - **Bureau** (≥ 768 px) : légende en haut à gauche, calques en haut à droite, fiche de la dynastie à droite sous les calques. La légende et la fiche se replient sur leur en-tête par un bouton chevron ; le repli de la légende est gardé dans le navigateur (`localStorage`, clé `atlas.legendFolded`).
 - **Téléphone** (< 768 px) :
   - en-tête compact (emblème masqué, bouton « Accueil » réduit à son icône) ;
-  - légende dans un tiroir latéral, ouvert par le bouton « Légende » et fermé par × ou Échap ;
-  - calques derrière un seul bouton « Calques », qui ouvre un menu vertical (cibles de 44 px), arrêté au-dessus de la frise et défilant au besoin ; ouvrir l'un ferme l'autre ;
+  - carte plein écran : pas de pied de page, page à la hauteur de l'écran visible (`100dvh`) ; crédits repliés derrière le bouton (i) ;
+  - barre d'outils en bas, sous la frise (`MapToolbar`) : Frise (replie la frise derrière une pastille de l'année en haut de la carte, qui la rouvre), Calques, Légende, Recherche (ouvre le champ de l'en-tête) ;
+  - légende dans un tiroir latéral, ouvert par « Légende » et fermé par × ou Échap ;
+  - calques derrière « Calques », qui ouvre un menu vertical (cibles de 44 px) posé au-dessus de la frise, défilant au besoin ; ouvrir l'un ferme l'autre ;
   - pas de survol : un appui épingle l'infobulle, posée en bas au-dessus de la frise (40 % de la hauteur au plus, défilante) ; un second appui sur le même territoire, ou « Voir la fiche complète », ouvre la fiche ; un appui dans le vide ferme ;
   - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur (la frise reste utilisable). Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, par-dessus la frise ; vers le bas la réduit puis la ferme ;
-  - frise sur une ligne (lecture, année, curseur de 32 px de haut), noms d'ères masqués, marge basse des zones sûres iOS (`env(safe-area-inset-bottom)`) ;
+  - frise : lecture, année courte (« 1099 · 492-493 H », sans les siècles), curseur de 32 px de haut, ères en puces défilantes (un appui mène au début de l'ère) ; marge basse des zones sûres iOS (`env(safe-area-inset-bottom)`) sous la barre d'outils ;
   - aucun défilement horizontal.
 - **Arabe** : propriétés logiques partout ; le tiroir s'ouvre depuis la droite.
 
