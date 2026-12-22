@@ -47,6 +47,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | Atlas du monde chrétien   | v1.8.0           |
 | Atlas bouddhiste, hindou  | v1.9.0           |
 | Atlas du monde juif       | v1.10.0          |
+| Cartes en TopoJSON        | v1.11.0          |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
