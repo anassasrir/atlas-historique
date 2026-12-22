@@ -75,11 +75,16 @@ describe("inRegion", () => {
       expect(at(lon!, lat!)).toBe(false);
   });
 
-  it("cadre de l'atlas asiatique : Jérusalem, La Mecque, Ankara et Tokyo oui, Le Caire, Athènes et Kiev non", () => {
+  it("cadre de l'atlas asiatique : Jérusalem, La Mecque, Ankara, Tokyo et la Sibérie oui, Le Caire, Athènes, Kiev et Arkhangelsk non", () => {
     const asia = etlAtlases().find((a) => a.atlas.slug === "asiatique")!;
     const at = (lon: number, lat: number) => inRegion([lon, lat], asia.clip, asia.outside);
-    // Jérusalem, La Mecque, Aden, Ankara, Istanbul, Tbilissi, Astrakhan, Samarcande, Delhi, Tokyo, Jakarta.
+    // Jérusalem, La Mecque, Aden, Ankara, Istanbul, Tbilissi, Astrakhan, Samarcande, Delhi, Tokyo,
+    // Jakarta ; Iakoutsk, Norilsk, Anadyr et Petropavlovsk-Kamtchatski (Sibérie, ajoutée en v1.13).
     for (const [lon, lat] of [
+      [129.7, 62.03],
+      [88.2, 69.35],
+      [177.5, 64.73],
+      [158.65, 53.02],
       [35.2, 31.8],
       [39.8, 21.4],
       [45.03, 12.8],
@@ -103,6 +108,8 @@ describe("inRegion", () => {
       [26.5, 41.7],
       [30.5, 50.4],
       [37.6, 55.75],
+      // Arkhangelsk : Russie d'Europe, même au nord de 62° N.
+      [40.5, 64.55],
     ])
       expect(at(lon!, lat!)).toBe(false);
   });
