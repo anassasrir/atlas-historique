@@ -508,7 +508,8 @@ test.describe("atlas du monde musulman", () => {
     await page.goto("/fr/musulman?annee=1099");
     await page.getByTestId("year-slider").press("PageDown");
     await expect(page).toHaveURL(/annee=1089/);
-    await page.getByRole("link", { name: "AR", exact: true }).click();
+    await page.getByTestId("language-switcher").locator("summary").click();
+    await page.getByRole("link", { name: "العربية", exact: true }).click();
     await expect(page).toHaveURL(/\/ar\/musulman\?annee=1089/);
   });
 
@@ -536,7 +537,8 @@ test.describe("atlas du monde musulman", () => {
 
   test("changer de langue garde l'année", async ({ page }) => {
     await page.goto("/fr/musulman?annee=1250");
-    await page.getByRole("link", { name: "EN", exact: true }).click();
+    await page.getByTestId("language-switcher").locator("summary").click();
+    await page.getByRole("link", { name: "English", exact: true }).click();
     await expect(page).toHaveURL(/\/en\/musulman\?annee=1250/);
     await expect(page.getByTestId("year-line")).toContainText("Year 1250 CE");
   });
