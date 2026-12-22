@@ -15,6 +15,7 @@ import {
   readCuratedPolities,
   type Polity,
 } from "./polities";
+import { applyReligions, readReligionFamilies, readReligionOverrides } from "./religions";
 import { readSources } from "./sources";
 import { fetchEntities } from "./wikidata/entities";
 
@@ -45,10 +46,17 @@ async function main() {
   const { dates, names } = readOverrides(readFileSync("data/curated/overrides.yaml", "utf8"));
   const sources = readSources(readFileSync("data/curated/sources.yaml", "utf8"));
   const sourceSlugs = new Set(sources.map((s) => s.slug));
-  const polities = applyNameOverrides(
+  const named = applyNameOverrides(
     applyDateOverrides(built, dates, sourceSlugs),
     names,
     sourceSlugs,
+  );
+  // Religion d'État ou officielle : sphère des atlas religieux (religions.ts).
+  const polities = applyReligions(
+    named,
+    entities,
+    readReligionFamilies(readFileSync("data/curated/religions.csv", "utf8")),
+    readReligionOverrides(readFileSync("data/curated/polity-religions.csv", "utf8")),
   );
 
   mkdirSync("data/build", { recursive: true });

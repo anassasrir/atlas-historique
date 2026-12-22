@@ -7,7 +7,10 @@ import type { Anchor, Frame, Outline } from "@/lib/portal-map";
 import type { ThemeId } from "@/theme/themes";
 
 export type AtlasStatus = "active" | "coming_soon";
-export type Sphere = "muslim" | "european" | "asian" | "americas" | "african";
+/** Religions des atlas religieux (plan 2026-12-22) ; l'islam a l'atlas du monde musulman. */
+export const RELIGIONS = ["christian", "jewish", "hindu", "buddhist"] as const;
+export type Religion = (typeof RELIGIONS)[number];
+export type Sphere = "muslim" | "european" | "asian" | "americas" | "african" | Religion;
 
 /** Atlas sur la carte du portail (maquette 08) : région, ou repère d'une religion. */
 export interface PortalRegion {
