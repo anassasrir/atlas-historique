@@ -1816,12 +1816,12 @@ export function AtlasMap({
           data-testid="timeline-dock"
           style={compact ? undefined : timelineDrag.style}
           data-moved={timelineDrag.moved || undefined}
-          // Bureau : à la marge des panneaux déplaçables, sinon la frise saute au chargement.
-          className={`pointer-events-none absolute inset-x-0 z-20 *:pointer-events-auto ${compact ? "bottom-0" : "bottom-2"}`}
+          // Bureau : à la marge des panneaux déplaçables, sinon la frise saute au chargement. Large
+          // comme la frise (80 rem au plus, centrée) : déplaçable aussi de gauche à droite.
+          className={`pointer-events-none absolute inset-x-0 z-20 mx-auto max-w-7xl *:pointer-events-auto ${compact ? "bottom-0" : "bottom-2"}`}
         >
-          {/* Même largeur que la frise (centrée, 80 rem au plus) : la poignée reste posée sur son
-              bord, et non au bord de la carte sur un grand écran. */}
-          <div className="relative mx-auto max-w-7xl">
+          {/* La poignée reste posée sur le bord de la frise, et non au bord de la carte. */}
+          <div className="relative">
             {!compact && (
               // Posée sur le haut du cadre de la frise (sous la marge haute de la frise, 0,5 rem).
               <span className="border-line bg-surface/95 absolute start-3 bottom-[calc(100%-0.5rem)] flex items-center gap-1 rounded-t-lg border border-b-0 px-1.5 py-0.5 shadow-xl backdrop-blur">

@@ -95,9 +95,9 @@ test.describe("Panneaux déplaçables (bureau)", () => {
     const dockBefore = (await dock.boundingBox())!;
     await dragBy(page, "timeline-drag", 80, -250);
     const dockAfter = (await dock.boundingBox())!;
-    // Frise de toute la largeur : elle monte, sans glisser de côté.
+    // Frise moins large que la carte (80 rem sur 1 600 px) : elle monte et glisse de côté.
     expect(dockBefore.y - dockAfter.y).toBeGreaterThan(200);
-    expect(Math.abs(dockAfter.x - dockBefore.x)).toBeLessThan(2);
+    expect(dockAfter.x - dockBefore.x).toBeGreaterThan(60);
     // La frise marche toujours à sa nouvelle place.
     await page.keyboard.press("Escape");
     await page.getByRole("slider").first().focus();
@@ -113,6 +113,7 @@ test.describe("Panneaux déplaçables (bureau)", () => {
     await page.getByTestId("timeline-reset").click();
     expect(Math.abs((await bar.boundingBox())!.y - barBefore.y)).toBeLessThan(2);
     expect(Math.abs((await dock.boundingBox())!.y - dockBefore.y)).toBeLessThan(2);
+    expect(Math.abs((await dock.boundingBox())!.x - dockBefore.x)).toBeLessThan(2);
   });
 
   test("fiche de dynastie : déplacée, gardée à la réouverture, replacée", async ({ page }) => {
