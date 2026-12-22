@@ -77,13 +77,13 @@ export const ATLASES: readonly Atlas[] = [
   },
   {
     slug: "africain",
-    status: "coming_soon",
+    status: "active",
     theme: "african",
     spheres: ["african"],
     minYear: -3000,
     defaultYear: 1324,
-    view: { center: [18, 4], zoom: 2.6 },
-    extent: [-26, -37, 60, 40],
+    view: { center: [18, 4], zoom: 2.8 },
+    extent: [-30, -50, 66, 48],
     frame: [-20, -36, 55, 38],
     portal: {
       frame: [-19, -36, 53, 37],

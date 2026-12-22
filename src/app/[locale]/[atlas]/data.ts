@@ -9,7 +9,7 @@ import type { PolityPanelData } from "@/lib/polity-panel";
 import type { Work } from "@/lib/works";
 
 /** Atlas qui ont des pages d'entités (dynasties, personnages) (données publiées dans `public/atlas/<atlas>/`). */
-export const ENTITY_ATLASES = ["musulman", "europeen", "ameriques"] as const;
+export const ENTITY_ATLASES = ["musulman", "europeen", "ameriques", "africain"] as const;
 
 /** Fichier publié de la carte, lu au build : les pages sont statiques. */
 const atlasFile = <T>(atlas: string, name: string): T =>

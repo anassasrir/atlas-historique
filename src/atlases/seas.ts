@@ -24,4 +24,9 @@ export const SEAS = [
   { key: "caraibes", at: [-76, 15] },
   { key: "golfe-du-mexique", at: [-91, 25] },
   { key: "hudson", at: [-86, 59] },
+  // Atlas africain (plan 2026-12-22).
+  { key: "golfe-de-guinee", at: [2.5, 1.5] },
+  { key: "atlantique-afrique", at: [-8, -18] },
+  { key: "mozambique", at: [41.2, -19] },
+  { key: "indien-afrique", at: [56, -30] },
 ] as const satisfies readonly { key: string; at: readonly [number, number] }[];

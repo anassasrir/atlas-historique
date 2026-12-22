@@ -27,7 +27,7 @@
       },
       "africain": {
         "name": "Monde africain",
-        "period": "Antiquité – aujourd’hui"
+        "period": "3000 av. J.-C. – aujourd’hui"
       },
       "europeen": {
         "name": "Europe",
@@ -81,7 +81,7 @@
     },
     "africain": {
       "name": "Atlas du monde africain",
-      "tagline": "Antiquité – aujourd’hui · Royaumes, empires et routes",
+      "tagline": "3000 av. J.-C. – aujourd’hui · Royaumes, empires et routes",
       "description": "De l’Égypte pharaonique et d’Aksoum aux empires du Mali et du Songhaï, jusqu’aux États contemporains."
     },
     "europeen": {
@@ -244,7 +244,11 @@
       "atlantique-sud": "Atlantique Sud",
       "caraibes": "Mer des Caraïbes",
       "golfe-du-mexique": "Golfe du Mexique",
-      "hudson": "Baie d’Hudson"
+      "hudson": "Baie d’Hudson",
+      "golfe-de-guinee": "Golfe de Guinée",
+      "atlantique-afrique": "Océan Atlantique",
+      "mozambique": "Canal du Mozambique",
+      "indien-afrique": "Océan Indien"
     },
     "panel": {
       "label": "Fiche de la dynastie : {name}",
@@ -504,6 +508,17 @@
       "independence": "Révolutions et indépendances",
       "nations": "Jeunes nations et expansion",
       "contemporary": "Amériques contemporaines"
+    },
+    "africain": {
+      "pharaohs": "Pharaons et royaume de Koush",
+      "carthage": "Carthage, Méroé et les Ptolémées",
+      "roman": "Afrique romaine et Aksoum",
+      "islam": "Conquête arabe et empire du Ghana",
+      "sahel": "Mali, Songhaï et cités swahilies",
+      "atlantic": "Traites et royaumes",
+      "colonial": "Partage et colonisation",
+      "independence": "Indépendances",
+      "contemporary": "Afrique contemporaine"
     }
   },
   "footer": {
@@ -614,6 +629,17 @@
       "colonial": "Colonies",
       "independence": "Indépendances",
       "nations": "XIXe siècle",
+      "contemporary": "Aujourd’hui"
+    },
+    "africain": {
+      "pharaohs": "Pharaons",
+      "carthage": "Carthage",
+      "roman": "Rome",
+      "islam": "Islam",
+      "sahel": "Mali",
+      "atlantic": "Traites",
+      "colonial": "Colonies",
+      "independence": "Indépendances",
       "contemporary": "Aujourd’hui"
     }
   },
