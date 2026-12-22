@@ -4,6 +4,40 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.3.0] — 2026-12-22 — Royaumes d'Afrique subsaharienne
+
+### En bref
+
+L'atlas africain comble ses grands vides : 26 royaumes absents des données de frontières (Kerma, Aksoum, Nok, Garamantes, Mapungubwe, Grand Zimbabwe, Mutapa, Bénin, Dahomey, royaumes haoussa et mossi, Buganda, Rwanda, Kilwa…) y figurent en zones reconstituées, avec 21 monuments et 4 routes commerciales de plus.
+
+### Comment tester
+
+- `/fr/africain?annee=500` : le royaume d'Aksoum, les Garamantes, la culture Nok.
+- `/fr/africain?annee=1300` : Kilwa, le Zimbabwe et la route de l'or vers la côte swahilie.
+- `/fr/africain?annee=1600` : le Bénin, le Ndongo, le Monomotapa et la route de la kola.
+
+### Limites connues
+
+- **Zones reconstituées** : étendues approximatives autour d'un siège attesté, à vérifier (`docs/a-verifier/afrique-2.md`).
+- **Vides restants** : Sahara et forêts d'Afrique centrale avant 1800, en partie sans État (`docs/a-verifier/vides-carte-africain.md`).
+
+### Détails
+
+#### Nouveautés
+
+- 26 royaumes africains en zones reconstituées, Kongo prolongé jusqu'en 1857, six ouvrages de référence (AV-F-2-001).
+- 21 monuments, de Gizeh aux tombeaux de Kasubi ; 23 monuments musulmans d'Afrique aussi dans l'atlas africain (AV-F-2-002).
+- Routes du Nil koushite, d'Adoulis, de l'or du Zimbabwe et de la kola ; la traite atlantique montrée dans l'atlas africain (AV-F-2-003).
+
+#### Corrections
+
+- L'Érythrée, le Tigré et la côte soudanaise ne sont plus retirés de la carte avec l'Arabie (AV-F-2-004).
+- Légende : une dynastie à la fois forme connue et zone reconstituée n'apparaît qu'une fois.
+
+#### Technique
+
+- Calcul des zones reconstituées : les formes voisines sont découpées à l'emprise de la zone avant leur union ; l'étape passe de plus de trois heures à deux minutes et demie.
+
 ## [1.2.0] — 2026-12-22 — Atlas du monde africain
 
 ### En bref
