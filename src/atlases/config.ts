@@ -160,16 +160,21 @@ export const ATLASES: readonly Atlas[] = [
     minYear: -2000,
     defaultYear: 1000,
     view: { center: [80, 30], zoom: 2.8 },
-    extent: [20, -20, 155, 62],
-    frame: [26, -11, 146, 55],
+    extent: [20, -20, 180, 78],
+    frame: [26, -11, 180, 75],
     portal: {
-      frame: [32.4, -11, 147, 62],
-      // Du Levant et de l'Arabie au Japon, jusqu'à 62° N, limite des données de l'atlas.
+      frame: [32.4, -11, 180, 78],
+      // Du Levant et de l'Arabie au Japon et à toute la Sibérie ; au nord de 62° N, à l'ouest de
+      // 75° E, c'est l'Europe. Le Pacifique au sud de l'équateur est l'Océanie.
       outline: [
         [51, 46.5],
         [60, 51],
         [60, 62],
-        [147, 62],
+        [75, 62],
+        [75, 78],
+        [180, 78],
+        [180, 0],
+        [147, 0],
         [147, -11],
         [66, -11],
         [58, 12.4],

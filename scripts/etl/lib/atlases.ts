@@ -93,10 +93,11 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     ],
   },
   asiatique: {
-    clip: [20, -15, 155, 62],
+    // Jusqu'à l'océan Arctique et au détroit de Béring : toute la Sibérie.
+    clip: [20, -15, 180, 78],
     clipTerritories: true,
-    // Du Levant et de l'Arabie au Japon, de la Sibérie méridionale à l'Insulinde.
-    gapArea: [34, -11, 146, 55],
+    // Du Levant et de l'Arabie au Japon, de la Sibérie à l'Insulinde.
+    gapArea: [34, -11, 180, 75],
     gapsReport: "docs/a-verifier/vides-carte-asiatique.md",
     // Afrique (Égypte et Sinaï, côte africaine de la mer Rouge en escalier, Corne), Europe
     // (Balkans, Grèce et Crète, steppes pontiques, Russie à l'ouest de l'Oural) ; l'Anatolie et
@@ -113,9 +114,9 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
       [20, 26, 35.3, 29],
       [20, 29, 34.9, 31.3],
       [20, 31.3, 26.4, 40.6],
-      [20, 40.6, 28.9, 62],
-      [28.9, 44.5, 41, 62],
-      [41, 47, 60, 62],
+      [20, 40.6, 28.9, 78],
+      [28.9, 44.5, 41, 78],
+      [41, 47, 60, 78],
     ],
   },
   chretien: {
