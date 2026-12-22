@@ -207,6 +207,25 @@ export const ATLASES: readonly Atlas[] = [
     },
     calendars: ["gregorian"],
   },
+  {
+    // États dont le christianisme est la religion d'État (plan 2026-12-22, AV-C-1-001) :
+    // l'Arménie, premier royaume chrétien (301), ouvre la frise.
+    slug: "chretien",
+    status: "active",
+    theme: "christian",
+    spheres: ["christian"],
+    minYear: 301,
+    defaultYear: 1100,
+    view: { center: [20, 42], zoom: 2.5 },
+    extent: [-180, -60, 180, 80],
+    frame: [-180, -58, 180, 80],
+    portal: {
+      label: { at: [12.5, 41.9], corner: "bottom-right" },
+      panel: { at: [-30, 60], corner: "top-right" },
+      colors: { land: "#4a6890", sea: "#18243a", line: "#7f9fc6", accent: "#8fb8e8" },
+    },
+    calendars: ["gregorian"],
+  },
 ];
 
 /** Entrée de la carte du portail. */
@@ -222,23 +241,14 @@ export const REGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(({ slug, s
 );
 
 /**
- * Vue « Par religion ». Seul le monde musulman a un atlas, et une aire tirée de ses données. Les
- * autres ont un simple repère, sans territoire : Rome, Jérusalem, Bénarès et Luoyang (premier
- * temple bouddhique de Chine).
+ * Vue « Par religion ». Le monde musulman a une aire tirée de ses données ; les autres religions
+ * ont un simple repère, sans territoire : Rome, Jérusalem, Bénarès et Luoyang (premier temple
+ * bouddhique de Chine). Un atlas religieux ouvert est dans ATLASES ; les autres sont listés ici.
  */
 export const RELIGION_ENTRIES: readonly PortalEntry[] = [
   ...ATLASES.flatMap(({ slug, status, portal }) =>
     portal && !portal.frame ? [{ slug, status, portal }] : [],
   ),
-  {
-    slug: "chretien",
-    status: "coming_soon",
-    portal: {
-      label: { at: [12.5, 41.9], corner: "bottom-right" },
-      panel: { at: [-30, 60], corner: "top-right" },
-      colors: { land: "#537392", sea: "#1b2939", line: "#94b2cf", accent: "#c9dff3" },
-    },
-  },
   {
     slug: "juif",
     status: "coming_soon",

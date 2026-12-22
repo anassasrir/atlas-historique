@@ -45,7 +45,7 @@
       },
       "chretien": {
         "name": "Monde chrétien",
-        "period": "Ier siècle – aujourd’hui"
+        "period": "301 – aujourd’hui"
       },
       "juif": {
         "name": "Monde juif",
@@ -103,8 +103,8 @@
     },
     "chretien": {
       "name": "Atlas du monde chrétien",
-      "tagline": "Ier siècle – aujourd’hui · Églises, royaumes et missions",
-      "description": "Des premières communautés aux Églises catholique, orthodoxes et protestantes."
+      "tagline": "301 – aujourd’hui · Royaumes et Églises d’État",
+      "description": "Les États dont le christianisme est la religion officielle, de l’Arménie de 301 aux Églises nationales."
     },
     "juif": {
       "name": "Atlas du monde juif",
@@ -126,7 +126,7 @@
     "comingSoonTitle": "Bientôt disponible",
     "comingSoonText": "Cet atlas est en préparation. L’atlas du monde musulman est déjà ouvert.",
     "back": "Retour au portail",
-    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
+    "outOfPeriod": "{atlas, select, musulman {L’atlas du monde musulman} africain {L’atlas du monde africain} europeen {L’atlas européen} asiatique {L’atlas asiatique} ameriques {L’atlas des Amériques} chretien {L’atlas du monde chrétien} other {Cet atlas}} ne couvre pas l’année {requested} : carte de {shown}, l’année la plus proche.",
     "dismiss": "Fermer"
   },
   "map": {
@@ -552,6 +552,16 @@
       "industrial": "Révolution industrielle et impérialisme",
       "worldWars": "Guerres mondiales",
       "contemporary": "Monde contemporain"
+    },
+    "chretien": {
+      "lateAntiquity": "Antiquité tardive : conciles et royaumes barbares",
+      "earlyMedieval": "Haut Moyen Âge : Byzance et Occident carolingien",
+      "schism": "Schisme de 1054 et croisades",
+      "lateMedieval": "Grand Schisme d’Occident et fin du Moyen Âge",
+      "reformation": "Réformes protestante et catholique",
+      "confessional": "États confessionnels et missions",
+      "revolutions": "Révolutions et séparation des Églises",
+      "contemporary": "Christianisme contemporain"
     }
   },
   "footer": {
@@ -695,6 +705,16 @@
       "earlyModern": "Découvertes",
       "industrial": "Industrie",
       "worldWars": "Guerres",
+      "contemporary": "Aujourd’hui"
+    },
+    "chretien": {
+      "lateAntiquity": "Antiquité",
+      "earlyMedieval": "Haut Moyen Âge",
+      "schism": "Croisades",
+      "lateMedieval": "Bas Moyen Âge",
+      "reformation": "Réformes",
+      "confessional": "Missions",
+      "revolutions": "Révolutions",
       "contemporary": "Aujourd’hui"
     }
   },

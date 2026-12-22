@@ -45,7 +45,7 @@
       },
       "chretien": {
         "name": "Christian world",
-        "period": "1st century – today"
+        "period": "301 – today"
       },
       "juif": {
         "name": "Jewish world",
@@ -103,8 +103,8 @@
     },
     "chretien": {
       "name": "Atlas of the Christian World",
-      "tagline": "1st century – today · Churches, kingdoms and missions",
-      "description": "From the first communities to the Catholic, Orthodox and Protestant Churches."
+      "tagline": "301 – today · Kingdoms and state Churches",
+      "description": "States with Christianity as their official religion, from Armenia in 301 to the national Churches."
     },
     "juif": {
       "name": "Atlas of the Jewish World",
@@ -126,7 +126,7 @@
     "comingSoonTitle": "Coming soon",
     "comingSoonText": "This atlas is in preparation. The Atlas of the Muslim World is already open.",
     "back": "Back to the portal",
-    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
+    "outOfPeriod": "{atlas, select, musulman {The Atlas of the Muslim World} africain {The Atlas of the African World} europeen {The European Atlas} asiatique {The Asian Atlas} ameriques {The Atlas of the Americas} chretien {The Atlas of the Christian World} other {This atlas}} does not cover {requested}: showing {shown}, the closest year.",
     "dismiss": "Close"
   },
   "map": {
@@ -552,6 +552,16 @@
       "industrial": "Industrial revolution and imperialism",
       "worldWars": "World wars",
       "contemporary": "Contemporary world"
+    },
+    "chretien": {
+      "lateAntiquity": "Late antiquity: councils and barbarian kingdoms",
+      "earlyMedieval": "Early Middle Ages: Byzantium and the Carolingian West",
+      "schism": "Schism of 1054 and crusades",
+      "lateMedieval": "Western Schism and late Middle Ages",
+      "reformation": "Protestant and Catholic Reformations",
+      "confessional": "Confessional states and missions",
+      "revolutions": "Revolutions and separation of Church and state",
+      "contemporary": "Contemporary Christianity"
     }
   },
   "footer": {
@@ -695,6 +705,16 @@
       "earlyModern": "Exploration",
       "industrial": "Industry",
       "worldWars": "Wars",
+      "contemporary": "Today"
+    },
+    "chretien": {
+      "lateAntiquity": "Antiquity",
+      "earlyMedieval": "Early Middle Ages",
+      "schism": "Crusades",
+      "lateMedieval": "Late Middle Ages",
+      "reformation": "Reformations",
+      "confessional": "Missions",
+      "revolutions": "Revolutions",
       "contemporary": "Today"
     }
   },

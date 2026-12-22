@@ -80,6 +80,19 @@ export const ERAS: Record<string, readonly Era[]> = {
   // Périodisation de l'histoire mondiale (Bentley et Ziegler, *Traditions & Encounters* ;
   // McNeill) : effondrement de l'âge du bronze (vers 1200 av. J.-C.), âge axial (vers 500 av.
   // J.-C.), vers 500, 1450, 1800, 1914 et 1946 ; repères plutôt que frontières (AV-M-1-001).
+  // Histoire du christianisme (Chadwick, MacCulloch) : Grégoire le Grand (590), schisme de 1054,
+  // Grand Schisme d'Occident (1378), Réforme (1517), traités de Westphalie (1648), Révolution
+  // (1789), Première Guerre mondiale (1914) ; repères plutôt que frontières (AV-C-1-002).
+  chretien: [
+    { id: "lateAntiquity", from: 301, to: 589 },
+    { id: "earlyMedieval", from: 590, to: 1053 },
+    { id: "schism", from: 1054, to: 1377 },
+    { id: "lateMedieval", from: 1378, to: 1516 },
+    { id: "reformation", from: 1517, to: 1647 },
+    { id: "confessional", from: 1648, to: 1788 },
+    { id: "revolutions", from: 1789, to: 1913 },
+    { id: "contemporary", from: 1914, to: null },
+  ],
   mondial: [
     { id: "bronze", from: -3000, to: -1201 },
     { id: "iron", from: -1200, to: -501 },
