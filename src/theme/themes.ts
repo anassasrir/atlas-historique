@@ -98,6 +98,26 @@ export const THEMES = {
     accent: "#8fb8e8",
     onAccent: "#0a1422",
   },
+  /** Bouddhiste : laque brune, safran, or des stupas. */
+  buddhist: {
+    bg: "#120d08",
+    surface: "#1e1610",
+    line: "#3d2e1f",
+    text: "#f3eadc",
+    muted: "#b9a994",
+    accent: "#e9b44c",
+    onAccent: "#1a1002",
+  },
+  /** Hindou : terre rouge, vermillon, souci. */
+  hindu: {
+    bg: "#130c0a",
+    surface: "#20140f",
+    line: "#40291f",
+    text: "#f4e7dc",
+    muted: "#bba596",
+    accent: "#f08c5a",
+    onAccent: "#1c0a03",
+  },
   /** Amériques : obsidienne, turquoise jade, terre cuite. */
   americas: {
     bg: "#0e0f10",
@@ -127,6 +147,8 @@ export const HEADINGS: Record<ThemeId, { family: string; variable: string; weigh
   asian: { family: "Shippori Mincho", variable: "--font-shippori", weight: 400 },
   americas: { family: "Federo", variable: "--font-federo", weight: 400 },
   christian: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
+  buddhist: { family: "Shippori Mincho", variable: "--font-shippori", weight: 400 },
+  hindu: { family: "Philosopher", variable: "--font-philosopher", weight: 400 },
 };
 
 /** Jetons exposés en variables CSS (les couleurs de carte restent dans le style MapLibre). */

@@ -44,6 +44,22 @@ const SHAPES: Record<ThemeId, ReactNode> = {
   ),
   /** Croix simple, commune aux Églises. */
   christian: <path d="M16 3v26M8 10.5h16" />,
+  /** Roue du dharma à huit rayons. */
+  buddhist: (
+    <>
+      <circle cx="16" cy="16" r="11" />
+      <circle cx="16" cy="16" r="2.5" />
+      <path d="M16 5v8.5M16 18.5V27M5 16h8.5M18.5 16H27M8.2 8.2l6 6M17.8 17.8l6 6M23.8 8.2l-6 6M14.2 17.8l-6 6" />
+    </>
+  ),
+  /** Lotus. */
+  hindu: (
+    <>
+      <path d="M16 26c-2.5-3-3.5-6.5-3-10 .4-3 1.5-5.5 3-8 1.5 2.5 2.6 5 3 8 .5 3.5-.5 7-3 10z" />
+      <path d="M16 26c-4 0-8-2-10.5-6 3-1 6-.5 8 1M16 26c4 0 8-2 10.5-6-3-1-6-.5-8 1" />
+      <path d="M5 27h22" />
+    </>
+  ),
   /** Arbre de la savane. */
   african: (
     <>
