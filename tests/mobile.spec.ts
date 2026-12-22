@@ -61,6 +61,10 @@ test.describe("téléphone", () => {
     // Poignée : un appui l'agrandit, un autre la réduit ; × la ferme.
     await panel.getByTestId("panel-handle").tap();
     await expect(panel).toHaveAttribute("data-sheet", "full");
+    // Plein écran : la feuille recouvre la frise, jusqu'au bas de la carte.
+    const full = (await panel.boundingBox())!;
+    const map = (await page.getByTestId("atlas-map").boundingBox())!;
+    expect(full.y + full.height).toBeCloseTo(map.y + map.height, 0);
     await panel.getByTestId("panel-handle").tap();
     await expect(panel).toHaveAttribute("data-sheet", "half");
     await panel.getByTestId("panel-close").tap();
