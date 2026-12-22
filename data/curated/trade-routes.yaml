@@ -1147,7 +1147,7 @@
   kind: maritime
   from: 1640
   to: 1807
-  spheres: americas
+  spheres: americas;african
   name:
     {
       fr: Traite atlantique vers les Antilles,
@@ -1176,7 +1176,7 @@
   kind: maritime
   from: 1575
   to: 1850
-  spheres: americas
+  spheres: americas;african
   name:
     {
       fr: Traite atlantique vers le Brésil,
@@ -1193,3 +1193,81 @@
     - [-37.8, -18.0]
     - [-40.5, -23.2]
     - { at: [-43.17, -22.95], fr: Rio de Janeiro, en: Rio de Janeiro, ar: ريو دي جانيرو }
+
+# Atlas africain (plan 2026-12-22, AV-F-2-003)
+- slug: route-du-nil-koushite
+  kind: terrestre
+  from: -800
+  to: 350
+  spheres: african
+  name:
+    {
+      fr: "Route du Nil : Méroé – Napata – Thèbes – Memphis",
+      en: "Nile route: Meroë – Napata – Thebes – Memphis",
+      ar: "طريق النيل: مروي – نبتة – طيبة – منف",
+    }
+  sources: [unesco-histoire-afrique]
+  goods: [or, ivoire, bois, encens, esclaves, cereales]
+  path:
+    - { at: [33.75, 16.94], fr: Méroé, en: Meroë, ar: مروي }
+    - { at: [31.83, 18.53], fr: Napata, en: Napata, ar: نبتة }
+    - { at: [30.47, 19.6], fr: Kerma, en: Kerma, ar: كرمة }
+    - { at: [32.89, 24.09], fr: Éléphantine, en: Elephantine, ar: إلفنتين }
+    - { at: [32.65, 25.7], fr: Thèbes, en: Thebes, ar: طيبة }
+    - { at: [31.25, 29.85], fr: Memphis, en: Memphis, ar: منف }
+
+- slug: route-d-adoulis
+  kind: terrestre
+  from: 100
+  to: 700
+  spheres: african
+  name:
+    {
+      fr: "Route d'Adoulis : Aksoum – Adoulis",
+      en: "Adulis road: Aksum – Adulis",
+      ar: "طريق عدوليس: أكسوم – عدوليس",
+    }
+  sources: [phillipson-aksum]
+  goods: [ivoire, or, encens, verre, textiles]
+  path:
+    - { at: [38.72, 14.13], fr: Aksoum, en: Aksum, ar: أكسوم }
+    - { at: [39.43, 14.92], fr: Matara, en: Matara, ar: مطرة }
+    - { at: [39.67, 15.26], fr: Adoulis, en: Adulis, ar: عدوليس }
+
+- slug: route-de-l-or-du-zimbabwe
+  kind: terrestre
+  from: 1150
+  to: 1450
+  spheres: african
+  name:
+    {
+      fr: "Route de l'or du Zimbabwe : Grand Zimbabwe – Sofala",
+      en: "Zimbabwe gold route: Great Zimbabwe – Sofala",
+      ar: "طريق ذهب زيمبابوي: زيمبابوي العظمى – سفالة",
+    }
+  sources: [pikirayi-zimbabwe-culture]
+  goods: [or, ivoire, cuivre, textiles, verre]
+  path:
+    - { at: [29.39, -22.2], fr: Mapungubwe, en: Mapungubwe, ar: مابونغوبوي }
+    - { at: [30.93, -20.27], fr: Grand Zimbabwe, en: Great Zimbabwe, ar: زيمبابوي العظمى }
+    - { at: [34.84, -20.15], fr: Sofala, en: Sofala, ar: سفالة }
+
+- slug: route-de-la-kola
+  kind: terrestre
+  from: 1450
+  to: 1900
+  spheres: african;muslim
+  name:
+    {
+      fr: "Route de la kola : Kano – Salaga",
+      en: "Kola route: Kano – Salaga",
+      ar: "طريق الكولا: كانو – سلاغا",
+    }
+  sources: [iliffe-africans]
+  goods: [noix-de-cola, sel, textiles, cuir, chevaux]
+  path:
+    - { at: [8.52, 12.0], fr: Kano, en: Kano, ar: كانو }
+    - { at: [7.72, 11.07], fr: Zaria, en: Zaria, ar: زاريا }
+    - { at: [3.2, 9.94], fr: Nikki, en: Nikki, ar: نيكي }
+    - { at: [1.67, 9.7], fr: Djougou, en: Djougou, ar: جوغو }
+    - { at: [-0.52, 8.55], fr: Salaga, en: Salaga, ar: سلاغا }
