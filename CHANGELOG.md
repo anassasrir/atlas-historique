@@ -4,6 +4,35 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.4.0] — 2026-12-22 — Atlas asiatique
+
+### En bref
+
+L'atlas asiatique ouvre, de 2000 av. J.-C. à aujourd'hui, du Levant et de l'Arabie au Japon : Shang et Zhou, Maurya et Gupta, Han et Tang, Silla et Goryeo, empire khmer, empire mongol, Ming et Qing, Moghols, Tokugawa, colonies et États contemporains.
+
+### Comment tester
+
+- `/fr/asiatique?annee=700` : les Tang, l'empire du Tibet, les Türgesh, le Chenla.
+- `/fr/asiatique?annee=1300` : la dynastie Yuan, l'Ilkhanat, la Horde d'or.
+- `/fr/asiatique?annee=1700` : les Qing, l'empire moghol, les Séfévides, le shogunat Tokugawa.
+- `/fr/asiatique/dynasties` : la liste commence au XXe siècle av. J.-C.
+
+### Limites connues
+
+- **Vides** : l'Asie avant notre ère et l'Asie du Sud-Est ancienne sont peu couvertes par les données de frontières (`docs/a-verifier/vides-carte-asiatique.md`). Prochaine étape.
+- **Poids** : les siècles les plus chargés (XIXe, XXe) pèsent jusqu'à 1,5 Mo compressés ; une simplification plus forte est prévue à l'étape suivante.
+- **Noms arabes** : environ 150 États sans nom arabe dans Wikidata s'affichent avec leur nom anglais en version arabe.
+- **Données à vérifier** : `docs/a-verifier/asie-1.md`.
+
+### Détails
+
+#### Nouveautés
+
+- Registre asiatique : 440 États ajoutés, 84 de plus partagés avec les autres atlas (AV-S-1-001).
+- Ères de la frise asiatique (AV-S-1-002) ; mers de Chine, du Japon, de Java, golfe du Bengale, Pacifique.
+- Contour de l'atlas : ni l'Afrique ni l'Europe, l'Anatolie et le Caucase compris (AV-S-1-003).
+- Portail : les quatre atlas régionaux sont ouverts.
+
 ## [1.3.0] — 2026-12-22 — Royaumes d'Afrique subsaharienne
 
 ### En bref
