@@ -1,10 +1,13 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { entryHref, search, SEARCH_KINDS, type SearchEntry } from "@/lib/search";
 import { control } from "./ui/styles";
+
+/** Événement qui ouvre la recherche depuis une autre commande (barre d'outils de la carte). */
+export const OPEN_SEARCH = "atlas:open-search";
 
 function SearchIcon() {
   return (
@@ -71,17 +74,28 @@ export function SearchBox({ atlas }: { atlas: string }) {
     }
   };
 
+  const openOverlay = () => {
+    setOverlay(true);
+    load();
+    requestAnimationFrame(() => input.current?.focus());
+  };
+  const openRef = useRef(openOverlay);
+  useEffect(() => {
+    openRef.current = openOverlay;
+  });
+  useEffect(() => {
+    const listener = () => openRef.current();
+    window.addEventListener(OPEN_SEARCH, listener);
+    return () => window.removeEventListener(OPEN_SEARCH, listener);
+  }, []);
+
   return (
     <>
       <button
         type="button"
         data-testid="search-open"
         aria-label={t("open")}
-        onClick={() => {
-          setOverlay(true);
-          load();
-          requestAnimationFrame(() => input.current?.focus());
-        }}
+        onClick={openOverlay}
         className="border-line text-muted hover:text-text flex size-10 items-center justify-center rounded-md border md:hidden"
       >
         <SearchIcon />
