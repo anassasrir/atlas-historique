@@ -817,3 +817,48 @@
     en: "War and Revolution in Yugoslavia, 1941–1945: Occupation and Collaboration"
   original_date: "2001"
   edition: "Stanford University Press"
+
+# Atlas africain (plan 2026-12-22)
+- slug: unesco-histoire-afrique
+  kind: etude_moderne
+  author: UNESCO, Comité scientifique international pour la rédaction d'une histoire générale de l'Afrique
+  title:
+    fr: Histoire générale de l'Afrique (8 volumes)
+    en: General History of Africa (8 volumes)
+  original_date: "1980-1999"
+  edition: UNESCO
+- slug: iliffe-africans
+  kind: etude_moderne
+  author: John Iliffe
+  title:
+    en: "Africans: The History of a Continent"
+  original_date: "1995"
+  edition: Cambridge University Press, 2e édition 2007
+- slug: phillipson-aksum
+  kind: etude_moderne
+  author: David W. Phillipson
+  title:
+    en: "Foundations of an African Civilisation: Aksum and the Northern Horn, 1000 BC – AD 1300"
+  original_date: "2012"
+  edition: James Currey
+- slug: pikirayi-zimbabwe-culture
+  kind: etude_moderne
+  author: Innocent Pikirayi
+  title:
+    en: "The Zimbabwe Culture: Origins and Decline of Southern Zambezian States"
+  original_date: "2001"
+  edition: AltaMira Press
+- slug: vansina-kingdoms-savanna
+  kind: etude_moderne
+  author: Jan Vansina
+  title:
+    en: Kingdoms of the Savanna
+  original_date: "1966"
+  edition: University of Wisconsin Press
+- slug: vansina-ancient-rwanda
+  kind: etude_moderne
+  author: Jan Vansina
+  title:
+    en: "Antecedents to Modern Rwanda: The Nyiginya Kingdom"
+  original_date: "2004"
+  edition: University of Wisconsin Press

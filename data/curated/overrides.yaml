@@ -3223,3 +3223,70 @@ names:
     en: "Colony of Sierra Leone"
     ar: "مستعمرة سيراليون"
     source: wikidata
+  # Atlas africain, zones reconstituées : nom français ou arabe absent de Wikidata, ou pluriel (AV-F-2-001).
+  - wikidata_id: Q98085401
+    name: "Royaume de Mapungubwe"
+    fr: "Royaume de Mapungubwe"
+    en: "Kingdom of Mapungubwe"
+    ar: "مملكة مابونغوبوي"
+    source: wikidata
+  - wikidata_id: Q596092
+    name: "Royaume du Zimbabwe"
+    fr: "Royaume du Zimbabwe"
+    en: "Kingdom of Zimbabwe"
+    ar: "مملكة زيمبابوي"
+    source: wikidata
+  - wikidata_id: Q986822
+    name: "Empire rozvi"
+    fr: "Empire rozvi"
+    en: "Rozvi Empire"
+    ar: "إمبراطورية روزفي"
+    source: wikidata
+  - wikidata_id: Q473748
+    name: "Royaume du Buganda"
+    fr: "Royaume du Buganda"
+    en: "Kingdom of Buganda"
+    ar: "مملكة بوغندا"
+    source: wikidata
+  - wikidata_id: Q889884
+    name: "Royaume du Rwanda"
+    fr: "Royaume du Rwanda"
+    en: "Kingdom of Rwanda"
+    ar: "مملكة رواندا"
+    source: wikidata
+  - wikidata_id: Q1192936
+    name: "Royaume du Burundi"
+    fr: "Royaume du Burundi"
+    en: "Kingdom of Burundi"
+    ar: "مملكة بوروندي"
+    source: wikidata
+  - wikidata_id: Q1796232
+    name: "Royaume de Ndongo"
+    fr: "Royaume de Ndongo"
+    en: "Kingdom of Ndongo"
+    ar: "مملكة ندونغو"
+    source: wikidata
+  - wikidata_id: Q1479630
+    name: "Royaume de Loango"
+    fr: "Royaume de Loango"
+    en: "Kingdom of Loango"
+    ar: "مملكة لوانغو"
+    source: wikidata
+  - wikidata_id: Q1462877
+    name: "Royaume de Kaffa"
+    fr: "Royaume de Kaffa"
+    en: "Kingdom of Kaffa"
+    ar: "مملكة كافا"
+    source: wikidata
+  - wikidata_id: Q1591030
+    name: "Royaumes haoussa"
+    fr: "Royaumes haoussa"
+    en: "Hausa Kingdoms"
+    ar: "ممالك الهوسا"
+    source: wikidata
+  - wikidata_id: Q862522
+    name: "Royaumes mossi"
+    fr: "Royaumes mossi"
+    en: "Mossi Kingdoms"
+    ar: "ممالك موسي"
+    source: wikidata
