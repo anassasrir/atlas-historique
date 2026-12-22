@@ -76,6 +76,18 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
       await expect(page.getByTestId(`portal-area-${slug}`)).toHaveCount(1);
   });
 
+  test("le portail rouvre la dernière vue choisie", async ({ page }) => {
+    await page.goto("/fr");
+    await page.getByTestId("portal-view-religion").click();
+    await page.getByTestId("portal-region-juif").click();
+    await expect(page).toHaveURL(/\/fr\/juif/);
+    await page.getByTestId("home-button").click();
+    await expect(page.getByTestId("portal-view-religion")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("portal-view-region").click();
+    await page.reload();
+    await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("clavier : le focus ouvre l'encart, Échap le ferme", async ({ page }) => {
     await page.goto("/fr");
     const region = page.getByTestId("portal-region-asiatique");
