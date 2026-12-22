@@ -226,6 +226,44 @@ export const ATLASES: readonly Atlas[] = [
     },
     calendars: ["gregorian"],
   },
+  {
+    // États dont le bouddhisme est la religion d'État (AV-B-1-001) : Anuradhapura (vers 247 av.
+    // J.-C.) ouvre la frise.
+    slug: "bouddhiste",
+    status: "active",
+    theme: "buddhist",
+    spheres: ["buddhist"],
+    minYear: -250,
+    defaultYear: 1100,
+    view: { center: [100, 28], zoom: 2.8 },
+    extent: [20, -20, 160, 62],
+    frame: [40, -11, 146, 55],
+    portal: {
+      label: { at: [112.5, 34.7], corner: "bottom-left" },
+      panel: { at: [108, 32], corner: "top-left" },
+      colors: { land: "#7a5a22", sea: "#221a0e", line: "#b58a3a", accent: "#e9b44c" },
+    },
+    calendars: ["gregorian"],
+  },
+  {
+    // États dont l'hindouisme est la religion d'État (AV-B-1-001) : le royaume Kuru, védique,
+    // ouvre la frise.
+    slug: "hindou",
+    status: "active",
+    theme: "hindu",
+    spheres: ["hindu"],
+    minYear: -1200,
+    defaultYear: 1000,
+    view: { center: [90, 18], zoom: 3.5 },
+    extent: [50, -15, 140, 42],
+    frame: [60, -12, 130, 38],
+    portal: {
+      label: { at: [83, 25.3], corner: "top-left" },
+      panel: { at: [80, 5], corner: "top-left" },
+      colors: { land: "#7d4630", sea: "#251a16", line: "#b9714e", accent: "#f08c5a" },
+    },
+    calendars: ["gregorian"],
+  },
 ];
 
 /** Entrée de la carte du portail. */
@@ -256,24 +294,6 @@ export const RELIGION_ENTRIES: readonly PortalEntry[] = [
       label: { at: [35.2, 31.8], corner: "bottom-left" },
       panel: { at: [35, 28], corner: "top-left" },
       colors: { land: "#5b4f7d", sea: "#1f1d2b", line: "#8f80bd", accent: "#c4b8ea" },
-    },
-  },
-  {
-    slug: "hindou",
-    status: "coming_soon",
-    portal: {
-      label: { at: [83, 25.3], corner: "top-left" },
-      panel: { at: [80, 5], corner: "top-left" },
-      colors: { land: "#7d5230", sea: "#251d18", line: "#b57f4e", accent: "#f0b27c" },
-    },
-  },
-  {
-    slug: "bouddhiste",
-    status: "coming_soon",
-    portal: {
-      label: { at: [112.5, 34.7], corner: "bottom-left" },
-      panel: { at: [108, 32], corner: "top-left" },
-      colors: { land: "#633731", sea: "#211d1e", line: "#a2564e", accent: "#e0958a" },
     },
   },
 ];

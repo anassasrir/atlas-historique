@@ -93,6 +93,30 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "revolutions", from: 1789, to: 1913 },
     { id: "contemporary", from: 1914, to: null },
   ],
+  // Histoire du bouddhisme (Harvey, _An Introduction to Buddhism_) : mission de Mahinda (vers 247
+  // av. J.-C.), Sui et Tang (vers 500), royaumes theravāda (vers 1000), Tsongkhapa et les
+  // dalaï-lamas (vers 1400), colonisation (1840), indépendances (1946) ; repères (AV-B-1-002).
+  bouddhiste: [
+    { id: "spread", from: -250, to: 499 },
+    { id: "golden", from: 500, to: 999 },
+    { id: "theravada", from: 1000, to: 1399 },
+    { id: "lamas", from: 1400, to: 1839 },
+    { id: "colonial", from: 1840, to: 1945 },
+    { id: "contemporary", from: 1946, to: null },
+  ],
+  // Périodisation usuelle de l'Inde (Thapar, _Early India_) : époque védique, Mauryas et
+  // Nanda, Gupta (320), royaumes régionaux (650), sultanat de Delhi (1206), Moghols (1526),
+  // Raj (1818), indépendance (1947) ; repères (AV-B-1-002).
+  hindou: [
+    { id: "vedic", from: -1200, to: -501 },
+    { id: "ancient", from: -500, to: 319 },
+    { id: "gupta", from: 320, to: 649 },
+    { id: "regional", from: 650, to: 1205 },
+    { id: "sultanates", from: 1206, to: 1525 },
+    { id: "marathas", from: 1526, to: 1817 },
+    { id: "colonial", from: 1818, to: 1946 },
+    { id: "contemporary", from: 1947, to: null },
+  ],
   mondial: [
     { id: "bronze", from: -3000, to: -1201 },
     { id: "iron", from: -1200, to: -501 },
