@@ -173,6 +173,24 @@ test.describe("téléphone", () => {
     await expect(page.locator("#souverains")).toBeInViewport();
   });
 
+  test("en-tête : flèche retour vers la page parente, menu des langues et des sources", async ({
+    page,
+  }) => {
+    await page.goto("/fr");
+    await expect(page.getByTestId("back-button")).toHaveCount(0);
+    await expect(page.getByTestId("home-button")).toBeHidden();
+    await page.goto("/fr/musulman/dynasties/almoravides");
+    await expect(page.getByTestId("back-button")).toHaveAttribute("href", "/fr/musulman");
+    await openMorocco(page);
+    const back = page.getByTestId("back-button");
+    await expect(back).toHaveAttribute("href", "/fr");
+    await expect(back).toHaveAccessibleName("Retour au portail");
+    // Menu ⋯ : les langues, puis les sources (le pied de page est masqué sur la carte).
+    await page.getByTestId("language-switcher").locator("summary").tap();
+    await expect(page.getByTestId("menu-sources")).toBeVisible();
+    await expect(page.getByRole("link", { name: "English" })).toBeVisible();
+  });
+
   test("recherche : la loupe ouvre le champ en haut de l'écran", async ({ page }) => {
     await page.goto("/fr");
     await page.getByTestId("search-open").click();
