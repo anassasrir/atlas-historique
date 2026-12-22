@@ -23,7 +23,7 @@ export function PageLayout({
 }) {
   return (
     <div data-theme={theme} className="bg-bg text-text min-h-[calc(100vh-3.5rem)]">
-      <SiteHeader atlas={atlas} />
+      <SiteHeader atlas={atlas} back={atlas ? "map" : "portal"} />
       <main className={`mx-auto ${PAGE_WIDTHS[width]} px-4 py-8 md:px-6`}>
         {breadcrumb && <Breadcrumb items={breadcrumb} />}
         {children}
