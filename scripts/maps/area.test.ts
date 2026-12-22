@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cellRectangles, coveredCells, lastingCells, worldGrid } from "./area";
+import { cellRectangles, coveredCells, lastingCells, panelSpot, worldGrid } from "./area";
 
 /** Carré fermé, de (west, south) à (east, north). */
 const square = (west: number, south: number, east: number, north: number) => [
@@ -57,5 +57,42 @@ describe("cellRectangles", () => {
 
   it("ferme un rectangle au bord est de la grille", () => {
     expect(cellRectangles(new Set([cell(175, 5)]), grid)).toEqual([square(170, 0, 180, 10)]);
+  });
+});
+
+describe("place de l'encart", () => {
+  const grid = worldGrid(1);
+  /** Cases d'un rectangle (ouest, sud, est, nord). */
+  const block = (w: number, s: number, e: number, n: number) =>
+    new Set(
+      coveredCells(
+        [
+          [
+            [w, s],
+            [e, s],
+            [e, n],
+            [w, n],
+            [w, s],
+          ],
+        ],
+        grid,
+      ),
+    );
+
+  it("s'ouvre à côté de l'aire, sans la recouvrir", () => {
+    const [lon, lat] = panelSpot(block(0, 0, 40, 40), grid, [-180, -60, 180, 80], [30, 20]);
+    const [east, south] = [lon + 30, lat - 20];
+    const overlaps = lon < 40 && east > 0 && south < 40 && lat > 0;
+    expect(overlaps).toBe(false);
+    // Au plus près : à moins de 10° de l'aire.
+    expect(Math.max(0 - east, lon - 40, 0 - lat, south - 40)).toBeLessThanOrEqual(10);
+  });
+
+  it("reste dans le monde", () => {
+    const [lon, lat] = panelSpot(block(150, 60, 179, 79), grid, [-180, -60, 180, 80], [30, 20]);
+    expect(lon).toBeGreaterThanOrEqual(-180);
+    expect(lon + 30).toBeLessThanOrEqual(180);
+    expect(lat).toBeLessThanOrEqual(80);
+    expect(lat - 20).toBeGreaterThanOrEqual(-60);
   });
 });

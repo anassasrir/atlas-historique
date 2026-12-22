@@ -37,11 +37,14 @@ import { primaryButton } from "./ui/styles";
  * aujourd'hui). Les plus vastes d'abord : une petite aire posée sur une grande reste visible et
  * reçoit la souris.
  */
+type PortalArea = { path: string; panel: readonly [lon: number, lat: number] };
+// Le JSON ne garde pas les tuples : panel a toujours deux nombres (generate-atlas-maps.ts).
+const PORTAL_AREAS = portalAreas as unknown as Record<string, PortalArea>;
 const areasOf = (entries: readonly PortalEntry[]) =>
   entries
     .flatMap((entry) => {
-      const path = (portalAreas as Record<string, string>)[entry.slug];
-      return path ? [{ ...entry, path }] : [];
+      const area = PORTAL_AREAS[entry.slug];
+      return area ? [{ ...entry, path: area.path }] : [];
     })
     .sort((a, b) => b.path.length - a.path.length);
 /** Passer d'une région à son encart, ou l'inverse, sans qu'il se ferme ni change (ms). */
@@ -169,7 +172,15 @@ function useRegionPanel() {
 type PanelState = ReturnType<typeof useRegionPanel>;
 
 /** Encart d'une région : présentation de l'atlas et bouton, ou « Bientôt disponible ». */
-function RegionPanel({ atlas, panel }: { atlas: PortalEntry; panel: PanelState }) {
+function RegionPanel({
+  atlas,
+  panel,
+  drawing,
+}: {
+  atlas: PortalEntry;
+  panel: PanelState;
+  drawing: "area" | "frame";
+}) {
   const t = useTranslations();
   const { slug, portal } = atlas;
   return (
@@ -181,7 +192,17 @@ function RegionPanel({ atlas, panel }: { atlas: PortalEntry; panel: PanelState }
       data-slug={slug}
       onPointerEnter={panel.cancel}
       onPointerLeave={panel.leave}
-      style={{ ...tint(portal.colors), ...anchorStyle(portal.panel, WORLD) }}
+      style={{
+        ...tint(portal.colors),
+        // Aires : à côté de l'aire, sans la cacher (place calculée avec elle, `pnpm maps:generate`) ;
+        // rectangles : au bord de la région (`portal.panel`).
+        ...anchorStyle(
+          drawing === "area" && PORTAL_AREAS[slug]
+            ? { at: PORTAL_AREAS[slug].panel, corner: "top-left" }
+            : portal.panel,
+          WORLD,
+        ),
+      }}
       className="border-accent/60 bg-surface text-text absolute z-30 w-72 rounded-lg border p-4 text-start shadow-xl shadow-black/50 xl:w-80"
     >
       <AtlasTitle as="h2" atlas={slug} emblem={!!findAtlas(slug)} />
@@ -333,7 +354,7 @@ function RegionItem({
           {label}
         </div>
       )}
-      {opened && <RegionPanel atlas={atlas} panel={panel} />}
+      {opened && <RegionPanel atlas={atlas} panel={panel} drawing={drawing} />}
     </li>
   );
 }

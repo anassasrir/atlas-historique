@@ -105,3 +105,57 @@ export function cellRectangles(cells: ReadonlySet<number>, grid: Grid, margin = 
   }
   return rectangles;
 }
+
+/**
+ * Place de l'encart d'une aire sur la carte du portail : le rectangle `size` (degrés) qui en
+ * recouvre le moins de cases, au plus près d'elle, sans sortir de `world`. Renvoie son coin
+ * nord-ouest. Même règle pour toutes les aires : l'encart s'ouvre à côté, sans la cacher.
+ */
+export function panelSpot(
+  cells: ReadonlySet<number>,
+  grid: Grid,
+  world: readonly [west: number, south: number, east: number, north: number],
+  size: readonly [width: number, height: number],
+): [lon: number, lat: number] {
+  // Sommes cumulées : nombre de cases de l'aire dans un rectangle en temps constant.
+  const sums = new Float64Array((grid.columns + 1) * (grid.rows + 1));
+  const at = (column: number, row: number) => sums[row * (grid.columns + 1) + column]!;
+  for (let row = 0; row < grid.rows; row++)
+    for (let column = 0; column < grid.columns; column++)
+      sums[(row + 1) * (grid.columns + 1) + column + 1] =
+        (cells.has(row * grid.columns + column) ? 1 : 0) +
+        at(column, row + 1) +
+        at(column + 1, row) -
+        at(column, row);
+  const columnOf = (lon: number) => Math.round((lon + 180) / grid.step);
+  const rowOf = (lat: number) => Math.round((lat + 90) / grid.step);
+  const inside = (west: number, south: number, east: number, north: number) => {
+    const [c1, c2, r1, r2] = [columnOf(west), columnOf(east), rowOf(south), rowOf(north)];
+    return at(c2, r2) - at(c1, r2) - at(c2, r1) + at(c1, r1);
+  };
+
+  let [minLon, minLat, maxLon, maxLat, sumLon, sumLat] = [180, 90, -180, -90, 0, 0];
+  for (const cell of cells) {
+    const lon = (cell % grid.columns) * grid.step - 180 + grid.step / 2;
+    const lat = Math.floor(cell / grid.columns) * grid.step - 90 + grid.step / 2;
+    [minLon, maxLon] = [Math.min(minLon, lon), Math.max(maxLon, lon)];
+    [minLat, maxLat] = [Math.min(minLat, lat), Math.max(maxLat, lat)];
+    [sumLon, sumLat] = [sumLon + lon, sumLat + lat];
+  }
+  const [centerLon, centerLat] = [sumLon / cells.size, sumLat / cells.size];
+
+  const [width, height] = size;
+  let best: [number, number] = [world[0], world[3]];
+  let bestCost = Infinity;
+  for (let west = world[0]; west + width <= world[2]; west += grid.step)
+    for (let north = world[3]; north - height >= world[1]; north -= grid.step) {
+      const [east, south] = [west + width, north - height];
+      // Écart entre l'encart et le rectangle englobant de l'aire (nul s'ils se touchent).
+      const dx = Math.max(0, minLon - east, west - maxLon);
+      const dy = Math.max(0, minLat - north, south - maxLat);
+      const near = Math.hypot(west + width / 2 - centerLon, north - height / 2 - centerLat);
+      const cost = inside(west, south, east, north) * 1000 + Math.hypot(dx, dy) * 10 + near;
+      if (cost < bestCost) [best, bestCost] = [[west, north], cost];
+    }
+  return best;
+}
