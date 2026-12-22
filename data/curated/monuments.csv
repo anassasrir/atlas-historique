@@ -135,7 +135,7 @@ Q4152,chateau-de-neuschwanstein,palais,,european,
 Q82425,porte-de-brandebourg,memorial,,european,
 Q151897,palais-du-reichstag,palais,,european,
 Q151330,sanssouci,palais,,european,
-Q436286,vieille-synagogue-d-erfurt,synagogue,~1094,european,Année saisie à la main (AV-E-2-001)
+Q436286,vieille-synagogue-d-erfurt,synagogue,~1094,european;jewish,Année saisie à la main (AV-E-2-001)
 Q131330,chateau-de-schonbrunn,palais,,european,
 Q5943,cathedrale-saint-etienne-de-vienne,eglise,,european,
 Q660082,abbaye-de-melk,abbaye,,european,
@@ -146,7 +146,7 @@ Q215429,grand-place-de-bruxelles,palais,1402,european,Année saisie à la main (
 Q1056152,palais-royal-d-amsterdam,palais,,european,
 Q193369,chateau-de-prague,citadelle,~880,european,Année saisie à la main (AV-E-2-001)
 Q204871,pont-charles,pont,,european,
-Q443107,synagogue-vieille-nouvelle,synagogue,,european,
+Q443107,synagogue-vieille-nouvelle,synagogue,,european;jewish,
 Q46313,chateau-de-buda,palais,,european,
 Q11819,parlement-de-budapest,palais,1904,european,Année saisie à la main (AV-E-2-001)
 Q18820,chateau-du-wawel,citadelle,~1040,european,Année saisie à la main (AV-E-2-001)
@@ -301,3 +301,16 @@ Q125445,temple-du-ciel,temple,1420,asian,Année saisie à la main (AV-S-2-002)
 Q188754,chateau-de-himeji,citadelle,1609,asian,Année saisie à la main (AV-S-2-002)
 Q71229,palais-du-potala,palais,1645,asian,Année saisie à la main (AV-S-2-002)
 Q464535,pagode-shwedagon,sanctuaire,~1400,asian,Année saisie à la main (AV-S-2-002)
+Q134821,mur-des-lamentations,sanctuaire,~-19,asian;jewish,Mur de soutènement du Temple d'Hérode ; année saisie à la main (AV-J-1-002)
+Q186312,massada,citadelle,~-35,asian;jewish,Forteresse d'Hérode ; année saisie à la main (AV-J-1-002)
+Q1577089,synagogue-de-doura-europos,synagogue,244,asian;jewish,Inscription de fondation (244) ; année saisie à la main (AV-J-1-002)
+Q2916829,synagogue-de-capharnaum,synagogue,~400,asian;jewish,Synagogue de calcaire blanc ; année saisie à la main (AV-J-1-002)
+Q1568115,synagogue-santa-maria-la-blanca,synagogue,~1200,european;jewish,Année saisie à la main (AV-J-1-002)
+Q2643179,synagogue-de-cordoue,synagogue,1315,european;jewish,Année saisie à la main (AV-J-1-002)
+Q1811506,synagogue-du-transito,synagogue,1357,european;jewish,Année saisie à la main (AV-J-1-002)
+Q218162,synagogue-de-worms,synagogue,1034,european;jewish,Année saisie à la main (AV-J-1-002)
+Q3495970,synagogue-paradesi,synagogue,1568,asian;jewish,Année saisie à la main (AV-J-1-002)
+Q1853707,synagogue-portugaise-d-amsterdam,synagogue,1675,european;jewish,Année saisie à la main (AV-J-1-002)
+Q1355822,synagogue-touro,synagogue,1763,americas;jewish,Année saisie à la main (AV-J-1-002)
+Q754397,grande-synagogue-de-budapest,synagogue,1859,european;jewish,Année saisie à la main (AV-J-1-002)
+Q2474653,synagogue-ben-ezra,synagogue,,african;jewish,
