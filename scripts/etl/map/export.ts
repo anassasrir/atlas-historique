@@ -339,7 +339,10 @@ export function mapPolities(polities: readonly BuiltPolity[], media: readonly Bu
       return [
         p.slug,
         {
-          name: p.name,
+          // Libellés Wikidata souvent sans majuscule (« royaume de Koush ») : listes et fils d'Ariane.
+          name: Object.fromEntries(
+            Object.entries(p.name).map(([lang, text]) => [lang, text && capitalized(text)]),
+          ),
           start: p.startYear,
           end: p.endYear,
           ...(e

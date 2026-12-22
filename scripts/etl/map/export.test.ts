@@ -484,6 +484,20 @@ describe("mapPolities", () => {
       ]),
     ).toEqual({ almoravides: { name: { fr: "Almoravides" }, start: 1040, end: 1147 } });
   });
+
+  it("met la majuscule aux libellés Wikidata (« royaume de Koush »)", () => {
+    const [koush] = Object.values(
+      mapPolities([
+        {
+          slug: "royaume-de-koush",
+          name: { fr: "royaume de Koush", en: "Kingdom of Kush", ar: "مملكة كوش" },
+          startYear: -2180,
+          endYear: 350,
+        },
+      ]),
+    );
+    expect(koush!.name).toEqual({ fr: "Royaume de Koush", en: "Kingdom of Kush", ar: "مملكة كوش" });
+  });
 });
 
 // Les fichiers versionnés de public/atlas/ restent légers et cohérents.

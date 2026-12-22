@@ -17,11 +17,11 @@ test.describe("Pages des batailles et des lieux (étape 4c)", () => {
     await page.goto("/fr/musulman/places/marrakech");
     await expect(page.getByTestId("place-title")).toHaveText("Marrakech");
     await expect(page.getByTestId("place-capital")).toContainText("Almoravides");
-    await expect(page.getByTestId("place-capital")).toContainText("califat almohade");
+    await expect(page.getByTestId("place-capital")).toContainText("Califat almohade");
     const holders = page.getByTestId("place-holders");
     await expect(holders).toContainText("Almoravides");
     await expect(holders).toContainText("Mérinides");
-    await holders.getByRole("link", { name: "califat almohade" }).first().click();
+    await holders.getByRole("link", { name: "Califat almohade" }).first().click();
     await expect(page).toHaveURL(/\/fr\/musulman\/dynasties\/almohades$/);
   });
 
