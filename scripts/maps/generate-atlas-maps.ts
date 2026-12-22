@@ -4,14 +4,14 @@
  *
  *   pnpm maps:generate   # télécharge Natural Earth dans data/raw/ si besoin, écrit public/maps/*.svg
  *
- * Écrit aussi src/atlases/portal-area.json : l'aire du monde musulman sur la carte du portail,
- * tirée des territoires publiés de l'atlas (à relancer après `pnpm etl:export-map`).
+ * Écrit aussi src/atlases/portal-area.json : l'aire de chaque atlas religieux sur la carte du
+ * portail, tirée des territoires publiés de l'atlas (à relancer après `pnpm etl:export-map`).
  *
  * Les SVG sont monochromes et servent de masque CSS : la couleur vient du thème de l'atlas.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import mapshaper from "mapshaper";
-import { ATLASES, findAtlas } from "../../src/atlases/config";
+import { ATLASES, findAtlas, RELIGION_ENTRIES } from "../../src/atlases/config";
 import { cellRectangles, lastingCells, worldGrid } from "./area";
 import {
   graticulePath,
@@ -108,7 +108,12 @@ function portalSvg(frame: Frame, land: Geometry[], borders: Border[]): string {
 }
 
 /** Aire durable d'un atlas en un seul chemin SVG : x = longitude, y = latitude, depuis le coin nord-ouest. */
-async function areaPath(slug: string, frame: Frame): Promise<string> {
+async function areaPath(
+  slug: string,
+  frame: Frame,
+  start: number,
+  minArea = 30000,
+): Promise<string> {
   const data = JSON.parse(readFileSync(`public/atlas/${slug}/territories.json`, "utf8")) as {
     features: { properties: { from: number; to: number }; geometry: Geometry }[];
   };
@@ -119,14 +124,14 @@ async function areaPath(slug: string, frame: Frame): Promise<string> {
   }));
   const grid = worldGrid(0.5);
   // Deux siècles : au-delà de l'étendue d'un règne ou d'une conquête sans lendemain.
-  const cells = lastingCells(holdings, grid, { start: 625, end: 2000, every: 25, minYears: 200 });
+  const cells = lastingCells(holdings, grid, { start, end: 2000, every: 25, minYears: 200 });
   const features = cellRectangles(cells, grid, 0.4).map((ring) => ({
     type: "Feature",
     properties: {},
     geometry: { type: "Polygon", coordinates: [ring] },
   }));
   const output = await mapshaper.applyCommands(
-    "-i in.json -dissolve2 -filter-islands min-area=30000km2 -filter-slivers min-area=30000km2 " +
+    `-i in.json -dissolve2 -filter-islands min-area=${minArea}km2 -filter-slivers min-area=${minArea}km2 ` +
       "-simplify interval=70km visvalingam weighted -clean -o out.json format=geojson precision=0.1",
     { "in.json": { type: "FeatureCollection", features } },
   );
@@ -161,9 +166,15 @@ async function main() {
   const portal = portalSvg(globe, region, await features<Border>(SOURCES.borders));
   writeFileSync("public/maps/portail.svg", portal);
   console.info(`public/maps/portail.svg — ${Math.round(portal.length / 1024)} Ko`);
-  const path = await areaPath("musulman", globe);
-  writeFileSync("src/atlases/portal-area.json", `${JSON.stringify({ path }, null, 2)}\n`);
-  console.info(`src/atlases/portal-area.json — ${Math.round(path.length / 1024)} Ko`);
+  const areas: Record<string, string> = {};
+  for (const { slug } of RELIGION_ENTRIES) {
+    // Le monde musulman commence à l'hégire ; les autres, à leur premier État.
+    const start = slug === "musulman" ? 625 : findAtlas(slug)!.minYear;
+    // Le monde juif tient en un petit territoire : le seuil des îlots écartés est abaissé.
+    areas[slug] = await areaPath(slug, globe, start, slug === "juif" ? 3000 : 30000);
+    console.info(`aire ${slug} — ${Math.round(areas[slug].length / 1024)} Ko`);
+  }
+  writeFileSync("src/atlases/portal-area.json", `${JSON.stringify(areas, null, 2)}\n`);
 }
 
 main().catch((error) => {
