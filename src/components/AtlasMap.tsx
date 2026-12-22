@@ -61,6 +61,7 @@ import type { PolityPanelData } from "@/lib/polity-panel";
 import { PolityPanel } from "@/components/PolityPanel";
 import { LayerTooltip, type LayerTarget } from "@/components/LayerTooltip";
 import { yearText } from "@/lib/year-label";
+import { decodeTopology, type Topology } from "@/lib/topology";
 import { ICON_PIXEL_RATIO, MAP_ICONS, iconUrl, type MapIcon } from "@/lib/map-icons";
 import {
   LAYERS,
@@ -410,11 +411,16 @@ export function AtlasMap({
     if (century < centuryOf(atlas.minYear) || century > centuryOf(LAST_MAP_YEAR))
       return Promise.resolve(EMPTY);
     const key = `${kind}/${century}`;
+    // Territoires en topologie (ticket 110), décodés ici ; voisins en GeoJSON.
+    const topo = kind === "territories";
     if (!chunks.current.has(key))
       chunks.current.set(
         key,
-        fetch(`${base}/${key}.json`)
-          .then((r) => (r.ok ? (r.json() as Promise<Collection>) : EMPTY))
+        fetch(`${base}/${key}${topo ? ".topo" : ""}.json`)
+          .then((r) => (r.ok ? r.json() : EMPTY))
+          .then((data) =>
+            topo && data !== EMPTY ? (decodeTopology(data as Topology) as Collection) : data,
+          )
           .catch(() => EMPTY),
       );
     return chunks.current.get(key)!;
