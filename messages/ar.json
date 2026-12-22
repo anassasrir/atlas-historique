@@ -135,7 +135,7 @@
     "vassal": "تابعة لـ{overlord}",
     "nominal": "تحت السيادة الاسمية لـ{overlord}",
     "hint": "مرّر المؤشر على إقليم لمعرفة دولته، وانقر لفتح بطاقتها.",
-    "neighbour": "خارج أطلس العالم الإسلامي",
+    "neighbour": "خارج {atlas, select, musulman {أطلس العالم الإسلامي} africain {أطلس العالم الأفريقي} europeen {الأطلس الأوروبي} ameriques {أطلس الأمريكتين} asiatique {الأطلس الآسيوي} other {الأطلس}}",
     "others": "دول أخرى",
     "extentUnknown": "الامتداد غير معروف: علامة في المركز الموثّق",
     "seat": "المقر: {place} ({start} – {end})",

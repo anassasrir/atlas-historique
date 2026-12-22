@@ -135,7 +135,7 @@
     "vassal": "Vassale de {overlord}",
     "nominal": "Sous la suzeraineté nominale de {overlord}",
     "hint": "Survolez un territoire pour voir sa dynastie ; cliquez pour ouvrir sa fiche.",
-    "neighbour": "Hors de l’atlas du monde musulman",
+    "neighbour": "Hors de l’atlas {atlas, select, musulman {du monde musulman} africain {du monde africain} europeen {européen} ameriques {des Amériques} asiatique {asiatique} other {}}",
     "others": "Autres États",
     "extentUnknown": "Étendue inconnue : repère au centre attesté",
     "seat": "Siège : {place} ({start} – {end})",
