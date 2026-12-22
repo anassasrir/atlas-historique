@@ -2,7 +2,7 @@
 
 Ce guide est le point d'entrée de la documentation. Il explique comment le projet fonctionne, de la donnée brute jusqu'à la page affichée, et comment le faire tourner, le publier et le faire évoluer. Il est mis à jour dans la même PR que le code qu'il décrit.
 
-> État actuel : **v1.8.0**, sept atlas ouverts (mondial, monde musulman, Afrique, Europe, Asie, Amériques, monde chrétien) avec carte, frise, calques, fiches et recherche. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
+> État actuel : **v1.9.0**, neuf atlas ouverts (mondial, monde musulman, Afrique, Europe, Asie, Amériques, mondes chrétien, bouddhiste et hindou) avec carte, frise, calques, fiches et recherche. Les sections marquées _(à venir)_ seront remplies au fil des étapes.
 
 ## 1. Vue d'ensemble
 
