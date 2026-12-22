@@ -123,12 +123,16 @@ export const ATLASES: readonly Atlas[] = [
     extent: [-27, 32, 62, 72],
     frame: [-25, 34, 45, 71],
     portal: {
-      frame: [-12, 35, 50.6, 71],
-      // Anatolie et Caucase compris, comme dans l'atlas ; la Syrie et l'Irak sont en Asie.
+      frame: [-12, 35, 75, 72],
+      // Anatolie et Caucase compris, comme dans l'atlas ; la Syrie et l'Irak sont en Asie. Jusqu'à
+      // l'Oural, et au-delà au nord de 62° N jusqu'à 75° E, limite des données de l'atlas.
       outline: [
-        [-12, 71],
-        [42, 71],
-        [42, 43.6],
+        [-12, 72],
+        [75, 72],
+        [75, 62],
+        [60, 62],
+        [60, 51],
+        [51, 46.5],
         [48.6, 41.9],
         [50.6, 40.4],
         [49, 38.4],
@@ -159,11 +163,13 @@ export const ATLASES: readonly Atlas[] = [
     extent: [20, -20, 155, 62],
     frame: [26, -11, 146, 55],
     portal: {
-      frame: [32.4, -11, 147, 54],
-      // Du Levant et de l'Arabie au Japon.
+      frame: [32.4, -11, 147, 62],
+      // Du Levant et de l'Arabie au Japon, jusqu'à 62° N, limite des données de l'atlas.
       outline: [
-        [50.6, 54],
-        [147, 54],
+        [51, 46.5],
+        [60, 51],
+        [60, 62],
+        [147, 62],
         [147, -11],
         [66, -11],
         [58, 12.4],
