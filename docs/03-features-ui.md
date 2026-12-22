@@ -75,7 +75,7 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 
 - **Bureau** (≥ 768 px) : légende en haut à gauche, calques en haut à droite, fiche de la dynastie à droite sous les calques. La légende et la fiche se replient sur leur en-tête par un bouton chevron ; le repli de la légende est gardé dans le navigateur (`localStorage`, clé `atlas.legendFolded`).
 - **Téléphone** (< 768 px) :
-  - en-tête compact (emblème masqué, bouton « Accueil » réduit à son icône) ;
+  - en-tête compact (maquette) : flèche retour vers la page parente (le portail depuis la carte, la carte depuis une fiche ; aucune sur le portail), titre, menu ⋯ (langues, puis sources et licences), loupe ;
   - carte plein écran : pas de pied de page, page à la hauteur de l'écran visible (`100dvh`) ; crédits repliés derrière le bouton (i) ;
   - barre d'outils en bas, sous la frise (`MapToolbar`) : Frise (replie la frise derrière une pastille de l'année en haut de la carte, qui la rouvre), Calques, Légende, Recherche (ouvre le champ de l'en-tête) ;
   - légende dans un tiroir latéral, ouvert par « Légende » et fermé par × ou Échap ;
