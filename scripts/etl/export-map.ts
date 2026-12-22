@@ -30,6 +30,7 @@ import { clampYears, inAtlasExtent, scopeAtlas } from "./map/scope";
 import { clipToBox, eraseBoxes } from "./map/clip";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
+import { toTopology } from "./map/topology";
 import {
   mapBorders,
   mapLand,
@@ -60,7 +61,10 @@ async function naturalEarth(name: string) {
 }
 
 function write(path: string, data: unknown) {
-  const text = JSON.stringify(data);
+  writeText(path, JSON.stringify(data));
+}
+
+function writeText(path: string, text: string) {
   writeFileSync(path, text);
   const kb = (n: number) => `${Math.round(n / 1024)} Ko`;
   console.info(`${path} : ${kb(text.length)} (${kb(gzipSync(text).length)} compressé)`);
@@ -135,11 +139,12 @@ async function main() {
     const territoryDir = `${base}/territories`;
     rmSync(territoryDir, { recursive: true, force: true });
     mkdirSync(territoryDir, { recursive: true });
+    // Topologie : les bords partagés d'une forme à l'autre ne sont écrits qu'une fois (ticket 110).
     for (const c of centuriesOf(atlas.minYear, maxYear))
-      write(`${territoryDir}/${c}.json`, {
-        type: "FeatureCollection",
-        features: territoryChunks.get(c) ?? [],
-      });
+      writeText(
+        `${territoryDir}/${c}.topo.json`,
+        await toTopology({ type: "FeatureCollection", features: territoryChunks.get(c) ?? [] }),
+      );
     write(`${base}/polities.json`, mapPolities(polities, media));
     // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
     // Atlas régional : lieu dans son cadre seulement (un souverain partagé enterré ailleurs, non).
