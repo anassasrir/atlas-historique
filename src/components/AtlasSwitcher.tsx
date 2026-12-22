@@ -31,7 +31,7 @@ export function AtlasSwitcher({ current }: { current: string }) {
               prefetch={false}
               className="hover:bg-bg/60 block px-3 py-1.5 text-sm"
             >
-              {t(`portal.regions.${atlas.slug}.name`)}
+              {t(`atlases.${atlas.slug}.name`)}
             </Link>
           </li>
         ))}
