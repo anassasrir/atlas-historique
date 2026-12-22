@@ -4,6 +4,39 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.2.0] — 2026-12-22 — Atlas du monde africain
+
+### En bref
+
+L'atlas africain ouvre, de 3000 av. J.-C. à aujourd'hui : pharaons, Koush, Carthage, Numidie, Rome, Makurie, empires du Ghana, du Mali et songhaï, royaumes du Kongo, d'Oyo, ashanti et zoulou, colonies, puis États indépendants. La frise sait maintenant afficher les années avant notre ère.
+
+### Comment tester
+
+- `/fr/africain?annee=-1500` : le Nouvel Empire égyptien, « Année 1500 av. J.-C. ».
+- `/fr/africain?annee=1324` : l'empire du Mali au temps de Mansa Moussa.
+- `/fr/africain?annee=720` : le califat omeyyade s'arrête au Sinaï.
+- `/fr/africain/dynasties` : la liste commence au XXVIIIe siècle av. J.-C.
+
+### Limites connues
+
+- **Afrique subsaharienne avant 1800** : peu couverte par les données de frontières (Aksoum, cités swahilies, Zimbabwe, Bénin manquent). Prochaine étape.
+- **Données à vérifier** : `docs/a-verifier/afrique-1.md`.
+
+### Détails
+
+#### Nouveautés
+
+- Registre africain : 112 États ajoutés, 31 partagés avec les autres atlas (AV-F-1-001).
+- Ères de la frise africaine (AV-F-1-002), mers et océans de l'Afrique.
+- Contour de l'atlas : ni le Levant, ni l'Arabie, ni l'Europe du Sud (AV-F-1-003).
+
+#### Corrections
+
+- Années avant notre ère : frise, légende, listes et dates de vie (« 1500 av. J.-C. »), saut de l'an 0.
+- Infobulle d'un voisin : nomme l'atlas affiché, et plus toujours celui du monde musulman.
+- Noms des États avec leur majuscule (« Royaume de Koush »).
+- Plus de requête vers un siècle hors de la période de l'atlas.
+
 ## [1.1.0] — 2026-12-22 — Mises en ligne plus rapides
 
 ### En bref
@@ -798,7 +831,8 @@ Toutes les URL et le résultat attendu : guide, §4.
 - Routage par chemin (`/[locale]/musulman`), tuiles PMTiles filtrées par année, Drizzle, pipeline en TypeScript sans LLM.
 - Sources géographiques et licences (décision 0004), politique éditoriale (décision 0005).
 
-[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v1.1.0...HEAD
+[Non publié]: https://github.com/anassasrir/atlas-historique/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.2.0
 [1.1.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.1.0
 [1.0.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v1.0.0
 [0.16.0]: https://github.com/anassasrir/atlas-historique/releases/tag/v0.16.0
