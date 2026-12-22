@@ -1,7 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { lifeText } from "@/lib/life";
+import { yearText } from "@/lib/year-label";
 import type { PageImage } from "./EntityImage";
 import { RemoteImage } from "./RemoteImage";
 
@@ -47,6 +48,7 @@ export function PortraitStrip({
   /** Ouvre la fiche sur la carte ; renvoie `false` pour suivre le lien vers la page. */
   onOpen?: (id: string) => boolean;
 }) {
+  const locale = useLocale();
   return (
     <ul data-testid="portrait-strip" className="flex gap-3 overflow-x-auto pb-2">
       {items.map((item) => (
@@ -65,7 +67,7 @@ export function PortraitStrip({
             />
             <span className="mt-1 line-clamp-2 leading-tight font-semibold">{item.name}</span>
             <span dir="ltr" className="text-muted block text-[0.7rem]">
-              {lifeText(item.life)}
+              {lifeText(item.life, (y) => yearText(y, locale))}
             </span>
           </a>
         </li>

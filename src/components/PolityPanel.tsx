@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { century, toRoman } from "@/lib/calendar";
 import { lifeText } from "@/lib/life";
+import { yearText } from "@/lib/year-label";
 import type { PolityDetail } from "@/lib/polity-details";
 import {
   battlesNear,
@@ -388,7 +389,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
             {figuresNear(p.panel.figures, clamped, PEOPLE_MAX).map((f) => {
               const [name, born, died, role, lon, lat, famous] = f;
               const alive = lifeDistance(f, p.year) === 0;
-              const life = lifeText([born, died]);
+              const life = lifeText([born, died], (y) => yearText(y, locale));
               const goTo = born ?? died!;
               return (
                 <li key={`${name}-${born}`}>

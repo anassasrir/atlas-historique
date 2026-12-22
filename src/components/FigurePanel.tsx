@@ -5,6 +5,7 @@ import type { Ref, RefObject } from "react";
 import { hijriLabel } from "@/lib/calendar";
 import { yearFor, type FamousFigure } from "@/lib/famous";
 import { lifeText } from "@/lib/life";
+import { yearText } from "@/lib/year-label";
 import type { FamousRecord } from "@/lib/map-layers";
 import type { PageImage } from "./EntityImage";
 import { PanelShell } from "./PanelShell";
@@ -56,7 +57,7 @@ export function FigurePanel({
   const ti = useTranslations("entityImage");
   const withHijri = (value: number) => {
     const hijri = withCalendar ? hijriLabel(value) : null;
-    return hijri ? tl("yearHijri", { year: value, hijri }) : String(value);
+    return hijri ? tl("yearHijri", { year: value, hijri }) : yearText(value, locale);
   };
   const at = yearFor(f, p.year);
 

@@ -1425,7 +1425,9 @@ export function AtlasMap({
               className="-ms-1"
             />
           )}
-          <h2 className="text-accent font-heading min-w-0 flex-1">{t("legend", { year })}</h2>
+          <h2 className="text-accent font-heading min-w-0 flex-1">
+            {t("legend", { year: yearText(year, locale) })}
+          </h2>
           {!compact && (
             <ResetPlace drag={legendDrag} label={t("legendReset")} testId="legend-reset" />
           )}

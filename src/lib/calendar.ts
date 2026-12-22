@@ -86,9 +86,14 @@ export function toRoman(value: number): string {
   return out;
 }
 
-/** Ramène une année dans les bornes d'un atlas ; une valeur illisible donne `fallback`. */
+/**
+ * Ramène une année dans les bornes d'un atlas ; une valeur illisible donne `fallback`.
+ * L'année 0 n'existe pas : on passe de 1 av. J.-C. à 1 ap. J.-C., dans le sens du déplacement
+ * depuis `fallback` (l'année courante).
+ */
 export function clampYear(raw: unknown, min: number, max: number, fallback: number): number {
   const value = typeof raw === "string" ? Number.parseInt(raw, 10) : Number(raw);
   if (!Number.isFinite(value)) return fallback;
-  return Math.min(max, Math.max(min, Math.trunc(value)));
+  const year = Math.min(max, Math.max(min, Math.trunc(value)));
+  return year === 0 ? (fallback < 0 ? 1 : -1) : year;
 }

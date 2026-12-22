@@ -95,7 +95,9 @@ export function eraScale(eras: readonly Era[], min: number, max: number): EraSca
 
 /** Lecture automatique : année suivante, ou `null` arrivé au bout. */
 export function nextYear(year: number, max: number): number | null {
-  return year >= max ? null : year + 1;
+  if (year >= max) return null;
+  // L'année 0 n'existe pas : 1 av. J.-C. est suivi de 1 ap. J.-C.
+  return year === -1 ? 1 : year + 1;
 }
 
 /** Vitesse de lecture, en années par seconde. */

@@ -348,7 +348,9 @@ export default async function DynastyPage({
                             </Link>
                             {(born !== null || died !== null) && (
                               <p className="text-muted text-sm">
-                                <bdi dir="ltr">{lifeText([born, died])}</bdi>
+                                <bdi dir="ltr">
+                                  {lifeText([born, died], (y) => yearText(y, locale))}
+                                </bdi>
                               </p>
                             )}
                             {role && <p className="text-muted text-sm">{role}</p>}

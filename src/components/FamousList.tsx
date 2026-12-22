@@ -1,9 +1,10 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type Ref, type RefObject } from "react";
 import { aliveIn, famousByDomain, type FamousFigure } from "@/lib/famous";
 import { lifeText } from "@/lib/life";
+import { yearText } from "@/lib/year-label";
 import type { FigureRecord } from "@/lib/map-layers";
 import { PanelShell } from "./PanelShell";
 
@@ -25,6 +26,7 @@ export interface FamousListProps {
  */
 export function FamousList({ figures, year, onOpen, ref, titleRef, ...p }: FamousListProps) {
   const t = useTranslations("map.famous");
+  const locale = useLocale();
   const [aliveOnly, setAliveOnly] = useState(false);
   const groups = famousByDomain(figures, aliveOnly ? year : undefined);
   const count = groups.reduce((n, [, list]) => n + list.length, 0);
@@ -86,7 +88,7 @@ export function FamousList({ figures, year, onOpen, ref, titleRef, ...p }: Famou
                       )}
                     </span>
                     <span className="text-muted shrink-0 text-xs" dir="ltr">
-                      {lifeText(f.life)}
+                      {lifeText(f.life, (y) => yearText(y, locale))}
                     </span>
                   </button>
                 </li>

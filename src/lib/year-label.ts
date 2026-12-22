@@ -7,7 +7,7 @@ import { century, hijriLabel, hijriYears, toRoman } from "./calendar";
 export type Calendar = "gregorian" | "hijri";
 
 export interface YearLabel {
-  key: "yearLine" | "yearLineBeforeHijra" | "yearLineGregorian";
+  key: "yearLine" | "yearLineBeforeHijra" | "yearLineGregorian" | "yearLineBce";
   /** Valeurs de la phrase ; `year` en texte pour éviter le séparateur de milliers (« 1 099 »). */
   values: { year: string; hijri?: string };
   /** Valeurs de `timeline.century` : chiffres romains (fr), ordinal (en), nombre (ar). */
@@ -20,12 +20,18 @@ type CenturyValues = { roman: string; first: "yes" | "no"; n: number };
 
 export const centuryValuesOf = (n: number): CenturyValues => ({
   roman: toRoman(Math.abs(n)),
-  first: n === 1 ? "yes" : "no",
-  n,
+  first: Math.abs(n) === 1 ? "yes" : "no",
+  n: Math.abs(n),
 });
+
+/** Phrase du siècle : `timeline.centuryBce` avant notre ère (« XVe siècle av. J.-C. »). */
+export const centuryKey = (n: number): "timeline.century" | "timeline.centuryBce" =>
+  n < 0 ? "timeline.centuryBce" : "timeline.century";
 
 export function yearLabel(year: number, calendars: readonly Calendar[]): YearLabel {
   const centuryValues = centuryValuesOf(century(year));
+  // Avant notre ère : année et siècle sans signe, la phrase porte l'ère (« 1500 av. J.-C. »).
+  if (year < 0) return { key: "yearLineBce", values: { year: String(-year) }, centuryValues };
   const values = { year: String(year) };
   if (!calendars.includes("hijri")) return { key: "yearLineGregorian", values, centuryValues };
   const hijri = hijriLabel(year);
