@@ -3,6 +3,7 @@ import { THEMES } from "@/theme/themes";
 import {
   BORDER_LAYERS,
   POLITY_PALETTE,
+  colorPoints,
   centuryOf,
   highlightFilter,
   mapStyle,
@@ -232,5 +233,25 @@ describe("mapStyle", () => {
     expect(style.sources.borders).toMatchObject({ data: "/atlas/borders.json" });
     const disputed = style.layers.find((l) => l.id === "borders-disputed");
     expect(disputed).toMatchObject({ filter: ["has", "d"], paint: { "line-dasharray": [3, 3] } });
+  });
+});
+
+describe("colorPoints", () => {
+  const points = {
+    type: "FeatureCollection" as const,
+    features: [{ properties: { slug: "aures" } }, { properties: { slug: "sans-zone" } }],
+  };
+
+  it("donne au repère la couleur de la zone du même État", () => {
+    const out = colorPoints(points, [{ properties: { slug: "aures", color: 5 } }]);
+    expect(out.features[0]!.properties.color).toBe(5);
+  });
+
+  it("sans zone : une couleur stable de la palette", () => {
+    const a = colorPoints(points, []).features[1]!.properties.color;
+    const b = colorPoints(points, []).features[1]!.properties.color;
+    expect(a).toBe(b);
+    expect(a).toBeGreaterThanOrEqual(0);
+    expect(a).toBeLessThan(POLITY_PALETTE.length);
   });
 });
