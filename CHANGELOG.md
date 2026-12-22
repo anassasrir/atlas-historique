@@ -4,6 +4,35 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.7.0] — 2026-12-22 — Atlas mondial
+
+### En bref
+
+L'atlas mondial ouvre : toutes les civilisations sur une même carte, de 3000 av. J.-C. à aujourd'hui, avec huit ères de l'histoire mondiale. Il réunit les États, zones reconstituées, monuments et routes des cinq atlas régionaux, et s'ouvre depuis un bouton du portail.
+
+### Comment tester
+
+- `/fr` : bouton « Atlas mondial » à côté du choix « Par région / Par religion » ; sur téléphone, première carte de la liste.
+- `/fr/mondial?annee=1100` : Song, Fatimides, Capétiens et empire du Ghana sur la même carte.
+- `/fr/mondial?annee=-2500` : Ancien Empire égyptien et civilisation de l'Indus.
+
+### Limites connues
+
+- **Poids** : un siècle colonial pèse plus de 2 Mo compressés (ticket #110) ; coordonnées au centième de degré pour l'alléger.
+- **Zones reconstituées** : reprises des atlas régionaux, non recalculées (AV-M-1-002).
+- **Vides** : 270, ceux des atlas régionaux réunis (`docs/a-verifier/vides-carte-mondial.md`).
+
+### Détails
+
+#### Nouveautés
+
+- Atlas mondial actif, ères mondiales (AV-M-1-001), fiches et recherche.
+- Entrée du portail vers l'atlas mondial.
+
+#### Corrections
+
+- Le menu « Même année dans… » nomme chaque atlas par son titre.
+
 ## [1.6.0] — 2026-12-22 — Même année d'un atlas à l'autre
 
 ### En bref
