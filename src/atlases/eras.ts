@@ -77,6 +77,19 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "nations", from: 1826, to: 1913 },
     { id: "contemporary", from: 1914, to: null },
   ],
+  // Périodisation de l'histoire mondiale (Bentley et Ziegler, *Traditions & Encounters* ;
+  // McNeill) : effondrement de l'âge du bronze (vers 1200 av. J.-C.), âge axial (vers 500 av.
+  // J.-C.), vers 500, 1450, 1800, 1914 et 1946 ; repères plutôt que frontières (AV-M-1-001).
+  mondial: [
+    { id: "bronze", from: -3000, to: -1201 },
+    { id: "iron", from: -1200, to: -501 },
+    { id: "classical", from: -500, to: 499 },
+    { id: "postclassical", from: 500, to: 1449 },
+    { id: "earlyModern", from: 1450, to: 1799 },
+    { id: "industrial", from: 1800, to: 1913 },
+    { id: "worldWars", from: 1914, to: 1945 },
+    { id: "contemporary", from: 1946, to: null },
+  ],
 };
 
 /** Ère contenant l'année, ou `undefined`. */

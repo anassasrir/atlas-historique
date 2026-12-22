@@ -3,8 +3,9 @@ import { THEMES } from "@/theme/themes";
 import { ATLASES, findAtlas, maxYear, usesHijri } from "./config";
 
 describe("atlas", () => {
-  it("atlas actifs : monde musulman, Afrique, Europe, Asie et Amériques (plans 2026-12-18 et 2026-12-22)", () => {
+  it("atlas actifs : mondial, monde musulman, Afrique, Europe, Asie et Amériques (plan 2026-12-22)", () => {
     expect(ATLASES.filter((a) => a.status === "active").map((a) => a.slug)).toEqual([
+      "mondial",
       "musulman",
       "africain",
       "europeen",

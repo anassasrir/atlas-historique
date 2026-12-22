@@ -542,6 +542,16 @@
       "gunpowder": "Mughals, Qing and Tokugawa",
       "colonial": "Colonisation and imperial Japan",
       "contemporary": "Contemporary Asia"
+    },
+    "mondial": {
+      "bronze": "Early civilizations and the Bronze Age",
+      "iron": "Iron Age: Assyria, Zhou, Greek cities",
+      "classical": "Classical antiquity: Rome, Han, Maurya, Persia",
+      "postclassical": "Postclassical era: caliphates, Tang and Song, Mongols",
+      "earlyModern": "Age of exploration and gunpowder empires",
+      "industrial": "Industrial revolution and imperialism",
+      "worldWars": "World wars",
+      "contemporary": "Contemporary world"
     }
   },
   "footer": {
@@ -675,6 +685,16 @@
       "mongol": "Mongols",
       "gunpowder": "Mughals",
       "colonial": "Colonies",
+      "contemporary": "Today"
+    },
+    "mondial": {
+      "bronze": "Bronze",
+      "iron": "Iron",
+      "classical": "Antiquity",
+      "postclassical": "Middle Ages",
+      "earlyModern": "Exploration",
+      "industrial": "Industry",
+      "worldWars": "Wars",
       "contemporary": "Today"
     }
   },

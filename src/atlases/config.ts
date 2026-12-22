@@ -48,7 +48,7 @@ export interface Atlas {
 export const ATLASES: readonly Atlas[] = [
   {
     slug: "mondial",
-    status: "coming_soon",
+    status: "active",
     theme: "global",
     spheres: [],
     minYear: -3000,

@@ -15,6 +15,7 @@ export const ENTITY_ATLASES = [
   "ameriques",
   "africain",
   "asiatique",
+  "mondial",
 ] as const;
 
 /** Fichier publié de la carte, lu au build : les pages sont statiques. */

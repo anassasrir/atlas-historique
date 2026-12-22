@@ -542,6 +542,16 @@
       "gunpowder": "Moghols, Qing et Tokugawa",
       "colonial": "Colonisation et Japon impérial",
       "contemporary": "Asie contemporaine"
+    },
+    "mondial": {
+      "bronze": "Premières civilisations et âge du bronze",
+      "iron": "Âge du fer : Assyrie, Zhou, cités grecques",
+      "classical": "Antiquité classique : Rome, Han, Maurya, Perse",
+      "postclassical": "Époque postclassique : califats, Tang et Song, Mongols",
+      "earlyModern": "Grandes découvertes et empires de la poudre",
+      "industrial": "Révolution industrielle et impérialisme",
+      "worldWars": "Guerres mondiales",
+      "contemporary": "Monde contemporain"
     }
   },
   "footer": {
@@ -675,6 +685,16 @@
       "mongol": "Mongols",
       "gunpowder": "Moghols",
       "colonial": "Colonies",
+      "contemporary": "Aujourd’hui"
+    },
+    "mondial": {
+      "bronze": "Bronze",
+      "iron": "Fer",
+      "classical": "Antiquité",
+      "postclassical": "Moyen Âge",
+      "earlyModern": "Découvertes",
+      "industrial": "Industrie",
+      "worldWars": "Guerres",
       "contemporary": "Aujourd’hui"
     }
   },

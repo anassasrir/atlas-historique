@@ -542,12 +542,7 @@ test.describe("atlas du monde musulman", () => {
   });
 });
 
-test.describe("atlas à venir et pages annexes", () => {
-  test("/fr/mondial : bientôt disponible", async ({ page }) => {
-    await page.goto("/fr/mondial");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bientôt disponible");
-  });
-
+test.describe("pages annexes", () => {
   test("atlas inconnu : 404", async ({ page }) => {
     const response = await page.goto("/fr/inconnu");
     expect(response?.status()).toBe(404);
