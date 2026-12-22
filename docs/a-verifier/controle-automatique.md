@@ -6,14 +6,14 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 ## Bilan
 
 - Manques bloquants (dynasties témoins) : aucun
-- Dynasties : 1226, souverains : 6402, batailles et sièges : 6646, lieux : 5305
-- Dates disputées : 512
-- Dynasties aux formes prolongées après leur date de fin : 266
-- Sans résumé Wikipédia : 1567 entités (FR 5332, EN 2078, AR 8899)
-- Sans nom français : 263 souverains, 2725 batailles, 624 lieux
-- Sans nom arabe : 1266 souverains, 4906 batailles, 1892 lieux
-- Sans position : 526 batailles et lieux
-- Images introuvables sur Commons : 2
+- Dynasties : 1666, souverains : 6534, batailles et sièges : 6800, lieux : 5658
+- Dates disputées : 723
+- Dynasties aux formes prolongées après leur date de fin : 427
+- Sans résumé Wikipédia : 1658 entités (FR 5640, EN 2175, AR 9437)
+- Sans nom français : 287 souverains, 2801 batailles, 691 lieux
+- Sans nom arabe : 1345 souverains, 5018 batailles, 2058 lieux
+- Sans position : 589 batailles et lieux
+- Images introuvables sur Commons : 3
 
 ## Dynasties
 
@@ -1245,6 +1245,446 @@ le relancer après le pipeline. Les cas relus à la main sont dans les fichiers 
 | empire-rozvi |  | **0** | **0** | oui | oui | **non** |  |
 | royaume-du-burundi |  | **0** | **0** | oui | oui | **non** |  |
 | imamat-du-fouta-djalon |  | **0** | **0** | oui | oui | oui |  |
+| dynastie-yuan |  | 4 | **0** | oui | oui | oui |  |
+| dynastie-qing |  | 59 | **0** | oui | oui | oui |  |
+| republique-populaire-de-chine |  | 7 | 1 | oui | oui | oui |  |
+| dynastie-tang |  | 30 | **0** | oui | oui | oui |  |
+| republique-de-chine |  | 17 | **0** | oui | oui | oui | 1916-1929 |
+| restauration-imperiale-chinoise |  | 1 | 1 | oui | oui | oui |  |
+| kuomintang |  | 9 | **0** | oui | oui | oui |  |
+| xiongnu |  | 26 | **0** | oui | oui | oui |  |
+| xianbei |  | 10 | **0** | oui | oui | oui |  |
+| dynastie-ming |  | 29 | **0** | oui | oui | oui |  |
+| empire-du-japon |  | 26 | **0** | oui | oui | oui |  |
+| dynastie-yuan-du-nord |  | 18 | 3 | oui | oui | oui | 1440-1467 |
+| quatre-oirats |  | 11 | **0** | oui | oui | **non** | 1475-1581 |
+| turgesh |  | 3 | **0** | oui | oui | oui |  |
+| khaganat-ouigour |  | 9 | **0** | oui | oui | oui |  |
+| khaganat-rouran |  | 11 | **0** | oui | oui | oui |  |
+| dynastie-han |  | 30 | **0** | oui | oui | oui | 14-29 |
+| raj-britannique |  | 16 | **0** | oui | oui | oui |  |
+| dynastie-xin |  | 4 | **0** | oui | oui | oui |  |
+| dynastie-jin |  | 22 | **0** | oui | oui | oui |  |
+| khanat-dzoungar |  | 14 | **0** | oui | oui | oui | 1619-1635 |
+| empire-du-tibet |  | 27 | **0** | oui | oui | oui |  |
+| compagnie-anglaise-des-indes-orientales |  | 40 | **0** | oui | oui | oui |  |
+| empire-maurya |  | 7 | **0** | oui | oui | oui |  |
+| khalkhas |  | 8 | **0** | oui | oui | **non** |  |
+| dynastie-sui |  | 8 | **0** | oui | oui | oui |  |
+| shvetahuna |  | 7 | **0** | oui | oui | oui |  |
+| parti-communiste-chinois |  | 9 | **0** | oui | oui | oui |  |
+| royaume-de-wei |  | 3 | **0** | oui | oui | oui |  |
+| toumetes |  | 12 | **0** | oui | oui | **non** |  |
+| jin-posterieurs-1616 |  | 8 | **0** | oui | oui | oui |  |
+| empire-parthe |  | 29 | 1 | oui | oui | oui |  |
+| kara-khitans |  | 9 | **0** | oui | oui | oui |  |
+| inde |  | 11 | 1 | oui | oui | oui |  |
+| dynastie-song |  | 14 | **0** | oui | oui | oui |  |
+| liu-song |  | 3 | **0** | oui | oui | oui |  |
+| dynastie-jin-1126 |  | 6 | **0** | oui | oui | oui |  |
+| empire-gupta |  | 13 | **0** | oui | oui | oui |  |
+| empire-kouchan |  | 16 | **0** | oui | oui | oui |  |
+| royaume-des-medes |  | 2 | **0** | **non** | oui | oui |  |
+| dynastie-qi-du-sud |  | 2 | **0** | oui | oui | oui |  |
+| dynastie-liang |  | 4 | **0** | oui | oui | oui |  |
+| dynastie-liao |  | 9 | **0** | oui | oui | oui |  |
+| dynastie-qin |  | 6 | **0** | oui | oui | oui |  |
+| dynastie-des-ming-du-sud |  | 6 | **0** | oui | oui | oui |  |
+| qin-anterieur |  | 7 | **0** | oui | oui | **non** |  |
+| republique-populaire-mongole |  | 14 | **0** | oui | oui | oui |  |
+| tibetains |  | 10 | **0** | oui | oui | oui |  |
+| khaganat-de-mongolie-du-bogdo |  | 7 | **0** | oui | oui | oui |  |
+| mongolie |  | 1 | 1 | oui | oui | oui |  |
+| dynastie-zhou-du-nord |  | 3 | **0** | oui | oui | **non** |  |
+| tibet-1363 |  | 32 | **0** | oui | oui | oui |  |
+| tang-posterieurs |  | 1 | **0** | oui | oui | oui |  |
+| qin |  | 14 | **0** | oui | oui | **non** |  |
+| dynastie-mahameghavahana |  | 2 | **0** | **non** | oui | **non** |  |
+| empire-nanda |  | 4 | **0** | oui | oui | oui |  |
+| indo-scythes |  | 16 | **0** | oui | oui | oui |  |
+| tibet |  | 14 | **0** | oui | oui | oui |  |
+| royaume-greco-bactrien |  | 9 | **0** | oui | oui | oui |  |
+| royaume-de-wu |  | 6 | **0** | oui | oui | oui |  |
+| dynastie-taungu |  | 26 | **0** | oui | oui | oui |  |
+| dynastie-pala |  | 26 | **0** | oui | oui | oui |  |
+| dynastie-wei-du-nord |  | 15 | **0** | oui | oui | oui |  |
+| empire-marathe |  | 28 | **0** | oui | oui | oui | 1691-1717 |
+| kanva |  | 3 | **0** | oui | oui | **non** |  |
+| dynastie-shunga |  | 5 | **0** | oui | oui | oui |  |
+| yuezhi |  | 13 | **0** | oui | oui | oui |  |
+| rashtrakuta |  | 19 | **0** | oui | oui | oui |  |
+| harsha |  | 6 | **0** | oui | oui | oui |  |
+| royaume-kidarite |  | 7 | **0** | oui | oui | oui |  |
+| zhou-posterieurs |  | 1 | 3 | oui | oui | **non** |  |
+| dynastie-chen |  | 3 | **0** | oui | oui | oui |  |
+| dynastie-wei-de-l-ouest |  | 4 | **0** | oui | oui | **non** |  |
+| dynastie-qi-du-nord |  | 2 | **0** | oui | oui | **non** |  |
+| pratihara |  | 22 | **0** | oui | oui | oui |  |
+| royaume-de-shu |  | 2 | 2 | oui | oui | oui |  |
+| jin-posterieurs |  | 2 | **0** | oui | oui | oui | 922-935 |
+| han-posterieurs |  | 2 | **0** | oui | oui | **non** |  |
+| liang-posterieurs |  | 3 | **0** | oui | oui | oui |  |
+| chalukya |  | 13 | **0** | oui | oui | oui |  |
+| yan-anterieur |  | 2 | **0** | oui | oui | **non** |  |
+| empire-khmer |  | 16 | **0** | oui | oui | oui |  |
+| satavahana |  | 18 | **0** | oui | oui | oui |  |
+| indo-sassanides |  | 3 | **0** | oui | oui | oui |  |
+| satrapes-occidentaux |  | 18 | **0** | oui | oui | **non** |  |
+| royaumes-indo-grecs |  | 9 | **0** | oui | oui | oui | -77--51 |
+| civilisation-de-la-vallee-de-l-indus |  | 7 | **0** | oui | oui | oui |  |
+| protectorat-des-regions-de-l-ouest |  | 15 | **0** | oui | oui | **non** | 224-305 |
+| royaume-de-nanzhao |  | 9 | **0** | oui | oui | **non** |  |
+| tang-du-sud |  | 3 | **0** | oui | oui | oui |  |
+| dynastie-zhou |  | 1 | 3 | oui | oui | oui |  |
+| royaume-ouighour-de-qocho |  | 5 | **0** | oui | oui | **non** |  |
+| birmanie |  | 10 | 1 | oui | oui | oui | 1885-1947 |
+| shaishunaga |  | 3 | 3 | oui | oui | **non** |  |
+| zhao-posterieur |  | 3 | **0** | oui | oui | **non** |  |
+| empire-vakataka |  | 10 | **0** | oui | oui | **non** |  |
+| zhao-anterieur |  | 4 | **0** | oui | oui | **non** |  |
+| majapahit |  | 9 | **0** | oui | oui | oui |  |
+| empire-neo-babylonien |  | 4 | **0** | oui | oui | oui |  |
+| dynastie-wei-de-l-est |  | 2 | **0** | oui | oui | **non** |  |
+| indochine-francaise |  | 27 | **0** | oui | oui | oui |  |
+| chalukya-occidentaux |  | 12 | **0** | oui | oui | oui |  |
+| dynastie-konbaung |  | 9 | **0** | oui | oui | oui |  |
+| qin-posterieur |  | 8 | **0** | oui | oui | **non** |  |
+| moudjahidines-afghans |  | 4 | **0** | oui | oui | oui | 1996-2013 |
+| shu-posterieurs |  | 4 | **0** | oui | oui | **non** |  |
+| shu-anterieur |  | 1 | 2 | oui | oui | **non** |  |
+| assyrie |  | 13 | **0** | oui | oui | oui |  |
+| etat-de-chu |  | 15 | **0** | oui | oui | oui |  |
+| coalition-anti-kuomintang |  | 1 | **0** | oui | oui | oui |  |
+| tuyuhun |  | 21 | **0** | oui | oui | **non** |  |
+| royaume-de-rattanakosin |  | 14 | **0** | oui | oui | oui |  |
+| nanyue |  | 4 | **0** | oui | oui | oui |  |
+| balhae |  | 5 | **0** | oui | oui | oui |  |
+| dynastie-des-xia-occidentaux |  | 8 | **0** | oui | oui | oui |  |
+| varman-de-kannauj |  | 5 | **0** | **non** | oui | **non** |  |
+| huns |  | 18 | **0** | oui | oui | oui |  |
+| scythes |  | 5 | **0** | oui | oui | oui |  |
+| yan-posterieur |  | 6 | **0** | oui | oui | **non** |  |
+| chionites |  | 2 | **0** | **non** | oui | **non** |  |
+| royaume-du-pont |  | 18 | **0** | oui | oui | oui |  |
+| maukhari |  | 3 | 1 | **non** | oui | **non** |  |
+| wu |  | 3 | **0** | oui | oui | oui |  |
+| royaume-de-vijayanagara |  | 13 | 1 | oui | oui | oui |  |
+| royaume-indo-parthe |  | 4 | **0** | oui | oui | oui |  |
+| thailande |  | 5 | 1 | oui | oui | oui |  |
+| seuna |  | 6 | **0** | **non** | oui | oui |  |
+| minyue |  | 9 | **0** | **non** | oui | **non** | -170--127 |
+| cheng-han |  | 2 | **0** | oui | oui | **non** |  |
+| ienissei-kirghize |  | 8 | **0** | oui | oui | **non** | 763-792 |
+| koguryo |  | 29 | **0** | oui | oui | oui |  |
+| shogunat-tokugawa |  | 10 | 2 | oui | oui | oui |  |
+| dynastie-shun |  | 3 | **0** | oui | oui | **non** |  |
+| empire-chola |  | 27 | **0** | **non** | oui | **non** |  |
+| sriwijaya |  | 7 | **0** | oui | oui | oui |  |
+| empire-sikh |  | 15 | **0** | oui | oui | oui |  |
+| etats-shan |  | 11 | **0** | **non** | oui | oui |  |
+| chu |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-de-pagan |  | 8 | **0** | oui | oui | oui |  |
+| japon |  | 2 | 1 | oui | oui | oui |  |
+| revolte-des-panthay |  | 3 | **0** | oui | oui | oui |  |
+| gouvernement-provisoire-du-primorie |  | 2 | **0** | oui | oui | **non** |  |
+| chu-occidental |  | 3 | 1 | **non** | **non** | **non** |  |
+| liang-anterieur |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-d-ayutthaya |  | 25 | **0** | oui | oui | oui | 1572-1587 |
+| turcs-shahis |  | 14 | **0** | oui | oui | oui |  |
+| chenla |  | 14 | **0** | oui | oui | oui |  |
+| epoque-azuchi-momoyama |  | 6 | **0** | oui | oui | oui |  |
+| royaume-de-khotan |  | 6 | **0** | oui | oui | oui |  |
+| royaume-de-sukhothai |  | 9 | **0** | oui | oui | oui |  |
+| lanxang |  | 19 | **0** | oui | oui | oui |  |
+| royaume-de-dali |  | 4 | **0** | oui | oui | oui |  |
+| royaume-celeste-de-la-grande-paix |  | 7 | **0** | oui | oui | **non** |  |
+| hittites |  | 6 | **0** | oui | oui | oui |  |
+| epoque-sengoku |  | 12 | **0** | oui | oui | oui |  |
+| shogunat-ashikaga |  | 5 | **0** | oui | oui | oui |  |
+| shogunat-de-kamakura |  | 2 | **0** | oui | oui | **non** |  |
+| restauration-de-kenmu |  | 2 | **0** | oui | oui | oui |  |
+| khanat-qoshot |  | 5 | **0** | oui | oui | oui |  |
+| vietnam |  | 1 | 1 | oui | oui | oui |  |
+| royaume-de-thonburi |  | 1 | **0** | oui | oui | oui |  |
+| han-du-sud |  | 5 | **0** | oui | oui | **non** |  |
+| lysimaque |  | 5 | **0** | oui | oui | oui |  |
+| dynastie-haryanka |  | 4 | 6 | **non** | oui | **non** |  |
+| himyar |  | 16 | **0** | oui | oui | oui |  |
+| liang-posterieur-386-403 |  | 4 | **0** | oui | oui | **non** |  |
+| dynastie-pallava |  | 9 | **0** | oui | oui | oui |  |
+| maitraka |  | 7 | **0** | **non** | oui | **non** |  |
+| ouighours-du-gansu |  | 6 | **0** | oui | oui | **non** |  |
+| philippines |  | 1 | 1 | oui | oui | oui |  |
+| dynastie-nguyen |  | 11 | 5 | oui | oui | oui |  |
+| lakhmides |  | 5 | **0** | oui | oui | oui | 602-628 |
+| qin-occidental |  | 8 | **0** | oui | oui | **non** |  |
+| kakatiya |  | 4 | **0** | oui | oui | oui |  |
+| ghassanides |  | 6 | **0** | oui | oui | oui | 617-628 |
+| epoque-de-heian |  | 4 | **0** | oui | oui | oui |  |
+| periode-joseon |  | 24 | **0** | oui | oui | oui |  |
+| xia |  | 5 | **0** | **non** | oui | **non** |  |
+| dix-huit-royaumes |  | 6 | **0** | **non** | oui | **non** |  |
+| cambodge-post-angkorien |  | 18 | **0** | oui | oui | oui |  |
+| dynastie-lohara |  | 15 | **0** | **non** | oui | oui |  |
+| wusun |  | 16 | **0** | oui | oui | **non** | -144--67 |
+| dynastie-sena |  | 10 | **0** | oui | oui | oui |  |
+| lydie |  | 8 | **0** | oui | oui | oui |  |
+| periode-asuka |  | 1 | **0** | oui | oui | oui |  |
+| epoque-de-nara |  | 1 | **0** | oui | oui | oui |  |
+| yaudheya |  | 2 | **0** | **non** | oui | **non** |  |
+| chauhan |  | 5 | **0** | **non** | oui | oui |  |
+| empire-de-coree |  | 3 | 2 | oui | oui | oui |  |
+| kamarupa |  | 15 | **0** | oui | oui | oui |  |
+| babylonie |  | 15 | **0** | oui | oui | oui | -1220--1201, -1150--1101, -800--651, -630--616 |
+| mandat-francais-en-syrie-et-au-liban |  | 11 | **0** | oui | oui | oui |  |
+| royaume-du-nepal |  | 22 | **0** | oui | oui | oui |  |
+| gahadavala |  | 4 | **0** | oui | oui | **non** |  |
+| dynastie-paramara |  | 9 | **0** | oui | oui | oui |  |
+| elam |  | 17 | **0** | oui | oui | oui | -2700--2201, -630--616 |
+| dynastie-tay-son |  | 10 | 3 | oui | oui | **non** |  |
+| goryeo |  | 12 | **0** | oui | oui | oui | 1260-1362 |
+| cachemire |  | 26 | **0** | oui | oui | oui | 1236-1293 |
+| fou-nan |  | 7 | **0** | oui | oui | oui |  |
+| solanki |  | 9 | 1 | oui | oui | oui |  |
+| dynastie-karkota |  | 11 | **0** | **non** | oui | oui |  |
+| republique-democratique-du-vietnam |  | 3 | **0** | oui | oui | oui |  |
+| jammu-et-cachemire |  | 9 | 1 | oui | oui | oui | 1885-1946 |
+| krai-d-ouriankhai |  | 1 | **0** | **non** | oui | **non** |  |
+| laos |  | 1 | 1 | oui | oui | oui |  |
+| royaume-du-laos |  | 3 | **0** | oui | oui | oui |  |
+| empire-pandya |  | 9 | **0** | oui | oui | oui | 922-1215 |
+| mineens |  | 5 | **0** | oui | oui | oui | -66--37 |
+| dynastie-ganga-orientale |  | 15 | **0** | oui | oui | **non** |  |
+| royaume-de-myinsaing |  | 1 | **0** | oui | oui | oui |  |
+| royaume-de-pinya |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-d-ava |  | 5 | **0** | oui | oui | **non** |  |
+| etat-yue |  | 4 | **0** | oui | oui | **non** |  |
+| etat-wu |  | 3 | **0** | oui | oui | **non** |  |
+| dynastie-le |  | 4 | 25 | oui | oui | oui |  |
+| dynastie-mac |  | 7 | 11 | oui | oui | **non** |  |
+| mitanni |  | 4 | **0** | oui | oui | oui |  |
+| utpala |  | 4 | **0** | **non** | oui | **non** |  |
+| royaume-de-pergame |  | 4 | **0** | **non** | oui | **non** |  |
+| dynastie-shang |  | 4 | **0** | oui | oui | oui |  |
+| etat-jin |  | 4 | **0** | oui | oui | oui |  |
+| atropatene |  | 9 | **0** | oui | oui | oui |  |
+| dynastie-kadamba |  | 3 | **0** | **non** | oui | oui |  |
+| phrygie |  | 3 | **0** | oui | oui | oui |  |
+| republique-populaire-du-kampuchea |  | 2 | 1 | oui | oui | oui |  |
+| royaume-du-cambodge |  | 3 | **0** | oui | oui | oui |  |
+| cambodge |  | 2 | 1 | oui | oui | oui | 1976-1995 |
+| parti-communiste-du-cambodge-khmers-rouges |  | 1 | **0** | oui | oui | oui |  |
+| royaume-de-vientiane |  | 6 | **0** | oui | oui | oui |  |
+| yan-meridional |  | 1 | **0** | oui | oui | **non** |  |
+| dynastie-trinh |  | 10 | **0** | oui | oui | **non** |  |
+| ai-viet |  | 17 | **0** | oui | oui | **non** | 1407-1676 |
+| qi-209 |  | 2 | **0** | **non** | **non** | **non** |  |
+| royaume-d-ourartou |  | 5 | **0** | oui | oui | oui | -700--616 |
+| royaume-de-luang-prabang |  | 15 | **0** | oui | oui | oui |  |
+| periode-silla |  | 4 | **0** | oui | oui | oui |  |
+| au-lac |  | 1 | **0** | oui | oui | **non** |  |
+| liang-septentrional |  | 6 | **0** | oui | oui | **non** |  |
+| republique-du-vietnam |  | 2 | **0** | oui | oui | oui |  |
+| royaume-gorkha |  | 9 | **0** | **non** | oui | **non** |  |
+| nepal |  | 1 | 1 | oui | oui | oui |  |
+| kalabhra |  | 4 | **0** | oui | oui | oui |  |
+| royaume-de-lavo |  | 11 | **0** | oui | oui | **non** | 1028-1055, 1188-1240 |
+| hariphunchai |  | 5 | **0** | oui | oui | **non** |  |
+| jin-anterieur |  | 2 | **0** | **non** | oui | **non** |  |
+| etat-qi |  | 11 | **0** | oui | oui | oui |  |
+| coree-du-nord |  | 2 | 1 | oui | oui | oui |  |
+| min |  | 2 | **0** | oui | oui | **non** |  |
+| yan-occidental |  | 2 | **0** | **non** | oui | **non** |  |
+| etat-yan |  | 4 | **0** | oui | oui | **non** |  |
+| yan-de-zang-tu |  | 2 | 1 | **non** | **non** | **non** |  |
+| royaume-de-kalinga |  | 4 | **0** | oui | oui | oui | -256--226 |
+| royaume-de-sarawak |  | 6 | **0** | oui | oui | oui | 1895-1945 |
+| wuyue |  | 4 | **0** | oui | oui | **non** |  |
+| laomedon-de-mytilene |  | 1 | **0** | oui | oui | **non** |  |
+| royaume-de-kapisa |  | 1 | **0** | oui | oui | **non** |  |
+| perdiccas |  | 1 | **0** | oui | oui | oui |  |
+| soeurs-trung |  | 1 | **0** | oui | oui | **non** |  |
+| langkasuka |  | 2 | **0** | **non** | oui | oui |  |
+| royaume-de-champa |  | 17 | **0** | oui | oui | oui | 1206-1219 |
+| pyu |  | 4 | **0** | oui | oui | oui |  |
+| qi |  | 2 | **0** | **non** | oui | **non** |  |
+| dynastie-ly-anterieure |  | 3 | 1 | oui | oui | **non** |  |
+| royaume-de-cappadoce |  | 12 | **0** | oui | oui | oui | -87--78 |
+| liang-occidental |  | 1 | **0** | oui | oui | **non** |  |
+| jin-coreen |  | 2 | **0** | oui | oui | oui |  |
+| coree-du-sud |  | 2 | 1 | oui | oui | oui |  |
+| seigneurs-nguyen |  | 10 | **0** | oui | oui | **non** |  |
+| royaume-de-sagaing |  | 2 | **0** | oui | oui | oui |  |
+| wei |  | 9 | **0** | oui | oui | **non** |  |
+| dynastie-xia |  | 3 | **0** | oui | oui | oui |  |
+| liaodong |  | 2 | **0** | **non** | **non** | **non** |  |
+| royaume-de-sunda |  | 11 | **0** | oui | oui | oui |  |
+| hoysala |  | 10 | **0** | oui | oui | oui |  |
+| royaume-d-arakan |  | 14 | **0** | oui | oui | oui |  |
+| royaume-de-mysore |  | 9 | **0** | oui | oui | oui |  |
+| khadga |  | 1 | **0** | **non** | oui | **non** |  |
+| royaume-de-gauda |  | 1 | **0** | **non** | oui | **non** |  |
+| jiujiang |  | 1 | **0** | **non** | **non** | **non** |  |
+| galatie |  | 5 | **0** | oui | oui | oui | -126--78 |
+| gao-kaidao |  | 1 | **0** | **non** | oui | **non** |  |
+| gojoseon |  | 4 | **0** | oui | oui | oui |  |
+| liang-occidentaux |  | 2 | 3 | **non** | oui | **non** |  |
+| dabwaihides |  | 4 | **0** | oui | oui | oui |  |
+| nabateens |  | 12 | **0** | oui | oui | oui |  |
+| royaume-d-hadramaout |  | 8 | **0** | **non** | oui | oui |  |
+| chandela |  | 11 | **0** | oui | oui | **non** |  |
+| lanna |  | 11 | **0** | oui | oui | **non** | 1564-1599, 1619-1733 |
+| chandra |  | 3 | **0** | **non** | oui | **non** |  |
+| jingnan |  | 3 | **0** | oui | oui | **non** |  |
+| zhao |  | 7 | **0** | oui | oui | **non** |  |
+| dynastie-ngo |  | 2 | 1 | oui | oui | **non** |  |
+| han-de-han-xin |  | 1 | **0** | **non** | **non** | **non** |  |
+| silla |  | 4 | **0** | oui | oui | oui |  |
+| taebong |  | 2 | **0** | **non** | oui | **non** |  |
+| taiwan |  | 2 | 1 | oui | oui | oui |  |
+| royaume-d-hanthawaddy |  | 7 | 5 | oui | oui | oui |  |
+| royaume-de-polonnaruva |  | 3 | **0** | oui | oui | oui |  |
+| bhoutan |  | 15 | 1 | oui | oui | oui |  |
+| royaume-de-chiangmai |  | 3 | **0** | **non** | oui | **non** |  |
+| royaume-de-saba |  | 15 | **0** | oui | oui | oui | -66--37, -19-153 |
+| yan-septentrional |  | 3 | **0** | oui | oui | **non** |  |
+| confederation-sikh |  | 6 | **0** | **non** | oui | oui |  |
+| wei-208 |  | 3 | **0** | **non** | **non** | **non** |  |
+| dayuan |  | 3 | **0** | oui | oui | **non** |  |
+| anuradhapura |  | 4 | **0** | oui | oui | oui |  |
+| royaumes-de-ceylan |  | 4 | **0** | **non** | oui | **non** |  |
+| sri-lanka |  | 1 | 1 | oui | oui | oui |  |
+| etat-yan-911 |  | 2 | **0** | **non** | oui | **non** |  |
+| royaume-de-tarumanagara |  | 4 | **0** | oui | oui | oui |  |
+| royaume-de-gampola |  | 2 | **0** | oui | oui | **non** |  |
+| royaume-de-kotte |  | 1 | **0** | oui | oui | **non** |  |
+| ceylan-portugais |  | 8 | **0** | oui | oui | **non** |  |
+| ceylan-neerlandais |  | 4 | **0** | oui | oui | oui |  |
+| royaume-de-jerusalem |  | 11 | **0** | oui | oui | oui |  |
+| sumer |  | 8 | **0** | oui | oui | oui | -2250--2101 |
+| etat-jiaodong |  | 1 | **0** | **non** | oui | **non** |  |
+| osroene |  | 9 | **0** | oui | oui | oui | 114-126 |
+| baekje |  | 6 | **0** | oui | oui | oui |  |
+| mahan |  | 2 | **0** | oui | oui | oui |  |
+| dynastie-nayak-de-madurai |  | 4 | **0** | oui | oui | oui |  |
+| royaume-du-henan |  | 2 | 1 | **non** | **non** | **non** |  |
+| changshan |  | 2 | **0** | **non** | **non** | **non** |  |
+| kahuripan |  | 1 | **0** | oui | oui | **non** |  |
+| etat-dai |  | 2 | **0** | **non** | **non** | **non** |  |
+| oshu-fujiwara |  | 1 | **0** | oui | oui | oui |  |
+| colchide |  | 2 | **0** | oui | oui | oui |  |
+| etat-de-lu |  | 6 | **0** | oui | oui | oui |  |
+| royaume-de-galuh |  | 5 | **0** | oui | oui | oui | 724-740, 825-895, 1028-1474 |
+| etat-song |  | 8 | **0** | oui | oui | **non** |  |
+| judee |  | 9 | **0** | oui | oui | oui |  |
+| liang-meridional |  | 3 | **0** | oui | oui | **non** |  |
+| israel |  | 14 | 1 | oui | oui | oui |  |
+| royaume-de-singasari |  | 4 | **0** | oui | oui | oui |  |
+| royaume-de-kediri |  | 4 | **0** | oui | oui | **non** |  |
+| royaume-de-mataram |  | 3 | **0** | oui | oui | oui |  |
+| tabal |  | 3 | **0** | oui | oui | oui |  |
+| pandya-anciens |  | 1 | **0** | **non** | oui | **non** |  |
+| okcho |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-de-bithynie |  | 7 | **0** | **non** | oui | **non** | -87--78 |
+| tongye |  | 7 | **0** | oui | oui | **non** |  |
+| chola-anciens |  | 2 | **0** | **non** | oui | **non** |  |
+| baekje-posterieur |  | 1 | **0** | **non** | oui | oui |  |
+| etats-neo-hittites |  | 2 | **0** | oui | oui | oui |  |
+| paphlagonie |  | 1 | **0** | oui | oui | oui |  |
+| royaume-de-bali |  | 8 | **0** | oui | oui | oui | 1010-1045, 1236-1284, 1344-1518 |
+| monarchie-unifiee-d-israel-et-juda |  | 2 | **0** | oui | oui | oui |  |
+| principaute-de-pajang |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-de-champassak |  | 6 | **0** | oui | oui | oui |  |
+| ceylan-britannique |  | 1 | **0** | oui | oui | oui |  |
+| han-du-nord |  | 1 | **0** | oui | oui | **non** |  |
+| chera |  | 1 | **0** | oui | oui | oui |  |
+| sikh |  | 1 | **0** | oui | oui | oui |  |
+| royaume-de-jaffna |  | 7 | **0** | oui | oui | oui |  |
+| royaume-de-sophene |  | 5 | **0** | **non** | oui | oui |  |
+| principaute-d-antioche |  | 8 | **0** | oui | oui | oui |  |
+| gordyene |  | 6 | **0** | oui | oui | oui | 114-126 |
+| yin |  | 2 | **0** | **non** | **non** | **non** |  |
+| etat-chen |  | 1 | **0** | oui | oui | oui |  |
+| royaume-de-janggala |  | 1 | **0** | oui | oui | **non** |  |
+| principaute-de-blambangan |  | 4 | **0** | oui | oui | **non** |  |
+| jinhan |  | 3 | **0** | oui | oui | oui |  |
+| han |  | 6 | **0** | oui | oui | **non** |  |
+| royaume-de-prome |  | 5 | 4 | **non** | oui | **non** |  |
+| timor-oriental |  | 1 | 1 | oui | oui | oui |  |
+| tchetchenie |  | 2 | **0** | oui | oui | oui |  |
+| sai |  | 2 | **0** | **non** | **non** | **non** |  |
+| premiere-dynastie-du-pays-de-la-mer |  | 3 | **0** | oui | oui | oui |  |
+| sultanat-de-terengganu |  | 1 | **0** | **non** | oui | oui |  |
+| royaume-nayak-de-tanjore |  | 4 | **0** | **non** | oui | **non** |  |
+| royaume-maratha-de-tanjore |  | 6 | **0** | **non** | oui | oui |  |
+| royaume-d-israel |  | 3 | 16 | oui | oui | oui |  |
+| byeonhan |  | 1 | **0** | oui | oui | oui |  |
+| confederation-de-gaya |  | 4 | **0** | oui | oui | oui |  |
+| adiabene |  | 8 | **0** | oui | oui | oui | 117-126, 260-286 |
+| sultanat-de-sambaliung |  | 1 | **0** | **non** | **non** | **non** |  |
+| sultanat-de-selangor |  | 2 | **0** | **non** | oui | oui |  |
+| philistie |  | 3 | **0** | oui | oui | oui |  |
+| zhongshan |  | 2 | **0** | oui | oui | **non** |  |
+| etat-zheng |  | 6 | **0** | oui | oui | **non** |  |
+| sultanat-de-bima |  | 3 | **0** | oui | oui | oui |  |
+| royaume-de-commagene |  | 3 | **0** | **non** | oui | oui | 23-42 |
+| dynastie-zhou-orientale |  | 6 | **0** | oui | oui | **non** |  |
+| wey |  | 8 | **0** | oui | oui | **non** |  |
+| etat-zou |  | 3 | **0** | oui | oui | **non** |  |
+| royaume-de-kutai |  | 3 | **0** | oui | oui | oui |  |
+| comte-de-tripoli |  | 5 | **0** | oui | oui | oui |  |
+| sultanat-de-sambas |  | 1 | **0** | oui | oui | oui |  |
+| kampili |  | 3 | **0** | oui | oui | **non** |  |
+| negeri-sembilan |  | 4 | **0** | oui | oui | oui |  |
+| royaume-d-anga |  | 1 | **0** | oui | oui | **non** |  |
+| royaume-de-phayao |  | 2 | **0** | **non** | oui | **non** |  |
+| royaume-matsya |  | 1 | **0** | **non** | oui | **non** |  |
+| surasena |  | 1 | **0** | **non** | oui | **non** |  |
+| royaume-kourou |  | 1 | **0** | oui | oui | **non** |  |
+| royaume-de-kashi |  | 2 | **0** | oui | oui | **non** |  |
+| royaume-de-dambadeniya |  | 1 | **0** | oui | oui | **non** |  |
+| kambojas |  | 1 | **0** | oui | oui | **non** |  |
+| gandhara |  | 1 | **0** | oui | oui | oui |  |
+| tondo |  | 2 | **0** | **non** | oui | **non** |  |
+| chedi |  | 1 | **0** | **non** | oui | **non** |  |
+| royaume-de-juda |  | 2 | **0** | oui | oui | oui |  |
+| sultanat-de-pontianak |  | 1 | **0** | oui | oui | oui |  |
+| etat-cao |  | 2 | **0** | oui | oui | oui |  |
+| cai |  | 2 | **0** | oui | oui | oui |  |
+| royaume-de-surakarta |  | 1 | 1 | oui | oui | oui |  |
+| tamna |  | 2 | **0** | oui | oui | **non** | 682-935 |
+| qataban |  | 3 | **0** | oui | oui | oui | -66-153 |
+| royaume-de-tanjungpura |  | 1 | **0** | oui | oui | **non** |  |
+| chypre |  | 4 | 1 | oui | oui | oui | 960-1960 |
+| kelantan |  | 1 | **0** | oui | oui | oui |  |
+| rajahnat-de-cebu |  | 2 | **0** | **non** | oui | **non** |  |
+| malla |  | 1 | **0** | **non** | oui | **non** |  |
+| assaka |  | 3 | **0** | **non** | oui | **non** |  |
+| royaume-d-avanti |  | 1 | **0** | **non** | oui | **non** |  |
+| vajji |  | 1 | **0** | oui | oui | **non** |  |
+| royaumes-maha-janapadas |  | 7 | **0** | oui | oui | oui |  |
+| royaume-de-magadha |  | 1 | **0** | oui | oui | oui |  |
+| kosala |  | 2 | **0** | oui | oui | oui |  |
+| panchala |  | 1 | **0** | oui | oui | **non** |  |
+| etat-de-xu |  | 5 | **0** | **non** | oui | **non** |  |
+| chypre-du-nord |  | 1 | 1 | oui | oui | oui |  |
+| teng |  | 2 | **0** | oui | oui | **non** |  |
+| royaume-de-ryukyu |  | 3 | **0** | oui | oui | oui | 1521-1571 |
+| vatsa |  | 1 | **0** | **non** | oui | **non** |  |
+| royaume-de-maynila |  | 2 | **0** | oui | oui | oui |  |
+| principaute-de-mempawah |  | 1 | **0** | oui | oui | **non** |  |
+| inde-danoise |  | 10 | **0** | oui | oui | oui |  |
+| dynastie-shunten |  | 2 | **0** | **non** | oui | **non** |  |
+| royaume-chuzan |  | 3 | **0** | oui | oui | **non** |  |
+| perlis |  | 1 | **0** | oui | oui | oui |  |
+| al-khalifa |  | 5 | **0** | oui | oui | oui |  |
+| namayan |  | 3 | **0** | **non** | oui | **non** |  |
+| hokuzan |  | 2 | **0** | oui | oui | **non** |  |
+| royaume-de-singapura |  | 2 | **0** | **non** | oui | oui |  |
+| singapour |  | 1 | 1 | oui | oui | oui |  |
+| katmandou |  | 4 | **0** | oui | oui | oui |  |
+| nanzan |  | 1 | **0** | oui | oui | **non** |  |
+| gaza-hamas |  | 1 | **0** | **non** | oui | oui |  |
 
 ## Dates disputées
 
@@ -1764,6 +2204,217 @@ Chargées dans la table `disputes` ; la fiche de la dynastie affichera les varia
 | maurice ([Q1027](https://www.wikidata.org/wiki/Q1027)) | start_year | 1968 (wikidata), 1996 (cliopatria) | Les formes de Cliopatria commencent en 1996. |
 | cameroun-allemand ([Q668294](https://www.wikidata.org/wiki/Q668294)) | end_year | 1919 (wikidata), 1870 (cliopatria) | Les formes de Cliopatria finissent en 1870. |
 | royaume-d-aksoum ([Q139377](https://www.wikidata.org/wiki/Q139377)) | start_year | -400 (wikidata), -50 (cliopatria) | Les formes de Cliopatria commencent en -50. |
+| republique-de-chine ([Q13426199](https://www.wikidata.org/wiki/Q13426199)) | end_year | 1971 (wikidata), 1949 (wikidata) |  |
+| xiongnu ([Q188836](https://www.wikidata.org/wiki/Q188836)) | start_year | -300 (wikidata), -208 (cliopatria) | Les formes de Cliopatria commencent en -208. |
+| xiongnu ([Q188836](https://www.wikidata.org/wiki/Q188836)) | end_year | 500 (wikidata), 153 (cliopatria) | Les formes de Cliopatria finissent en 153. |
+| xianbei ([Q861054](https://www.wikidata.org/wiki/Q861054)) | start_year | -208 (wikidata), 60 (cliopatria) | Les formes de Cliopatria commencent en 60. |
+| xianbei ([Q861054](https://www.wikidata.org/wiki/Q861054)) | end_year | 670 (wikidata), 237 (cliopatria) | Les formes de Cliopatria finissent en 237. |
+| dynastie-yuan-du-nord ([Q8959](https://www.wikidata.org/wiki/Q8959)) | end_year | 1691 (wikidata), 1635 (cliopatria) | Les formes de Cliopatria finissent en 1635. |
+| khaganat-rouran ([Q155361](https://www.wikidata.org/wiki/Q155361)) | start_year | 330 (wikidata), 402 (cliopatria) | Les formes de Cliopatria commencent en 402. |
+| compagnie-anglaise-des-indes-orientales ([Q83164](https://www.wikidata.org/wiki/Q83164)) | start_year | 1600 (wikidata), 1757 (cliopatria) | Les formes de Cliopatria commencent en 1757. |
+| shvetahuna ([Q26576](https://www.wikidata.org/wiki/Q26576)) | end_year | 670 (wikidata), 560 (cliopatria) | Les formes de Cliopatria finissent en 560. |
+| empire-kouchan ([Q25979](https://www.wikidata.org/wiki/Q25979)) | end_year | 375 (wikidata), 346 (cliopatria) | Les formes de Cliopatria finissent en 346. |
+| royaume-des-medes ([Q20437507](https://www.wikidata.org/wiki/Q20437507)) | start_year | -678 (wikidata), -615 (cliopatria) | Les formes de Cliopatria commencent en -615. |
+| dynastie-liang ([Q1069868](https://www.wikidata.org/wiki/Q1069868)) | end_year | 587 (wikidata), 560 (cliopatria) | Les formes de Cliopatria finissent en 560. |
+| qin ([Q34756](https://www.wikidata.org/wiki/Q34756)) | start_year | -905 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| indo-scythes ([Q240123](https://www.wikidata.org/wiki/Q240123)) | start_year | -200 (wikidata), -144 (cliopatria) | Les formes de Cliopatria commencent en -144. |
+| indo-scythes ([Q240123](https://www.wikidata.org/wiki/Q240123)) | end_year | 400 (wikidata), 282 (cliopatria) | Les formes de Cliopatria finissent en 282. |
+| royaume-de-wu ([Q274488](https://www.wikidata.org/wiki/Q274488)) | start_year | 198 (wikidata), 229 (wikidata), 221 (wikidata) |  |
+| royaume-kidarite ([Q26996](https://www.wikidata.org/wiki/Q26996)) | start_year | 301 (wikidata), 358 (cliopatria) | Les formes de Cliopatria commencent en 358. |
+| royaume-kidarite ([Q26996](https://www.wikidata.org/wiki/Q26996)) | end_year | 520 (wikidata), 477 (wikidata), 450 (cliopatria) | Les formes de Cliopatria finissent en 450. |
+| pratihara ([Q5324](https://www.wikidata.org/wiki/Q5324)) | start_year | 800 (wikidata), 732 (cliopatria) | Les formes de Cliopatria commencent en 732. |
+| chalukya ([Q1395011](https://www.wikidata.org/wiki/Q1395011)) | end_year | 1200 (wikidata), 753 (wikidata), 756 (cliopatria) | Les formes de Cliopatria finissent en 756. |
+| royaumes-indo-grecs ([Q215643](https://www.wikidata.org/wiki/Q215643)) | start_year | -180 (wikidata), -126 (cliopatria) | Les formes de Cliopatria commencent en -126. |
+| dynastie-zhou ([Q35216](https://www.wikidata.org/wiki/Q35216)) | start_year | -1046 (wikidata), -1000 (cliopatria) | Les formes de Cliopatria commencent en -1000. |
+| dynastie-zhou ([Q35216](https://www.wikidata.org/wiki/Q35216)) | end_year | -256 (wikidata), -751 (cliopatria) | Les formes de Cliopatria finissent en -751. |
+| royaume-ouighour-de-qocho ([Q2662180](https://www.wikidata.org/wiki/Q2662180)) | end_year | 1335 (wikidata), 1138 (cliopatria) | Les formes de Cliopatria finissent en 1138. |
+| birmanie ([Q836](https://www.wikidata.org/wiki/Q836)) | start_year | 1948 (wikidata), 1820 (cliopatria) | Les formes de Cliopatria commencent en 1820. |
+| empire-vakataka ([Q1501306](https://www.wikidata.org/wiki/Q1501306)) | end_year | 500 (wikidata), 554 (cliopatria) | Les formes de Cliopatria finissent en 554. |
+| empire-neo-babylonien ([Q624887](https://www.wikidata.org/wiki/Q624887)) | start_year | -626 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| indochine-francaise ([Q185682](https://www.wikidata.org/wiki/Q185682)) | start_year | 1887 (wikidata), 1860 (cliopatria) | Les formes de Cliopatria commencent en 1860. |
+| dynastie-konbaung ([Q1062422](https://www.wikidata.org/wiki/Q1062422)) | end_year | 1885 (wikidata), 1819 (cliopatria) | Les formes de Cliopatria finissent en 1819. |
+| assyrie ([Q41137](https://www.wikidata.org/wiki/Q41137)) | start_year | -2025 (wikidata), -1800 (cliopatria) | Les formes de Cliopatria commencent en -1800. |
+| assyrie ([Q41137](https://www.wikidata.org/wiki/Q41137)) | end_year | -609 (wikidata), -901 (cliopatria) | Les formes de Cliopatria finissent en -901. |
+| etat-de-chu ([Q504759](https://www.wikidata.org/wiki/Q504759)) | start_year | -722 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| nanyue ([Q827040](https://www.wikidata.org/wiki/Q827040)) | start_year | -207 (wikidata), -204 (wikidata) |  |
+| dynastie-des-xia-occidentaux ([Q7427](https://www.wikidata.org/wiki/Q7427)) | start_year | 1038 (wikidata), 990 (cliopatria) | Les formes de Cliopatria commencent en 990. |
+| varman-de-kannauj ([Q104880990](https://www.wikidata.org/wiki/Q104880990)) | start_year | 650 (wikidata), 732 (cliopatria) | Les formes de Cliopatria commencent en 732. |
+| maukhari ([Q12448145](https://www.wikidata.org/wiki/Q12448145)) | start_year | 510 (wikidata), 555 (cliopatria) | Les formes de Cliopatria commencent en 555. |
+| royaume-de-vijayanagara ([Q167639](https://www.wikidata.org/wiki/Q167639)) | end_year | 1646 (wikidata), 1571 (cliopatria) | Les formes de Cliopatria finissent en 1571. |
+| royaume-indo-parthe ([Q1255614](https://www.wikidata.org/wiki/Q1255614)) | end_year | 226 (wikidata), 90 (cliopatria) | Les formes de Cliopatria finissent en 90. |
+| thailande ([Q869](https://www.wikidata.org/wiki/Q869)) | start_year | 1238 (wikidata), 1768 (wikidata), 1932 (cliopatria) | Les formes de Cliopatria commencent en 1932. |
+| sriwijaya ([Q234197](https://www.wikidata.org/wiki/Q234197)) | end_year | 1377 (wikidata), 1293 (cliopatria) | Les formes de Cliopatria finissent en 1293. |
+| empire-sikh ([Q83572](https://www.wikidata.org/wiki/Q83572)) | start_year | 1733 (wikidata), 1799 (cliopatria) | Les formes de Cliopatria commencent en 1799. |
+| etats-shan ([Q4765854](https://www.wikidata.org/wiki/Q4765854)) | start_year | 1215 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
+| chenla ([Q1057118](https://www.wikidata.org/wiki/Q1057118)) | end_year | 706 (wikidata), 805 (cliopatria) | Les formes de Cliopatria finissent en 805. |
+| royaume-de-khotan ([Q914898](https://www.wikidata.org/wiki/Q914898)) | start_year | 56 (wikidata), 888 (cliopatria) | Les formes de Cliopatria commencent en 888. |
+| hittites ([Q5406](https://www.wikidata.org/wiki/Q5406)) | start_year | -1700 (wikidata), -1600 (cliopatria) | Les formes de Cliopatria commencent en -1600. |
+| khanat-qoshot ([Q10921634](https://www.wikidata.org/wiki/Q10921634)) | end_year | 1724 (wikidata), 1695 (cliopatria) | Les formes de Cliopatria finissent en 1695. |
+| dynastie-haryanka ([Q12459974](https://www.wikidata.org/wiki/Q12459974)) | start_year | -544 (wikidata), -500 (cliopatria) | Les formes de Cliopatria commencent en -500. |
+| himyar ([Q289577](https://www.wikidata.org/wiki/Q289577)) | end_year | 525 (wikidata), 576 (cliopatria) | Les formes de Cliopatria finissent en 576. |
+| dynastie-pallava ([Q466803](https://www.wikidata.org/wiki/Q466803)) | end_year | 897 (wikidata), 805 (cliopatria) | Les formes de Cliopatria finissent en 805. |
+| maitraka ([Q6737189](https://www.wikidata.org/wiki/Q6737189)) | end_year | 767 (wikidata), 731 (cliopatria) | Les formes de Cliopatria finissent en 731. |
+| dynastie-nguyen ([Q6500483](https://www.wikidata.org/wiki/Q6500483)) | end_year | 1945 (wikidata), 1884 (cliopatria) | Les formes de Cliopatria finissent en 1884. |
+| lakhmides ([Q943191](https://www.wikidata.org/wiki/Q943191)) | end_year | 602 (wikidata), 633 (cliopatria) | Les formes de Cliopatria finissent en 633. |
+| ghassanides ([Q733668](https://www.wikidata.org/wiki/Q733668)) | start_year | 220 (wikidata), 510 (cliopatria) | Les formes de Cliopatria commencent en 510. |
+| dynastie-lohara ([Q1315339](https://www.wikidata.org/wiki/Q1315339)) | end_year | 1320 (wikidata), 1259 (cliopatria) | Les formes de Cliopatria finissent en 1259. |
+| lydie ([Q620765](https://www.wikidata.org/wiki/Q620765)) | start_year | -1200 (wikidata), -700 (cliopatria) | Les formes de Cliopatria commencent en -700. |
+| yaudheya ([Q8050331](https://www.wikidata.org/wiki/Q8050331)) | start_year | -500 (wikidata), 306 (cliopatria) | Les formes de Cliopatria commencent en 306. |
+| babylonie ([Q47690](https://www.wikidata.org/wiki/Q47690)) | start_year | -1900 (wikidata), -1800 (cliopatria) | Les formes de Cliopatria commencent en -1800. |
+| babylonie ([Q47690](https://www.wikidata.org/wiki/Q47690)) | end_year | -539 (wikidata), -601 (cliopatria) | Les formes de Cliopatria finissent en -601. |
+| dynastie-paramara ([Q7135130](https://www.wikidata.org/wiki/Q7135130)) | end_year | 1305 (wikidata), 1235 (cliopatria) | Les formes de Cliopatria finissent en 1235. |
+| elam ([Q128904](https://www.wikidata.org/wiki/Q128904)) | start_year | -2700 (wikidata), -3200 (cliopatria) | Les formes de Cliopatria commencent en -3200. |
+| elam ([Q128904](https://www.wikidata.org/wiki/Q128904)) | end_year | -539 (wikidata), -601 (cliopatria) | Les formes de Cliopatria finissent en -601. |
+| fou-nan ([Q867782](https://www.wikidata.org/wiki/Q867782)) | end_year | 550 (wikidata), 627 (cliopatria) | Les formes de Cliopatria finissent en 627. |
+| dynastie-karkota ([Q466433](https://www.wikidata.org/wiki/Q466433)) | start_year | 625 (wikidata), 592 (cliopatria) | Les formes de Cliopatria commencent en 592. |
+| dynastie-karkota ([Q466433](https://www.wikidata.org/wiki/Q466433)) | end_year | 885 (wikidata), 859 (cliopatria) | Les formes de Cliopatria finissent en 859. |
+| laos ([Q819](https://www.wikidata.org/wiki/Q819)) | start_year | 1949 (wikidata), 1976 (cliopatria) | Les formes de Cliopatria commencent en 1976. |
+| empire-pandya ([Q844910](https://www.wikidata.org/wiki/Q844910)) | start_year | -300 (wikidata), 592 (cliopatria) | Les formes de Cliopatria commencent en 592. |
+| empire-pandya ([Q844910](https://www.wikidata.org/wiki/Q844910)) | end_year | 1650 (wikidata), 1325 (cliopatria) | Les formes de Cliopatria finissent en 1325. |
+| mineens ([Q1177379](https://www.wikidata.org/wiki/Q1177379)) | start_year | -1000 (wikidata), -383 (cliopatria) | Les formes de Cliopatria commencent en -383. |
+| mineens ([Q1177379](https://www.wikidata.org/wiki/Q1177379)) | end_year | -1000 (wikidata), -26 (cliopatria) | Les formes de Cliopatria finissent en -26. |
+| royaume-d-ava ([Q2500952](https://www.wikidata.org/wiki/Q2500952)) | end_year | 1555 (wikidata), 1528 (cliopatria) | Les formes de Cliopatria finissent en 1528. |
+| etat-yue ([Q1137403](https://www.wikidata.org/wiki/Q1137403)) | start_year | -1100 (wikidata), -500 (cliopatria) | Les formes de Cliopatria commencent en -500. |
+| etat-yue ([Q1137403](https://www.wikidata.org/wiki/Q1137403)) | end_year | -222 (wikidata), -334 (cliopatria) | Les formes de Cliopatria finissent en -334. |
+| etat-wu ([Q912068](https://www.wikidata.org/wiki/Q912068)) | start_year | -900 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| dynastie-le ([Q10800789](https://www.wikidata.org/wiki/Q10800789)) | end_year | 1788 (wikidata), 1571 (cliopatria) | Les formes de Cliopatria finissent en 1571. |
+| mitanni ([Q178665](https://www.wikidata.org/wiki/Q178665)) | start_year | -1650 (wikidata), -1500 (cliopatria) | Les formes de Cliopatria commencent en -1500. |
+| utpala ([Q1617123](https://www.wikidata.org/wiki/Q1617123)) | start_year | 855 (wikidata), 960 (cliopatria) | Les formes de Cliopatria commencent en 960. |
+| dynastie-shang ([Q128938](https://www.wikidata.org/wiki/Q128938)) | end_year | -1046 (wikidata), -1001 (cliopatria) | Les formes de Cliopatria finissent en -1001. |
+| etat-jin ([Q912043](https://www.wikidata.org/wiki/Q912043)) | start_year | -1100 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| etat-jin ([Q912043](https://www.wikidata.org/wiki/Q912043)) | end_year | -376 (wikidata), -405 (cliopatria) | Les formes de Cliopatria finissent en -405. |
+| atropatene ([Q260437](https://www.wikidata.org/wiki/Q260437)) | end_year | 226 (wikidata), -165 (cliopatria) | Les formes de Cliopatria finissent en -165. |
+| ai-viet ([Q430309](https://www.wikidata.org/wiki/Q430309)) | start_year | 1054 (wikidata), 1428 (wikidata), 970 (cliopatria) | Les formes de Cliopatria commencent en 970. |
+| royaume-d-ourartou ([Q185068](https://www.wikidata.org/wiki/Q185068)) | start_year | -860 (wikidata), -800 (cliopatria) | Les formes de Cliopatria commencent en -800. |
+| royaume-d-ourartou ([Q185068](https://www.wikidata.org/wiki/Q185068)) | end_year | -590 (wikidata), -551 (cliopatria) | Les formes de Cliopatria finissent en -551. |
+| periode-silla ([Q715257](https://www.wikidata.org/wiki/Q715257)) | end_year | 892 (wikidata), 935 (cliopatria) | Les formes de Cliopatria finissent en 935. |
+| royaume-gorkha ([Q3332217](https://www.wikidata.org/wiki/Q3332217)) | start_year | 1559 (wikidata), 1588 (cliopatria) | Les formes de Cliopatria commencent en 1588. |
+| kalabhra ([Q2572901](https://www.wikidata.org/wiki/Q2572901)) | start_year | 250 (wikidata), 353 (cliopatria) | Les formes de Cliopatria commencent en 353. |
+| royaume-de-lavo ([Q1332305](https://www.wikidata.org/wiki/Q1332305)) | start_year | 700 (wikidata), 638 (cliopatria) | Les formes de Cliopatria commencent en 638. |
+| jin-anterieur ([Q6201794](https://www.wikidata.org/wiki/Q6201794)) | start_year | 896 (wikidata), 922 (cliopatria) | Les formes de Cliopatria commencent en 922. |
+| etat-qi ([Q837855](https://www.wikidata.org/wiki/Q837855)) | start_year | -1045 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| etat-yan ([Q1055713](https://www.wikidata.org/wiki/Q1055713)) | start_year | -1050 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| royaume-de-kalinga ([Q1150706](https://www.wikidata.org/wiki/Q1150706)) | end_year | -261 (wikidata), -189 (cliopatria) | Les formes de Cliopatria finissent en -189. |
+| langkasuka ([Q2320075](https://www.wikidata.org/wiki/Q2320075)) | start_year | 100 (wikidata), 1294 (cliopatria) | Les formes de Cliopatria commencent en 1294. |
+| langkasuka ([Q2320075](https://www.wikidata.org/wiki/Q2320075)) | end_year | 1500 (wikidata), 1351 (cliopatria) | Les formes de Cliopatria finissent en 1351. |
+| royaume-de-champa ([Q216786](https://www.wikidata.org/wiki/Q216786)) | end_year | 1832 (wikidata), 1652 (cliopatria) | Les formes de Cliopatria finissent en 1652. |
+| pyu ([Q1627675](https://www.wikidata.org/wiki/Q1627675)) | start_year | -200 (wikidata), 84 (cliopatria) | Les formes de Cliopatria commencent en 84. |
+| royaume-de-cappadoce ([Q29654286](https://www.wikidata.org/wiki/Q29654286)) | start_year | -320 (wikidata), -239 (cliopatria) | Les formes de Cliopatria commencent en -239. |
+| jin-coreen ([Q1155101](https://www.wikidata.org/wiki/Q1155101)) | start_year | -300 (wikidata), -197 (cliopatria) | Les formes de Cliopatria commencent en -197. |
+| seigneurs-nguyen ([Q2301908](https://www.wikidata.org/wiki/Q2301908)) | end_year | 1802 (wikidata), 1775 (cliopatria) | Les formes de Cliopatria finissent en 1775. |
+| dynastie-xia ([Q169705](https://www.wikidata.org/wiki/Q169705)) | start_year | -2205 (wikidata), -2100 (cliopatria) | Les formes de Cliopatria commencent en -2100. |
+| dynastie-xia ([Q169705](https://www.wikidata.org/wiki/Q169705)) | end_year | -1600 (wikidata), -1501 (cliopatria) | Les formes de Cliopatria finissent en -1501. |
+| hoysala ([Q466581](https://www.wikidata.org/wiki/Q466581)) | start_year | 1026 (wikidata), 1111 (cliopatria) | Les formes de Cliopatria commencent en 1111. |
+| royaume-de-mysore ([Q266923](https://www.wikidata.org/wiki/Q266923)) | start_year | 1399 (wikidata), 1572 (cliopatria) | Les formes de Cliopatria commencent en 1572. |
+| royaume-de-mysore ([Q266923](https://www.wikidata.org/wiki/Q266923)) | end_year | 1950 (wikidata), 1799 (cliopatria) | Les formes de Cliopatria finissent en 1799. |
+| royaume-de-gauda ([Q17076645](https://www.wikidata.org/wiki/Q17076645)) | start_year | 400 (wikidata), 602 (cliopatria) | Les formes de Cliopatria commencent en 602. |
+| gojoseon ([Q28405](https://www.wikidata.org/wiki/Q28405)) | start_year | -2333 (wikidata), -197 (cliopatria) | Les formes de Cliopatria commencent en -197. |
+| chandela ([Q2039087](https://www.wikidata.org/wiki/Q2039087)) | start_year | 831 (wikidata), 960 (cliopatria) | Les formes de Cliopatria commencent en 960. |
+| silla ([Q28456](https://www.wikidata.org/wiki/Q28456)) | start_year | -57 (wikidata), 378 (cliopatria) | Les formes de Cliopatria commencent en 378. |
+| silla ([Q28456](https://www.wikidata.org/wiki/Q28456)) | end_year | 892 (wikidata), 681 (cliopatria) | Les formes de Cliopatria finissent en 681. |
+| taiwan ([Q865](https://www.wikidata.org/wiki/Q865)) | start_year | 1912 (wikidata), 1950 (cliopatria) | Les formes de Cliopatria commencent en 1950. |
+| royaume-de-polonnaruva ([Q3167772](https://www.wikidata.org/wiki/Q3167772)) | start_year | 1017 (wikidata), 1072 (cliopatria) | Les formes de Cliopatria commencent en 1072. |
+| bhoutan ([Q917](https://www.wikidata.org/wiki/Q917)) | start_year | 1949 (wikidata), 1636 (cliopatria) | Les formes de Cliopatria commencent en 1636. |
+| royaume-de-chiangmai ([Q4202331](https://www.wikidata.org/wiki/Q4202331)) | start_year | 1802 (wikidata), 1775 (cliopatria) | Les formes de Cliopatria commencent en 1775. |
+| royaume-de-saba ([Q216068](https://www.wikidata.org/wiki/Q216068)) | start_year | -1000 (wikidata), -800 (cliopatria) | Les formes de Cliopatria commencent en -800. |
+| royaume-de-tarumanagara ([Q2247225](https://www.wikidata.org/wiki/Q2247225)) | start_year | 450 (wikidata), 367 (cliopatria) | Les formes de Cliopatria commencent en 367. |
+| royaume-de-kotte ([Q1589163](https://www.wikidata.org/wiki/Q1589163)) | end_year | 1597 (wikidata), 1506 (cliopatria) | Les formes de Cliopatria finissent en 1506. |
+| sumer ([Q35355](https://www.wikidata.org/wiki/Q35355)) | start_year | -5500 (wikidata), -3000 (cliopatria) | Les formes de Cliopatria commencent en -3000. |
+| sumer ([Q35355](https://www.wikidata.org/wiki/Q35355)) | end_year | -1900 (wikidata), -1761 (cliopatria) | Les formes de Cliopatria finissent en -1761. |
+| etat-jiaodong ([Q17034723](https://www.wikidata.org/wiki/Q17034723)) | end_year | 8 (wikidata), -204 (cliopatria) | Les formes de Cliopatria finissent en -204. |
+| osroene ([Q237234](https://www.wikidata.org/wiki/Q237234)) | start_year | -132 (wikidata), -63 (cliopatria) | Les formes de Cliopatria commencent en -63. |
+| baekje ([Q28428](https://www.wikidata.org/wiki/Q28428)) | start_year | -18 (wikidata), 347 (cliopatria) | Les formes de Cliopatria commencent en 347. |
+| mahan ([Q704278](https://www.wikidata.org/wiki/Q704278)) | start_year | 100 (wikidata), -91 (cliopatria) | Les formes de Cliopatria commencent en -91. |
+| mahan ([Q704278](https://www.wikidata.org/wiki/Q704278)) | end_year | 300 (wikidata), 346 (cliopatria) | Les formes de Cliopatria finissent en 346. |
+| etat-dai ([Q10884385](https://www.wikidata.org/wiki/Q10884385)) | end_year | -114 (wikidata), -204 (cliopatria) | Les formes de Cliopatria finissent en -204. |
+| colchide ([Q183150](https://www.wikidata.org/wiki/Q183150)) | start_year | -1700 (wikidata), -301 (cliopatria) | Les formes de Cliopatria commencent en -301. |
+| colchide ([Q183150](https://www.wikidata.org/wiki/Q183150)) | end_year | -164 (wikidata), -231 (cliopatria) | Les formes de Cliopatria finissent en -231. |
+| etat-de-lu ([Q736936](https://www.wikidata.org/wiki/Q736936)) | start_year | -1100 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| etat-song ([Q1065073](https://www.wikidata.org/wiki/Q1065073)) | start_year | -1100 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| tabal ([Q727710](https://www.wikidata.org/wiki/Q727710)) | start_year | -1000 (wikidata), -900 (cliopatria) | Les formes de Cliopatria commencent en -900. |
+| tabal ([Q727710](https://www.wikidata.org/wiki/Q727710)) | end_year | -800 (wikidata), -701 (cliopatria) | Les formes de Cliopatria finissent en -701. |
+| okcho ([Q713393](https://www.wikidata.org/wiki/Q713393)) | start_year | -300 (wikidata), -36 (cliopatria) | Les formes de Cliopatria commencent en -36. |
+| okcho ([Q713393](https://www.wikidata.org/wiki/Q713393)) | end_year | 300 (wikidata), 153 (cliopatria) | Les formes de Cliopatria finissent en 153. |
+| tongye ([Q713397](https://www.wikidata.org/wiki/Q713397)) | start_year | -300 (wikidata), -91 (cliopatria) | Les formes de Cliopatria commencent en -91. |
+| tongye ([Q713397](https://www.wikidata.org/wiki/Q713397)) | end_year | 500 (wikidata), 391 (cliopatria) | Les formes de Cliopatria finissent en 391. |
+| etats-neo-hittites ([Q770281](https://www.wikidata.org/wiki/Q770281)) | start_year | -1200 (wikidata), -1150 (cliopatria) | Les formes de Cliopatria commencent en -1150. |
+| etats-neo-hittites ([Q770281](https://www.wikidata.org/wiki/Q770281)) | end_year | -700 (wikidata), -801 (cliopatria) | Les formes de Cliopatria finissent en -801. |
+| monarchie-unifiee-d-israel-et-juda ([Q3185305](https://www.wikidata.org/wiki/Q3185305)) | start_year | -1050 (wikidata), -1000 (cliopatria) | Les formes de Cliopatria commencent en -1000. |
+| monarchie-unifiee-d-israel-et-juda ([Q3185305](https://www.wikidata.org/wiki/Q3185305)) | end_year | -930 (wikidata), -901 (cliopatria) | Les formes de Cliopatria finissent en -901. |
+| ceylan-britannique ([Q918153](https://www.wikidata.org/wiki/Q918153)) | end_year | 1948 (wikidata), 1814 (cliopatria) | Les formes de Cliopatria finissent en 1814. |
+| chera ([Q877155](https://www.wikidata.org/wiki/Q877155)) | start_year | 800 (wikidata), -291 (cliopatria) | Les formes de Cliopatria commencent en -291. |
+| chera ([Q877155](https://www.wikidata.org/wiki/Q877155)) | end_year | 1102 (wikidata), 305 (cliopatria) | Les formes de Cliopatria finissent en 305. |
+| royaume-de-jaffna ([Q1311219](https://www.wikidata.org/wiki/Q1311219)) | start_year | 1215 (wikidata), 1314 (cliopatria) | Les formes de Cliopatria commencent en 1314. |
+| royaume-de-jaffna ([Q1311219](https://www.wikidata.org/wiki/Q1311219)) | end_year | 1624 (wikidata), 1594 (cliopatria) | Les formes de Cliopatria finissent en 1594. |
+| royaume-de-sophene ([Q2626105](https://www.wikidata.org/wiki/Q2626105)) | start_year | -201 (wikidata), -256 (cliopatria) | Les formes de Cliopatria commencent en -256. |
+| etat-chen ([Q1069690](https://www.wikidata.org/wiki/Q1069690)) | start_year | -900 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| royaume-de-janggala ([Q13093931](https://www.wikidata.org/wiki/Q13093931)) | start_year | 1100 (wikidata), 1046 (cliopatria) | Les formes de Cliopatria commencent en 1046. |
+| royaume-de-janggala ([Q13093931](https://www.wikidata.org/wiki/Q13093931)) | end_year | 1200 (wikidata), 1138 (cliopatria) | Les formes de Cliopatria finissent en 1138. |
+| timor-oriental ([Q574](https://www.wikidata.org/wiki/Q574)) | start_year | 1975 (wikidata), 2006 (cliopatria) | Les formes de Cliopatria commencent en 2006. |
+| premiere-dynastie-du-pays-de-la-mer ([Q7440601](https://www.wikidata.org/wiki/Q7440601)) | start_year | -1732 (wikidata), -1700 (cliopatria) | Les formes de Cliopatria commencent en -1700. |
+| royaume-maratha-de-tanjore ([Q3530610](https://www.wikidata.org/wiki/Q3530610)) | end_year | 1855 (wikidata), 1799 (cliopatria) | Les formes de Cliopatria finissent en 1799. |
+| royaume-d-israel ([Q230407](https://www.wikidata.org/wiki/Q230407)) | start_year | -930 (wikidata), -900 (cliopatria) | Les formes de Cliopatria commencent en -900. |
+| byeonhan ([Q1378584](https://www.wikidata.org/wiki/Q1378584)) | start_year | -200 (wikidata), -91 (cliopatria) | Les formes de Cliopatria commencent en -91. |
+| byeonhan ([Q1378584](https://www.wikidata.org/wiki/Q1378584)) | end_year | 400 (wikidata), 42 (cliopatria) | Les formes de Cliopatria finissent en 42. |
+| philistie ([Q7185566](https://www.wikidata.org/wiki/Q7185566)) | end_year | -604 (wikidata), -701 (cliopatria) | Les formes de Cliopatria finissent en -701. |
+| etat-zheng ([Q197598](https://www.wikidata.org/wiki/Q197598)) | start_year | -806 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| sultanat-de-bima ([Q2817348](https://www.wikidata.org/wiki/Q2817348)) | end_year | 1958 (wikidata), 1889 (cliopatria) | Les formes de Cliopatria finissent en 1889. |
+| royaume-de-commagene ([Q332137](https://www.wikidata.org/wiki/Q332137)) | start_year | -163 (wikidata), -63 (cliopatria) | Les formes de Cliopatria commencent en -63. |
+| wey ([Q1147897](https://www.wikidata.org/wiki/Q1147897)) | start_year | -1040 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| wey ([Q1147897](https://www.wikidata.org/wiki/Q1147897)) | end_year | -209 (wikidata), -248 (cliopatria) | Les formes de Cliopatria finissent en -248. |
+| etat-zou ([Q227007](https://www.wikidata.org/wiki/Q227007)) | start_year | -700 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| royaume-de-kutai ([Q1794655](https://www.wikidata.org/wiki/Q1794655)) | start_year | 400 (wikidata), 1648 (cliopatria) | Les formes de Cliopatria commencent en 1648. |
+| sultanat-de-sambas ([Q3109927](https://www.wikidata.org/wiki/Q3109927)) | end_year | 1956 (wikidata), 1821 (cliopatria) | Les formes de Cliopatria finissent en 1821. |
+| royaume-d-anga ([Q1155818](https://www.wikidata.org/wiki/Q1155818)) | start_year | -1100 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-matsya ([Q2665398](https://www.wikidata.org/wiki/Q2665398)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-matsya ([Q2665398](https://www.wikidata.org/wiki/Q2665398)) | end_year | -300 (wikidata), -405 (cliopatria) | Les formes de Cliopatria finissent en -405. |
+| surasena ([Q1330149](https://www.wikidata.org/wiki/Q1330149)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| surasena ([Q1330149](https://www.wikidata.org/wiki/Q1330149)) | end_year | -300 (wikidata), -405 (cliopatria) | Les formes de Cliopatria finissent en -405. |
+| royaume-kourou ([Q1068408](https://www.wikidata.org/wiki/Q1068408)) | start_year | -1200 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-kourou ([Q1068408](https://www.wikidata.org/wiki/Q1068408)) | end_year | -900 (wikidata), -405 (cliopatria) | Les formes de Cliopatria finissent en -405. |
+| royaume-de-kashi ([Q12660335](https://www.wikidata.org/wiki/Q12660335)) | start_year | -1000 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-de-kashi ([Q12660335](https://www.wikidata.org/wiki/Q12660335)) | end_year | -600 (wikidata), -451 (cliopatria) | Les formes de Cliopatria finissent en -451. |
+| royaume-de-dambadeniya ([Q3136869](https://www.wikidata.org/wiki/Q3136869)) | end_year | 1345 (wikidata), 1293 (cliopatria) | Les formes de Cliopatria finissent en 1293. |
+| kambojas ([Q2586782](https://www.wikidata.org/wiki/Q2586782)) | start_year | -300 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| gandhara ([Q213651](https://www.wikidata.org/wiki/Q213651)) | start_year | -750 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| gandhara ([Q213651](https://www.wikidata.org/wiki/Q213651)) | end_year | 535 (wikidata), -501 (cliopatria) | Les formes de Cliopatria finissent en -501. |
+| tondo ([Q1642472](https://www.wikidata.org/wiki/Q1642472)) | start_year | 900 (wikidata), 1375 (cliopatria) | Les formes de Cliopatria commencent en 1375. |
+| royaume-de-juda ([Q48685](https://www.wikidata.org/wiki/Q48685)) | start_year | -930 (wikidata), -900 (cliopatria) | Les formes de Cliopatria commencent en -900. |
+| royaume-de-juda ([Q48685](https://www.wikidata.org/wiki/Q48685)) | end_year | -586 (wikidata), -701 (cliopatria) | Les formes de Cliopatria finissent en -701. |
+| sultanat-de-pontianak ([Q3048747](https://www.wikidata.org/wiki/Q3048747)) | end_year | 1950 (wikidata), 1827 (cliopatria) | Les formes de Cliopatria finissent en 1827. |
+| etat-cao ([Q284964](https://www.wikidata.org/wiki/Q284964)) | start_year | -1046 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| cai ([Q1025803](https://www.wikidata.org/wiki/Q1025803)) | start_year | -1045 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| royaume-de-surakarta ([Q2122499](https://www.wikidata.org/wiki/Q2122499)) | end_year | 1946 (wikidata), 1829 (cliopatria) | Les formes de Cliopatria finissent en 1829. |
+| tamna ([Q28057](https://www.wikidata.org/wiki/Q28057)) | start_year | -2337 (wikidata), 263 (cliopatria) | Les formes de Cliopatria commencent en 263. |
+| tamna ([Q28057](https://www.wikidata.org/wiki/Q28057)) | end_year | 1404 (wikidata), 1278 (cliopatria) | Les formes de Cliopatria finissent en 1278. |
+| qataban ([Q748595](https://www.wikidata.org/wiki/Q748595)) | start_year | -800 (wikidata), -350 (cliopatria) | Les formes de Cliopatria commencent en -350. |
+| qataban ([Q748595](https://www.wikidata.org/wiki/Q748595)) | end_year | 150 (wikidata), 183 (cliopatria) | Les formes de Cliopatria finissent en 183. |
+| chypre ([Q229](https://www.wikidata.org/wiki/Q229)) | start_year | 1960 (wikidata), 692 (cliopatria) | Les formes de Cliopatria commencent en 692. |
+| rajahnat-de-cebu ([Q4401071](https://www.wikidata.org/wiki/Q4401071)) | start_year | 1450 (wikidata), 1497 (cliopatria) | Les formes de Cliopatria commencent en 1497. |
+| malla ([Q1376303](https://www.wikidata.org/wiki/Q1376303)) | end_year | -300 (wikidata), -451 (cliopatria) | Les formes de Cliopatria finissent en -451. |
+| assaka ([Q1194906](https://www.wikidata.org/wiki/Q1194906)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| assaka ([Q1194906](https://www.wikidata.org/wiki/Q1194906)) | end_year | -425 (wikidata), -351 (cliopatria) | Les formes de Cliopatria finissent en -351. |
+| royaume-d-avanti ([Q4827705](https://www.wikidata.org/wiki/Q4827705)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-d-avanti ([Q4827705](https://www.wikidata.org/wiki/Q4827705)) | end_year | -300 (wikidata), -405 (cliopatria) | Les formes de Cliopatria finissent en -405. |
+| vajji ([Q605199](https://www.wikidata.org/wiki/Q605199)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| vajji ([Q605199](https://www.wikidata.org/wiki/Q605199)) | end_year | -400 (wikidata), -481 (cliopatria) | Les formes de Cliopatria finissent en -481. |
+| royaume-de-magadha ([Q234009](https://www.wikidata.org/wiki/Q234009)) | start_year | -1200 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| royaume-de-magadha ([Q234009](https://www.wikidata.org/wiki/Q234009)) | end_year | -345 (wikidata), -501 (cliopatria) | Les formes de Cliopatria finissent en -501. |
+| kosala ([Q756854](https://www.wikidata.org/wiki/Q756854)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| kosala ([Q756854](https://www.wikidata.org/wiki/Q756854)) | end_year | -500 (wikidata), -451 (cliopatria) | Les formes de Cliopatria finissent en -451. |
+| panchala ([Q558603](https://www.wikidata.org/wiki/Q558603)) | start_year | -900 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| etat-de-xu ([Q2650109](https://www.wikidata.org/wiki/Q2650109)) | end_year | -512 (wikidata), -285 (cliopatria) | Les formes de Cliopatria finissent en -285. |
+| teng ([Q1356151](https://www.wikidata.org/wiki/Q1356151)) | start_year | -1046 (wikidata), -750 (cliopatria) | Les formes de Cliopatria commencent en -750. |
+| teng ([Q1356151](https://www.wikidata.org/wiki/Q1356151)) | end_year | -414 (wikidata), -451 (cliopatria) | Les formes de Cliopatria finissent en -451. |
+| royaume-de-ryukyu ([Q28025](https://www.wikidata.org/wiki/Q28025)) | end_year | 1879 (wikidata), 1599 (cliopatria) | Les formes de Cliopatria finissent en 1599. |
+| vatsa ([Q1331184](https://www.wikidata.org/wiki/Q1331184)) | start_year | -700 (wikidata), -600 (cliopatria) | Les formes de Cliopatria commencent en -600. |
+| vatsa ([Q1331184](https://www.wikidata.org/wiki/Q1331184)) | end_year | -300 (wikidata), -451 (cliopatria) | Les formes de Cliopatria finissent en -451. |
+| principaute-de-mempawah ([Q19746028](https://www.wikidata.org/wiki/Q19746028)) | start_year | 1740 (wikidata), 1619 (cliopatria) | Les formes de Cliopatria commencent en 1619. |
+| principaute-de-mempawah ([Q19746028](https://www.wikidata.org/wiki/Q19746028)) | end_year | 1945 (wikidata), 1827 (cliopatria) | Les formes de Cliopatria finissent en 1827. |
+| inde-danoise ([Q912382](https://www.wikidata.org/wiki/Q912382)) | start_year | 1620 (wikidata), 1757 (cliopatria) | Les formes de Cliopatria commencent en 1757. |
+| dynastie-shunten ([Q6151113](https://www.wikidata.org/wiki/Q6151113)) | end_year | 1259 (wikidata), 1313 (cliopatria) | Les formes de Cliopatria finissent en 1313. |
+| katmandou ([Q3037](https://www.wikidata.org/wiki/Q3037)) | start_year | 723 (wikidata), 1202 (cliopatria) | Les formes de Cliopatria commencent en 1202. |
+| nanzan ([Q55522](https://www.wikidata.org/wiki/Q55522)) | end_year | 1429 (wikidata), 1401 (cliopatria) | Les formes de Cliopatria finissent en 1401. |
 
 ## Formes prolongées après la date de fin
 
@@ -1783,6 +2434,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | ancienne-grande-bulgarie | 668 | 681 | 2 |
 | antilles-neerlandaises | 2010 | 2013 | 1 |
 | aq-qoyunlu | 1508 | 1511 | 1 |
+| assaka | -425 | -351 | 1 |
 | aydinides | 1426 | 1428 | 1 |
 | bahrein-et-dependances | 1971 | 1972 | 2 |
 | banat-de-bosnie | 1377 | 1384 | 1 |
@@ -1791,9 +2443,14 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | brycheiniog | 1045 | 1084 | 3 |
 | califat-de-cordoue | 1031 | 1033 | 1 |
 | califat-de-sokoto | 1903 | 1904 | 1 |
+| cambodge-post-angkorien | 1863 | 1865 | 1 |
 | carthage | -146 | -145 | 1 |
+| chandela | 1311 | 1313 | 1 |
+| changshan | -205 | -204 | 1 |
+| chenla | 706 | 805 | 6 |
 | chevaliers-porte-glaive | 1237 | 1240 | 1 |
 | chimor | 1470 | 1481 | 2 |
+| chu | 951 | 959 | 1 |
 | cites-etats-mayas | 1521 | 1546 | 4 |
 | colonie-neerlandaise-du-cap | 1795 | 1805 | 1 |
 | commonwealth-d-angleterre | 1660 | 1661 | 1 |
@@ -1803,8 +2460,11 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | comte-de-barcelone | 1164 | 1168 | 1 |
 | comte-de-pallars | 1011 | 1014 | 1 |
 | comte-de-portugal | 1143 | 1146 | 1 |
+| comte-de-tripoli | 1289 | 1293 | 1 |
+| confederation-de-gaya | 562 | 566 | 1 |
 | confederation-du-rhin | 1813 | 1814 | 1 |
 | confederation-germanique | 1866 | 1867 | 1 |
+| confederation-sikh | 1799 | 1806 | 2 |
 | congo-belge | 1960 | 1962 | 1 |
 | cote-de-l-or | 1957 | 1960 | 1 |
 | cote-de-l-or-danoise | 1850 | 1852 | 1 |
@@ -1824,6 +2484,29 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | duche-de-lorraine | 1766 | 1768 | 1 |
 | duche-de-mecklembourg-strelitz | 1815 | 1870 | 7 |
 | duche-de-naples | 1137 | 1138 | 1 |
+| dynastie-chen | 589 | 591 | 1 |
+| dynastie-des-ming-du-sud | 1661 | 1682 | 3 |
+| dynastie-ganga-orientale | 1434 | 1439 | 1 |
+| dynastie-han | 220 | 237 | 2 |
+| dynastie-haryanka | -413 | -405 | 1 |
+| dynastie-jin | 420 | 425 | 1 |
+| dynastie-jin-1126 | 1234 | 1235 | 1 |
+| dynastie-kadamba | 525 | 545 | 1 |
+| dynastie-ngo | 965 | 969 | 1 |
+| dynastie-qi-du-sud | 502 | 509 | 1 |
+| dynastie-qin | -206 | -204 | 1 |
+| dynastie-shang | -1046 | -1001 | 1 |
+| dynastie-shunga | -75 | -67 | 1 |
+| dynastie-shunten | 1259 | 1313 | 1 |
+| dynastie-sui | 618 | 627 | 3 |
+| dynastie-tang | 907 | 910 | 1 |
+| dynastie-taungu | 1752 | 1756 | 1 |
+| dynastie-wei-de-l-est | 550 | 554 | 1 |
+| dynastie-wei-de-l-ouest | 557 | 560 | 1 |
+| dynastie-xia | -1600 | -1501 | 1 |
+| dynastie-xin | 23 | 29 | 1 |
+| dynastie-yuan | 1368 | 1374 | 1 |
+| dynastie-zhou-du-nord | 581 | 586 | 1 |
 | electorat-de-hesse | 1866 | 1867 | 1 |
 | emirat-de-cordoue | 929 | 935 | 1 |
 | emirat-de-diriyah | 1818 | 1819 | 1 |
@@ -1841,50 +2524,105 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | empire-de-trebizonde | 1461 | 1462 | 1 |
 | empire-du-ghana | 1200 | 1201 | 1 |
 | empire-du-ouaddai | 1909 | 1910 | 1 |
+| empire-du-tibet | 842 | 849 | 1 |
 | empire-durrani | 1826 | 1845 | 3 |
+| empire-gupta | 550 | 554 | 1 |
 | empire-inca | 1533 | 1571 | 2 |
+| empire-khmer | 1431 | 1439 | 1 |
 | empire-latin-de-constantinople | 1261 | 1278 | 2 |
+| empire-marathe | 1818 | 1819 | 1 |
+| empire-maurya | -185 | -171 | 1 |
+| empire-nanda | -321 | -319 | 1 |
 | empire-neo-assyrien | -609 | -601 | 1 |
+| empire-neo-babylonien | -539 | -531 | 1 |
+| empire-parthe | 224 | 237 | 1 |
 | empire-serbe | 1371 | 1374 | 1 |
+| empire-vakataka | 500 | 554 | 2 |
 | estado-novo | 1974 | 1975 | 1 |
+| etat-cao | -487 | -481 | 1 |
+| etat-de-lu | -249 | -248 | 1 |
+| etat-de-xu | -512 | -285 | 4 |
 | etat-libre-islandais | 1262 | 1271 | 1 |
+| etat-qi | -221 | -219 | 1 |
+| etat-song | -286 | -285 | 1 |
+| etat-yan-911 | 914 | 921 | 1 |
+| etat-zheng | -375 | -367 | 1 |
 | etats-de-la-treve | 1971 | 1972 | 1 |
 | federation-arabe | 1958 | 1959 | 1 |
+| fou-nan | 550 | 627 | 3 |
 | france-antarctique | 1567 | 1571 | 1 |
 | france-libre | 1943 | 1944 | 1 |
 | francie-mediane | 855 | 969 | 9 |
 | francie-occidentale | 987 | 989 | 2 |
+| gahadavala | 1197 | 1201 | 1 |
 | germiyanides | 1429 | 1439 | 1 |
 | ghaznevides | 1187 | 1209 | 2 |
+| gojoseon | -108 | -92 | 1 |
 | gokturks | 657 | 660 | 1 |
+| goryeo | 1392 | 1394 | 1 |
+| gouvernement-provisoire-du-primorie | 1922 | 1923 | 1 |
 | grand-duche-de-berg | 1813 | 1827 | 3 |
 | grande-colombie | 1831 | 1833 | 1 |
 | grande-moravie | 907 | 910 | 1 |
 | guyana | 1970 | 1972 | 1 |
 | hamdanides | 1004 | 1009 | 1 |
+| han-du-sud | 971 | 979 | 1 |
+| han-posterieurs | 951 | 959 | 1 |
+| hariphunchai | 1292 | 1293 | 1 |
 | hetmanat | 1918 | 1919 | 1 |
+| himyar | 525 | 576 | 2 |
+| hokuzan | 1416 | 1421 | 1 |
 | horde-nogai | 1634 | 1737 | 9 |
+| hoysala | 1343 | 1351 | 1 |
 | idrissides | 974 | 979 | 1 |
 | ilkhanat | 1335 | 1343 | 1 |
 | imamat-du-yemen | 1849 | 1869 | 1 |
 | indjouides | 1357 | 1362 | 1 |
+| indochine-francaise | 1954 | 1955 | 1 |
 | isfendiyarides | 1461 | 1462 | 1 |
 | jamahiriya-arabe-libyenne | 2011 | 2013 | 1 |
 | jarwanides | 1417 | 1421 | 1 |
+| jin-anterieur | 923 | 925 | 1 |
+| jin-coreen | -108 | -92 | 1 |
+| jin-posterieurs-1616 | 1636 | 1644 | 2 |
+| jingnan | 963 | 969 | 1 |
+| jinhan | 356 | 377 | 1 |
 | judicat-d-arboree | 1420 | 1421 | 1 |
+| kakatiya | 1323 | 1325 | 1 |
+| kalabhra | 600 | 601 | 1 |
+| kampili | 1328 | 1332 | 1 |
+| kara-khitans | 1218 | 1219 | 1 |
 | kartides | 1381 | 1384 | 1 |
+| khaganat-de-mongolie-du-bogdo | 1924 | 1925 | 1 |
+| khaganat-ouigour | 840 | 849 | 1 |
 | khaljis | 1320 | 1325 | 1 |
 | khanat-de-boukhara | 1785 | 1787 | 1 |
 | khanat-kimek | 1220 | 1235 | 2 |
 | khwarazmchahs | 1231 | 1235 | 1 |
+| koguryo | 668 | 681 | 2 |
+| kosala | -500 | -451 | 1 |
+| lakhmides | 602 | 633 | 2 |
+| lanxang | 1707 | 1708 | 1 |
+| liang-anterieur | 376 | 377 | 1 |
+| liang-posterieur-386-403 | 403 | 406 | 1 |
+| liang-posterieurs | 923 | 925 | 1 |
+| liang-septentrional | 439 | 440 | 1 |
+| liaodong | -206 | -204 | 1 |
 | lodis | 1526 | 1528 | 1 |
 | los-altos | 1840 | 1841 | 1 |
+| lydie | -546 | -541 | 1 |
+| mahan | 300 | 346 | 1 |
 | mamelouks | 1517 | 1518 | 1 |
 | mamelouks-de-delhi | 1290 | 1293 | 1 |
+| maukhari | 606 | 611 | 1 |
 | maurice-royaume-du-commonwealth | 1992 | 1995 | 1 |
 | mercie | 918 | 925 | 1 |
 | merinides | 1465 | 1467 | 1 |
+| min | 945 | 946 | 1 |
+| mineens | -1000 | -26 | 5 |
+| mitanni | -1260 | -1241 | 1 |
 | moghols | 1857 | 1858 | 1 |
+| monarchie-unifiee-d-israel-et-juda | -930 | -901 | 1 |
 | moyen-empire | -1782 | -1601 | 1 |
 | muzaffarides | 1393 | 1394 | 1 |
 | najahides | 1158 | 1168 | 1 |
@@ -1896,18 +2634,22 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | omeyyades | 750 | 756 | 2 |
 | ottomans | 1922 | 1923 | 1 |
 | pahang | 1881 | 1889 | 1 |
+| periode-silla | 892 | 935 | 2 |
+| pratihara | 1036 | 1039 | 1 |
 | premiere-republique-autriche | 1934 | 1937 | 2 |
 | premiere-republique-du-venezuela | 1812 | 1814 | 1 |
 | premiere-republique-espagnole | 1874 | 1876 | 1 |
 | premiere-republique-hellenique | 1832 | 1833 | 1 |
 | principaute-d-abkhazie | 1810 | 1829 | 2 |
 | principaute-d-achaie | 1432 | 1439 | 1 |
+| principaute-d-antioche | 1268 | 1271 | 1 |
 | principaute-de-galicie | 1199 | 1201 | 1 |
 | principaute-de-galicie-volhynie | 1349 | 1351 | 1 |
 | principaute-de-haute-hongrie | 1685 | 1686 | 1 |
 | principaute-de-hohenzollern-sigmaringen | 1850 | 1852 | 1 |
 | principaute-de-koknese | 1206 | 1209 | 1 |
 | principaute-de-mingrelie | 1803 | 1810 | 1 |
+| principaute-de-pajang | 1586 | 1587 | 1 |
 | principaute-de-pereiaslavl | 1239 | 1240 | 1 |
 | principaute-de-przemysl | 1124 | 1146 | 2 |
 | principaute-de-ratisbonne | 1810 | 1813 | 1 |
@@ -1918,8 +2660,15 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | principaute-de-vladimir-souzdal | 1389 | 1394 | 1 |
 | provinces-unies-de-nouvelle-grenade | 1816 | 1821 | 2 |
 | provinces-unies-du-rio-de-la-plata | 1831 | 1833 | 1 |
+| qataban | 150 | 183 | 1 |
+| qi | 924 | 925 | 1 |
+| qin | -221 | -219 | 1 |
+| qin-occidental | 431 | 438 | 1 |
+| quatre-oirats | 1628 | 1635 | 2 |
+| rajahnat-de-cebu | 1565 | 1571 | 1 |
 | rascie | 1217 | 1219 | 1 |
 | rashidun | 661 | 665 | 1 |
+| rashtrakuta | 982 | 989 | 1 |
 | rassoulides | 1454 | 1458 | 1 |
 | regence-d-alger | 1830 | 1845 | 4 |
 | republique-ambrosienne | 1450 | 1452 | 1 |
@@ -1940,18 +2689,28 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | republique-ligurienne | 1805 | 1814 | 1 |
 | republique-populaire-d-angola | 1992 | 1995 | 1 |
 | republique-populaire-de-zanzibar | 1964 | 1966 | 1 |
+| republique-populaire-du-kampuchea | 1989 | 1995 | 1 |
 | republique-russe | 1917 | 1919 | 2 |
 | restauration | 1830 | 1848 | 13 |
+| restauration-de-kenmu | 1336 | 1343 | 1 |
 | rostemides | 909 | 910 | 1 |
 | royaume-d-afrique | 1160 | 1168 | 1 |
 | royaume-d-angleterre | 1707 | 1708 | 2 |
+| royaume-d-arakan | 1785 | 1787 | 1 |
 | royaume-d-arles | 1378 | 1384 | 1 |
 | royaume-d-armenie | 428 | 646 | 4 |
+| royaume-d-ayutthaya | 1767 | 1768 | 1 |
 | royaume-d-espagne | 1813 | 1814 | 1 |
+| royaume-d-israel | -720 | -701 | 1 |
+| royaume-d-ourartou | -590 | -551 | 1 |
 | royaume-de-bosnie | 1463 | 1481 | 3 |
+| royaume-de-cappadoce | 17 | 22 | 1 |
 | royaume-de-chypre | 1489 | 1491 | 1 |
+| royaume-de-commagene | 72 | 77 | 1 |
 | royaume-de-cuzco | 1438 | 1439 | 1 |
+| royaume-de-dali | 1253 | 1259 | 1 |
 | royaume-de-frise | 734 | 771 | 2 |
+| royaume-de-gampola | 1406 | 1414 | 1 |
 | royaume-de-georgie | 1466 | 1467 | 1 |
 | royaume-de-grande-bretagne | 1801 | 1802 | 1 |
 | royaume-de-gwent | 950 | 1055 | 1 |
@@ -1959,35 +2718,73 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | royaume-de-haute-bourgogne | 933 | 935 | 1 |
 | royaume-de-hongrie | 1526 | 1546 | 4 |
 | royaume-de-hongrie-orientale | 1570 | 1571 | 1 |
+| royaume-de-jerusalem | 1291 | 1293 | 1 |
+| royaume-de-kalinga | -261 | -189 | 2 |
 | royaume-de-kartl-kakhetie | 1801 | 1802 | 1 |
+| royaume-de-kashi | -600 | -451 | 1 |
+| royaume-de-kediri | 1221 | 1226 | 1 |
+| royaume-de-khotan | 1006 | 1009 | 1 |
+| royaume-de-kutai | 1844 | 1845 | 1 |
+| royaume-de-lavo | 1388 | 1394 | 1 |
 | royaume-de-lazique | 700 | 777 | 3 |
+| royaume-de-luang-prabang | 1893 | 1894 | 1 |
 | royaume-de-man-et-des-iles | 1266 | 1271 | 1 |
+| royaume-de-nanzhao | 902 | 910 | 1 |
+| royaume-de-pergame | -133 | -127 | 1 |
+| royaume-de-phayao | 1338 | 1343 | 1 |
+| royaume-de-pinya | 1364 | 1374 | 1 |
+| royaume-de-polonnaruva | 1236 | 1259 | 1 |
 | royaume-de-portugal | 1910 | 1911 | 1 |
 | royaume-de-powys | 1160 | 1168 | 1 |
+| royaume-de-prome | 1542 | 1546 | 1 |
 | royaume-de-provence | 933 | 935 | 1 |
+| royaume-de-saba | 275 | 282 | 1 |
+| royaume-de-sagaing | 1364 | 1374 | 1 |
 | royaume-de-serbie | 1346 | 1351 | 1 |
+| royaume-de-singapura | 1398 | 1401 | 1 |
+| royaume-de-singasari | 1292 | 1293 | 1 |
+| royaume-de-sophene | -94 | -88 | 1 |
+| royaume-de-sukhothai | 1438 | 1458 | 2 |
+| royaume-de-tarumanagara | 669 | 673 | 1 |
 | royaume-de-thessalonique | 1224 | 1226 | 1 |
 | royaume-de-vaspurakan | 1021 | 1027 | 1 |
+| royaume-de-wu | 280 | 282 | 1 |
 | royaume-des-asturies | 924 | 925 | 1 |
 | royaume-des-francs | 843 | 849 | 3 |
 | royaume-des-kartvels | 1008 | 1009 | 1 |
 | royaume-des-ostrogoths | 553 | 560 | 2 |
 | royaume-des-wisigoths | 718 | 723 | 1 |
+| royaume-du-cambodge | 1970 | 1972 | 1 |
+| royaume-du-henan | -205 | -204 | 1 |
+| royaume-du-nepal | 2008 | 2013 | 1 |
+| royaume-du-pont | 62 | 67 | 1 |
+| royaume-gorkha | 1768 | 1787 | 2 |
+| royaume-kourou | -900 | -405 | 1 |
 | royaume-lunda | 1884 | 1889 | 1 |
 | royaume-mutawakkilite-du-yemen | 1970 | 1972 | 1 |
+| royaume-nayak-de-tanjore | 1673 | 1676 | 1 |
 | royaume-ptolemaique | -30 | -28 | 1 |
 | royaume-sueve | 585 | 586 | 1 |
 | royaume-tarasque | 1530 | 1533 | 1 |
+| royaumes-indo-grecs | 10 | 13 | 1 |
 | rugiland | 487 | 489 | 1 |
 | saadiens | 1659 | 1669 | 1 |
 | safavides | 1736 | 1737 | 1 |
+| sai | -206 | -204 | 1 |
 | sajides | 929 | 935 | 1 |
 | sammas | 1520 | 1525 | 1 |
 | sarbedariens | 1381 | 1394 | 2 |
 | saroukhanides | 1412 | 1414 | 1 |
+| satavahana | 220 | 223 | 1 |
+| satrapes-occidentaux | 405 | 409 | 2 |
 | sayyides-de-delhi | 1451 | 1452 | 1 |
 | seisyllwg | 920 | 921 | 1 |
 | seldjoukides | 1194 | 1201 | 1 |
+| seuna | 1317 | 1325 | 1 |
+| shaishunaga | -345 | -334 | 1 |
+| shogunat-tokugawa | 1867 | 1869 | 1 |
+| shu-posterieurs | 965 | 969 | 1 |
+| solanki | 1244 | 1249 | 1 |
 | songhai | 1591 | 1594 | 1 |
 | sultanat-d-aceh | 1903 | 1913 | 1 |
 | sultanat-d-adal | 1577 | 1578 | 1 |
@@ -1999,6 +2796,9 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | sultanat-de-kedah | 1909 | 1910 | 1 |
 | sultanat-de-mascate-et-oman | 1970 | 1972 | 1 |
 | sultanat-de-roum | 1307 | 1313 | 1 |
+| sumer | -1900 | -1761 | 2 |
+| tabal | -800 | -701 | 1 |
+| taebong | 918 | 921 | 1 |
 | taifa-d-albarracin | 1104 | 1110 | 1 |
 | taifa-d-algesiras | 1058 | 1065 | 1 |
 | taifa-d-alpuente | 1106 | 1110 | 1 |
@@ -2015,6 +2815,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | taifa-de-tortosa | 1099 | 1110 | 1 |
 | taifa-de-valence | 1094 | 1098 | 1 |
 | talpurs | 1843 | 1894 | 10 |
+| tang-du-sud | 976 | 979 | 1 |
 | tchoupanides | 1357 | 1362 | 1 |
 | tekkeogullari | 1423 | 1428 | 1 |
 | timourides | 1507 | 1511 | 1 |
@@ -2023,16 +2824,27 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 | tsarat-de-vidin | 1396 | 1401 | 1 |
 | tughluqides | 1413 | 1414 | 1 |
 | union-de-kalmar | 1523 | 1525 | 2 |
+| varman-de-kannauj | 770 | 771 | 1 |
 | wattassides | 1554 | 1555 | 1 |
+| wei | -225 | -223 | 2 |
+| wei-208 | -205 | -204 | 1 |
 | wessex | 927 | 935 | 1 |
 | wihtware | 686 | 691 | 1 |
+| wu | 937 | 959 | 2 |
+| wuyue | 978 | 979 | 1 |
+| xia | 431 | 438 | 1 |
 | xve-dynastie-egyptienne | -1550 | -1501 | 1 |
 | xxie-dynastie-egyptienne | -943 | -901 | 1 |
 | xxiiie-dynastie-egyptienne | -715 | -701 | 1 |
 | xxxe-dynastie-egyptienne | -343 | -338 | 1 |
+| yan-septentrional | 436 | 438 | 1 |
 | yarubides | 1742 | 1743 | 1 |
+| yin | -205 | -204 | 1 |
 | zagwes | 1270 | 1271 | 1 |
 | zengides | 1250 | 1259 | 1 |
+| zhao-anterieur | 329 | 336 | 1 |
+| zhao-posterieur | 351 | 352 | 1 |
+| zhongshan | -296 | -292 | 1 |
 | zimbabwe-rhodesie | 1979 | 1982 | 1 |
 | zirides | 1148 | 1151 | 1 |
 | ziyadides | 1018 | 1138 | 5 |
@@ -2044,6 +2856,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q22690035](https://www.wikidata.org/wiki/Q22690035) bataille d'al-Qarn (bataille)
 - [Q4870393](https://www.wikidata.org/wiki/Q4870393) bataille de Balanjar (bataille)
 - [Q1264833](https://www.wikidata.org/wiki/Q1264833) Battle of Dulu (bataille)
+- [Q2888966](https://www.wikidata.org/wiki/Q2888966) bataille de Krasos (bataille)
 - [Q22949292](https://www.wikidata.org/wiki/Q22949292) bataille de Hama (bataille)
 - [Q23710152](https://www.wikidata.org/wiki/Q23710152) Battle of Blood Lake (bataille)
 - [Q61138213](https://www.wikidata.org/wiki/Q61138213) Battle of Rekha (bataille)
@@ -2101,6 +2914,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q136483678](https://www.wikidata.org/wiki/Q136483678) Battle of Lekarawa (bataille)
 - [Q136483682](https://www.wikidata.org/wiki/Q136483682) Battle of Dimurwa (bataille)
 - [Q118900298](https://www.wikidata.org/wiki/Q118900298) Battle of Sangrana (bataille)
+- [Q118902843](https://www.wikidata.org/wiki/Q118902843) Battle of Khankala (bataille)
 - [Q131360015](https://www.wikidata.org/wiki/Q131360015) Battle of Burmi (bataille)
 - [Q116345741](https://www.wikidata.org/wiki/Q116345741) bataille de Tednest (bataille)
 - [Q135741959](https://www.wikidata.org/wiki/Q135741959) Battle of Sembulan (bataille)
@@ -2305,6 +3119,7 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q4871571](https://www.wikidata.org/wiki/Q4871571) Battle of Little Dry Creek (bataille)
 - [Q4871935](https://www.wikidata.org/wiki/Q4871935) Battle of Ojo Caliente Canyon (bataille)
 - [Q4872041](https://www.wikidata.org/wiki/Q4872041) Battle of Pima Butte (bataille)
+- [Q4870584](https://www.wikidata.org/wiki/Q4870584) Battle of Bud Bagsak (bataille)
 - [Q4870741](https://www.wikidata.org/wiki/Q4870741) Battle of Chuam-ni (bataille)
 - [Q4870759](https://www.wikidata.org/wiki/Q4870759) Battle of Claremore Mound (bataille)
 - [Q4870854](https://www.wikidata.org/wiki/Q4870854) Battle of Debecka Pass (bataille)
@@ -2415,10 +3230,37 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q2888668](https://www.wikidata.org/wiki/Q2888668) bataille de Gqokli Hill (bataille)
 - [Q97654681](https://www.wikidata.org/wiki/Q97654681) 1994 killing of Belgian Blue Helmets (bataille)
 - [Q124250126](https://www.wikidata.org/wiki/Q124250126) Battle of Danki (bataille)
+- [Q109415060](https://www.wikidata.org/wiki/Q109415060) Battle of Shenchuan (bataille)
+- [Q25476412](https://www.wikidata.org/wiki/Q25476412) Battle of Ming Sha (bataille)
+- [Q28414730](https://www.wikidata.org/wiki/Q28414730) Battle of Mangshan (bataille)
+- [Q726485](https://www.wikidata.org/wiki/Q726485) bataille des Monts Altai (bataille)
+- [Q3271565](https://www.wikidata.org/wiki/Q3271565) bataille de Baideng (bataille)
+- [Q2564664](https://www.wikidata.org/wiki/Q2564664) guerre du Bhoutan (bataille)
+- [Q17061807](https://www.wikidata.org/wiki/Q17061807) bataille de Tōzan (bataille)
+- [Q139547106](https://www.wikidata.org/wiki/Q139547106) Battle of Salut (bataille)
+- [Q3434134](https://www.wikidata.org/wiki/Q3434134) Battle of Hyrba (bataille)
+- [Q111758784](https://www.wikidata.org/wiki/Q111758784) Battle of Nong Sarai (bataille)
+- [Q9385673](https://www.wikidata.org/wiki/Q9385673) Battle of Barari Ghat (bataille)
+- [Q12186268](https://www.wikidata.org/wiki/Q12186268) Battle of Migdol (bataille)
+- [Q624525](https://www.wikidata.org/wiki/Q624525) bataille de Busan (bataille)
+- [Q626280](https://www.wikidata.org/wiki/Q626280) bataille de Jeokjinpo (bataille)
+- [Q4871190](https://www.wikidata.org/wiki/Q4871190) bataille de Happo (bataille)
+- [Q11265054](https://www.wikidata.org/wiki/Q11265054) bataille de Yulpo (bataille)
+- [Q12598161](https://www.wikidata.org/wiki/Q12598161) Battle of Hekihazu (bataille)
+- [Q12606514](https://www.wikidata.org/wiki/Q12606514) Battle of Eoranpo (bataille)
+- [Q16262252](https://www.wikidata.org/wiki/Q16262252) Battle of Chobayashiura (bataille)
+- [Q16262364](https://www.wikidata.org/wiki/Q16262364) Battle of Hwajungumi (bataille)
+- [Q118255738](https://www.wikidata.org/wiki/Q118255738) Battle of Michni (bataille)
+- [Q2890241](https://www.wikidata.org/wiki/Q2890241) bataille de Tourane (bataille)
+- [Q4872549](https://www.wikidata.org/wiki/Q4872549) Battle of Thuận An (bataille)
+- [Q96102654](https://www.wikidata.org/wiki/Q96102654) bataille d'Angolpo (bataille)
+- [Q12948140](https://www.wikidata.org/wiki/Q12948140) Battle of Hiritum (bataille)
+- [Q142564234](https://www.wikidata.org/wiki/Q142564234) Timnaʿ (bataille)
+- [Q141302792](https://www.wikidata.org/wiki/Q141302792) Siege of Halzawum (bataille)
+- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q61984210](https://www.wikidata.org/wiki/Q61984210) bataille du mont Negrón (bataille)
 - [Q61984258](https://www.wikidata.org/wiki/Q61984258) Combat de Samsa (bataille)
 - [Q107349282](https://www.wikidata.org/wiki/Q107349282) bataille d'Agueddin (bataille)
-- [Q1374114](https://www.wikidata.org/wiki/Q1374114) bataille d'Artah (bataille)
 - [Q68169717](https://www.wikidata.org/wiki/Q68169717) Hashimiyya (lieu)
 - [Q7856199](https://www.wikidata.org/wiki/Q7856199) Fîrouz-Kôh (lieu)
 - [Q477152](https://www.wikidata.org/wiki/Q477152) Saraï (lieu)
@@ -2438,6 +3280,27 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q6647173](https://www.wikidata.org/wiki/Q6647173) Visoko during the Middle Ages (lieu)
 - [Q7094482](https://www.wikidata.org/wiki/Q7094482) Onondaga (lieu)
 - [Q9672118](https://www.wikidata.org/wiki/Q9672118) Caculo Cabaça (lieu)
+- [Q24841127](https://www.wikidata.org/wiki/Q24841127) Nanjing Fu (lieu)
+- [Q28409755](https://www.wikidata.org/wiki/Q28409755) Chanyu Ting (lieu)
+- [Q10547291](https://www.wikidata.org/wiki/Q10547291) Liaoyang Fu (lieu)
+- [Q10934176](https://www.wikidata.org/wiki/Q10934176) Datong Fu (lieu)
+- [Q7511898](https://www.wikidata.org/wiki/Q7511898) Sigal (lieu)
+- [Q1194737](https://www.wikidata.org/wiki/Q1194737) Ekallâtum (lieu)
+- [Q15900973](https://www.wikidata.org/wiki/Q15900973) Panyu County (lieu)
+- [Q12593333](https://www.wikidata.org/wiki/Q12593333) Dongmosan (lieu)
+- [Q10567415](https://www.wikidata.org/wiki/Q10567415) Donggyeong Yongwonbu (lieu)
+- [Q9433543](https://www.wikidata.org/wiki/Q9433543) Yecheng (lieu)
+- [Q3563897](https://www.wikidata.org/wiki/Q3563897) Vyadhapura (lieu)
+- [Q10883404](https://www.wikidata.org/wiki/Q10883404) Bo (lieu)
+- [Q10924349](https://www.wikidata.org/wiki/Q10924349) Ao (lieu)
+- [Q10825974](https://www.wikidata.org/wiki/Q10825974) Thăng Long (lieu)
+- [Q5865090](https://www.wikidata.org/wiki/Q5865090) Kapisi (lieu)
+- [Q3177676](https://www.wikidata.org/wiki/Q3177676) royaume de Pajajaran (lieu)
+- [Q12489930](https://www.wikidata.org/wiki/Q12489930) Kawali (lieu)
+- [Q704133](https://www.wikidata.org/wiki/Q704133) Asadal (lieu)
+- [Q7967865](https://www.wikidata.org/wiki/Q7967865) Wanggeom-seong (lieu)
+- [Q97368681](https://www.wikidata.org/wiki/Q97368681) Mamratipura (lieu)
+- [Q1021662](https://www.wikidata.org/wiki/Q1021662) Gibéa (lieu)
 - [Q12184223](https://www.wikidata.org/wiki/Q12184223) El Baten (lieu)
 - [Q3446210](https://www.wikidata.org/wiki/Q3446210) royaume de Pampelune (lieu)
 - [Q3960268](https://www.wikidata.org/wiki/Q3960268) Siffin (lieu)
@@ -2565,9 +3428,22 @@ Formes de Cliopatria qui dépassent la date de fin retenue (AV-3-009) : gardées
 - [Q11682515](https://www.wikidata.org/wiki/Q11682515) Hiritum (lieu)
 - [Q105392316](https://www.wikidata.org/wiki/Q105392316) Narnia (lieu)
 - [Q695728](https://www.wikidata.org/wiki/Q695728) Tuscie (lieu)
+- [Q11660730](https://www.wikidata.org/wiki/Q11660730) Lingzhou (lieu)
+- [Q15923520](https://www.wikidata.org/wiki/Q15923520) Q15923520 (lieu)
+- [Q12590340](https://www.wikidata.org/wiki/Q12590340) Q12590340 (lieu)
+- [Q7809086](https://www.wikidata.org/wiki/Q7809086) Tirah (lieu)
+- [Q3508141](https://www.wikidata.org/wiki/Q3508141) Hyrba (lieu)
+- [Q1373687](https://www.wikidata.org/wiki/Q1373687) Eucratidia (lieu)
+- [Q136032782](https://www.wikidata.org/wiki/Q136032782) Busanpo (lieu)
+- [Q16182617](https://www.wikidata.org/wiki/Q16182617) Jangnim-dong (lieu)
+- [Q16262251](https://www.wikidata.org/wiki/Q16262251) Chilcheonnyang Strait (lieu)
+- [Q16180832](https://www.wikidata.org/wiki/Q16180832) Gyeonnaeryang (lieu)
+- [Q3205627](https://www.wikidata.org/wiki/Q3205627) Eruandhuni (lieu)
+- [Q1429935](https://www.wikidata.org/wiki/Q1429935) Arabie du Sud (lieu)
 - [Q2864770](https://www.wikidata.org/wiki/Q2864770) Artah (lieu)
 
 ## Images introuvables sur Commons
 
 - [Q856361](https://www.wikidata.org/wiki/Q856361) : « Shaybani ger.jpg »
+- [Q620765](https://www.wikidata.org/wiki/Q620765) : « لوديا.jpg »
 - [Q16014682](https://www.wikidata.org/wiki/Q16014682) : « Быллым.jpg »
