@@ -7,7 +7,7 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
 - **En-tête** : arabe d'un côté, titre au centre, français, anglais et recherche de l'autre.
 - **Carte du monde plein écran** (`PortalMap`, SVG statique sans MapLibre), avec les frontières actuelles. Un bouton classe les atlas :
   - **Par région** (par défaut) : Europe, Amériques, Afrique, Asie. Le contour de chaque région (`portal.outline` dans `src/atlases/config.ts`) suit les continents : Moyen-Orient en Asie, Anatolie et Caucase en Europe.
-  - **Par religion** : chaque atlas religieux a son aire, tirée des territoires de l'atlas (terres tenues au moins deux siècles, ou encore aujourd'hui), dans ses couleurs ; les aires se chevauchent là où les religions officielles se sont succédé (Espagne, Anatolie, Inde). Les mondes chrétien (v1.8.0), bouddhiste et hindou (v1.9.0) et juif (v1.10.0) sont ouverts : leurs États sont ceux dont c'est la religion officielle (`scripts/etl/religions.ts`), corrigée à la main.
+  - **Par religion** : chaque atlas religieux a son aire, tirée des territoires de l'atlas (terres tenues au moins deux siècles, ou encore aujourd'hui), dans ses couleurs ; les aires se chevauchent là où les religions officielles se sont succédé (Espagne, Anatolie, Inde). Le portail rouvre la dernière vue choisie (`localStorage`, clé `portal-view`). Les mondes chrétien (v1.8.0), bouddhiste et hindou (v1.9.0) et juif (v1.10.0) sont ouverts : leurs États sont ceux dont c'est la religion officielle (`scripts/etl/religions.ts`), corrigée à la main.
 - **Interactions** : au survol ou au focus, la région grandit et un encart présente l'atlas ; un clic ouvre l'atlas. Au toucher, un appui ouvre l'encart. Échap ferme.
 - **Téléphone** : la liste des atlas (`AtlasCard`) remplace la carte, l'atlas mondial en tête.
 - **Atlas mondial** : un bouton à côté du choix « Par région / Par religion » (`portal-world`). Chaque atlas garde sa période ; dans un atlas, le menu « Même année dans… » de l'en-tête ouvre un autre atlas à la même année, et un bandeau signale une année hors période (ticket 89, décision 0011 du dépôt docs).
@@ -16,12 +16,15 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
 
 ### A. Barre Supérieure (Header)
 
-- Bouton « Accueil » (`HomeButton`), puis emblème et nom de l'atlas dans sa police (`AtlasTitle`). Le titre n'est pas un lien.
+- Le même en-tête (`SiteHeader`) sur toutes les pages, portail compris : hauteur fixe (56 px, 64 px sur grand écran) et titre sur une ligne, dans toutes les langues ; seul le sens de lecture s'inverse en arabe.
+- Bouton « Accueil » (`HomeButton`), puis emblème et nom de l'atlas dans sa police (`AtlasTitle`), ou le nom du site sur le portail. Le titre n'est pas un lien.
 - **V2**, vue `Atlas Mondial` : pilules de filtrage rapide par sphère (`Tous`, `Monde Musulman`, `Europe`, `Asie`, `Amériques`, `Afrique`).
 - Barre de recherche globale avec autocomplétion (recherche simultanée dans les dynasties, souverains, batailles et villes).
-- Sélecteur de langue (`FR | EN | AR`).
+- Sélecteur de langue : un bouton de largeur fixe (globe et code de la langue) qui déplie Français, العربية et English, chacune écrite dans sa langue ; la page et l'année sont gardées.
 
 ### B. Panneau des Calques (Layers) & Outils
+
+- Bouton « Tout masquer » / « Tout afficher » en tête de la barre des calques ; l'adresse garde la liste (`?calques=` vide quand tout est masqué).
 
 - Toggle **Villes & Centres intellectuels** (ex: Kairouan, Cordoue, Bagdad, Fès, Le Caire).
 - Toggle **Monuments & Architecture** (apparition à l'année de construction).
