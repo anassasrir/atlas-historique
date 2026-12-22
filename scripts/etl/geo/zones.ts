@@ -161,8 +161,10 @@ export async function computeZones(
                         0, ST_Expand((SELECT p FROM seat), 30))) AS d) AS v
                     WHERE ST_Contains((d).geom, (SELECT p FROM seat))) END AS g),
          -- Formes connues de la période, élargies de 2 km pour éviter les liserés.
-         known AS (SELECT ST_Buffer(ST_Union(geom), 0.02) AS g FROM zone_shape
-                   WHERE id = ANY($7::int[])),
+         -- Découpées d'abord à l'emprise du disque : un empire colonial entier ne pèse plus rien.
+         known AS (SELECT ST_Buffer(ST_Union(ST_MakeValid(ST_ClipByBox2D(geom,
+                     (SELECT ST_Expand(ST_Envelope(g), 0.1)::box2d FROM disk)))), 0.02) AS g
+                   FROM zone_shape WHERE id = ANY($7::int[])),
          zone AS (SELECT COALESCE(ST_Intersection(disk.g, cell.g), disk.g) AS g
                   FROM disk, cell),
          cut AS (SELECT CASE WHEN known.g IS NULL OR NOT ST_Intersects(zone.g, known.g) THEN zone.g
