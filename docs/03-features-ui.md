@@ -81,7 +81,7 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
   - légende dans un tiroir latéral, ouvert par « Légende » et fermé par × ou Échap ;
   - calques derrière « Calques », qui ouvre un menu vertical (cibles de 44 px) posé au-dessus de la frise, défilant au besoin ; ouvrir l'un ferme l'autre ;
   - pas de survol : un appui épingle l'infobulle, posée en bas au-dessus de la frise (40 % de la hauteur au plus, défilante) ; un second appui sur le même territoire, ou « Voir la fiche complète », ouvre la fiche ; un appui dans le vide ferme ;
-  - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur (la frise reste utilisable). Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, par-dessus la frise ; vers le bas la réduit puis la ferme ;
+  - fiche de la dynastie en feuille du bas, au-dessus de la frise, à mi-hauteur (la frise reste utilisable). Sa poignée : un appui ou un glissement vers le haut la passe en pleine hauteur, par-dessus la frise ; vers le bas la réduit puis la ferme. Sous son titre, des puces mènent aux sections de la fiche (Résumé, Portraits, Règnes, Batailles, Personnages), et l'image y est moins haute (16:7) ;
   - frise : lecture, année courte (« 1099 · 492-493 H », sans les siècles), curseur de 32 px de haut, ère en cours entre deux flèches ‹ › (ère précédente ou suivante), sans défilement de côté ; marge basse des zones sûres iOS (`env(safe-area-inset-bottom)`) sous la barre d'outils ;
   - aucun défilement horizontal.
 - **Arabe** : propriétés logiques partout ; le tiroir s'ouvre depuis la droite.
