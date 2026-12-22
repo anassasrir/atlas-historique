@@ -90,6 +90,10 @@ test.describe("téléphone", () => {
     await page.getByTestId("layers-toggle").tap();
     const layers = page.getByTestId("map-layers");
     await expect(layers).toBeVisible();
+    // Le menu s'arrête au-dessus de la frise : sa dernière entrée reste visible.
+    const menu = (await layers.boundingBox())!;
+    const dock = (await page.getByTestId("timeline-dock").boundingBox())!;
+    expect(menu.y + menu.height).toBeLessThanOrEqual(dock.y);
     const cities = layers.locator("[data-layer=cities]");
     await expect(cities).toHaveAttribute("aria-pressed", "false");
     await cities.tap();
