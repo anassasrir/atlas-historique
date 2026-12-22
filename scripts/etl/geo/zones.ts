@@ -150,9 +150,15 @@ export async function computeZones(
         `WITH seat AS (SELECT ST_SetSRID(ST_MakePoint($1, $2), 4326) AS p),
          rivals AS (SELECT ST_SetSRID(ST_MakePoint(x, y), 4326) AS p
                     FROM unnest($4::float8[], $5::float8[]) AS r(x, y)),
-         disk AS (SELECT ST_Intersection(
-                    ST_Buffer(p::geography, $3, 32)::geometry,
-                    (SELECT ST_Union(geom) FROM zone_land WHERE id = ANY($6::int[]))) AS g FROM seat),
+         -- Terres découpées d'abord à l'emprise du cercle : le contour entier de l'Eurasie est lent.
+         circle AS (SELECT ST_Buffer(p::geography, $3, 32)::geometry AS b FROM seat),
+         -- Unions sur une grille de 0,0001° (10 m) : sans elle, GEOS peut ne jamais finir l'union des
+         -- mêmes formes prises dans un autre ordre (royaume de Gugé, 1230). Pas de grille pour les
+         -- intersections et différences : elle y ralentit fortement les grandes zones (Tehuelches).
+         disk AS (SELECT ST_Intersection(b,
+                    (SELECT ST_UnaryUnion(ST_Collect(ST_MakeValid(ST_ClipByBox2D(geom,
+                       ST_Expand(ST_Envelope(b), 0.1)::box2d))), 0.0001)
+                     FROM zone_land WHERE id = ANY($6::int[])), 0.0001) AS g FROM circle),
          -- Cellule de Voronoï du siège : à mi-chemin des sièges des autres dynasties.
          cell AS (SELECT CASE WHEN (SELECT count(*) FROM rivals) = 0 THEN NULL ELSE (
                     SELECT (d).geom FROM (
@@ -162,8 +168,8 @@ export async function computeZones(
                     WHERE ST_Contains((d).geom, (SELECT p FROM seat))) END AS g),
          -- Formes connues de la période, élargies de 2 km pour éviter les liserés.
          -- Découpées d'abord à l'emprise du disque : un empire colonial entier ne pèse plus rien.
-         known AS (SELECT ST_Buffer(ST_Union(ST_MakeValid(ST_ClipByBox2D(geom,
-                     (SELECT ST_Expand(ST_Envelope(g), 0.1)::box2d FROM disk)))), 0.02) AS g
+         known AS (SELECT ST_Buffer(ST_UnaryUnion(ST_Collect(ST_MakeValid(ST_ClipByBox2D(geom,
+                     (SELECT ST_Expand(ST_Envelope(g), 0.1)::box2d FROM disk)))), 0.0001), 0.02) AS g
                    FROM zone_shape WHERE id = ANY($7::int[])),
          zone AS (SELECT COALESCE(ST_Intersection(disk.g, cell.g), disk.g) AS g
                   FROM disk, cell),
@@ -209,19 +215,27 @@ async function mergeZones(db: PGlite, zones: readonly Zone[]): Promise<Zone[]> {
         previous = null;
         continue;
       }
-      const { rows } = await db.query<{ g: string }>(
-        `SELECT ST_AsGeoJSON(ST_ReducePrecision(ST_Union(ARRAY[${parts
-          .map((p) => `ST_GeomFromGeoJSON('${JSON.stringify(p.geometry)}')`)
-          .join(",")}]), 0.001)) AS g`,
-      );
-      const geometry = JSON.parse(rows[0]!.g) as Area;
+      // Une seule partie : forme déjà réduite par le calcul, rien à unir (et PostGIS peut se
+      // bloquer sur l'union d'une forme seule, royaume de Gugé en 1518).
+      const geometry =
+        parts.length === 1
+          ? parts[0]!.geometry
+          : (JSON.parse(
+              (
+                await db.query<{ g: string }>(
+                  `SELECT ST_AsGeoJSON(ST_ReducePrecision(ST_UnaryUnion(ST_Collect(ARRAY[${parts
+                    .map((p) => `ST_GeomFromGeoJSON('${JSON.stringify(p.geometry)}')`)
+                    .join(",")}]), 0.0001), 0.001)) AS g`,
+                )
+              ).rows[0]!.g,
+            ) as Area);
       // Même forme que la période précédente (au sens géométrique) : on prolonge.
       const same =
         previous !== null &&
         (
           await db.query<{ same: boolean }>(
             "SELECT ST_Equals(ST_GeomFromGeoJSON($1), ST_GeomFromGeoJSON($2)) AS same",
-            [JSON.stringify(previous.geometry), rows[0]!.g],
+            [JSON.stringify(previous.geometry), JSON.stringify(geometry)],
           )
         ).rows[0]!.same;
       if (previous && same) previous.to = to;
