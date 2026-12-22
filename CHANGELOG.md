@@ -4,6 +4,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.14.0] — 2026-12-23 — Accueil sur téléphone
+
+### En bref
+
+Sur téléphone, l'accueil tient sur un écran au lieu de sept : l'atlas mondial en bandeau compact, puis le choix « Par région / Par religion », comme sur la carte, et une ligne par atlas (emblème, nom, période). La vue choisie est gardée d'une visite à l'autre, et partagée avec la carte de l'ordinateur.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr` : atlas mondial, puis cinq lignes (Afrique, Europe, Asie, Amériques, Océanie « Bientôt disponible »).
+- « Par religion » : les cinq atlas religieux. Recharger la page : la vue reste « Par religion ».
+- `/ar` : même page de droite à gauche.
+
+### Détails
+
+#### Interface
+
+- Ligne d'atlas (`AtlasRow`), ajoutée au catalogue `/design`.
+- Choix de la vue (`PortalViewToggle`) et vue gardée (`src/lib/portal-view.ts`) communs à la carte et à la liste.
+
 ## [1.13.1] — 2026-12-23 — Frise sur téléphone
 
 ### En bref
