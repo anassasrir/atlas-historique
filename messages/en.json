@@ -294,7 +294,10 @@
       "fullPage": "Full page of the dynasty",
       "move": "Move the panel (drag or arrow keys)",
       "reset": "Put the panel back on the side",
-      "portraits": "Portraits"
+      "portraits": "Portraits",
+      "sections": "Sections of the panel",
+      "summary": "Summary",
+      "peopleShort": "People"
     },
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",

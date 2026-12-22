@@ -294,7 +294,10 @@
       "fullPage": "Fiche complète de la dynastie",
       "move": "Déplacer la fiche (glisser ou flèches)",
       "reset": "Replacer la fiche à droite",
-      "portraits": "Portraits"
+      "portraits": "Portraits",
+      "sections": "Sections de la fiche",
+      "summary": "Résumé",
+      "peopleShort": "Personnages"
     },
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",

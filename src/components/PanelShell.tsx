@@ -25,6 +25,8 @@ export interface PanelShellProps {
   topInset?: number;
   /** Hauteur du bandeau posé en bas de la carte (frise) : la fiche s'arrête au-dessus. */
   bottomInset?: number;
+  /** Feuille : sections de la fiche (id de leur titre), en puces qui y mènent. */
+  sections?: readonly { id: string; label: string }[];
   children: ReactNode;
 }
 
@@ -157,6 +159,26 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
         </button>
       </header>
 
+      {p.sheet && p.sections && p.sections.length > 1 && (
+        <nav
+          aria-label={t("sections")}
+          data-testid="panel-sections"
+          className="border-line flex shrink-0 [scrollbar-width:none] gap-1.5 overflow-x-auto border-b px-3 py-2"
+        >
+          {p.sections.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              onClick={() =>
+                document.getElementById(section.id)?.scrollIntoView({ block: "start" })
+              }
+              className="border-line bg-bg text-muted hover:text-text min-h-8 shrink-0 rounded-full border px-3 text-xs whitespace-nowrap"
+            >
+              {section.label}
+            </button>
+          ))}
+        </nav>
+      )}
       <div
         hidden={folded && !p.sheet}
         className="min-h-0 flex-1 [scrollbar-width:thin] [scrollbar-color:var(--at-line)_transparent] space-y-3 overflow-x-hidden overflow-y-auto p-3"

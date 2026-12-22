@@ -207,8 +207,19 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
       sheet={p.sheet}
       topInset={p.topInset}
       bottomInset={p.bottomInset}
+      sections={[
+        { id: "panel-summary", label: t("summary") },
+        ...(p.portraits && p.portraits.length > 0
+          ? [{ id: "panel-portraits-title", label: t("portraits") }]
+          : []),
+        { id: "panel-reigns-title", label: t("reigns") },
+        ...(p.panel ? [{ id: "panel-battles-title", label: t("battles") }] : []),
+        ...(p.panel?.figures && p.panel.figures.length > 0
+          ? [{ id: "panel-people-title", label: t("peopleShort") }]
+          : []),
+      ]}
     >
-      <figure>
+      <figure id="panel-summary" className="scroll-mt-3">
         <div className="border-accent/40 bg-bg/60 rounded-md border p-1 shadow-inner">
           {image ? (
             // Vignette Commons déjà à la bonne taille : pas d'optimisation Next.js nécessaire.
@@ -218,7 +229,7 @@ export function PolityPanel({ ref, titleRef, ...p }: PolityPanelProps) {
               src={image.src}
               onError={() => setBroken(image.src)}
               alt={t("imageAlt", { name: p.name })}
-              className="aspect-[16/10] w-full rounded-sm object-cover"
+              className={`w-full rounded-sm object-cover ${p.sheet ? "aspect-[16/7]" : "aspect-[16/10]"}`}
               loading="lazy"
               referrerPolicy="no-referrer"
             />

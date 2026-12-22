@@ -106,6 +106,11 @@ test.describe("téléphone", () => {
     await page.touchscreen.tap(at.x, at.y);
     await page.getByTestId("map-see-full").tap();
     await expect(page.getByTestId("polity-panel")).toHaveAttribute("data-sheet", "half");
+    // Puces des sections : un appui mène à la section, dans la feuille.
+    const sections = page.getByTestId("panel-sections");
+    await expect(sections).toContainText("Résumé");
+    await sections.getByRole("button", { name: "Batailles" }).tap();
+    await expect(page.locator("#panel-battles-title")).toBeInViewport();
   });
 
   test("légende en tiroir, calques en menu", async ({ page }) => {
