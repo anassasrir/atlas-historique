@@ -12,7 +12,7 @@
  *   toutes ses religions citées sont de la même famille.
  * - `data/curated/polity-religions.csv` ajoute ou retire une famille à un État, avec une note ;
  *   `from` donne l'année de conversion : l'État n'apparaît dans l'atlas de cette religion qu'à
- *   partir d'elle (Empire romain en 380).
+ *   partir d'elle (Empire romain en 380) ; `to`, la dernière année (Himyar juif jusqu'en 525).
  */
 import { RELIGIONS, type Religion } from "../../src/atlases/config";
 import { parseCsv } from "./lib/csv";
@@ -43,6 +43,8 @@ export interface ReligionOverride {
   action: "add" | "remove";
   /** Année de conversion (ajout seulement) ; absente : toute la durée de l'État. */
   from?: number;
+  /** Dernière année dans l'atlas de cette religion (ajout seulement). */
+  to?: number;
   note: string;
 }
 
@@ -57,14 +59,23 @@ export function readReligionOverrides(csv: string): ReligionOverride[] {
     if (action !== "add" && action !== "remove")
       throw new Error(`polity-religions.csv ligne ${line} : action « ${action} »`);
     if (!row.note) throw new Error(`polity-religions.csv ligne ${line} : note manquante`);
-    const from = row.from ? Number(row.from) : undefined;
-    if (from !== undefined && (!Number.isInteger(from) || action !== "add"))
-      throw new Error(`polity-religions.csv ligne ${line} : année « ${row.from} »`);
+    const year = (text: string | undefined) => {
+      if (!text) return undefined;
+      const value = Number(text);
+      if (!Number.isInteger(value) || action !== "add")
+        throw new Error(`polity-religions.csv ligne ${line} : année « ${text} »`);
+      return value;
+    };
+    const from = year(row.from);
+    const to = year(row.to);
+    if (from !== undefined && to !== undefined && to < from)
+      throw new Error(`polity-religions.csv ligne ${line} : fin avant le début`);
     return {
       slug: row.slug ?? "",
       religion: religion as Religion,
       action,
       ...(from !== undefined ? { from } : {}),
+      ...(to !== undefined ? { to } : {}),
       note: row.note,
     };
   });
@@ -105,7 +116,7 @@ export function placeReligions(
 
 /**
  * Sphères religieuses ajoutées aux États : Wikidata, puis corrections. Une correction visant un
- * État absent est une erreur. Année de conversion dans `religionSince`.
+ * État absent est une erreur. Années de début et de fin dans `religionSince` et `religionUntil`.
  */
 export function applyReligions<
   P extends {
@@ -113,6 +124,7 @@ export function applyReligions<
     wikidataId: string;
     spheres: string[];
     religionSince?: Partial<Record<Religion, number>>;
+    religionUntil?: Partial<Record<Religion, number>>;
   },
 >(
   polities: readonly P[],
@@ -129,16 +141,19 @@ export function applyReligions<
     const found = entity ? stateReligion(entity, families) : null;
     if (found) religions.add(found);
     const since: Partial<Record<Religion, number>> = {};
+    const until: Partial<Record<Religion, number>> = {};
     for (const o of overrides.filter((x) => x.slug === p.slug))
       if (o.action === "add") {
         religions.add(o.religion);
         if (o.from !== undefined) since[o.religion] = o.from;
+        if (o.to !== undefined) until[o.religion] = o.to;
       } else religions.delete(o.religion);
     if (religions.size === 0) return p;
     return {
       ...p,
       spheres: [...new Set([...p.spheres, ...religions])],
       ...(Object.keys(since).length > 0 ? { religionSince: since } : {}),
+      ...(Object.keys(until).length > 0 ? { religionUntil: until } : {}),
     };
   });
 }

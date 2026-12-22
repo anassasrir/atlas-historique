@@ -107,6 +107,33 @@ describe("scopeAtlas : atlas d'une religion", () => {
   });
 });
 
+describe("scopeAtlas : fin dans l'atlas d'une religion", () => {
+  it("formes coupées à la dernière année, formes postérieures écartées", () => {
+    const jewish = { slug: "juif", spheres: ["jewish"], minYear: -1050 } as unknown as Atlas;
+    const scoped = scopeAtlas(jewish, {
+      ...data,
+      polities: [
+        {
+          slug: "himyar",
+          wikidataId: "Q5",
+          spheres: ["asian", "jewish"],
+          religionSince: { jewish: 380 },
+          religionUntil: { jewish: 525 },
+        },
+      ],
+      territories: [
+        { properties: { slug: "himyar", from: 300, to: 400 } },
+        { properties: { slug: "himyar", from: 500, to: 550 } },
+        { properties: { slug: "himyar", from: 530, to: 576 } },
+      ],
+    });
+    expect(scoped.territories.map((t) => [t.properties.from, t.properties.to])).toEqual([
+      [380, 400],
+      [500, 525],
+    ]);
+  });
+});
+
 describe("scopeAtlas : période de l'atlas", () => {
   it("écarte événements et personnages finis avant le début de l'atlas, garde les lieux", () => {
     const graph = {

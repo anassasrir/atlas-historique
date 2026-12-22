@@ -12,6 +12,8 @@ interface Scoped {
   spheres?: readonly string[];
   /** Année de conversion par religion : début de l'État dans l'atlas de cette religion. */
   religionSince?: Partial<Record<string, number>>;
+  /** Dernière année dans l'atlas de cette religion. */
+  religionUntil?: Partial<Record<string, number>>;
 }
 interface GraphLike<E, R> {
   entities: readonly E[];
@@ -58,6 +60,13 @@ export function scopeAtlas<
     }),
   );
   const startOf = (slug: string) => start.get(slug) ?? atlas.minYear;
+  const end = new Map(
+    polities.flatMap((p) => {
+      const years = atlas.spheres.flatMap((s) => p.religionUntil?.[s] ?? []);
+      return years.length > 0 ? [[p.slug, Math.max(...years)]] : [];
+    }),
+  );
+  const endOf = (slug: string) => end.get(slug) ?? Infinity;
   const registry = new Set(data.polities.map((p) => p.slug));
   const allPolityIds = new Set(data.polities.flatMap((p) => (p.wikidataId ? [p.wikidataId] : [])));
   // Événements et personnages finis avant le début de l'atlas écartés : le pipeline commence à
@@ -85,12 +94,19 @@ export function scopeAtlas<
     // Suzerain d'un autre atlas : la mention garderait un slug sans nom ici, elle est retirée.
     // Dates ramenées au début de l'atlas : une forme de l'Ibérie caucasienne commence en 287.
     territories: data.territories
-      .filter((t) => slugs.has(t.properties.slug) && t.properties.to >= startOf(t.properties.slug))
-      .map((t) =>
-        t.properties.from >= startOf(t.properties.slug)
-          ? t
-          : { ...t, properties: { ...t.properties, from: startOf(t.properties.slug) } },
+      .filter(
+        (t) =>
+          slugs.has(t.properties.slug) &&
+          t.properties.to >= startOf(t.properties.slug) &&
+          t.properties.from <= endOf(t.properties.slug),
       )
+      .map((t) => {
+        const from = Math.max(t.properties.from, startOf(t.properties.slug));
+        const to = Math.min(t.properties.to, endOf(t.properties.slug));
+        return from === t.properties.from && to === t.properties.to
+          ? t
+          : { ...t, properties: { ...t.properties, from, to } };
+      })
       .map((t) => {
         const overlord = (t.properties as { overlord?: string | null }).overlord;
         return overlord && !slugs.has(overlord)
