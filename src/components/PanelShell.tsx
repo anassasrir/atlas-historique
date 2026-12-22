@@ -63,13 +63,10 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
   );
   const inset = p.bottomInset ?? 0;
   const placement = p.sheet
-    ? {
-        bottom: inset,
-        height:
-          size === "full"
-            ? `calc(100% - ${inset}px - 0.5rem)`
-            : `min(50%, calc(100% - ${inset}px))`,
-      }
+    ? // Mi-hauteur : au-dessus de la frise, qui reste utilisable. Plein écran : par-dessus la frise.
+      size === "full"
+      ? { bottom: 0, height: "calc(100% - 0.5rem)" }
+      : { bottom: inset, height: `min(50%, calc(100% - ${inset}px))` }
     : {
         top: p.topInset,
         maxHeight: `calc(100% - ${(p.topInset ?? 12) + 12}px - ${inset}px)`,
