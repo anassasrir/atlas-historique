@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
   type PointerEvent,
@@ -53,6 +54,38 @@ const MAP_RATIO =
 /** Deux façons de classer les atlas. */
 const VIEWS = { region: REGION_ENTRIES, religion: RELIGION_ENTRIES } as const;
 type View = keyof typeof VIEWS;
+/**
+ * Dernière vue choisie, gardée dans le navigateur : revenir au portail depuis un atlas la
+ * rouvre. Lue après l'hydratation (le rendu serveur montre la vue par région).
+ */
+const VIEW_KEY = "portal-view";
+const viewListeners = new Set<() => void>();
+/** Vue de la page en cours, si le navigateur refuse le stockage. */
+let viewInMemory: View = "region";
+const viewStore = {
+  subscribe(listener: () => void) {
+    viewListeners.add(listener);
+    return () => viewListeners.delete(listener);
+  },
+  get(): View {
+    try {
+      const stored = localStorage.getItem(VIEW_KEY);
+      if (stored === "religion" || stored === "region") return stored;
+    } catch {
+      // Stockage refusé : la vue choisie sur cette page.
+    }
+    return viewInMemory;
+  },
+  set(view: View) {
+    viewInMemory = view;
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      // Stockage refusé (navigation privée stricte) : la vue est gardée en mémoire.
+    }
+    viewListeners.forEach((listener) => listener());
+  },
+};
 const RANKS = stackOrder(REGION_ENTRIES.map((r) => r.portal.frame!));
 
 const regionId = (slug: string) => `portal-region-${slug}`;
@@ -322,7 +355,7 @@ export function PortalMap() {
               data-testid={`portal-view-${id}`}
               onClick={() => {
                 panel.show(null);
-                setView(id);
+                viewStore.set(id);
               }}
               className={`rounded px-4 py-1.5 motion-safe:transition-colors ${
                 view === id
