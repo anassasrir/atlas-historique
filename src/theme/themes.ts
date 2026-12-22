@@ -118,6 +118,16 @@ export const THEMES = {
     accent: "#f08c5a",
     onAccent: "#1c0a03",
   },
+  /** Juif : nuit de Jérusalem, pierre claire, lavande. */
+  jewish: {
+    bg: "#0f0d18",
+    surface: "#1a1726",
+    line: "#332d4a",
+    text: "#eeebf5",
+    muted: "#aca6c0",
+    accent: "#c4b8ea",
+    onAccent: "#140f24",
+  },
   /** Amériques : obsidienne, turquoise jade, terre cuite. */
   americas: {
     bg: "#0e0f10",
@@ -149,6 +159,7 @@ export const HEADINGS: Record<ThemeId, { family: string; variable: string; weigh
   christian: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
   buddhist: { family: "Shippori Mincho", variable: "--font-shippori", weight: 400 },
   hindu: { family: "Philosopher", variable: "--font-philosopher", weight: 400 },
+  jewish: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
 };
 
 /** Jetons exposés en variables CSS (les couleurs de carte restent dans le style MapLibre). */
