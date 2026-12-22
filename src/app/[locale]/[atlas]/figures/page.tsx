@@ -9,7 +9,7 @@ import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { figuresByCentury } from "@/lib/figure-page";
 import { lifeText } from "@/lib/life";
-import { centuryValuesOf } from "@/lib/year-label";
+import { centuryKey, centuryValuesOf, yearText } from "@/lib/year-label";
 import { ENTITY_ATLASES, figures } from "../data";
 
 export const dynamicParams = false;
@@ -51,7 +51,7 @@ export default async function FiguresPage({ params }: PageProps<"/[locale]/[atla
         {figuresByCentury(list).map(([century, group]) => (
           <section key={century} aria-labelledby={`siecle-${century}`}>
             <SectionTitle id={`siecle-${century}`}>
-              {t("timeline.century", centuryValuesOf(century))}
+              {t(centuryKey(century), centuryValuesOf(century))}
             </SectionTitle>
             <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((f) => (
@@ -71,7 +71,9 @@ export default async function FiguresPage({ params }: PageProps<"/[locale]/[atla
                     )}
                     {f.n}
                   </Link>{" "}
-                  <span className="text-muted text-xs">({lifeText(f.life)})</span>
+                  <span className="text-muted text-xs">
+                    ({lifeText(f.life, (y) => yearText(y, locale))})
+                  </span>
                 </li>
               ))}
             </ul>

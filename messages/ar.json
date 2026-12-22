@@ -470,7 +470,9 @@
     "play": "تشغيل",
     "pause": "إيقاف",
     "hijriCentury": "القرن {n} هـ",
-    "editYear": "إدخال سنة"
+    "editYear": "إدخال سنة",
+    "yearLineBce": "سنة {year} ق.م ({century} ق.م)",
+    "centuryBce": "القرن {n} ق.م"
   },
   "eras": {
     "musulman": {

@@ -54,6 +54,7 @@ describe("eraScale", () => {
 describe("nextYear", () => {
   it("avance d'un an, s'arrête au bout", () => {
     expect(nextYear(1099, 2026)).toBe(1100);
+    expect(nextYear(-1, 2026)).toBe(1);
     expect(nextYear(2026, 2026)).toBeNull();
   });
 });

@@ -107,4 +107,10 @@ describe("clampYear", () => {
     expect(clampYear("abc", 610, 2026, 1099)).toBe(1099);
     expect(clampYear(undefined, 610, 2026, 1099)).toBe(1099);
   });
+
+  it("saute l'année 0 dans le sens du déplacement", () => {
+    expect(clampYear(0, -3000, 2026, -1)).toBe(1);
+    expect(clampYear(0, -3000, 2026, 1)).toBe(-1);
+    expect(clampYear("0", -3000, 2026, 1324)).toBe(-1);
+  });
 });

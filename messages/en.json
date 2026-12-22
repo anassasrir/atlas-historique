@@ -470,7 +470,9 @@
     "play": "Play",
     "pause": "Pause",
     "hijriCentury": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century AH",
-    "editYear": "Enter a year"
+    "editYear": "Enter a year",
+    "yearLineBce": "Year {year} BCE ({century} BCE)",
+    "centuryBce": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century BCE"
   },
   "eras": {
     "musulman": {

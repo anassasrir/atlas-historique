@@ -8,7 +8,7 @@ import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { byCentury } from "@/lib/dynasty-page";
-import { centuryValuesOf, yearText } from "@/lib/year-label";
+import { centuryKey, centuryValuesOf, yearText } from "@/lib/year-label";
 import { ENTITY_ATLASES, polities } from "../data";
 
 export const dynamicParams = false;
@@ -53,7 +53,7 @@ export default async function DynastiesPage({ params }: PageProps<"/[locale]/[at
         {byCentury(index).map(([century, slugs]) => (
           <section key={century} aria-labelledby={`siecle-${century}`}>
             <SectionTitle id={`siecle-${century}`}>
-              {t("timeline.century", centuryValuesOf(century))}
+              {t(centuryKey(century), centuryValuesOf(century))}
             </SectionTitle>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {slugs.map((s) => {

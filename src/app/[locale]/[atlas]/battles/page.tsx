@@ -8,7 +8,7 @@ import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
 import { Link } from "@/i18n/navigation";
 import { century } from "@/lib/calendar";
-import { centuryValuesOf } from "@/lib/year-label";
+import { centuryKey, centuryValuesOf } from "@/lib/year-label";
 import { ENTITY_ATLASES, battles } from "../data";
 
 export const dynamicParams = false;
@@ -51,13 +51,13 @@ export default async function BattlesPage({ params }: PageProps<"/[locale]/[atla
       <div className="mt-8 space-y-8" data-testid="battle-index">
         {[...groups].map(([c, group]) => (
           <section key={c} aria-labelledby={`siecle-${c}`}>
-            <SectionTitle id={`siecle-${c}`}>
-              {t("timeline.century", centuryValuesOf(c))}
-            </SectionTitle>
+            <SectionTitle id={`siecle-${c}`}>{t(centuryKey(c), centuryValuesOf(c))}</SectionTitle>
             <ul className="mt-3 grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((b) => (
                 <li key={b.id}>
-                  <span className="text-muted me-2 text-xs tabular-nums">{String(b.y)}</span>
+                  <span className="text-muted me-2 text-xs tabular-nums">
+                    {String(Math.abs(b.y))}
+                  </span>
                   <Link
                     href={`/${atlas.slug}/battles/${b.id}`}
                     data-testid="battle-link"

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { isolateLtr, yearLabel, yearText } from "./year-label";
+import { centuryKey, isolateLtr, yearLabel, yearText } from "./year-label";
+
+describe("centuryKey", () => {
+  it("siècle avant notre ère : phrase dédiée", () => {
+    expect(centuryKey(-15)).toBe("timeline.centuryBce");
+    expect(centuryKey(15)).toBe("timeline.century");
+  });
+});
 
 describe("yearLabel", () => {
   it("1099, double calendrier : 492-493 H, XIe siècle, Ve siècle H.", () => {
@@ -21,6 +28,19 @@ describe("yearLabel", () => {
     expect(label.key).toBe("yearLineBeforeHijra");
     expect(label.values).toEqual({ year: "610" });
     expect(label.centuryValues.roman).toBe("VII");
+  });
+
+  it("avant notre ère : phrase dédiée, année et siècle sans signe", () => {
+    expect(yearLabel(-1500, ["gregorian"])).toEqual({
+      key: "yearLineBce",
+      values: { year: "1500" },
+      centuryValues: { roman: "XV", first: "no", n: 15 },
+    });
+    expect(yearLabel(-50, ["gregorian", "hijri"]).centuryValues).toEqual({
+      roman: "I",
+      first: "yes",
+      n: 1,
+    });
   });
 
   it("atlas au seul calendrier grégorien", () => {

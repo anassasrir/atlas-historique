@@ -63,7 +63,7 @@ export function LayerTooltip({
   const tg = useTranslations("map.goods");
   const withHijri = (value: number) => {
     const hijri = withCalendar ? hijriLabel(value) : null;
-    return hijri ? t("yearHijri", { year: value, hijri }) : String(value);
+    return hijri ? t("yearHijri", { year: value, hijri }) : yearText(value, locale);
   };
   const title = (name: string, icon: MapIcon | "route") => (
     <p className="text-text flex items-center gap-2 font-semibold">
