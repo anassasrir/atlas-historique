@@ -88,6 +88,16 @@ export const THEMES = {
     accent: "#e5604a",
     onAccent: "#160806",
   },
+  /** Chrétien : nuit de vitrail, lapis-lazuli. */
+  christian: {
+    bg: "#0b1120",
+    surface: "#141c30",
+    line: "#2a3654",
+    text: "#eaeef5",
+    muted: "#a6afc2",
+    accent: "#8fb8e8",
+    onAccent: "#0a1422",
+  },
   /** Amériques : obsidienne, turquoise jade, terre cuite. */
   americas: {
     bg: "#0e0f10",
@@ -116,6 +126,7 @@ export const HEADINGS: Record<ThemeId, { family: string; variable: string; weigh
   european: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
   asian: { family: "Shippori Mincho", variable: "--font-shippori", weight: 400 },
   americas: { family: "Federo", variable: "--font-federo", weight: 400 },
+  christian: { family: "Cormorant Garamond", variable: "--font-cormorant", weight: 500 },
 };
 
 /** Jetons exposés en variables CSS (les couleurs de carte restent dans le style MapLibre). */

@@ -42,6 +42,8 @@ const SHAPES: Record<ThemeId, ReactNode> = {
       <path d="M16 1.5v1.8M9.8 7.5h1.8M20.4 7.5h1.8M11.6 3.1l1.3 1.3M20.4 3.1l-1.3 1.3" />
     </>
   ),
+  /** Croix simple, commune aux Églises. */
+  christian: <path d="M16 3v26M8 10.5h16" />,
   /** Arbre de la savane. */
   african: (
     <>
