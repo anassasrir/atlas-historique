@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.13.1] — 2026-12-23 — Frise sur téléphone
+
+### En bref
+
+Sur téléphone, la fiche ouverte en pleine hauteur recouvre la frise au lieu de s'arrêter au-dessus, et le menu des calques ne passe plus sous la frise.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman?annee=1099` : toucher un territoire, « Voir la fiche complète », puis la poignée : la fiche occupe toute la carte, frise comprise. À mi-hauteur, elle reste au-dessus de la frise.
+- « Calques » : la dernière entrée (« Personnages célèbres ») est visible au-dessus de la frise.
+
+### Détails
+
+#### Corrections
+
+- Feuille de fiche pleine hauteur par-dessus la frise (environ 100 px de plus pour la fiche).
+- Menu des calques au-dessus de la frise, limité à la place disponible et défilant au besoin.
+
 ## [1.13.0] — 2026-12-22 — L'Asie jusqu'à la Sibérie
 
 ### En bref
