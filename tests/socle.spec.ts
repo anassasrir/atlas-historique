@@ -59,7 +59,7 @@ test.describe("atlas du monde musulman", () => {
     await expect(legend.locator('[data-slug="almoravides"]')).toBeVisible();
     // Un fichier par siècle, lu une seule fois : 1000 (et 1100 préchargé), jamais le fichier entier.
     expect(
-      requests.filter((u) => u.includes("/atlas/musulman/territories/1000.json")),
+      requests.filter((u) => u.includes("/atlas/musulman/territories/1000.topo.json")),
     ).toHaveLength(1);
     expect(requests.filter((u) => u.includes("/atlas/musulman/territories.json"))).toHaveLength(0);
   });
