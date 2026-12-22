@@ -73,6 +73,13 @@ describe("readMonuments", () => {
     expect(() => readMonuments(`${header}Q1,a,mosquee,,mars,\n`)).toThrow(/sphères/);
   });
 
+  it("sphère religieuse acceptée (lieu de culte)", () => {
+    expect(readMonuments(`${header}Q1,a,synagogue,,european;jewish,\n`)[0]?.spheres).toEqual([
+      "european",
+      "jewish",
+    ]);
+  });
+
   it("la liste versionnée est valide", () => {
     const list = readMonuments(readFileSync("data/curated/monuments.csv", "utf8"));
     expect(list.length).toBeGreaterThan(60);
