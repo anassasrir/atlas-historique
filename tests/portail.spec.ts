@@ -129,15 +129,28 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await expect(region).toBeFocused();
   });
 
-  test("téléphone : la liste des atlas remplace la carte", async ({ page }) => {
+  test("téléphone : l'atlas mondial, puis une ligne par atlas de la vue choisie", async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 390, height: 780 });
     await page.goto("/fr");
     await expect(page.getByTestId("portal-map")).toBeHidden();
-    const cards = page.getByTestId("portal-list").locator("[data-testid^=atlas-card-]");
-    await expect(cards).toHaveCount(10);
-    await expect(cards.first()).toHaveAttribute("data-testid", "atlas-card-mondial");
-    await expect(page.getByTestId("atlas-card-mondial")).toContainText("Explorer l’atlas");
-    await expect(page.getByTestId("atlas-card-musulman")).toContainText("Explorer l’atlas");
-    await expect(page.getByTestId("atlas-card-asiatique")).toContainText("Explorer l’atlas");
+    const list = page.getByTestId("portal-list");
+    await expect(list.getByTestId("portal-world-card")).toContainText("Explorer");
+    const rows = list.getByTestId("portal-rows").locator("[data-testid^=atlas-row-]");
+    await expect(rows).toHaveCount(5);
+    await expect(list.getByTestId("atlas-row-oceanien")).toContainText("Bientôt disponible");
+    await expect(list.getByTestId("atlas-row-oceanien")).not.toHaveAttribute("href");
+    // La vue par religion, gardée d'une visite à l'autre comme sur la carte.
+    await list.getByTestId("portal-list-view-religion").click();
+    await expect(rows).toHaveCount(5);
+    await expect(list.getByTestId("atlas-row-juif")).toBeVisible();
+    await page.reload();
+    await expect(list.getByTestId("portal-list-view-religion")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await list.getByTestId("atlas-row-musulman").click();
+    await expect(page).toHaveURL(/\/fr\/musulman/);
   });
 });
