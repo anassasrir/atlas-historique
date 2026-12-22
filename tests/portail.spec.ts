@@ -3,7 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 /** Point de la carte du portail, cadrée sur le monde (180° O – 180° E, 58° S – 80° N). */
 async function at(page: Page, lon: number, lat: number) {
   const box = (await page.getByTestId("portal-canvas").boundingBox())!;
-  return [box.x + ((lon + 180) / 360) * box.width, box.y + ((80 - lat) / 138) * box.height] as const;
+  return [
+    box.x + ((lon + 180) / 360) * box.width,
+    box.y + ((80 - lat) / 138) * box.height,
+  ] as const;
 }
 
 test.describe("Portail : carte des atlas (ticket 88)", () => {
