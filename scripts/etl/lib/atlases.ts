@@ -38,6 +38,13 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     gapArea: [-25, 34, 60, 72],
     gapsReport: "docs/a-verifier/vides-carte-europeen.md",
   },
+  africain: {
+    clip: [-30, -40, 65, 42],
+    clipTerritories: true,
+    // Du cap Vert à la Somalie, de la Méditerranée au Cap, Madagascar compris.
+    gapArea: [-18, -35, 51, 37],
+    gapsReport: "docs/a-verifier/vides-carte-africain.md",
+  },
   ameriques: {
     clip: [-170, -60, -25, 84],
     clipTerritories: true,

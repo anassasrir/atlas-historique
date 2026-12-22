@@ -27,7 +27,7 @@
       },
       "africain": {
         "name": "African world",
-        "period": "Antiquity – today"
+        "period": "3000 BCE – today"
       },
       "europeen": {
         "name": "Europe",
@@ -81,7 +81,7 @@
     },
     "africain": {
       "name": "Atlas of the African World",
-      "tagline": "Antiquity – today · Kingdoms, empires and routes",
+      "tagline": "3000 BCE – today · Kingdoms, empires and routes",
       "description": "From pharaonic Egypt and Aksum to the Mali and Songhai empires, through to today's states."
     },
     "europeen": {
@@ -244,7 +244,11 @@
       "atlantique-sud": "South Atlantic",
       "caraibes": "Caribbean Sea",
       "golfe-du-mexique": "Gulf of Mexico",
-      "hudson": "Hudson Bay"
+      "hudson": "Hudson Bay",
+      "golfe-de-guinee": "Gulf of Guinea",
+      "atlantique-afrique": "Atlantic Ocean",
+      "mozambique": "Mozambique Channel",
+      "indien-afrique": "Indian Ocean"
     },
     "panel": {
       "label": "Dynasty profile: {name}",
@@ -504,6 +508,17 @@
       "independence": "Revolutions and independence",
       "nations": "Young nations and expansion",
       "contemporary": "Contemporary Americas"
+    },
+    "africain": {
+      "pharaohs": "Pharaohs and the Kingdom of Kush",
+      "carthage": "Carthage, Meroë and the Ptolemies",
+      "roman": "Roman Africa and Aksum",
+      "islam": "Arab conquest and the Ghana Empire",
+      "sahel": "Mali, Songhai and the Swahili cities",
+      "atlantic": "Slave trades and kingdoms",
+      "colonial": "Partition and colonisation",
+      "independence": "Independence",
+      "contemporary": "Contemporary Africa"
     }
   },
   "footer": {
@@ -614,6 +629,17 @@
       "colonial": "Colonies",
       "independence": "Independence",
       "nations": "19th century",
+      "contemporary": "Today"
+    },
+    "africain": {
+      "pharaohs": "Pharaohs",
+      "carthage": "Carthage",
+      "roman": "Rome",
+      "islam": "Islam",
+      "sahel": "Mali",
+      "atlantic": "Trades",
+      "colonial": "Colonies",
+      "independence": "Independence",
       "contemporary": "Today"
     }
   },

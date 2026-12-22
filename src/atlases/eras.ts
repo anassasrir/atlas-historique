@@ -36,6 +36,21 @@ export const ERAS: Record<string, readonly Era[]> = {
     { id: "wars", from: 1914, to: 1990 },
     { id: "contemporary", from: 1991, to: null },
   ],
+  // Césures usuelles de l'histoire de l'Afrique (Coquery-Vidrovitch, Iliffe) : fin de la XXVe
+  // dynastie koushite (664 av. J.-C.), Égypte romaine (30 av. J.-C.), conquête arabe de l'Égypte
+  // (640), Soundiata (1235), Tondibi (1591), conférence de Berlin (1885), indépendance de la Libye
+  // (1951), fin de l'apartheid (1994) ; repères plutôt que frontières (AV-F-1-002).
+  africain: [
+    { id: "pharaohs", from: -3000, to: -665 },
+    { id: "carthage", from: -664, to: -31 },
+    { id: "roman", from: -30, to: 639 },
+    { id: "islam", from: 640, to: 1234 },
+    { id: "sahel", from: 1235, to: 1590 },
+    { id: "atlantic", from: 1591, to: 1884 },
+    { id: "colonial", from: 1885, to: 1950 },
+    { id: "independence", from: 1951, to: 1993 },
+    { id: "contemporary", from: 1994, to: null },
+  ],
   // Chronologie mésoaméricaine et andine usuelle (classique, postclassique), puis césures de
   // 1492, 1572 (chute de Vilcabamba), 1776, 1826 et 1914 (AV-A-1-003).
   ameriques: [
