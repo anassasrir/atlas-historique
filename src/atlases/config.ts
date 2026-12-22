@@ -298,9 +298,9 @@ export const REGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(({ slug, s
 );
 
 /**
- * Vue « Par religion ». Le monde musulman a une aire tirée de ses données ; les autres religions
- * ont un simple repère, sans territoire : Rome, Jérusalem, Bénarès et Luoyang (premier temple
- * bouddhique de Chine). Tous sont dans ATLASES.
+ * Vue « Par religion ». Chaque atlas religieux a une aire tirée de ses données
+ * (src/atlases/portal-area.json) et un nom posé sur un repère (pour les autres religions : Rome,
+ * Jérusalem, Bénarès et Luoyang, premier temple bouddhique de Chine). Tous sont dans ATLASES.
  */
 export const RELIGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(
   ({ slug, status, portal }) => (portal && !portal.frame ? [{ slug, status, portal }] : []),

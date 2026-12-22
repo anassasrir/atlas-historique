@@ -67,6 +67,15 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await expect(page).toHaveURL(/\/fr\/chretien/);
   });
 
+  test("vue « Par religion » : une aire par religion, d'après les religions officielles", async ({
+    page,
+  }) => {
+    await page.goto("/fr");
+    await page.getByTestId("portal-view-religion").click();
+    for (const slug of ["musulman", "chretien", "bouddhiste", "hindou", "juif"])
+      await expect(page.getByTestId(`portal-area-${slug}`)).toHaveCount(1);
+  });
+
   test("clavier : le focus ouvre l'encart, Échap le ferme", async ({ page }) => {
     await page.goto("/fr");
     const region = page.getByTestId("portal-region-asiatique");
