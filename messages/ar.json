@@ -825,6 +825,9 @@
     "extentYear": "الامتداد في أوج القوة ({year})",
     "extentAlt": "خريطة امتداد {name} بين {start} و{end}",
     "locate": "عرض على الخريطة التفاعلية",
+    "onThisPage": "في هذه الصفحة",
+    "monumentsShort": "المعالم",
+    "sourcesShort": "المصادر",
     "emblemAlt": "الشعار: {name}",
     "summaryFrom": "ملخص من ويكيبيديا",
     "noShape": "لا حدود معروفة: تعرض الخريطة علامة أو منطقة تقريبية."

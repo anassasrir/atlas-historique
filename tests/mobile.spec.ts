@@ -162,6 +162,19 @@ test.describe("téléphone", () => {
     expect(legend.x + legend.width).toBeGreaterThanOrEqual(page.viewportSize()!.width - 1);
   });
 
+  test("page d'une dynastie : titre et carte d'abord, sommaire collant", async ({ page }) => {
+    await page.goto("/fr/musulman/dynasties/almoravides");
+    const title = (await page.getByTestId("dynasty-title").boundingBox())!;
+    const identity = (await page.getByTestId("dynasty-identity").boundingBox())!;
+    expect(title.y).toBeLessThan(identity.y);
+    await expect(page.getByTestId("dynasty-locate-top")).toBeInViewport();
+    const nav = page.getByTestId("section-nav");
+    await nav.getByRole("link", { name: "Souverains" }).tap();
+    await expect(page.locator("#souverains")).toBeInViewport();
+    // Le sommaire reste en haut de l'écran pendant la lecture.
+    await expect(nav).toBeInViewport();
+  });
+
   test("recherche : la loupe ouvre le champ en haut de l'écran", async ({ page }) => {
     await page.goto("/fr");
     await page.getByTestId("search-open").click();

@@ -6,6 +6,7 @@ import { findAtlas, usesHijri } from "@/atlases/config";
 import { MonumentChip } from "@/components/MonumentChip";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { PortraitStrip } from "@/components/Portraits";
+import { SectionNav } from "@/components/SectionNav";
 import { WorkCard } from "@/components/WorkCard";
 import { PageLayout } from "@/components/ui/PageLayout";
 import { PageTitle, SectionTitle } from "@/components/ui/PageTitle";
@@ -129,7 +130,7 @@ export default async function DynastyPage({
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)_15rem]">
         {/* Colonne d'identité : emblème, période, capitales, étendue, lien vers la carte. */}
-        <aside className="space-y-4" data-testid="dynasty-identity">
+        <aside className="space-y-4 max-lg:order-2" data-testid="dynasty-identity">
           <div className={`${card} flex flex-col items-center p-5 text-center`}>
             {p.emblem && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -223,7 +224,7 @@ export default async function DynastyPage({
         </aside>
 
         {/* Corps : titre, résumé, souverains, batailles, figures, monuments, sources. */}
-        <article className={`${card} min-w-0 p-5 md:p-8`}>
+        <article className={`${card} min-w-0 p-5 max-lg:order-1 md:p-8`}>
           <PageTitle testId="dynasty-title">{name}</PageTitle>
           {period && (
             <p className="text-muted mt-1">
@@ -231,6 +232,30 @@ export default async function DynastyPage({
               {hijriPeriod && ` · ${hijriPeriod}`}
             </p>
           )}
+          {/* Téléphone : la colonne d'identité passe après l'article ; la carte reste à portée. */}
+          <Link
+            href={mapHref(query)}
+            data-testid="dynasty-locate-top"
+            className={`${primaryButton} mt-4 w-full lg:hidden`}
+          >
+            {t("dynasty.locate")}
+          </Link>
+          <SectionNav
+            label={t("dynasty.onThisPage")}
+            items={[
+              ...(portraits.length > 0
+                ? [{ id: "portraits", label: t("map.panel.portraits") }]
+                : []),
+              { id: "souverains", label: t("dynasty.rulers") },
+              ...(battles.length > 0 ? [{ id: "batailles", label: t("map.panel.battles") }] : []),
+              ...(figures.length > 0 ? [{ id: "figures", label: t("map.panel.peopleShort") }] : []),
+              ...(culture.length > 0 ? [{ id: "culture", label: t("works.title") }] : []),
+              ...(built.length > 0
+                ? [{ id: "monuments", label: t("dynasty.monumentsShort") }]
+                : []),
+              { id: "sources", label: t("dynasty.sourcesShort") },
+            ]}
+          />
           {(panel?.intro ?? detail?.summary) && (
             <p className="mt-5 leading-relaxed" data-testid="dynasty-intro" lang={detail?.lang}>
               {panel?.intro ?? detail?.summary}
@@ -431,7 +456,11 @@ export default async function DynastyPage({
 
         {/* Dynasties contemporaines (maquette 03 : graphe de relations). */}
         {others.length > 0 && (
-          <aside aria-labelledby="contemporaines" data-testid="dynasty-contemporaries">
+          <aside
+            aria-labelledby="contemporaines"
+            data-testid="dynasty-contemporaries"
+            className="max-lg:order-3"
+          >
             <SectionTitle id="contemporaines" size="sm">
               {t("dynasty.contemporaries")}
             </SectionTitle>
