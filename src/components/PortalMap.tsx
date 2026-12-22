@@ -422,7 +422,8 @@ export function PortalMap() {
                       fillOpacity={panel.open === slug ? 0.9 : panel.open ? 0.3 : 0.7}
                       stroke={portal.colors.line}
                       strokeWidth={0.4}
-                      className={`${GROW} [transform-box:fill-box] ${panel.open === slug ? "scale-[1.05]" : ""}`}
+                      // Immobile au survol : seule la couleur change, l'étendue reste lisible.
+                      className="motion-safe:transition-[fill,fill-opacity] motion-safe:duration-300"
                     />
                   ))}
                 </svg>
