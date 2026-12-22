@@ -7,6 +7,8 @@
  * année sur l'autre), comme le ferait mapshaper. Les formes entièrement dans le cadre sont
  * rendues telles quelles.
  */
+import mapshaper from "mapshaper";
+
 type Box = readonly [number, number, number, number];
 type Position = [number, number];
 type Ring = Position[];
@@ -88,4 +90,24 @@ export function clipToBox<T extends { geometry: Area }>(features: readonly T[], 
       });
   }
   return out;
+}
+
+/**
+ * Parties d'un cadre retirées des formes (réglage `outside` : Levant, Arabie, Europe du Sud pour
+ * l'atlas africain), avec mapshaper : un rectangle à soustraire n'est pas un découpage convexe.
+ * Les formes entièrement retirées disparaissent ; les propriétés sont gardées.
+ */
+export async function eraseBoxes<T extends { geometry: Area }>(
+  features: readonly T[],
+  boxes: readonly Box[],
+): Promise<T[]> {
+  if (features.length === 0 || boxes.length === 0) return [...features];
+  const erase = boxes.map((b) => `-erase bbox=${b.join(",")}`).join(" ");
+  const output = await mapshaper.applyCommands(`-i in.json ${erase} -o out.json`, {
+    "in.json": {
+      type: "FeatureCollection",
+      features: features.map((feature) => ({ type: "Feature", ...feature })),
+    },
+  });
+  return (JSON.parse(String(output["out.json"])) as { features: T[] }).features;
 }

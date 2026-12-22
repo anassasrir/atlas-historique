@@ -5,7 +5,7 @@
  */
 import type { Atlas } from "../../../src/atlases/config";
 import { inExtent, type Extent } from "../../../src/lib/map-extent";
-import { inAtlas } from "../lib/atlases";
+import { inAtlas, inRegion, type Box } from "../lib/atlases";
 
 interface Scoped {
   slug: string;
@@ -42,7 +42,9 @@ export function scopeAtlas<
    * Cadre de l'atlas (réglage `clip`) : une bataille liée à une dynastie n'y figure que si elle
    * a eu lieu dans ce cadre. Sans cadre : sphères seules.
    */
-  region?: readonly [number, number, number, number],
+  region?: Box,
+  /** Parties du cadre hors de l'atlas (réglage `outside`). */
+  outside: readonly Box[] = [],
 ) {
   const polities = data.polities.filter((p) => inAtlas(p.spheres, atlas));
   const slugs = new Set(polities.map((p) => p.slug));
@@ -53,8 +55,6 @@ export function scopeAtlas<
   const inPeriod = (e: E) =>
     e.kind === "place" ||
     ((e.kind === "event" ? e.startYear : e.endYear) ?? atlas.minYear) >= atlas.minYear;
-  const inRegion = ([x, y]: readonly number[], [west, south, east, north] = region!) =>
-    x! >= west && x! <= east && y! >= south && y! <= north;
   // Bataille : sphère de l'atlas et lieu dans son cadre. L'Empire britannique est dans l'atlas
   // européen, ses batailles en Inde n'y sont pas. De même pour un monument : le Mont-Cassin, où
   // des Américains ont combattu, n'est pas dans l'atlas des Amériques.
@@ -64,7 +64,7 @@ export function scopeAtlas<
       !region ||
       !e.location ||
       !e.spheres?.length ||
-      inRegion(e.location));
+      inRegion(e.location, region, outside));
   const entities = data.graph.entities.filter((e) => placed(e) && inPeriod(e));
   const kept = new Set(entities.map((e) => e.wikidataId));
   // Relation gardée si ses deux bouts sont connus : entité de l'atlas ou dynastie (de tout atlas,

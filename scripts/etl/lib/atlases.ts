@@ -5,7 +5,7 @@
  */
 import { ATLASES, type Atlas, type Sphere } from "../../../src/atlases/config";
 
-type Box = readonly [number, number, number, number];
+export type Box = readonly [number, number, number, number];
 
 export interface EtlAtlas {
   atlas: Atlas;
@@ -20,6 +20,22 @@ export interface EtlAtlas {
   gapArea: Box;
   /** Rapport de l'audit des vides. */
   gapsReport: string;
+  /**
+   * Parties de `clip` hors de l'atlas, pour les batailles, monuments et personnages : un
+   * rectangle autour de l'Afrique contient aussi le Levant et la Grèce (plan 2026-12-22).
+   */
+  outside?: readonly Box[];
+}
+
+/** Lieu dans le cadre d'un atlas : dans `clip` et hors des rectangles `outside`. */
+export function inRegion(
+  [x, y]: readonly number[],
+  clip: Box,
+  outside: readonly Box[] = [],
+): boolean {
+  const inBox = ([west, south, east, north]: Box) =>
+    x! >= west && x! <= east && y! >= south && y! <= north;
+  return inBox(clip) && !outside.some(inBox);
 }
 
 /** Réglages du pipeline propres à chaque atlas construit. */
@@ -44,6 +60,15 @@ const SETTINGS: Readonly<Record<string, Omit<EtlAtlas, "atlas">>> = {
     // Du cap Vert à la Somalie, de la Méditerranée au Cap, Madagascar compris.
     gapArea: [-18, -35, 51, 37],
     gapsReport: "docs/a-verifier/vides-carte-africain.md",
+    // Asie (Levant, Arabie, Mésopotamie, Iran), Europe du Sud et îles (Chypre, Crète, Sicile,
+    // Malte, Baléares), Espagne ; le Sinaï reste dans l'atlas.
+    outside: [
+      [35, 12.6, 66, 42],
+      [11.2, 35.6, 66, 42],
+      [19, 34.6, 66, 35.6],
+      [-30, 36, -1.5, 42],
+      [-1.5, 37.4, 11.2, 42],
+    ],
   },
   ameriques: {
     clip: [-170, -60, -25, 84],
