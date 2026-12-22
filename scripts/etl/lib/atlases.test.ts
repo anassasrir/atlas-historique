@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ATLASES, type Atlas } from "../../../src/atlases/config";
-import { etlAtlases, inAtlas, pipelineMinYear } from "./atlases";
+import { etlAtlases, inAtlas, pipelineMinYear, inRegion } from "./atlases";
 
 describe("atlas du pipeline", () => {
   it("atlas construits : ceux qui ne sont pas « bientôt disponibles »", () => {
@@ -26,5 +26,23 @@ describe("atlas du pipeline", () => {
     expect(inAtlas(["muslim"], eu)).toBe(false);
     expect(inAtlas([], eu)).toBe(false);
     expect(inAtlas(["asian"], { spheres: [] } as unknown as Atlas)).toBe(true);
+  });
+});
+
+describe("inRegion", () => {
+  it("cadre de l'atlas africain : le Caire et Gaza oui, Megiddo, Marathon et Almería non", () => {
+    const africa = etlAtlases().find((a) => a.atlas.slug === "africain")!;
+    const at = (lon: number, lat: number) => inRegion([lon, lat], africa.clip, africa.outside);
+    expect(at(31.2, 30)).toBe(true);
+    expect(at(34.4, 31.5)).toBe(true);
+    expect(at(10.2, 36.8)).toBe(true);
+    expect(at(35.2, 32.6)).toBe(false);
+    expect(at(23.9, 38.1)).toBe(false);
+    expect(at(-2.4, 36.8)).toBe(false);
+  });
+
+  it("sans rectangle exclu : le cadre seul", () => {
+    expect(inRegion([5, 5], [0, 0, 10, 10])).toBe(true);
+    expect(inRegion([11, 5], [0, 0, 10, 10])).toBe(false);
   });
 });

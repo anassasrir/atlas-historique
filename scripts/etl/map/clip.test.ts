@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clipRing, clipToBox } from "./clip";
+import { clipRing, clipToBox, eraseBoxes } from "./clip";
 
 type Ring = [number, number][];
 const square = (x: number, y: number, size: number): Ring => [
@@ -68,5 +68,38 @@ describe("clipToBox", () => {
       },
     };
     expect(clipToBox([feature], BOX)[0]).toBe(feature);
+  });
+});
+
+describe("eraseBoxes", () => {
+  const square = (slug: string, [w, s, e, n]: number[]) => ({
+    properties: { slug },
+    geometry: {
+      type: "Polygon" as const,
+      coordinates: [
+        [
+          [w, s],
+          [e, s],
+          [e, n],
+          [w, n],
+          [w, s],
+        ] as [number, number][],
+      ],
+    },
+  });
+
+  it("retire les rectangles, garde les propriétés, supprime les formes entièrement retirées", async () => {
+    const out = await eraseBoxes(
+      [square("egypte", [25, 22, 40, 32]), square("arabie", [36, 15, 50, 30])],
+      [[35, 12.6, 66, 42]],
+    );
+    expect(out.map((f) => f.properties.slug)).toEqual(["egypte"]);
+    const xs = out[0]!.geometry.coordinates.flat(2).filter((_, i) => i % 2 === 0) as number[];
+    expect(Math.max(...xs)).toBe(35);
+  });
+
+  it("sans rectangle : formes inchangées", async () => {
+    const a = square("a", [0, 0, 1, 1]);
+    expect(await eraseBoxes([a], [])).toEqual([a]);
   });
 });

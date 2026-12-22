@@ -24,10 +24,10 @@ import { mapLayers } from "./map/layers";
 import { fillArabicNames, fillFrenchNames } from "./map/names";
 import { mapPanel } from "./map/panel";
 import { mapWorks, markCulture, type BuiltWork } from "./map/works";
-import { etlAtlases, inAtlas } from "./lib/atlases";
+import { etlAtlases, inAtlas, inRegion } from "./lib/atlases";
 import { downloadLocked, type LockedSource } from "./lib/download";
 import { clampYears, inAtlasExtent, scopeAtlas } from "./map/scope";
-import { clipToBox } from "./map/clip";
+import { clipToBox, eraseBoxes } from "./map/clip";
 import { readSources } from "./sources";
 import { readTradeRoutes } from "./trade-routes";
 import {
@@ -115,13 +115,17 @@ async function main() {
   const works = JSON.parse(readFileSync("data/build/works.json", "utf8")) as BuiltWork[];
   const maxYear = new Date().getUTCFullYear();
 
-  for (const { atlas, clip, clipTerritories } of etlAtlases()) {
+  for (const { atlas, clip, clipTerritories, outside } of etlAtlases()) {
     const base = `public/atlas/${atlas.slug}`;
     // Données construites non typées (JSON) : la part de l'atlas garde leur forme.
-    const scoped = scopeAtlas(atlas, built, clip) as typeof built;
+    const scoped = scopeAtlas(atlas, built, clip, outside) as typeof built;
     const { polities, graph, points } = scoped;
+    // Atlas régional : formes coupées au cadre, puis privées des parties hors de l'atlas.
     const territories = clipTerritories
-      ? clipToBox(scoped.territories as Parameters<typeof clipToBox>[0], clip)
+      ? await eraseBoxes(
+          clipToBox(scoped.territories as Parameters<typeof clipToBox>[0], clip),
+          outside ?? [],
+        )
       : scoped.territories;
     mkdirSync(base, { recursive: true });
     // Fichier entier pour les fiches (serveur), un fichier par siècle pour la carte.
@@ -139,11 +143,8 @@ async function main() {
     write(`${base}/polities.json`, mapPolities(polities, media));
     // Personnages : dynastie du territoire où se trouve leur lieu principal (plan 2026-12-13).
     // Atlas régional : lieu dans son cadre seulement (un souverain partagé enterré ailleurs, non).
-    const [west, south, east, north] = clip;
     const inFrame = (at: [number, number] | null) =>
-      !clipTerritories ||
-      !at ||
-      (at[0] >= west && at[0] <= east && at[1] >= south && at[1] <= north);
+      !clipTerritories || !at || inRegion(at, clip, outside);
     const figureLinks = linkFigures(
       graph.entities.filter(
         (e: { notability?: number; location: [number, number] | null }) =>
@@ -176,9 +177,7 @@ async function main() {
     // l'océan Indien n'ont rien à faire dans l'atlas des Amériques.
     // Une route rangée dans des atlas précis (`spheres`) n'est montrée que par eux.
     const atlasRoutes = routes.filter((r) =>
-      r.spheres
-        ? inAtlas(r.spheres, atlas)
-        : r.path.some(([x, y]) => x >= west && x <= east && y >= south && y <= north),
+      r.spheres ? inAtlas(r.spheres, atlas) : r.path.some((at) => inRegion(at, clip, outside)),
     );
     const layers = {
       graph,
@@ -217,8 +216,11 @@ async function main() {
     const polityNames = new Map(
       (built.polities as { slug: string; name: Localized }[]).map((p) => [p.slug, p.name]),
     );
+    // Repères et zones : dans l'étendue de la carte, et hors des parties exclues du cadre.
     const local = inAtlasExtent(
-      points as Parameters<typeof mapPoints>[0],
+      (points as Parameters<typeof mapPoints>[0]).filter(
+        (p) => !outside || inRegion([p.lon, p.lat], clip, outside),
+      ),
       zones.features as Parameters<typeof mapZones>[0],
       atlas.extent,
     );
