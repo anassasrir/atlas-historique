@@ -4,6 +4,36 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.10.0] — 2026-12-22 — Atlas du monde juif
+
+### En bref
+
+Dernier atlas religieux du portail : les royaumes d'Israël et de Juda, la Judée hasmonéenne et hérodienne, Himyar (380-525) et l'État d'Israël, avec quinze synagogues et lieux saints de la diaspora, de Doura Europos à Newport. Les dix atlas du portail sont ouverts.
+
+### Comment tester
+
+- `/fr` : vue « Par religion », les cinq atlas religieux ouverts, plus de « Bientôt disponible ».
+- `/fr/juif?annee=-800` : royaumes d'Israël et de Juda.
+- `/fr/juif?annee=450` puis `?annee=550` : Himyar n'y est qu'entre 380 et 525.
+- `/fr/juif?annee=1700` : calque des monuments, synagogues d'Amsterdam, de Cochin, de Prague.
+
+### Limites connues
+
+- **Communautés sans État** : l'histoire juive est surtout celle de communautés ; elles n'apparaissent que par leurs synagogues (AV-J-1-001).
+- **Khazars et Adiabène écartés** : conversion débattue ou limitée à la maison royale.
+
+### Détails
+
+#### Nouveautés
+
+- Atlas du monde juif (1050 av. J.-C. – aujourd'hui) : thème, emblème (menorah), ères (AV-J-1-003), fiches et recherche.
+- Dernière année d'un État dans l'atlas de sa religion (`to` dans `polity-religions.csv`).
+- 13 synagogues et lieux saints ajoutés, sphère juive pour deux synagogues existantes (AV-J-1-002) ; ils apparaissent aussi dans les atlas régionaux.
+
+#### Corrections
+
+- Portail : la ligne « Bientôt disponible » est masquée quand tous les atlas sont ouverts.
+
 ## [1.9.0] — 2026-12-22 — Atlas des mondes bouddhiste et hindou
 
 ### En bref
