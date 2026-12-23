@@ -27,6 +27,7 @@ describe("échelle et tailles", () => {
     expect(labelSize(48, "polity")).toBe(12);
     expect(labelSize(400, "polity")).toBe(18);
     expect(labelSize(0, "point")).toBe(11);
+    expect(labelSize(0, "zone")).toBe(11);
     expect(labelSize(0, "sea")).toBe(12);
     expect(textWidth("ABCD", 10)).toBeCloseTo(27.2);
   });
@@ -48,6 +49,23 @@ describe("placeLabels", () => {
     );
     expect(placed.map((p) => p.key)).toEqual(["GRAND", "SERRE", "MER MÉDITERRANÉE"]);
     expect(placed[0]?.size).toBe(18);
+  });
+
+  it("le nom d'une zone reconstituée s'écrit sans territoire inscrit", () => {
+    const placed = placeLabels([{ ...label("Samis", 200, 0, 1), kind: "zone" }], 400, 400);
+    expect(placed.map((p) => p.key)).toEqual(["Samis"]);
+  });
+
+  it("une même clé à plusieurs places : la première qui tient, une seule fois", () => {
+    const zone = (x: number, priority: number): LabelCandidate => ({
+      ...label("Maghraouas", x, 0, priority),
+      kind: "zone",
+    });
+    // Centre sous la frise (obstacle), puis siège libre, puis autre siège libre.
+    const placed = placeLabels([zone(100, 3), zone(250, 2), zone(350, 1)], 400, 400, [
+      [50, 50, 150, 150],
+    ]);
+    expect(placed.map((p) => p.x)).toEqual([250]);
   });
 
   it("un nom sur deux lignes compte sa seconde ligne", () => {

@@ -19,10 +19,11 @@ export interface LabelCandidate {
   /** Plus grand d'abord en cas de chevauchement. */
   priority: number;
   /**
-   * Repère nommé (`point`) : nom écrit sous le rond, sans territoire ; personnage célèbre
-   * (`figure`) : nom sous son médaillon.
+   * Repère nommé (`point`) : nom écrit sous le rond, sans territoire ; repère à zone reconstituée
+   * (`zone`) : nom seul au centre de la zone, sans rond ; personnage célèbre (`figure`) : nom sous
+   * son médaillon.
    */
-  kind: "polity" | "neighbour" | "point" | "sea" | "figure";
+  kind: "polity" | "neighbour" | "point" | "zone" | "sea" | "figure";
 }
 
 export interface PlacedLabel extends LabelCandidate {
@@ -36,7 +37,7 @@ export const textWidth = (text: string, size: number) => text.length * size * 0.
 export const labelSize = (radius: number, kind: LabelCandidate["kind"]) =>
   kind === "sea"
     ? 12
-    : kind === "point" || kind === "figure"
+    : kind === "point" || kind === "zone" || kind === "figure"
       ? 11
       : Math.round(Math.min(18, Math.max(10, radius / 4)));
 
@@ -54,7 +55,8 @@ const intersects = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3]
 
 /**
  * Noms à écrire : ceux qui tiennent dans leur territoire et dans la carte, sans chevauchement
- * entre eux ni avec les encarts posés sur la carte (légende), les plus prioritaires d'abord.
+ * entre eux ni avec les encarts posés sur la carte (légende), les plus prioritaires d'abord. Une
+ * même clé peut proposer plusieurs places (zone : centre, puis sièges) : la première qui tient.
  */
 export function placeLabels(
   candidates: readonly LabelCandidate[],
@@ -64,10 +66,11 @@ export function placeLabels(
 ): PlacedLabel[] {
   const placed: (PlacedLabel & { box: Box })[] = [];
   for (const c of [...candidates].sort((a, b) => b.priority - a.priority)) {
+    if (placed.some((p) => p.key === c.key)) continue;
     const size = labelSize(c.radius, c.kind);
     const w = Math.max(...c.lines.map((l, i) => textWidth(l, i === 0 ? size : size * 0.75)));
     const h = size * 1.3 * c.lines.length;
-    const free = c.kind === "sea" || c.kind === "point" || c.kind === "figure";
+    const free = c.kind === "sea" || c.kind === "point" || c.kind === "zone" || c.kind === "figure";
     if (!free && (c.radius < MIN_RADIUS || w > c.radius * MAX_OVERFLOW)) continue;
     const box: Box = [c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2];
     if (box[0] < 0 || box[1] < 0 || box[2] > width || box[3] > height) continue;
