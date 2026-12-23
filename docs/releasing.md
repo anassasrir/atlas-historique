@@ -4,7 +4,7 @@ La version unique est le champ `version` de `package.json` (SemVer). Elle est af
 
 ## Mise en production
 
-La production (https://atlas-historique.vercel.app) est déployée par Vercel à chaque fusion sur `main`. Rien d'autre n'est à lancer pour la carte : ses données (`public/atlas/`) sont versionnées et servies telles quelles.
+La production (https://atlas-historique.vercel.app) est déployée par Vercel à chaque fusion sur `main`. Rien d'autre n'est à lancer pour la carte : ses données (`public/atlas/`) sont versionnées et servies telles quelles. Les branches et les PR n'ont pas d'aperçu Vercel (`git.deploymentEnabled` dans `vercel.json`) : chaque build stocke environ 28 000 pages, et les aperçus doublaient le stockage (quota gratuit de 10 Go dépassé en décembre 2026) tout en retardant la production. Les tests e2e de la CI tiennent lieu de vérification avant fusion.
 
 La base de données (Neon) ne sert qu'à `/api/health` et aux futures fiches (étape 4). Quand `data/build/` a changé (nouvelles dynasties, personnages…), la mettre à jour depuis un poste qui a les données construites :
 
