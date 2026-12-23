@@ -60,6 +60,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | Libellés fiche et page    | v1.18.1          |
 | Texte des pages mobile    | v1.18.2          |
 | Noms des zones            | v1.19.0          |
+| Couleurs du portail       | v1.20.0          |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 

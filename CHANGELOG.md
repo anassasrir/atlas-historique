@@ -4,6 +4,30 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.20.0] — 2026-12-23 — Couleurs, ordre et atlas mondial au portail
+
+### En bref
+
+Chaque atlas a maintenant sa propre teinte, la même sur l'accueil, sur la carte du portail et dans ses pages : avant, quatre atlas partageaient un brun presque noir (Afrique, Asie, bouddhiste, hindou) et deux un bleu nuit (Europe, chrétien). Les atlas sont classés du plus ancien au plus récent. L'atlas mondial a un bandeau en tête de page, sur téléphone comme sur ordinateur, avant le choix « Par région / Par religion ».
+
+### Comment tester
+
+- `/fr` sur ordinateur : bandeau « Atlas mondial » et bouton « Ouvrir la carte du monde », puis « Ou un atlas en particulier » et le choix sur une seule ligne ; la carte aux nouvelles couleurs (Afrique ocre, Asie cramoisie, Europe bleu roi, Amériques jade).
+- `/fr` sur téléphone : le bandeau, puis Afrique, Asie, Amériques, Europe, Océanie ; « Par religion » : hindou, juif, bouddhiste, chrétien, musulman.
+- Ouvrir un atlas (`/fr/hindou`, `/fr/chretien`) : ses pages et sa carte prennent sa nouvelle teinte.
+- `/fr/design` : contrastes AA de chaque thème.
+
+### Détails
+
+#### Interface
+
+- Thèmes `african`, `asian`, `americas`, `european`, `hindu`, `jewish`, `buddhist`, `christian` : nouvelles palettes, contraste AA vérifié (`themes.test.ts`). Portail, mondial et musulman inchangés.
+- `portal.colors` : teintes de la carte du portail accordées aux thèmes.
+- `REGION_ENTRIES`, `RELIGION_ENTRIES` : classés par première année de la frise.
+- `WorldBanner` remplace la carte « Explorer » du téléphone et le bouton « Atlas mondial » de l'ordinateur ; messages `portal.openWorld`, `portal.worldMeta`, `portal.orPick` (fr, en, ar).
+- Choix « Par région / Par religion » sans retour à la ligne.
+- Survol d'une aire du portail : sa teinte en vif (`portal.colors.highlight`), et non plus la couleur de son bouton (le chrétien devenait or comme le bouddhiste, l'hindou orange).
+
 ## [1.19.0] — 2026-12-23 — Noms des peuples sans frontière connue
 
 ### En bref
