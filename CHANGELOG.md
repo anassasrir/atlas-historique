@@ -4,6 +4,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.16.0] — 2026-12-23 — Fiche à sections sur téléphone
+
+### En bref
+
+Sur téléphone, la fiche d'une dynastie ouverte depuis la carte a, sous son titre, des puces qui mènent à ses sections (Résumé, Portraits, Règnes, Batailles, Personnages). L'image est moins haute, pour laisser voir le texte dès l'ouverture.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman?annee=1099` : toucher le Maroc, « Voir la fiche complète », puis la puce « Batailles » : la fiche défile jusqu'aux batailles.
+
+### Détails
+
+#### Interface
+
+- Puces des sections dans la feuille (`PanelShell`, propriété `sections`).
+- Image de la fiche en 16:7 dans la feuille (16:10 sur ordinateur).
+
 ## [1.15.0] — 2026-12-23 — Carte sur téléphone
 
 ### En bref
