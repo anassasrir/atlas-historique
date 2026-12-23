@@ -1,6 +1,6 @@
 /**
- * Sommaire d'une page longue sur téléphone : puces qui mènent aux sections, collées en haut de
- * l'écran pendant la lecture. Masqué sur grand écran, où les colonnes tiennent sans défiler.
+ * Sommaire d'une page longue sur téléphone : puces qui mènent aux sections, en tête de l'article,
+ * à la ligne (aucun défilement de côté). Masqué sur grand écran, où les colonnes tiennent.
  */
 export function SectionNav({
   label,
@@ -14,7 +14,7 @@ export function SectionNav({
     <nav
       aria-label={label}
       data-testid="section-nav"
-      className="border-line bg-surface/95 sticky top-0 z-10 -mx-5 mt-4 flex [scrollbar-width:none] gap-1.5 overflow-x-auto border-y px-5 py-2 backdrop-blur md:-mx-8 md:px-8 lg:hidden"
+      className="border-line mt-4 flex flex-wrap gap-1.5 border-y py-3 lg:hidden"
     >
       {items.map((item) => (
         <a
