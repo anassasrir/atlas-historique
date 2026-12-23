@@ -34,6 +34,12 @@ import {
   LAYER_SOURCES,
   POLITY_PALETTE,
   TERRITORY_LAYERS,
+  pointsFilter,
+  zoneLineOpacity,
+  hiddenSeats,
+  withSeats,
+  zoneAnchors,
+  type ZoneGeometry,
   centuryOf,
   colorPoints,
   highlightFilter,
@@ -103,7 +109,10 @@ type Hover = (
 type Collection = { type: "FeatureCollection"; features: unknown[] };
 type Neighbours = { type: "FeatureCollection"; features: { properties: NeighbourProps }[] };
 /** Zones reconstituées : propriétés des repères, plus la couleur de la dynastie. */
-type Zones = { type: "FeatureCollection"; features: { properties: PointProps }[] };
+type Zones = {
+  type: "FeatureCollection";
+  features: { properties: PointProps; geometry?: ZoneGeometry }[];
+};
 type Points = {
   type: "FeatureCollection";
   features: { properties: PointProps; geometry: { coordinates: [number, number] } }[];
@@ -235,6 +244,11 @@ export function AtlasMap({
   }, [pinned]);
   // Après 2024, dernière année des données, la carte garde les derniers territoires connus.
   const shapeYear = mapYear(year);
+  // Sièges que leur zone reconstituée remplace : nom au centre de la zone, sans rond.
+  const hidden = useMemo(
+    () => hiddenSeats(points?.features ?? [], zones?.features ?? [], shapeYear),
+    [points, zones, shapeYear],
+  );
   const yearRef = useRef(year);
   useEffect(() => {
     yearRef.current = year;
@@ -535,8 +549,13 @@ export function AtlasMap({
           instance.getCanvas().style.cursor = "";
           return null;
         }
-        const onPoint =
-          instance.queryRenderedFeatures(event.point, { layers: ["points"] }).length > 0;
+        // Rond d'un repère : attrapé avec une marge, pour le doigt.
+        const near: [[number, number], [number, number]] = [
+          [x - HIT_MARGIN, y - HIT_MARGIN],
+          [x + HIT_MARGIN, y + HIT_MARGIN],
+        ];
+        const pointHit = instance.queryRenderedFeatures(near, { layers: ["points"] })[0];
+        const onPoint = pointHit !== undefined;
         const marker = onPoint
           ? undefined
           : instance.queryRenderedFeatures(
@@ -549,7 +568,9 @@ export function AtlasMap({
         // Territoires superposés : le plus petit l'emporte, comme au dessin (fill-sort-key).
         const under = marker
           ? []
-          : instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS });
+          : onPoint
+            ? [pointHit]
+            : instance.queryRenderedFeatures(event.point, { layers: HOVER_LAYERS });
         const feature =
           marker ??
           (under[0]?.layer.id === "territories-fill" ? smallestTerritory(under) : under[0]);
@@ -872,6 +893,7 @@ export function AtlasMap({
     const instance = map.current;
     if (!ready || !instance) return;
     for (const id of TERRITORY_LAYERS) instance.setFilter(id, yearFilter(shapeYear));
+    instance.setFilter("points", pointsFilter(shapeYear, hidden));
     instance.setFilter("territories-highlight", highlightFilter(shapeYear, highlighted));
     instance.setFilter("territories-occupied", occupiedFilter(shapeYear));
     instance.setFilter("territories-hatch", subordinateFilter(shapeYear));
@@ -879,7 +901,14 @@ export function AtlasMap({
       "neighbours-highlight",
       neighbourHighlightFilter(shapeYear, highlightedNeighbour),
     );
-  }, [shapeYear, ready, highlighted, highlightedNeighbour]);
+  }, [shapeYear, ready, highlighted, highlightedNeighbour, hidden]);
+
+  // Téléphone : contour des zones grises caché à l'échelle du continent.
+  useEffect(() => {
+    const instance = map.current;
+    if (!ready || !instance) return;
+    instance.setPaintProperty("zones-line", "line-opacity", zoneLineOpacity(compact));
+  }, [ready, compact]);
 
   // Calques de l'année : batailles de la décennie, monuments construits,
   // capitales et routes en place.
@@ -975,10 +1004,21 @@ export function AtlasMap({
         p.lr! * scale,
       );
     // Repères nommés : nom et siège sous le rond (rayon 7 px), un repère par siège. Aucun nom
-    // n'est écrit sur un rond.
+    // n'est écrit sur un rond. Repère à zone reconstituée : son nom une seule fois, au centre de
+    // sa plus grande zone de l'année ; un siège resté visible garde son rond, son nom et son lieu.
     const markers: Box[] = [];
+    const anchors = zoneAnchors(zones?.features ?? [], shapeYear);
+    // Sièges cachés par leur zone : place de repli du nom quand le centre de la zone est hors de
+    // l'écran (zoom serré sur Fès).
+    const seatsOf = new Map<string, { x: number; y: number }[]>();
     for (const { properties: p, geometry } of points?.features ?? []) {
       if (p.from > shapeYear || shapeYear > p.to) continue;
+      if (hidden.includes(p.k ?? -1)) {
+        const list = seatsOf.get(p.slug) ?? [];
+        list.push(projectPoint(geometry.coordinates, camera));
+        seatsOf.set(p.slug, list);
+        continue;
+      }
       const place = { fr: p.pfr, en: p.pen, ar: p.par }[locale];
       const lines = [capitalize(p[locale] || p.en), ...(place ? [place] : [])];
       const { x, y } = projectPoint(geometry.coordinates, camera);
@@ -992,6 +1032,27 @@ export function AtlasMap({
         kind: "point",
         priority: 600_000,
       });
+    }
+    const named = new Set<string>();
+    for (const { properties: p } of zones?.features ?? []) {
+      const at = anchors.get(p.slug);
+      if (!at || named.has(p.slug)) continue;
+      named.add(p.slug);
+      const slug = p.slug;
+      // Sous les mers, repères de l'œil ; les États de l'atlas avant les voisins. Le centre de la
+      // zone d'abord, puis ses sièges (centre hors de l'écran ou sous la frise).
+      const priority = p.atlas ? 450_000 : 440_000;
+      [projectPoint(at, camera), ...(seatsOf.get(slug) ?? [])].forEach(({ x, y }, i) =>
+        candidates.push({
+          key: `z:${slug}`,
+          x,
+          y,
+          radius: 0,
+          lines: [capitalize(p[locale] || p.en)],
+          kind: "zone",
+          priority: priority - i,
+        }),
+      );
     }
     for (const sea of SEAS)
       add(`s:${sea.key}`, [...sea.at], 0, [t(`seas.${sea.key}`)], "sea", 500_000);
@@ -1041,6 +1102,8 @@ export function AtlasMap({
     territories,
     neighbours,
     points,
+    hidden,
+    zones,
     year,
     polities,
     locale,
@@ -1113,9 +1176,11 @@ export function AtlasMap({
                 ? "font-body text-muted/80 italic"
                 : label.kind === "figure"
                   ? "font-body font-semibold text-[#d9c2f0]"
-                  : label.kind === "neighbour" || label.kind === "point"
-                    ? "font-body text-muted/75 font-semibold tracking-wide"
-                    : "font-body text-text font-bold tracking-wide"
+                  : label.kind === "zone"
+                    ? "font-body text-muted/80 font-semibold italic"
+                    : label.kind === "neighbour" || label.kind === "point"
+                      ? "font-body text-muted/75 font-semibold tracking-wide"
+                      : "font-body text-text font-bold tracking-wide"
             }`}
             style={{
               left: label.x,
@@ -1359,52 +1424,54 @@ export function AtlasMap({
               </p>
             </>
           ) : tip.kind === "point" ? (
-            <>
-              <p className="text-text flex items-center gap-2 font-semibold">
-                <span
-                  aria-hidden="true"
-                  className={`inline-block size-3 shrink-0 rounded-full ${
-                    tip.props.atlas ? "bg-accent" : "bg-muted"
-                  }`}
-                  style={
-                    tip.props.atlas && zoneColor.has(tip.props.slug)
-                      ? { backgroundColor: POLITY_PALETTE[zoneColor.get(tip.props.slug)!] }
-                      : undefined
-                  }
-                />
-                {capitalize(tip.props[locale] || tip.props.en)}
-              </p>
-              {(() => {
-                const place = { fr: tip.props.pfr, en: tip.props.pen, ar: tip.props.par }[locale];
-                return place ? (
-                  <p data-testid="map-seat" className="text-muted">
-                    {t(tip.props.approx ? "seats" : "seat", {
-                      place,
-                      start: tip.props.start,
-                      end: tip.props.end,
-                    })}
-                  </p>
-                ) : (
-                  <p className="text-muted" dir="ltr">
-                    {t("dates", {
-                      start: yearText(tip.props.start, locale),
-                      end: yearText(tip.props.end, locale),
-                    })}
-                  </p>
-                );
-              })()}
-              <p data-testid="map-extent" className="text-muted text-xs">
-                {t(tip.props.approx ? "extentApprox" : "extentUnknown")}
-              </p>
-              {!tip.props.atlas && (
-                <p className="text-muted text-xs">{t("neighbour", { atlas: atlas.slug })}</p>
-              )}
-              {tip.props.src && (
-                <p data-testid="map-point-source" className="text-muted mt-1 text-xs">
-                  {t("pointSource", { source: tip.props.src })}
+            ((props: PointProps) => (
+              <>
+                <p className="text-text flex items-center gap-2 font-semibold">
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block size-3 shrink-0 rounded-full ${
+                      props.atlas ? "bg-accent" : "bg-muted"
+                    }`}
+                    style={
+                      props.atlas && zoneColor.has(props.slug)
+                        ? { backgroundColor: POLITY_PALETTE[zoneColor.get(props.slug)!] }
+                        : undefined
+                    }
+                  />
+                  {capitalize(props[locale] || props.en)}
                 </p>
-              )}
-            </>
+                {(() => {
+                  const place = { fr: props.pfr, en: props.pen, ar: props.par }[locale];
+                  return place ? (
+                    <p data-testid="map-seat" className="text-muted">
+                      {t(props.approx ? "seats" : "seat", {
+                        place,
+                        start: props.start,
+                        end: props.end,
+                      })}
+                    </p>
+                  ) : (
+                    <p className="text-muted" dir="ltr">
+                      {t("dates", {
+                        start: yearText(props.start, locale),
+                        end: yearText(props.end, locale),
+                      })}
+                    </p>
+                  );
+                })()}
+                <p data-testid="map-extent" className="text-muted text-xs">
+                  {t(props.approx ? "extentApprox" : "extentUnknown")}
+                </p>
+                {!props.atlas && (
+                  <p className="text-muted text-xs">{t("neighbour", { atlas: atlas.slug })}</p>
+                )}
+                {props.src && (
+                  <p data-testid="map-point-source" className="text-muted mt-1 text-xs">
+                    {t("pointSource", { source: props.src })}
+                  </p>
+                )}
+              </>
+            ))(tip.props.approx ? withSeats(tip.props, shownPoints) : tip.props)
           ) : (
             <>
               <p className="text-text flex items-center gap-2 font-semibold">

@@ -173,6 +173,16 @@ test.describe("téléphone", () => {
     await expect(page.locator("#souverains")).toBeInViewport();
   });
 
+  test("peuples sans frontière connue : un nom par zone, au lieu de ronds", async ({ page }) => {
+    await page.goto("/fr/musulman?annee=800&calques=&z=2.6&c=15,55");
+    await expect(page.getByTestId("atlas-map")).toHaveAttribute("data-ready", "true", {
+      timeout: MAP_READY,
+    });
+    const labels = page.getByTestId("map-labels");
+    await expect(labels.locator('[data-label="z:samis"]')).toHaveText("Samis");
+    await expect(labels.locator('[data-label^="m:samis:"]')).toHaveCount(0);
+  });
+
   test("pages d'entité : texte resserré, sans défilement latéral", async ({ page }) => {
     for (const url of [
       "/fr/musulman/dynasties/abbassides",

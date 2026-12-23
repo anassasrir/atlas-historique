@@ -185,7 +185,7 @@ test.describe("repères nommés par siège", () => {
       await expect(tooltip.getByTestId("map-seat")).toContainText("Fès", { timeout: 500 });
     }).toPass({ timeout: 10_000 });
     await expect(tooltip).toContainText("Maghraouas");
-    await expect(tooltip.getByTestId("map-seat")).toContainText("987 – 1069");
+    await expect(tooltip.getByTestId("map-seat")).toContainText("1069");
     await expect(tooltip.getByTestId("map-point-source")).toContainText("Encyclopédie berbère");
 
     // Légende : une ligne par dynastie, même avec deux sièges ; fond sans frontière expliqué.
@@ -193,7 +193,7 @@ test.describe("repères nommés par siège", () => {
     await expect(legend.locator('[data-slug="maghraouas"]')).toHaveCount(1);
     await expect(legend.locator('[data-slug="banou-ifren"]')).toHaveCount(1);
     await expect(page.getByTestId("map-legend-unknown")).toContainText("Pas de frontière connue");
-    await expect(page.getByTestId("map-labels")).toContainText("Fès");
+    await expect(page.getByTestId("map-labels")).toContainText("Maghraouas");
   });
 
   test("Maghraouas : présents jusqu'à la prise de Fès en 1069, absents en 1070", async ({
