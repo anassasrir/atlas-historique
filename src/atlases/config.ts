@@ -327,9 +327,12 @@ const PORTAL_SOON: readonly PortalEntry[] = [
   },
 ];
 
-/** Vue « Par région » : les atlas qui ont une région, puis celles à venir. */
+/** Atlas du plus ancien au plus récent (première année de la frise) : l'ordre du portail. */
+const byAge = (atlases: readonly Atlas[]) => [...atlases].sort((a, b) => a.minYear - b.minYear);
+
+/** Vue « Par région » : les atlas qui ont une région, du plus ancien, puis celles à venir. */
 export const REGION_ENTRIES: readonly PortalEntry[] = [
-  ...ATLASES.flatMap(({ slug, status, portal }) =>
+  ...byAge(ATLASES).flatMap(({ slug, status, portal }) =>
     portal?.frame ? [{ slug, status, portal }] : [],
   ),
   ...PORTAL_SOON,
@@ -338,9 +341,10 @@ export const REGION_ENTRIES: readonly PortalEntry[] = [
 /**
  * Vue « Par religion ». Chaque atlas religieux a une aire tirée de ses données
  * (src/atlases/portal-area.json) et un nom posé sur un repère (pour les autres religions : Rome,
- * Jérusalem, Bénarès et Luoyang, premier temple bouddhique de Chine). Tous sont dans ATLASES.
+ * Jérusalem, Bénarès et Luoyang, premier temple bouddhique de Chine). Tous sont dans ATLASES ;
+ * du plus ancien au plus récent.
  */
-export const RELIGION_ENTRIES: readonly PortalEntry[] = ATLASES.flatMap(
+export const RELIGION_ENTRIES: readonly PortalEntry[] = byAge(ATLASES).flatMap(
   ({ slug, status, portal }) => (portal && !portal.frame ? [{ slug, status, portal }] : []),
 );
 
