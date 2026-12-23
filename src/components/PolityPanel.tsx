@@ -45,7 +45,7 @@ export interface PolityPanelProps {
   /** Ouvre la fiche d'un personnage célèbre (slug). */
   onFigure?: (slug: string) => void;
   ref?: Ref<HTMLElement>;
-  /** Titre de la fiche, focalisable (lien « Voir la fiche complète » de l'infobulle). */
+  /** Titre de la fiche, focalisable (lien « Ouvrir la fiche » de l'infobulle). */
   titleRef?: RefObject<HTMLHeadingElement | null>;
   /** Hauteur du bandeau posé en bas de la carte (frise) : la fiche s'arrête au-dessus. */
   bottomInset?: number;

@@ -101,7 +101,7 @@ test.describe("téléphone", () => {
     await expect(panel).toHaveCount(0);
   });
 
-  test("« Voir la fiche complète » ouvre la feuille depuis l'infobulle", async ({ page }) => {
+  test("« Ouvrir la fiche » ouvre la feuille depuis l'infobulle", async ({ page }) => {
     const at = await openMorocco(page);
     await page.touchscreen.tap(at.x, at.y);
     await page.getByTestId("map-see-full").tap();
