@@ -95,6 +95,7 @@ Disposition fixe, non configurable, choisie selon la largeur de l'écran (seuil 
 - colonne droite : dynasties contemporaines (plus longue période commune) ;
 - la fiche de la carte a un lien « Page de la dynastie → ».
 - sur téléphone : l'article d'abord (titre, période, bouton « Situer sur la carte interactive »), puis un sommaire en puces à la ligne (`SectionNav` : Portraits, Souverains, Batailles, Personnages, Culture, Monuments, Sources) ; la colonne d'identité et les contemporaines viennent après.
+- sur téléphone, toutes les pages (dynastie, personnage, bataille, lieu, index) : texte courant à 15 px, titre à 24 px, titres de section un cran plus petits, cadre à 16 px de marge (`PageLayout`, `PageTitle`) ; inchangé sur ordinateur.
 
 **Étape 4b, fait : pages des personnages.** `/[locale]/musulman/figures` (906 personnages par siècle de naissance, étoile pour les 175 personnages célèbres) et `/[locale]/musulman/figures/[id]` (2 718 pages). Domaine, vie en double calendrier, rôle, lieu principal, lien vers la page de la dynastie, contemporain mondial, biographie Wikipédia (2 ou 3 paragraphes), œuvres majeures, personnages contemporains (au moins 10 ans communs, les plus connus d'abord) et « Situer sur la carte » (milieu de la vie, sur le lieu principal). La page et la fiche de la carte portent le portrait ou la calligraphie quand il y en a un (voir « Illustrations »). Liens depuis la fiche de personnage de la carte (« Page du personnage → ») et depuis les figures liées des pages de dynastie.
 
