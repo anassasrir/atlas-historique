@@ -4,6 +4,24 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.18.2] — 2026-12-23 — Texte des pages sur téléphone
+
+### En bref
+
+Sur téléphone, les pages de dynastie, de personnage, de bataille et de lieu gardaient la taille de texte et les marges de l'ordinateur : le texte paraissait gros et serré. Le texte courant passe à 15 px, le titre à 24 px, les titres de section diminuent d'un cran et le cadre gagne environ 30 px de largeur utile. Rien ne change sur ordinateur.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman/dynasties/abbassides` : le résumé tient sur trois lignes, le sommaire sur deux.
+- `/ar/musulman/dynasties/abbassides` : même réglage de droite à gauche, sans défilement latéral.
+
+### Détails
+
+#### Interface
+
+- `PageLayout` : texte à 15 px et marges verticales réduites sous 768 px ; `PageTitle` et `SectionTitle` un cran plus petits ; cadre des pages d'entité à `p-4` ; puces du `SectionNav` resserrées.
+- Test e2e `mobile.spec` : tailles calculées et absence de défilement latéral, en fr et en ar.
+
 ## [1.18.1] — 2026-12-23 — Libellés fiche et page
 
 ### En bref

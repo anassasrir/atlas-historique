@@ -58,6 +58,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | Page de dynastie mobile   | v1.17.0          |
 | En-tête mobile            | v1.18.0          |
 | Libellés fiche et page    | v1.18.1          |
+| Texte des pages mobile    | v1.18.2          |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
