@@ -26,6 +26,7 @@ Maquette de référence : `docs/mockups/08-portail-carte.png`.
 
 - Calques **désactivés par défaut** : la carte s'ouvre sur les territoires seuls. Bouton « Tout afficher » / « Tout masquer » en tête de la barre des calques ; l'adresse garde la liste des calques affichés (`?calques=villes,batailles`), et rien quand aucun ne l'est.
 - Repères nommés (États sans forme connue) : petit point dans la couleur de l'État (celle de sa zone reconstituée), cerclé de sombre, qui grandit avec le zoom.
+- Zones reconstituées (v1.19.0) : le nom de l'État est écrit une fois, en italique, au centre de sa plus grande zone de l'année, et le point disparaît quand le siège est dans sa zone. Il reste quand le siège est hors de la zone ou sous la zone d'un autre État. Les zones des voisins hors de l'atlas n'ont plus qu'un contour fin en pointillés ; sur téléphone, ce contour n'apparaît qu'en zoomant (leurs noms restent). Toucher une zone ouvre l'infobulle, avec ses sièges et sa source.
 
 - Toggle **Villes & Centres intellectuels** (ex: Kairouan, Cordoue, Bagdad, Fès, Le Caire).
 - Toggle **Monuments & Architecture** (apparition à l'année de construction).
