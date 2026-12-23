@@ -163,7 +163,7 @@ export function PanelShell({ ref, titleRef, ...p }: PanelShellProps) {
         <nav
           aria-label={t("sections")}
           data-testid="panel-sections"
-          className="border-line flex shrink-0 [scrollbar-width:none] gap-1.5 overflow-x-auto border-b px-3 py-2"
+          className="border-line flex shrink-0 flex-wrap gap-1.5 border-b px-3 py-2"
         >
           {p.sections.map((section) => (
             <button
