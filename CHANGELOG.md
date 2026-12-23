@@ -4,6 +4,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.18.1] — 2026-12-23 — Libellés fiche et page
+
+### En bref
+
+Le même libellé désignait deux actions : « Voir la fiche complète » ouvrait la fiche de la carte, qui proposait à son tour « Fiche complète de la dynastie » vers la page entière. Désormais, la **fiche** est le panneau (ou la feuille sur téléphone) ouvert sur la carte, la **page** est la page entière de l'entité.
+
+### Comment tester
+
+- `/fr/musulman?annee=1099`, sur ordinateur : au survol des Almoravides, l'infobulle indique « Cliquer pour ouvrir la fiche » ; au clic, elle propose « Ouvrir la fiche » et la fiche se termine par « Page de la dynastie → ».
+- Sur téléphone : un appui épingle l'infobulle, « Ouvrir la fiche » ouvre la feuille, « Page de la dynastie → » mène à la page.
+- Calque des personnages : l'infobulle épinglée propose « Ouvrir la fiche » ; la fiche du personnage mène à « Page du personnage → ».
+- En anglais : « Open the profile », « Dynasty page → » ; en arabe : « فتح البطاقة », « صفحة السلالة ».
+
+### Détails
+
+#### Interface
+
+- Messages `map.seeFull`, `map.seeFullHint` (nouveau, indication au survol), `map.panel.fullPage`, `figures.see`, `figures.fullPage` en fr, en et ar ; flèche ajoutée au lien de la page du personnage.
+
 ## [1.18.0] — 2026-12-23 — En-tête sur téléphone
 
 ### En bref
