@@ -4,6 +4,26 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.15.0] — 2026-12-23 — Carte sur téléphone
+
+### En bref
+
+Sur téléphone, la carte prend tout l'écran : plus de pied de page, crédits repliés derrière le bouton (i). Les commandes passent dans une barre d'outils en bas, à portée de pouce : Frise, Calques, Légende, Recherche. La frise affiche l'année sur une ligne et l'ère en cours entre deux flèches ; repliée, elle laisse une pastille de l'année en haut de la carte.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman?annee=1099` : barre d'outils en bas ; la frise affiche « 1099 · 492-493 H » et « ‹ Sultanats › » ; les flèches mènent à l'ère précédente ou suivante.
+- « Frise » : la frise se replie, la pastille « 1099 · 492-493 H » apparaît en haut ; un appui la rouvre.
+- « Recherche » ouvre le champ de recherche ; « Calques » et « Légende » comme avant.
+
+### Détails
+
+#### Interface
+
+- Barre d'outils de la carte (`MapToolbar`), pastille de l'année, frise compacte (année courte, ère en cours entre deux flèches, sans défilement de côté).
+- Page de carte à la hauteur de l'écran visible, sans pied de page, crédits repliés.
+- La recherche s'ouvre aussi depuis une autre commande (`atlas:open-search`).
+
 ## [1.14.0] — 2026-12-23 — Accueil sur téléphone
 
 ### En bref
