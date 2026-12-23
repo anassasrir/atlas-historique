@@ -507,6 +507,8 @@
     "pause": "Pause",
     "hijriCentury": "{roman}{first, select, yes {er} other {e}} siècle H.",
     "editYear": "Saisir une année",
+    "prevEra": "Ère précédente",
+    "nextEra": "Ère suivante",
     "yearLineBce": "Année {year} av. J.-C. ({century} av. J.-C.)",
     "centuryBce": "{roman}{first, select, yes {er} other {e}} siècle av. J.-C."
   },

@@ -507,6 +507,8 @@
     "pause": "إيقاف",
     "hijriCentury": "القرن {n} هـ",
     "editYear": "إدخال سنة",
+    "prevEra": "الحقبة السابقة",
+    "nextEra": "الحقبة التالية",
     "yearLineBce": "سنة {year} ق.م ({century} ق.م)",
     "centuryBce": "القرن {n} ق.م"
   },
