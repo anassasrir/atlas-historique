@@ -21,7 +21,7 @@ export interface PortalRegion {
   /** Place de l'étiquette et de l'encart. */
   label: Anchor;
   panel: Anchor;
-  /** Teintes relevées sur la maquette ; l'accent sert aux titres et au bouton. */
+  /** Teintes de la carte du portail, celles du thème de l'atlas ; l'accent sert aux titres et au bouton. */
   colors: { land: string; sea: string; line: string; accent: string };
 }
 
@@ -107,7 +107,7 @@ export const ATLASES: readonly Atlas[] = [
       ],
       label: { at: [-19, -36], corner: "bottom-left" },
       panel: { at: [-22, -36], corner: "bottom-right" },
-      colors: { land: "#5e4c3b", sea: "#25211e", line: "#8a6c50", accent: "#e0b48a" },
+      colors: { land: "#7a4a1c", sea: "#221109", line: "#b8782e", accent: "#f0a868" },
     },
     calendars: ["gregorian"],
   },
@@ -148,7 +148,7 @@ export const ATLASES: readonly Atlas[] = [
       ],
       label: { at: [-12, 71], corner: "top-left" },
       panel: { at: [-14, 71], corner: "top-right" },
-      colors: { land: "#537392", sea: "#1b2939", line: "#94b2cf", accent: "#c9dff3" },
+      colors: { land: "#34418a", sea: "#141a44", line: "#6676c4", accent: "#c6cde2" },
     },
     calendars: ["gregorian"],
   },
@@ -197,7 +197,7 @@ export const ATLASES: readonly Atlas[] = [
       ],
       label: { at: [66, -11], corner: "bottom-left" },
       panel: { at: [165, -50], corner: "bottom-right" },
-      colors: { land: "#633731", sea: "#211d1e", line: "#a2564e", accent: "#e0958a" },
+      colors: { land: "#6e2129", sea: "#240d10", line: "#a8434c", accent: "#f08a76" },
     },
     calendars: ["gregorian"],
   },
@@ -215,7 +215,7 @@ export const ATLASES: readonly Atlas[] = [
       frame: [-138, -56, -33, 71],
       label: { at: [-132, 28], corner: "top-left" },
       panel: { at: [-178, -56], corner: "bottom-left" },
-      colors: { land: "#2e6464", sea: "#13272c", line: "#4b8685", accent: "#8fd8d2" },
+      colors: { land: "#1d5e56", sea: "#0b1f1d", line: "#3f9a8c", accent: "#7fdccb" },
     },
     calendars: ["gregorian"],
   },
@@ -234,7 +234,7 @@ export const ATLASES: readonly Atlas[] = [
     portal: {
       label: { at: [12.5, 41.9], corner: "bottom-right" },
       panel: { at: [-30, 60], corner: "top-right" },
-      colors: { land: "#4a6890", sea: "#18243a", line: "#7f9fc6", accent: "#8fb8e8" },
+      colors: { land: "#4f2e78", sea: "#1c1030", line: "#8560b8", accent: "#e5c47a" },
     },
     calendars: ["gregorian"],
   },
@@ -253,7 +253,7 @@ export const ATLASES: readonly Atlas[] = [
     portal: {
       label: { at: [112.5, 34.7], corner: "bottom-left" },
       panel: { at: [108, 32], corner: "top-left" },
-      colors: { land: "#7a5a22", sea: "#221a0e", line: "#b58a3a", accent: "#e9b44c" },
+      colors: { land: "#7a6118", sea: "#221a07", line: "#b8922e", accent: "#edbd45" },
     },
     calendars: ["gregorian"],
   },
@@ -272,7 +272,7 @@ export const ATLASES: readonly Atlas[] = [
     portal: {
       label: { at: [83, 25.3], corner: "top-left" },
       panel: { at: [80, 5], corner: "top-left" },
-      colors: { land: "#7d4630", sea: "#251a16", line: "#b9714e", accent: "#f08c5a" },
+      colors: { land: "#6e1f52", sea: "#260b1d", line: "#a8448a", accent: "#f6a24a" },
     },
     calendars: ["gregorian"],
   },
@@ -291,7 +291,7 @@ export const ATLASES: readonly Atlas[] = [
     portal: {
       label: { at: [35.2, 31.8], corner: "bottom-left" },
       panel: { at: [35, 28], corner: "top-left" },
-      colors: { land: "#5b4f7d", sea: "#1f1d2b", line: "#8f80bd", accent: "#c4b8ea" },
+      colors: { land: "#2e3d8a", sea: "#11143a", line: "#5e74c8", accent: "#a9c4f5" },
     },
     calendars: ["gregorian"],
   },
