@@ -92,7 +92,6 @@ export const TERRITORY_LAYERS = [
   "territories-line",
   "zones-fill",
   "zones-line",
-  "points",
   "contested-hatch",
   "contested-line",
 ] as const;
@@ -114,6 +113,138 @@ export interface PointProps extends NeighbourProps {
   /** Zone reconstituée autour des sièges (`zones.json`, décision 0006) : couleur de la dynastie. */
   approx?: boolean;
   color?: number;
+  /** Rang du repère (`colorPoints`) : clé de filtre des ronds cachés. */
+  k?: number;
+}
+
+type Ring = readonly (readonly number[])[];
+export type ZoneGeometry =
+  | { type: "Polygon"; coordinates: readonly Ring[] }
+  | { type: "MultiPolygon"; coordinates: readonly (readonly Ring[])[] };
+
+/** Centre de gravité et aire (en degrés carrés) d'un anneau. */
+function ringCentroid(ring: Ring): { at: [number, number]; area: number } {
+  let area = 0;
+  let cx = 0;
+  let cy = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i] as [number, number];
+    const [xj, yj] = ring[j] as [number, number];
+    const cross = xj * yi - xi * yj;
+    area += cross;
+    cx += (xj + xi) * cross;
+    cy += (yj + yi) * cross;
+  }
+  return area === 0
+    ? { at: [ring[0]![0]!, ring[0]![1]!], area: 0 }
+    : { at: [cx / (3 * area), cy / (3 * area)], area: Math.abs(area / 2) };
+}
+
+/**
+ * Où écrire le nom d'un repère à zone : centre de sa plus grande zone de l'année (la zone ne
+ * contient pas toujours le siège : l'Aurès après la conquête arabe).
+ */
+export function zoneAnchors(
+  zones: readonly {
+    properties: { slug: string; from: number; to: number };
+    geometry?: ZoneGeometry;
+  }[],
+  year: number,
+): Map<string, [number, number]> {
+  const best = new Map<string, { at: [number, number]; area: number }>();
+  for (const { properties: z, geometry } of zones) {
+    if (!geometry || z.from > year || year > z.to) continue;
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    for (const polygon of polygons) {
+      const outer = polygon[0];
+      if (!outer) continue;
+      const c = ringCentroid(outer);
+      if (c.area > (best.get(z.slug)?.area ?? -1)) best.set(z.slug, c);
+    }
+  }
+  return new Map([...best].map(([slug, { at }]) => [slug, at]));
+}
+
+/** Point dans un anneau (lancer de rayon). */
+function inRing([x, y]: readonly number[], ring: Ring): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i] as [number, number];
+    const [xj, yj] = ring[j] as [number, number];
+    if (yi > y! !== yj > y! && x! < ((xj - xi) * (y! - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/**
+ * Ronds à cacher à une année : sièges situés dans une zone de leur dynastie, qui porte déjà son
+ * nom. Un siège hors de sa zone (Gugé, zone rognée par le Tibet) ou aussi dans la zone d'un autre
+ * (Fès, Maghraouas sous les Ifrenides) garde son rond.
+ */
+export function hiddenSeats(
+  points: readonly {
+    properties: { slug: string; from: number; to: number; k?: number };
+    geometry: { coordinates: readonly number[] };
+  }[],
+  zones: readonly {
+    properties: { slug: string; from: number; to: number };
+    geometry?: ZoneGeometry;
+  }[],
+  year: number,
+): number[] {
+  const rings = new Map<string, Ring[]>();
+  for (const { properties: z, geometry } of zones) {
+    if (!geometry || z.from > year || year > z.to) continue;
+    const polygons = geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+    const list = rings.get(z.slug) ?? [];
+    for (const polygon of polygons) if (polygon[0]) list.push(polygon[0]);
+    rings.set(z.slug, list);
+  }
+  const within = (slug: string, at: readonly number[]) =>
+    (rings.get(slug) ?? []).some((ring) => inRing(at, ring));
+  return points.flatMap(({ properties: p, geometry }) =>
+    p.k !== undefined &&
+    p.from <= year &&
+    year <= p.to &&
+    within(p.slug, geometry.coordinates) &&
+    ![...rings.keys()].some((slug) => slug !== p.slug && within(slug, geometry.coordinates))
+      ? [p.k]
+      : [],
+  );
+}
+
+/** Ronds des repères à une année, sauf ceux que leur zone remplace. */
+export function pointsFilter(year: number, hidden: readonly number[]): ExpressionSpecification {
+  return ["all", yearFilter(year), ["!", ["in", ["get", "k"], ["literal", [...hidden]]]]];
+}
+
+/**
+ * Zones des États hors de l'atlas (gris) : contour discret ; sur téléphone, caché à l'échelle du
+ * continent (leurs noms restent). Les zones de l'atlas gardent leur contour.
+ */
+export function zoneLineOpacity(compact: boolean): ExpressionSpecification {
+  const grey = (o: number): ExpressionSpecification => ["case", ["get", "atlas"], 1, o];
+  return compact ? ["interpolate", ["linear"], ["zoom"], 3.5, grey(0), 4.5, grey(0.6)] : grey(0.6);
+}
+
+/**
+ * Infobulle d'une zone reconstituée : ses sièges (« Fès / Tlemcen ») et sa source viennent des
+ * repères de la même dynastie, puisque le rond n'est plus dessiné.
+ */
+export function withSeats(zone: PointProps, points: readonly PointProps[]): PointProps {
+  const seats = points.filter((p) => p.slug === zone.slug);
+  if (seats.length === 0) return zone;
+  const join = (key: "pfr" | "pen" | "par") => {
+    const places = [...new Set(seats.flatMap((p) => (p[key] ? [p[key]] : [])))];
+    return places.length > 0 ? places.join(" / ") : undefined;
+  };
+  return {
+    ...zone,
+    pfr: zone.pfr ?? join("pfr"),
+    pen: zone.pen ?? join("pen"),
+    par: zone.par ?? join("par"),
+    src: zone.src ?? seats.find((p) => p.src)?.src,
+  };
 }
 
 /** Repères visibles à une année. */
@@ -404,9 +535,10 @@ export function mapStyle(
         type: "fill",
         source: "zones",
         filter,
+        // Gris presque transparent : le contour suffit, et la zone reste touchable.
         paint: {
           "fill-color": ["case", ["get", "atlas"], color, theme.muted],
-          "fill-opacity": 0.28,
+          "fill-opacity": ["case", ["get", "atlas"], 0.28, 0.04],
         },
       },
       {
@@ -416,7 +548,8 @@ export function mapStyle(
         filter,
         paint: {
           "line-color": ["case", ["get", "atlas"], color, theme.muted],
-          "line-width": 1.2,
+          "line-width": ["case", ["get", "atlas"], 1.2, 0.8],
+          "line-opacity": zoneLineOpacity(false),
           "line-dasharray": [3, 2],
         },
       },
@@ -545,11 +678,11 @@ export function mapStyle(
         id: "points",
         type: "circle",
         source: "points",
-        filter,
+        filter: pointsFilter(year, []),
         // Discret : la couleur de l'État (comme ses zones), petit au loin, cerclé de sombre comme
         // un repère de carte ; plus de gros disques jaunes qui couvraient la vue du monde.
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 2.5, 4, 4, 7, 6],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, 3, 4, 5, 7, 7],
           "circle-color": ["case", ["get", "atlas"], color, theme.muted],
           "circle-opacity": 0.95,
           "circle-stroke-color": theme.bg,
@@ -585,17 +718,21 @@ export function mapStyle(
 export function colorPoints<F extends { properties: { slug: string } }>(
   points: { type: "FeatureCollection"; features: F[] },
   zones: readonly { properties: { slug: string; color?: number } }[],
-): { type: "FeatureCollection"; features: (F & { properties: { color: number } })[] } {
+): {
+  type: "FeatureCollection";
+  features: (F & { properties: { color: number; k: number } })[];
+} {
   const bySlug = new Map(zones.map((z) => [z.properties.slug, z.properties.color]));
   const hash = (slug: string) =>
     [...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % POLITY_PALETTE.length;
   return {
     ...points,
-    features: points.features.map((f) => ({
+    features: points.features.map((f, k) => ({
       ...f,
       properties: {
         ...f.properties,
         color: bySlug.get(f.properties.slug) ?? hash(f.properties.slug),
+        k,
       },
     })),
   };

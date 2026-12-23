@@ -9,10 +9,15 @@ import {
   mapStyle,
   neighbourHighlightFilter,
   occupiedFilter,
+  pointsFilter,
   subordinateFilter,
   visiblePoints,
   visiblePolities,
   yearFilter,
+  zoneLineOpacity,
+  hiddenSeats,
+  withSeats,
+  zoneAnchors,
   RELIEF_MAX_ZOOM,
   LAYER_HOVER,
   LAYER_IDS,
@@ -128,6 +133,114 @@ describe("visiblePoints", () => {
     expect(visiblePoints(features, 703).map((p) => p.slug)).toEqual(["aures"]);
     expect(visiblePoints(features, 757).map((p) => p.slug)).toEqual(["midrarides"]);
     expect(visiblePoints(features, 1000)).toEqual([]);
+  });
+});
+
+describe("repères à zone reconstituée", () => {
+  it("cache les sièges situés dans une zone de leur dynastie, pas les autres", () => {
+    const zones = [
+      {
+        properties: { slug: "samis", from: 500, to: 1500 },
+        geometry: {
+          type: "Polygon" as const,
+          coordinates: [
+            [
+              [0, 0],
+              [10, 0],
+              [10, 10],
+              [0, 10],
+              [0, 0],
+            ],
+          ],
+        },
+      },
+    ];
+    const seat = (slug: string, k: number, at: number[]) => ({
+      properties: { slug, from: 600, to: 900, k },
+      geometry: { coordinates: at },
+    });
+    const points = [seat("samis", 0, [5, 5]), seat("samis", 1, [20, 5]), seat("guge", 2, [5, 5])];
+    expect(hiddenSeats(points, zones, 700)).toEqual([0]);
+    // Siège aussi dans la zone d'un autre : le rond reste.
+    const other = { ...zones[0]!, properties: { slug: "kvenes", from: 500, to: 1500 } };
+    expect(hiddenSeats(points, [...zones, other], 700)).toEqual([]);
+    expect(hiddenSeats(points, zones, 1000)).toEqual([]);
+    expect(hiddenSeats(points, [], 700)).toEqual([]);
+  });
+
+  it("écrit le nom au centre de la plus grande zone de l'année", () => {
+    const square = (x: number, size: number) => [
+      [
+        [x, 0],
+        [x + size, 0],
+        [x + size, size],
+        [x, size],
+        [x, 0],
+      ],
+    ];
+    const zones = [
+      {
+        properties: { slug: "aures", from: 610, to: 681 },
+        geometry: { type: "Polygon" as const, coordinates: square(0, 2) },
+      },
+      {
+        properties: { slug: "aures", from: 682, to: 691 },
+        geometry: { type: "MultiPolygon" as const, coordinates: [square(10, 1), square(20, 4)] },
+      },
+    ];
+    expect(zoneAnchors(zones, 650).get("aures")).toEqual([1, 1]);
+    expect(zoneAnchors(zones, 690).get("aures")).toEqual([22, 2]);
+    expect(zoneAnchors(zones, 700).size).toBe(0);
+  });
+
+  it("donne à l'infobulle d'une zone les sièges et la source de ses repères", () => {
+    const base = {
+      atlas: true,
+      fr: "Maghraouas",
+      en: "Maghrawa",
+      ar: "مغراوة",
+      from: 987,
+      to: 1069,
+    };
+    const zone = { ...base, slug: "maghraouas", approx: true } as never;
+    const seat = (pfr: string, src?: string) =>
+      ({ ...base, slug: "maghraouas", pfr, pen: pfr, par: pfr, src }) as never;
+    const other = { ...base, slug: "banou-ifren", pfr: "Salé" } as never;
+    const props = withSeats(zone, [
+      seat("Fès", "Encyclopédie berbère"),
+      seat("Sijilmassa"),
+      seat("Fès"),
+      other,
+    ]);
+    expect(props.pfr).toBe("Fès / Sijilmassa");
+    expect(props.src).toBe("Encyclopédie berbère");
+    expect(props.approx).toBe(true);
+    expect(withSeats(zone, [other])).toBe(zone);
+  });
+
+  it("n'écrit le rond que pour les repères sans zone", () => {
+    expect(pointsFilter(750, [3])).toEqual([
+      "all",
+      yearFilter(750),
+      ["!", ["in", ["get", "k"], ["literal", [3]]]],
+    ]);
+  });
+
+  it("efface le contour des zones grises au loin sur téléphone seulement", () => {
+    expect(zoneLineOpacity(false)).toEqual(["case", ["get", "atlas"], 1, 0.6]);
+    const compact = zoneLineOpacity(true);
+    expect(compact.slice(0, 3)).toEqual(["interpolate", ["linear"], ["zoom"]]);
+    expect(compact[4]).toEqual(["case", ["get", "atlas"], 1, 0]);
+  });
+
+  it("zones grises presque transparentes mais touchables, ronds sans zone filtrés", () => {
+    const style = mapStyle(THEMES.muslim, "/land.json", 750);
+    const layer = (id: string) =>
+      style.layers.find((l) => l.id === id) as { paint?: object; filter?: unknown };
+    expect(layer("zones-fill").paint).toMatchObject({
+      "fill-opacity": ["case", ["get", "atlas"], 0.28, 0.04],
+    });
+    expect(layer("points").filter).toEqual(pointsFilter(750, []));
   });
 });
 
