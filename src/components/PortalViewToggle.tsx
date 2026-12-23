@@ -34,7 +34,7 @@ export function PortalViewToggle({
             onChange?.(id);
             viewStore.set(id);
           }}
-          className={`min-h-9 flex-1 rounded px-4 py-1.5 motion-safe:transition-colors ${
+          className={`min-h-9 flex-1 rounded px-4 py-1.5 whitespace-nowrap motion-safe:transition-colors ${
             view === id ? "bg-accent text-on-accent font-semibold" : "text-muted hover:text-text"
           }`}
         >

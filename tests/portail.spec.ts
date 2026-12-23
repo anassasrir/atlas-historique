@@ -139,15 +139,30 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     await page.setViewportSize({ width: 390, height: 780 });
     await page.goto("/fr");
     await expect(page.getByTestId("portal-map")).toBeHidden();
+    const banner = page.getByTestId("portal-world-banner");
+    await expect(banner).toContainText("Atlas mondial");
+    await expect(banner.getByTestId("portal-world")).toHaveText("Ouvrir la carte du monde →");
     const list = page.getByTestId("portal-list");
-    await expect(list.getByTestId("portal-world-card")).toContainText("Explorer");
+    await expect(list).toContainText("Ou un atlas en particulier");
     const rows = list.getByTestId("portal-rows").locator("[data-testid^=atlas-row-]");
     await expect(rows).toHaveCount(5);
+    // Du plus ancien au plus récent, l'Océanie à venir en dernier.
+    const order = () =>
+      rows.evaluateAll((nodes) => nodes.map((n) => n.getAttribute("data-testid")));
+    expect(await order()).toEqual([
+      "atlas-row-africain",
+      "atlas-row-asiatique",
+      "atlas-row-ameriques",
+      "atlas-row-europeen",
+      "atlas-row-oceanien",
+    ]);
     await expect(list.getByTestId("atlas-row-oceanien")).toContainText("Bientôt disponible");
     await expect(list.getByTestId("atlas-row-oceanien")).not.toHaveAttribute("href");
     // La vue par religion, gardée d'une visite à l'autre comme sur la carte.
     await list.getByTestId("portal-list-view-religion").click();
     await expect(rows).toHaveCount(5);
+    await expect(rows.first()).toHaveAttribute("data-testid", "atlas-row-hindou");
+    await expect(rows.last()).toHaveAttribute("data-testid", "atlas-row-musulman");
     await expect(list.getByTestId("atlas-row-juif")).toBeVisible();
     await page.reload();
     await expect(list.getByTestId("portal-list-view-religion")).toHaveAttribute(
@@ -156,5 +171,16 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     );
     await list.getByTestId("atlas-row-musulman").click();
     await expect(page).toHaveURL(/\/fr\/musulman/);
+  });
+
+  test("ordinateur : bandeau de l'atlas mondial, choix de vue sur une ligne", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/fr");
+    const banner = page.getByTestId("portal-world-banner");
+    await expect(banner).toBeVisible();
+    const button = (await page.getByTestId("portal-view-religion").boundingBox())!;
+    expect(button.height).toBeLessThan(48);
+    await banner.getByTestId("portal-world").click();
+    await expect(page).toHaveURL(/\/fr\/mondial/, { timeout: 20_000 });
   });
 });

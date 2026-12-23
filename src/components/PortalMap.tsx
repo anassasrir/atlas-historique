@@ -345,16 +345,9 @@ export function PortalMap() {
 
   return (
     <div data-testid="portal-map" className="flex flex-1 flex-col">
-      <div className="flex flex-wrap items-center justify-center gap-3 px-4 pb-3 text-sm">
+      <div className="flex flex-wrap items-center justify-center gap-4 px-4 pb-3 text-sm">
+        <span className="text-muted text-xs tracking-wide uppercase">{t("portal.orPick")}</span>
         <PortalViewToggle onChange={() => panel.show(null)} />
-        <Link
-          href="/mondial"
-          prefetch={false}
-          data-testid="portal-world"
-          className={`${primaryButton} text-sm`}
-        >
-          {t("atlases.mondial.name")} <span className="rtl:rotate-180">→</span>
-        </Link>
       </div>
       {/* La carte prend la plus grande taille qui tient dans l'espace libre, sans déformation. */}
       <div className="relative min-h-96 flex-1">
