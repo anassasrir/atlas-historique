@@ -42,7 +42,6 @@ export function Timeline({
   const rtl = direction(useLocale() as Locale) === "rtl";
   // Téléphone : année courte sur une ligne, ères en puces défilantes sous le curseur.
   const compact = useMediaQuery(COMPACT_QUERY);
-  const chips = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   // Saisie de l'année : `null` quand la ligne de l'année est affichée.
   const [draft, setDraft] = useState<string | null>(null);
@@ -94,14 +93,9 @@ export function Timeline({
       });
   const era = eraAt(eras, year);
 
-  // Puce de l'ère en cours ramenée dans la vue quand l'ère change.
-  useEffect(() => {
-    chips.current
-      ?.querySelector("[aria-current=true]")
-      ?.scrollIntoView?.({ inline: "center", block: "nearest" });
-  }, [era?.id, compact]);
   const position = scale.position(year) * 100;
   const count = scale.segments.length;
+  const eraIndex = scale.segments.findIndex((s) => s.era.id === era?.id);
 
   // Pointeur : position sur la barre (dans le sens de lecture) → année.
   const fromPointer = (event: PointerEvent<HTMLDivElement>) => {
@@ -259,31 +253,40 @@ export function Timeline({
               );
             })}
           </div>
-          {compact && (
-            <div
-              ref={chips}
-              data-testid="era-chips"
-              className="-mx-1 mt-1 flex [scrollbar-width:none] gap-1.5 overflow-x-auto px-1 pb-0.5"
-            >
-              {scale.segments.map((s) => {
-                const active = s.era.id === era?.id;
-                return (
-                  <button
-                    key={s.era.id}
-                    type="button"
-                    aria-current={active}
-                    title={tEras(`${atlas.slug}.${s.era.id}`)}
-                    onClick={() => go(s.from)}
-                    className={`min-h-8 shrink-0 rounded-full px-3 text-xs whitespace-nowrap ${
-                      active
-                        ? "bg-accent text-on-accent font-semibold"
-                        : "bg-bg text-muted border-line border"
-                    }`}
-                  >
-                    {tShort(`${atlas.slug}.${s.era.id}`)}
-                  </button>
-                );
-              })}
+          {compact && era && (
+            // Téléphone : l'ère en cours entre deux flèches, sans défilement de côté.
+            <div data-testid="era-step" className="mt-1 flex items-center gap-1">
+              <button
+                type="button"
+                data-testid="era-prev"
+                aria-label={t("prevEra")}
+                disabled={eraIndex <= 0}
+                onClick={() => go(scale.segments[eraIndex - 1]!.from)}
+                className="text-muted hover:text-text flex size-9 shrink-0 items-center justify-center disabled:opacity-30"
+              >
+                <span aria-hidden="true" className="text-lg rtl:rotate-180">
+                  ‹
+                </span>
+              </button>
+              <span
+                aria-current="true"
+                title={tEras(`${atlas.slug}.${era.id}`)}
+                className="text-accent min-w-0 flex-1 truncate text-center text-xs font-semibold"
+              >
+                {tShort(`${atlas.slug}.${era.id}`)}
+              </span>
+              <button
+                type="button"
+                data-testid="era-next"
+                aria-label={t("nextEra")}
+                disabled={eraIndex >= count - 1}
+                onClick={() => go(scale.segments[eraIndex + 1]!.from)}
+                className="text-muted hover:text-text flex size-9 shrink-0 items-center justify-center disabled:opacity-30"
+              >
+                <span aria-hidden="true" className="text-lg rtl:rotate-180">
+                  ›
+                </span>
+              </button>
             </div>
           )}
         </div>

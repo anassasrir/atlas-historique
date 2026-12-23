@@ -44,9 +44,8 @@ test.describe("téléphone", () => {
     await expect(page.getByTestId("site-footer")).toBeHidden();
     const bar = (await page.getByTestId("map-toolbar").boundingBox())!;
     expect(bar.y + bar.height).toBeCloseTo(page.viewportSize()!.height, 0);
-    // Année courte sur une ligne, ères en puces.
+    // Année courte sur une ligne.
     await expect(page.getByTestId("year-line")).toHaveText("1099 · 492-493 H");
-    await expect(page.getByTestId("era-chips").locator("[aria-current=true]")).toBeVisible();
     // Repli de la frise : la pastille porte l'année et la rouvre.
     await page.getByTestId("toolbar-year").tap();
     await expect(page.getByTestId("year-slider")).toBeHidden();
@@ -55,6 +54,13 @@ test.describe("téléphone", () => {
     await pill.tap();
     await expect(page.getByTestId("year-slider")).toBeVisible();
     await expect(pill).toHaveCount(0);
+    // Flèches des ères : ère suivante, puis précédente (l'année change).
+    const step = page.getByTestId("era-step");
+    await expect(step).toContainText("Sultanats");
+    await step.getByTestId("era-next").tap();
+    await expect(step).toContainText("Après les Mongols");
+    await step.getByTestId("era-prev").tap();
+    await expect(step).toContainText("Sultanats");
     // Recherche depuis la barre.
     await page.getByTestId("toolbar-search").tap();
     await expect(page.getByTestId("search-input")).toBeFocused();

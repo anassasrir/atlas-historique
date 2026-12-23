@@ -507,6 +507,8 @@
     "pause": "Pause",
     "hijriCentury": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century AH",
     "editYear": "Enter a year",
+    "prevEra": "Previous era",
+    "nextEra": "Next era",
     "yearLineBce": "Year {year} BCE ({century} BCE)",
     "centuryBce": "{n, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century BCE"
   },
