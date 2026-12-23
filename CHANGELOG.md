@@ -4,6 +4,26 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.17.0] — 2026-12-23 — Page de dynastie sur téléphone
+
+### En bref
+
+Sur téléphone, la page d'une dynastie s'ouvre sur son titre, sa période et le bouton qui la situe sur la carte. Un sommaire en puces, à la ligne et sans défilement de côté, mène à chaque section. La colonne d'identité (emblème, capitales, petite carte) vient après le texte. Cette version clôt la refonte mobile de la maquette.
+
+### Comment tester
+
+- Sur un téléphone (ou en 390 × 844), `/fr/musulman/dynasties/almoravides` : titre et bouton « Situer sur la carte interactive » en tête ; puce « Souverains » : la page défile jusqu'à la liste.
+
+### Détails
+
+#### Interface
+
+- Sommaire des pages longues (`SectionNav`), masqué sur grand écran.
+
+### Limites connues
+
+- Les pages des personnages, des batailles et des villes, plus courtes, n'ont pas encore de sommaire.
+
 ## [1.16.0] — 2026-12-23 — Fiche à sections sur téléphone
 
 ### En bref
