@@ -53,6 +53,7 @@ PR fusionnées en chaîne (base d'une PR = branche de la précédente) : fusionn
 | Asie jusqu'à la Sibérie   | v1.13.0          |
 | Frise sur téléphone       | v1.13.1          |
 | Accueil sur téléphone     | v1.14.0          |
+| Carte sur téléphone       | v1.15.0          |
 
 Une correction entre deux étapes donne un correctif (`v0.3.1`).
 
