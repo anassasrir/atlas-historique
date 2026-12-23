@@ -48,7 +48,7 @@ export function SectionTitle({
   return (
     <h2
       id={id}
-      className={`font-heading text-accent scroll-mt-16 ${size === "md" ? "text-xl" : "text-lg"} ${className}`.trim()}
+      className={`font-heading text-accent scroll-mt-4 ${size === "md" ? "text-xl" : "text-lg"} ${className}`.trim()}
     >
       {children}
     </h2>
