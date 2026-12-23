@@ -376,7 +376,7 @@ export function PortalMap() {
                       id={`portal-area-${slug}`}
                       d={path}
                       fillRule="evenodd"
-                      fill={panel.open === slug ? portal.colors.accent : portal.colors.land}
+                      fill={panel.open === slug ? portal.colors.highlight : portal.colors.land}
                       // Les autres aires s'atténuent quand un encart est ouvert.
                       fillOpacity={panel.open === slug ? 0.9 : panel.open ? 0.3 : 0.7}
                       stroke={portal.colors.line}

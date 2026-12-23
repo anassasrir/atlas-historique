@@ -106,3 +106,12 @@ describe("ordre du portail", () => {
     ]);
   });
 });
+
+describe("couleurs du portail", () => {
+  it("survol : une couleur vive différente pour chaque atlas d'une même vue", () => {
+    for (const entries of [REGION_ENTRIES, RELIGION_ENTRIES]) {
+      const highlights = entries.map((e) => e.portal.colors.highlight);
+      expect(new Set(highlights).size).toBe(highlights.length);
+    }
+  });
+});
