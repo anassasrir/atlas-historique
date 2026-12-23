@@ -4,6 +4,29 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+## [1.19.0] — 2026-12-23 — Noms des peuples sans frontière connue
+
+### En bref
+
+Les peuples et États sans frontière connue étaient dessinés par une zone en pointillés et un rond par siège : sur téléphone, une mosaïque de taches presque sans noms (« Samis » quatre fois, les autres rien). Désormais, chaque zone porte son nom une seule fois, en italique, et le rond disparaît quand le siège est dans sa zone. Les zones des voisins hors de l'atlas ne gardent qu'un contour fin ; sur téléphone, ce contour n'apparaît qu'en zoomant.
+
+### Comment tester
+
+- Sur téléphone (ou en 390 × 844), `/fr/musulman?annee=800`, en zoomant sur l'Europe du Nord : Samis, Caréliens, Estes, Polanes, Drevlianes… écrits une fois, sans ronds ni nid d'abeilles.
+- `/fr/europeen?annee=750` : les zones colorées des peuples slaves portent leur nom.
+- `/fr/musulman?annee=1042&z=7&c=-5.003,34.043` : la zone des Maghraouas est nommée même zoomée sur Fès ; l'infobulle donne ses sièges et sa source.
+- `/fr/asiatique?annee=1100` : le siège de Gugé, hors de sa zone, garde son rond.
+
+### Détails
+
+#### Interface
+
+- Rond caché seulement si le siège est dans une zone de sa dynastie et dans aucune autre (`hiddenSeats`) ; sinon il reste, avec son nom et son lieu.
+- Nom de zone au centre de sa plus grande zone de l'année (`zoneAnchors`), sinon sur un siège visible ; sous les noms de mers.
+- Zones grises : remplissage presque transparent (toujours touchables), contour fin ; sur téléphone, contour masqué en dessous du zoom 4 (`zoneLineOpacity`).
+- Infobulle d'une zone : sièges et source repris de ses repères (`withSeats`).
+- Ronds plus grands et touchés avec une marge, pour le doigt.
+
 ## [1.18.2] — 2026-12-23 — Texte des pages sur téléphone
 
 ### En bref
