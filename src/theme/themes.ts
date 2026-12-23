@@ -2,7 +2,8 @@
  * Jetons de couleur par thème (UI-01). Chaque atlas a son thème ; le portail a le sien.
  * Les valeurs sont injectées en variables CSS `--at-*` (voir `themeCss`) et exposées à Tailwind
  * dans `globals.css` (`bg-bg`, `text-muted`, `border-line`, `text-accent`…).
- * Le contraste AA de chaque thème est vérifié par `themes.test.ts` (UI-02).
+ * Le contraste AA de chaque thème est vérifié par `themes.test.ts` (UI-02). Une teinte par atlas
+ * (v1.20.0) : deux atlas d'une même vue du portail ne se ressemblent pas.
  */
 
 export interface Theme {
@@ -58,85 +59,85 @@ export const THEMES = {
     accent: "#c8a05a",
     onAccent: "#161006",
   },
-  /** Africain : latérite, ocre du Sahel, sable. */
+  /** Africain : latérite rouge, ocre du Sahel, sable. */
   african: {
-    bg: "#120d0a",
-    surface: "#1d1611",
-    line: "#3a2c20",
-    text: "#f1e6d6",
-    muted: "#b3a28c",
-    accent: "#d98a3d",
-    onAccent: "#1a0e04",
+    bg: "#170c07",
+    surface: "#26140b",
+    line: "#4a2a18",
+    text: "#f3e6d6",
+    muted: "#c3a78c",
+    accent: "#e08a3c",
+    onAccent: "#1a0c03",
   },
-  /** Européen : bleu nuit royal, argent, héraldique. */
+  /** Européen : bleu roi, argent, héraldique. */
   european: {
-    bg: "#0d1430",
-    surface: "#161f42",
-    line: "#2c3866",
-    text: "#e8ebf2",
-    muted: "#a7aec2",
-    accent: "#c0c7d4",
+    bg: "#0e1236",
+    surface: "#18204f",
+    line: "#2f3a7a",
+    text: "#e9ecf7",
+    muted: "#adb5d2",
+    accent: "#c6cde2",
     onAccent: "#10162e",
   },
-  /** Asiatique : laque noire, rouge vermillon, jade. */
+  /** Asiatique : laque cramoisie, vermillon. */
   asian: {
-    bg: "#0d0b0b",
-    surface: "#1a1414",
-    line: "#3a2a28",
-    text: "#f0e6dc",
-    muted: "#b3a59a",
-    accent: "#e5604a",
-    onAccent: "#160806",
+    bg: "#18090b",
+    surface: "#290f13",
+    line: "#542229",
+    text: "#f6e6e3",
+    muted: "#cfa6a2",
+    accent: "#f26b52",
+    onAccent: "#1c0604",
   },
-  /** Chrétien : nuit de vitrail, lapis-lazuli. */
+  /** Chrétien : pourpre liturgique, or des enluminures. */
   christian: {
-    bg: "#0b1120",
-    surface: "#141c30",
-    line: "#2a3654",
-    text: "#eaeef5",
-    muted: "#a6afc2",
-    accent: "#8fb8e8",
-    onAccent: "#0a1422",
+    bg: "#150b20",
+    surface: "#221335",
+    line: "#432a63",
+    text: "#f1ebf7",
+    muted: "#bba9d0",
+    accent: "#e5c47a",
+    onAccent: "#1c1206",
   },
-  /** Bouddhiste : laque brune, safran, or des stupas. */
+  /** Bouddhiste : safran, or des stupas. */
   buddhist: {
-    bg: "#120d08",
-    surface: "#1e1610",
-    line: "#3d2e1f",
-    text: "#f3eadc",
-    muted: "#b9a994",
-    accent: "#e9b44c",
-    onAccent: "#1a1002",
+    bg: "#141005",
+    surface: "#231c0a",
+    line: "#4a3c18",
+    text: "#f5eedb",
+    muted: "#c6b68e",
+    accent: "#edbd45",
+    onAccent: "#1a1302",
   },
-  /** Hindou : terre rouge, vermillon, souci. */
+  /** Hindou : lotus magenta, souci. */
   hindu: {
-    bg: "#130c0a",
-    surface: "#20140f",
-    line: "#40291f",
-    text: "#f4e7dc",
-    muted: "#bba596",
-    accent: "#f08c5a",
-    onAccent: "#1c0a03",
+    bg: "#1a0814",
+    surface: "#2b0f22",
+    line: "#562444",
+    text: "#f8e8f1",
+    muted: "#d3a6c0",
+    accent: "#f6a24a",
+    onAccent: "#1f0c02",
   },
-  /** Juif : nuit de Jérusalem, pierre claire, lavande. */
+  /** Juif : bleu tekhelet, bleu ciel. */
   jewish: {
-    bg: "#0f0d18",
-    surface: "#1a1726",
-    line: "#332d4a",
-    text: "#eeebf5",
-    muted: "#aca6c0",
-    accent: "#c4b8ea",
-    onAccent: "#140f24",
+    bg: "#0c0d24",
+    surface: "#16183a",
+    line: "#2e3266",
+    text: "#eceefa",
+    muted: "#aab0d6",
+    accent: "#a9c4f5",
+    onAccent: "#0b1430",
   },
-  /** Amériques : obsidienne, turquoise jade, terre cuite. */
+  /** Amériques : jade, turquoise. */
   americas: {
-    bg: "#0e0f10",
-    surface: "#18191b",
-    line: "#33302c",
-    text: "#efe6da",
-    muted: "#aca295",
-    accent: "#4fb3a5",
-    onAccent: "#071614",
+    bg: "#071312",
+    surface: "#0d2220",
+    line: "#1f4642",
+    text: "#e6f2ef",
+    muted: "#9fc0ba",
+    accent: "#4fc9b6",
+    onAccent: "#04201c",
   },
 } as const satisfies Record<string, Theme>;
 
