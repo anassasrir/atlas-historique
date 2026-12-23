@@ -224,7 +224,7 @@ export default async function DynastyPage({
         </aside>
 
         {/* Corps : titre, résumé, souverains, batailles, figures, monuments, sources. */}
-        <article className={`${card} min-w-0 p-5 max-lg:order-1 md:p-8`}>
+        <article className={`${card} min-w-0 p-4 max-lg:order-1 md:p-8`}>
           <PageTitle testId="dynasty-title">{name}</PageTitle>
           {period && (
             <p className="text-muted mt-1">

@@ -137,7 +137,7 @@ export default async function FigurePage({ params }: PageProps<"/[locale]/[atlas
           </Link>
         </aside>
 
-        <article className={`${card} min-w-0 p-5 md:p-8`}>
+        <article className={`${card} min-w-0 p-4 md:p-8`}>
           {f.f && (
             <p className="text-accent text-xs font-semibold tracking-wide uppercase">
               {t("figurePage.famous")}

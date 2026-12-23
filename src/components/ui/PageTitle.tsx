@@ -25,7 +25,7 @@ export function PageTitle({
       {kicker && (
         <p className="text-accent text-xs font-semibold tracking-wide uppercase">{kicker}</p>
       )}
-      <Tag className="font-heading text-accent text-3xl" data-testid={testId}>
+      <Tag className="font-heading text-accent text-2xl md:text-3xl" data-testid={testId}>
         {children}
       </Tag>
       {intro && <p className="text-muted mt-2">{intro}</p>}
@@ -48,7 +48,7 @@ export function SectionTitle({
   return (
     <h2
       id={id}
-      className={`font-heading text-accent scroll-mt-4 ${size === "md" ? "text-xl" : "text-lg"} ${className}`.trim()}
+      className={`font-heading text-accent scroll-mt-4 ${size === "md" ? "text-lg md:text-xl" : "text-base md:text-lg"} ${className}`.trim()}
     >
       {children}
     </h2>
