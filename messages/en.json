@@ -22,7 +22,9 @@
     "heading": "Historical Atlas",
     "lead": "Explore how civilizations evolved across time and space.",
     "explore": "Explore the atlas",
-    "open": "Explore",
+    "openWorld": "Open the world map",
+    "worldMeta": "{count} atlases together · timeline, battles, people",
+    "orPick": "Or a single atlas",
     "comingSoon": "Coming soon",
     "hint": "Hover over a name or an area to discover its atlas, click to explore it.",
     "regions": {
