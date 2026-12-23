@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { THEMES } from "@/theme/themes";
-import { ATLASES, findAtlas, maxYear, usesHijri } from "./config";
+import { ATLASES, REGION_ENTRIES, RELIGION_ENTRIES, findAtlas, maxYear, usesHijri } from "./config";
 
 describe("atlas", () => {
   it("atlas actifs : mondial, monde musulman, Afrique, Europe, Asie, Amériques, mondes chrétien, bouddhiste, hindou et juif (plan 2026-12-22)", () => {
@@ -85,5 +85,24 @@ describe("atlas", () => {
 
   it("dernière année = année en cours (UTC)", () => {
     expect(maxYear(new Date("2026-12-10T12:00:00Z"))).toBe(2026);
+  });
+});
+
+describe("ordre du portail", () => {
+  it("régions puis religions, du plus ancien au plus récent ; l'Océanie à venir en dernier", () => {
+    expect(REGION_ENTRIES.map((e) => e.slug)).toEqual([
+      "africain",
+      "asiatique",
+      "ameriques",
+      "europeen",
+      "oceanien",
+    ]);
+    expect(RELIGION_ENTRIES.map((e) => e.slug)).toEqual([
+      "hindou",
+      "juif",
+      "bouddhiste",
+      "chretien",
+      "musulman",
+    ]);
   });
 });
