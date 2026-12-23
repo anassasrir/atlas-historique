@@ -118,7 +118,7 @@ export function FigurePanel({
               data-testid="figure-full-page"
               className="border-accent text-accent hover:bg-accent/10 rounded border px-2 py-1 text-xs font-semibold"
             >
-              {t("fullPage")}
+              {t("fullPage")} <span className="rtl:inline-block rtl:rotate-180">→</span>
             </a>
           )}
         </div>

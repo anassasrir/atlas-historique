@@ -597,7 +597,7 @@ export function AtlasMap({
         const { lng, lat } = instance.getCenter();
         replaceParams(viewParams({ zoom: instance.getZoom(), center: [lng, lat] }));
       });
-      // Clic ou appui : épingle l'infobulle (son lien « Voir la fiche complète » devient
+      // Clic ou appui : épingle l'infobulle (son lien « Ouvrir la fiche » devient
       // cliquable) et, sur une dynastie, ouvre aussi son panneau ; hors d'une forme, la ferme.
       instance.on("click", (event) => {
         const target = hit(event);
@@ -1311,7 +1311,7 @@ export function AtlasMap({
                   )}
                   {pinned ? (
                     <div className="border-line mt-2 border-t pt-1.5 text-end text-xs">
-                      {/* Étape 4 : lien vers la page de la dynastie ; d'ici là, sa fiche latérale. */}
+                      {/* Ouvre la fiche latérale (ou la feuille sur téléphone) de la dynastie. */}
                       <button
                         type="button"
                         data-testid="map-see-full"
@@ -1327,7 +1327,7 @@ export function AtlasMap({
                     </div>
                   ) : (
                     <p className="border-line text-accent mt-2 border-t pt-1.5 text-end text-xs">
-                      {t("seeFull")}
+                      {t("seeFullHint")}
                     </p>
                   )}
                 </>

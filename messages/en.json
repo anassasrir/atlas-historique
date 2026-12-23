@@ -293,7 +293,7 @@
       "unfold": "Expand the panel",
       "expand": "Enlarge the panel",
       "shrink": "Shrink the panel",
-      "fullPage": "Full page of the dynasty",
+      "fullPage": "Dynasty page",
       "move": "Move the panel (drag or arrow keys)",
       "reset": "Put the panel back on the side",
       "portraits": "Portraits",
@@ -304,7 +304,8 @@
     "currentRuler": "Ruler that year",
     "summaryTitle": "Summary",
     "notableFigures": "Notable figures:",
-    "seeFull": "See the full profile →",
+    "seeFull": "Open the profile",
+    "seeFullHint": "Click to open the profile",
     "credits": "Sources and credits",
     "borders": "Present-day borders (dashed: disputed)",
     "layers": {
@@ -390,7 +391,7 @@
       "bioLang": "Text in another language, no version in English.",
       "locate": "Show on the map ({year})",
       "dynasty": "Dynasty: {name}",
-      "see": "Open the page",
+      "see": "Open the profile",
       "domains": {
         "sciences": "Sciences",
         "medecine": "Medicine",
@@ -408,7 +409,7 @@
         "resistance": "Resistance",
         "criminalite": "Crime and justice"
       },
-      "fullPage": "Full page of the figure"
+      "fullPage": "Figure page"
     },
     "contestedZone": "Disputed area (UN terminology)",
     "contested": {

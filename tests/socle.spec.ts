@@ -260,14 +260,16 @@ test.describe("atlas du monde musulman", () => {
     // Crédits sur la page des sources, pas dans l’infobulle ni la fiche.
     await expect(tooltip).not.toContainText("CC BY-SA");
     await expect(tooltip.getByTestId("map-capitals")).toContainText("Marrakech");
-    await expect(tooltip).toContainText("Voir la fiche complète");
+    await expect(tooltip).toContainText("Cliquer pour ouvrir la fiche");
     // Clic : le panneau de la dynastie s'ouvre (maquette 02) et l'infobulle reste épinglée,
-    // son lien « Voir la fiche complète » cliquable.
+    // son lien « Ouvrir la fiche » cliquable.
     await page.mouse.click(x, y);
     const panel = page.getByTestId("polity-panel");
     await expect(panel).toHaveAttribute("data-slug", "almoravides");
     await expect(tooltip).toHaveAttribute("data-pinned", "true");
     await page.mouse.move(x + 200, y + 200);
+    await expect(tooltip.getByTestId("map-see-full")).toHaveText("Ouvrir la fiche");
+    await expect(panel.getByTestId("panel-full-page")).toContainText("Page de la dynastie");
     await tooltip.getByTestId("map-see-full").click();
     await expect(tooltip).toHaveCount(0);
     await expect(panel.getByRole("heading", { level: 2 })).toBeFocused();

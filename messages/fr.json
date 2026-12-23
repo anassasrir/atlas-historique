@@ -293,7 +293,7 @@
       "unfold": "Déplier la fiche",
       "expand": "Agrandir la fiche",
       "shrink": "Réduire la fiche",
-      "fullPage": "Fiche complète de la dynastie",
+      "fullPage": "Page de la dynastie",
       "move": "Déplacer la fiche (glisser ou flèches)",
       "reset": "Replacer la fiche à droite",
       "portraits": "Portraits",
@@ -304,7 +304,8 @@
     "currentRuler": "Souverain de l’année",
     "summaryTitle": "Résumé",
     "notableFigures": "Figures notables :",
-    "seeFull": "Voir la fiche complète →",
+    "seeFull": "Ouvrir la fiche",
+    "seeFullHint": "Cliquer pour ouvrir la fiche",
     "credits": "Sources et crédits",
     "borders": "Frontières actuelles (pointillés : contestées)",
     "layers": {
@@ -390,7 +391,7 @@
       "bioLang": "Texte dans une autre langue, sans version en français.",
       "locate": "Situer sur la carte ({year})",
       "dynasty": "Dynastie : {name}",
-      "see": "Voir la fiche",
+      "see": "Ouvrir la fiche",
       "domains": {
         "sciences": "Sciences",
         "medecine": "Médecine",
@@ -408,7 +409,7 @@
         "resistance": "Résistance",
         "criminalite": "Crime et justice"
       },
-      "fullPage": "Fiche complète du personnage"
+      "fullPage": "Page du personnage"
     },
     "contestedZone": "Zone contestée (terminologie de l’ONU)",
     "contested": {
