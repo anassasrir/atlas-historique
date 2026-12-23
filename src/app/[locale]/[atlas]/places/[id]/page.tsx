@@ -86,7 +86,7 @@ export default async function PlacePage({ params }: PageProps<"/[locale]/[atlas]
         ]}
       />
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <article className={`${card} min-w-0 p-5 md:p-8`}>
+        <article className={`${card} min-w-0 p-4 md:p-8`}>
           <PageTitle testId="place-title">{c.n}</PageTitle>
           <div className="mt-5">
             <EntityImage

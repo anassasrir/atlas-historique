@@ -173,6 +173,27 @@ test.describe("téléphone", () => {
     await expect(page.locator("#souverains")).toBeInViewport();
   });
 
+  test("pages d'entité : texte resserré, sans défilement latéral", async ({ page }) => {
+    for (const url of [
+      "/fr/musulman/dynasties/abbassides",
+      "/ar/musulman/dynasties/abbassides",
+      "/fr/musulman/battles",
+    ]) {
+      await page.goto(url);
+      const size = (sel: string) =>
+        page
+          .locator(sel)
+          .first()
+          .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(await size("main")).toBe(15);
+      expect(await size("main h1")).toBe(24);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    }
+  });
+
   test("en-tête : flèche retour vers la page parente, menu des langues et des sources", async ({
     page,
   }) => {

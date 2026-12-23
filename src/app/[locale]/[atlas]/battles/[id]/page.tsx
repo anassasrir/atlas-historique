@@ -71,7 +71,7 @@ export default async function BattlePage({ params }: PageProps<"/[locale]/[atlas
         ]}
       />
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <article className={`${card} min-w-0 p-5 md:p-8`}>
+        <article className={`${card} min-w-0 p-4 md:p-8`}>
           <p className="text-accent text-xs font-semibold tracking-wide uppercase">
             {t(`map.layers.kinds.${b.k}`)}
           </p>
