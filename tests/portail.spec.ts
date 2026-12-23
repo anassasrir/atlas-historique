@@ -93,7 +93,11 @@ test.describe("Portail : carte des atlas (ticket 88)", () => {
     // Le portail a aussi son bouton d'accueil : attendre que la page de l'atlas soit affichée.
     await expect(page.getByTestId("header-title")).toHaveText("Atlas du monde juif");
     await page.getByTestId("home-button").click();
-    await expect(page.getByTestId("portal-view-religion")).toHaveAttribute("aria-pressed", "true");
+    // Retour au portail : plus lent sur la CI, où la carte WebGL occupe le processeur.
+    await expect(page).toHaveURL(/\/fr$/, { timeout: 20_000 });
+    await expect(page.getByTestId("portal-view-religion")).toHaveAttribute("aria-pressed", "true", {
+      timeout: 15_000,
+    });
     await page.getByTestId("portal-view-region").click();
     await page.reload();
     await expect(page.getByTestId("portal-view-region")).toHaveAttribute("aria-pressed", "true");
