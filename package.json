@@ -45,11 +45,11 @@
     "etl:relief": "tsx scripts/etl/build-relief.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite": "0.6.4",
     "@electric-sql/pglite-postgis": "0.3.3",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "0.45.4",
-    "maplibre-gl": "6.23.0",
+    "maplibre-gl": "6.23.1",
     "next": "16.5.3",
     "next-intl": "4.17.4",
     "react": "19.3.1",
@@ -69,7 +69,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "fflate": "^0.8.4",
-    "mapshaper": "^0.8.24",
+    "mapshaper": "^0.8.25",
     "polylabel": "2.1.0",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
